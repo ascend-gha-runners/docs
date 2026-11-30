@@ -16,11 +16,11 @@
 | [vllm-ascend/vllm-ascend-recipes](https://github.com/vllm-ascend/vllm-ascend-recipes) | ❌ | - | ❌ | ❌ | - | ✅ | ✅ | - |
 | [verl-project/verl-omni](https://github.com/verl-project/verl-omni) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | - |
 | [Ascend/pytorch](https://github.com/Ascend/pytorch) | ❌ | ❌ | ✅ | ❌ | - | ✅ | ✅ | - |
-| [Ascend/sglang](https://github.com/Ascend/sglang) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
+| [Ascend/sglang](https://github.com/Ascend/sglang) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | - |
 | [alibaba/ROLL](https://github.com/alibaba/ROLL) | ❌ | - | ✅ | ❌ | - | - | ✅ | ✅ |
 | [areal-project/AReaL](https://github.com/areal-project/AReaL) | ❌ | - | ✅ | ❌ | ❌ | ✅ | ✅ | - |
 | [fla-org/flash-linear-attention](https://github.com/fla-org/flash-linear-attention) | ❌ | - | ✅ | ❌ | - | ✅ | ✅ | ✅ |
-| [tile-ai/tilelang-mlir-ascend](https://github.com/tile-ai/tilelang-mlir-ascend) | ✅ | ✅ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
+| [tile-ai/tilelang-mlir-ascend](https://github.com/tile-ai/tilelang-mlir-ascend) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
 | [verl-project/verl-SpeCo](https://github.com/verl-project/verl-SpeCo) | ❌ | - | ✅ | ❌ | ❌ | ✅ | ✅ | - |
 | [Ascend/cann-container-image](https://github.com/Ascend/cann-container-image) | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | - |
 | [XPU-Forces/mojo_opset](https://github.com/XPU-Forces/mojo_opset) | ❌ | - | ❌ | ❌ | ❌ | ✅ | ✅ | - |
@@ -30,10 +30,10 @@
 | [mooncake-ai-test/mooncake](https://github.com/mooncake-ai-test/mooncake) | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | - |
 <!-- CACHE_AUDIT_TABLE_END -->
 
-> Cache audit runs daily (full scan).
+> Cache audit runs daily (incremental).
 >
 > ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown
 >
-> Last checked: 2026-11-29
+> Last checked: 2026-11-30
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/46253592348](https://github.com/ascend-gha-runners/docs/actions/runs/46253592348)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/46349513903](https://github.com/ascend-gha-runners/docs/actions/runs/46349513903)
