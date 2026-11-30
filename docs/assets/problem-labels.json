@@ -13,6 +13,10 @@
       "linux-aarch64-a3-800i-pytorch-fed-2",
       "linux-aarch64-a3-800i-pytorch-fed-4",
       "linux-aarch64-a3-800i-pytorch-fed-8",
+      "linux-aarch64-a3-800i-pytorch-karc-fed-16",
+      "linux-aarch64-a3-800i-pytorch-karc-fed-2",
+      "linux-aarch64-a3-800i-pytorch-karc-fed-4",
+      "linux-aarch64-a3-800i-pytorch-karc-fed-8",
       "linux-aarch64-cpu-24",
       "linux-amd64-a5-2-sh-002",
       "linux-amd64-a5-4-sh-002",
@@ -198,6 +202,10 @@
       "linux-aarch64-a3-800i-sglang-fed-2",
       "linux-aarch64-a3-800i-sglang-fed-4",
       "linux-aarch64-a3-800i-sglang-fed-8",
+      "linux-aarch64-a3-800i-sglang-karc-fed-16",
+      "linux-aarch64-a3-800i-sglang-karc-fed-2",
+      "linux-aarch64-a3-800i-sglang-karc-fed-4",
+      "linux-aarch64-a3-800i-sglang-karc-fed-8",
       "linux-aarch64-a3-800t-16-cn12-001",
       "linux-aarch64-a3-800t-2-cn12-001",
       "linux-aarch64-a3-800t-4-cn12-001",
@@ -268,6 +276,10 @@
       "linux-aarch64-a3-800i-triton-fed-2",
       "linux-aarch64-a3-800i-triton-fed-4",
       "linux-aarch64-a3-800i-triton-fed-8",
+      "linux-aarch64-a3-800i-triton-karc-fed-16",
+      "linux-aarch64-a3-800i-triton-karc-fed-2",
+      "linux-aarch64-a3-800i-triton-karc-fed-4",
+      "linux-aarch64-a3-800i-triton-karc-fed-8",
       "linux-aarch64-cpu-1",
       "linux-aarch64-cpu-16",
       "linux-aarch64-cpu-2",
@@ -1032,6 +1044,18 @@
     "linux-aarch64-a3-800i-pytorch-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-pytorch-karc-fed-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-fed-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-fed-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-recipes-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1080,6 +1104,18 @@
     "linux-aarch64-a3-800i-sglang-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-sglang-karc-fed-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-fed-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-fed-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-test-16-cn12-001": [
       "ascend-cn12-001-cluster"
     ],
@@ -1105,6 +1141,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-triton-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-fed-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-fed-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-fed-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-fed-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-verl-fed-16": [
