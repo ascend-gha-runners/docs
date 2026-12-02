@@ -13,10 +13,18 @@
       "linux-aarch64-a3-800i-pytorch-fed-2",
       "linux-aarch64-a3-800i-pytorch-fed-4",
       "linux-aarch64-a3-800i-pytorch-fed-8",
+      "linux-aarch64-a3-800i-pytorch-feds-16",
+      "linux-aarch64-a3-800i-pytorch-feds-2",
+      "linux-aarch64-a3-800i-pytorch-feds-4",
+      "linux-aarch64-a3-800i-pytorch-feds-8",
       "linux-aarch64-a3-800i-pytorch-karc-fed-16",
       "linux-aarch64-a3-800i-pytorch-karc-fed-2",
       "linux-aarch64-a3-800i-pytorch-karc-fed-4",
       "linux-aarch64-a3-800i-pytorch-karc-fed-8",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-16",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-2",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-4",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-8",
       "linux-aarch64-cpu-24",
       "linux-amd64-a5-2-sh-002",
       "linux-amd64-a5-4-sh-002",
@@ -40,6 +48,10 @@
       "linux-aarch64-a3-800i-ascend-sglang-fed-2",
       "linux-aarch64-a3-800i-ascend-sglang-fed-4",
       "linux-aarch64-a3-800i-ascend-sglang-fed-8",
+      "linux-aarch64-a3-800i-ascend-sglang-feds-16",
+      "linux-aarch64-a3-800i-ascend-sglang-feds-2",
+      "linux-aarch64-a3-800i-ascend-sglang-feds-4",
+      "linux-aarch64-a3-800i-ascend-sglang-feds-8",
       "linux-aarch64-a3-800t-16-cn12-001",
       "linux-aarch64-a3-800t-2-cn12-001",
       "linux-aarch64-a3-800t-4-cn12-001",
@@ -48,6 +60,10 @@
       "linux-aarch64-a3-800t-ascend-sglang-fed-2",
       "linux-aarch64-a3-800t-ascend-sglang-fed-4",
       "linux-aarch64-a3-800t-ascend-sglang-fed-8",
+      "linux-aarch64-a3-800t-ascend-sglang-feds-16",
+      "linux-aarch64-a3-800t-ascend-sglang-feds-2",
+      "linux-aarch64-a3-800t-ascend-sglang-feds-4",
+      "linux-aarch64-a3-800t-ascend-sglang-feds-8",
       "linux-aarch64-a3-ascend-sglang-fed-16",
       "linux-aarch64-a3-ascend-sglang-fed-2",
       "linux-aarch64-a3-ascend-sglang-fed-4",
@@ -76,7 +92,11 @@
       "linux-aarch64-a3-800i-mojo-fed-16",
       "linux-aarch64-a3-800i-mojo-fed-2",
       "linux-aarch64-a3-800i-mojo-fed-4",
-      "linux-aarch64-a3-800i-mojo-fed-8"
+      "linux-aarch64-a3-800i-mojo-fed-8",
+      "linux-aarch64-a3-800i-mojo-feds-16",
+      "linux-aarch64-a3-800i-mojo-feds-2",
+      "linux-aarch64-a3-800i-mojo-feds-4",
+      "linux-aarch64-a3-800i-mojo-feds-8"
     ],
     "alibaba/ROLL": [
       "linux-aarch64-a3-800i-16-cn12-001",
@@ -86,7 +106,11 @@
       "linux-aarch64-a3-800i-roll-fed-16",
       "linux-aarch64-a3-800i-roll-fed-2",
       "linux-aarch64-a3-800i-roll-fed-4",
-      "linux-aarch64-a3-800i-roll-fed-8"
+      "linux-aarch64-a3-800i-roll-fed-8",
+      "linux-aarch64-a3-800i-roll-feds-16",
+      "linux-aarch64-a3-800i-roll-feds-2",
+      "linux-aarch64-a3-800i-roll-feds-4",
+      "linux-aarch64-a3-800i-roll-feds-8"
     ],
     "areal-project/AReaL": [
       "linux-aarch64-a3-800i-16",
@@ -96,7 +120,11 @@
       "linux-aarch64-a3-800i-areal-fed-16",
       "linux-aarch64-a3-800i-areal-fed-2",
       "linux-aarch64-a3-800i-areal-fed-4",
-      "linux-aarch64-a3-800i-areal-fed-8"
+      "linux-aarch64-a3-800i-areal-fed-8",
+      "linux-aarch64-a3-800i-areal-feds-16",
+      "linux-aarch64-a3-800i-areal-feds-2",
+      "linux-aarch64-a3-800i-areal-feds-4",
+      "linux-aarch64-a3-800i-areal-feds-8"
     ],
     "fla-org/flash-linear-attention": [
       "linux-aarch64-a2-1",
@@ -145,6 +173,10 @@
       "linux-aarch64-a3-800i-mooncake-fed-2",
       "linux-aarch64-a3-800i-mooncake-fed-4",
       "linux-aarch64-a3-800i-mooncake-fed-8",
+      "linux-aarch64-a3-800i-mooncake-feds-16",
+      "linux-aarch64-a3-800i-mooncake-feds-2",
+      "linux-aarch64-a3-800i-mooncake-feds-4",
+      "linux-aarch64-a3-800i-mooncake-feds-8",
       "linux-amd64-a5-mooncake-fed-2",
       "linux-amd64-a5-mooncake-fed-4",
       "linux-amd64-a5-mooncake-fed-8"
@@ -167,6 +199,10 @@
       "linux-aarch64-a3-800i-sgl-kernel-fed-2",
       "linux-aarch64-a3-800i-sgl-kernel-fed-4",
       "linux-aarch64-a3-800i-sgl-kernel-fed-8",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-16",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-2",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-4",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-8",
       "linux-aarch64-a3-800t-16-cn12-001",
       "linux-aarch64-a3-800t-2-cn12-001",
       "linux-aarch64-a3-800t-4-cn12-001",
@@ -175,6 +211,10 @@
       "linux-aarch64-a3-800t-sgl-kernel-fed-2",
       "linux-aarch64-a3-800t-sgl-kernel-fed-4",
       "linux-aarch64-a3-800t-sgl-kernel-fed-8",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-16",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-2",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-4",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-8",
       "linux-aarch64-a3-sgl-kernel-fed-16",
       "linux-aarch64-a3-sgl-kernel-fed-2",
       "linux-aarch64-a3-sgl-kernel-fed-4",
@@ -202,10 +242,18 @@
       "linux-aarch64-a3-800i-sglang-fed-2",
       "linux-aarch64-a3-800i-sglang-fed-4",
       "linux-aarch64-a3-800i-sglang-fed-8",
+      "linux-aarch64-a3-800i-sglang-feds-16",
+      "linux-aarch64-a3-800i-sglang-feds-2",
+      "linux-aarch64-a3-800i-sglang-feds-4",
+      "linux-aarch64-a3-800i-sglang-feds-8",
       "linux-aarch64-a3-800i-sglang-karc-fed-16",
       "linux-aarch64-a3-800i-sglang-karc-fed-2",
       "linux-aarch64-a3-800i-sglang-karc-fed-4",
       "linux-aarch64-a3-800i-sglang-karc-fed-8",
+      "linux-aarch64-a3-800i-sglang-karc-feds-16",
+      "linux-aarch64-a3-800i-sglang-karc-feds-2",
+      "linux-aarch64-a3-800i-sglang-karc-feds-4",
+      "linux-aarch64-a3-800i-sglang-karc-feds-8",
       "linux-aarch64-a3-800t-16-cn12-001",
       "linux-aarch64-a3-800t-2-cn12-001",
       "linux-aarch64-a3-800t-4-cn12-001",
@@ -214,6 +262,10 @@
       "linux-aarch64-a3-800t-sglang-fed-2",
       "linux-aarch64-a3-800t-sglang-fed-4",
       "linux-aarch64-a3-800t-sglang-fed-8",
+      "linux-aarch64-a3-800t-sglang-feds-16",
+      "linux-aarch64-a3-800t-sglang-feds-2",
+      "linux-aarch64-a3-800t-sglang-feds-4",
+      "linux-aarch64-a3-800t-sglang-feds-8",
       "linux-aarch64-a3-800t-test-16-cn12-001",
       "linux-aarch64-a3-sglang-fed-16",
       "linux-aarch64-a3-sglang-fed-2",
@@ -254,6 +306,10 @@
       "linux-aarch64-a3-800i-tilelang-fed-2",
       "linux-aarch64-a3-800i-tilelang-fed-4",
       "linux-aarch64-a3-800i-tilelang-fed-8",
+      "linux-aarch64-a3-800i-tilelang-feds-16",
+      "linux-aarch64-a3-800i-tilelang-feds-2",
+      "linux-aarch64-a3-800i-tilelang-feds-4",
+      "linux-aarch64-a3-800i-tilelang-feds-8",
       "linux-amd64-a5-1-sh-002",
       "linux-amd64-a5-2-sh-002",
       "linux-amd64-a5-4-sh-002",
@@ -339,7 +395,11 @@
       "linux-aarch64-a3-800i-verl-fed-16",
       "linux-aarch64-a3-800i-verl-fed-2",
       "linux-aarch64-a3-800i-verl-fed-4",
-      "linux-aarch64-a3-800i-verl-fed-8"
+      "linux-aarch64-a3-800i-verl-fed-8",
+      "linux-aarch64-a3-800i-verl-feds-16",
+      "linux-aarch64-a3-800i-verl-feds-2",
+      "linux-aarch64-a3-800i-verl-feds-4",
+      "linux-aarch64-a3-800i-verl-feds-8"
     ],
     "verl-project/verl-SpeCo": [
       "linux-aarch64-a2-4",
@@ -980,6 +1040,18 @@
     "linux-aarch64-a3-800i-areal-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-areal-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-ascend-sglang-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -990,6 +1062,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-ascend-sglang-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-ascend-sglang-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-ascend-sglang-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-ascend-sglang-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-ascend-sglang-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-fed-16": [
@@ -1028,6 +1112,18 @@
     "linux-aarch64-a3-800i-mojo-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-mojo-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-mooncake-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1038,6 +1134,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-mooncake-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-pytorch-fed-16": [
@@ -1052,6 +1160,18 @@
     "linux-aarch64-a3-800i-pytorch-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-pytorch-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-pytorch-karc-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1062,6 +1182,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-pytorch-karc-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-recipes-fed-16": [
@@ -1088,6 +1220,18 @@
     "linux-aarch64-a3-800i-roll-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-roll-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-sgl-kernel-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1098,6 +1242,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-sgl-kernel-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-sglang-fed-16": [
@@ -1112,6 +1268,18 @@
     "linux-aarch64-a3-800i-sglang-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-sglang-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800i-sglang-karc-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1122,6 +1290,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-sglang-karc-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-sglang-karc-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-test-16-cn12-001": [
@@ -1137,6 +1317,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-tilelang-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-triton-fed-16": [
@@ -1199,6 +1391,18 @@
     "linux-aarch64-a3-800i-verl-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800i-verl-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800t-0-cn12-001": [
       "ascend-cn12-001-cluster"
     ],
@@ -1226,6 +1430,18 @@
     "linux-aarch64-a3-800t-ascend-sglang-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800t-ascend-sglang-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-ascend-sglang-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-ascend-sglang-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-ascend-sglang-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800t-sgl-kernel-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1238,6 +1454,18 @@
     "linux-aarch64-a3-800t-sgl-kernel-fed-8": [
       "Karmada Federated Scheduling"
     ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
     "linux-aarch64-a3-800t-sglang-fed-16": [
       "Karmada Federated Scheduling"
     ],
@@ -1248,6 +1476,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800t-sglang-fed-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sglang-feds-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sglang-feds-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sglang-feds-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800t-sglang-feds-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800t-test-0-cn12-001": [
