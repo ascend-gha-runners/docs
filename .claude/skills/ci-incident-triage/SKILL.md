@@ -9,7 +9,9 @@ description: Use when creating or updating an issue or PR in ascend-gha-runners/
 
 ## 建 issue
 
-1. 先搜重复：`gh issue list -R ascend-gha-runners/docs --state all --search '<错误码/现象>'`
+1. 先搜相关 issue：`gh issue list -R ascend-gha-runners/docs --state all --search '<错误码/现象>'`
+   - 有匹配：在原 issue 补评论，不新建。
+   - 没有匹配：才新建。
 2. 用 `.github/ISSUE_TEMPLATE/ci-incident-agent.yml`，标题：
    `[缺陷]: <集群>/<组件> <一句话现象>`
 3. 正文只填 4 块：
