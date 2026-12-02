@@ -3,36 +3,56 @@
 `NPU runners` have been integrated into the following repositories:
 
 <!-- CACHE_AUDIT_TABLE_START -->
-| Repo | PyPI | APT | CCache | uv | BuildKit | Squid | git-cdn | runs-on |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| [vllm-project/vllm-ascend](https://github.com/vllm-project/vllm-ascend) | ✅ | ✅ | - | - | ✅ | - | - | ✅ |
-| [vllm-project/vllm-omni](https://github.com/vllm-project/vllm-omni) | - | - | - | - | - | - | - | - |
-| [sgl-project/sgl-kernel-npu](https://github.com/sgl-project/sgl-kernel-npu) | ❌ | ❌ | ✅ | ✅ | - | ✅ | ✅ | ✅ |
-| [sgl-project/sglang](https://github.com/sgl-project/sglang) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
-| [verl-project/verl](https://github.com/verl-project/verl) | ✅ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | - |
-| [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
-| [modelscope/ms-swift](https://github.com/modelscope/ms-swift) | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
-| [triton-lang/triton-ascend](https://github.com/triton-lang/triton-ascend) | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
-| [vllm-ascend/vllm-ascend-recipes](https://github.com/vllm-ascend/vllm-ascend-recipes) | ❌ | - | ❌ | ❌ | - | ✅ | ✅ | - |
-| [verl-project/verl-omni](https://github.com/verl-project/verl-omni) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | - |
-| [Ascend/pytorch](https://github.com/Ascend/pytorch) | ❌ | ❌ | ✅ | ❌ | - | ✅ | ✅ | - |
-| [Ascend/sglang](https://github.com/Ascend/sglang) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | - |
-| [alibaba/ROLL](https://github.com/alibaba/ROLL) | ❌ | - | ✅ | ❌ | - | - | ✅ | ✅ |
-| [areal-project/AReaL](https://github.com/areal-project/AReaL) | ❌ | - | ✅ | ❌ | ❌ | ✅ | ✅ | - |
-| [fla-org/flash-linear-attention](https://github.com/fla-org/flash-linear-attention) | ❌ | - | ✅ | ❌ | - | ✅ | ✅ | ✅ |
-| [tile-ai/tilelang-mlir-ascend](https://github.com/tile-ai/tilelang-mlir-ascend) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
-| [verl-project/verl-SpeCo](https://github.com/verl-project/verl-SpeCo) | ❌ | - | ✅ | ❌ | ❌ | ✅ | ✅ | - |
-| [Ascend/cann-container-image](https://github.com/Ascend/cann-container-image) | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | - |
-| [XPU-Forces/mojo_opset](https://github.com/XPU-Forces/mojo_opset) | ❌ | - | ❌ | ❌ | ❌ | ✅ | ✅ | - |
-| [sgl-project/sglang-omni](https://github.com/sgl-project/sglang-omni) | - | - | - | - | - | - | - | - |
-| [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | ❌ | - | ✅ | ✅ | - | ✅ | ✅ | - |
-| [verl-project/uni-agent](https://github.com/verl-project/uni-agent) | ✅ | ❌ | ✅ | ✅ | - | ✅ | ✅ | ✅ |
-| [mooncake-ai-test/mooncake](https://github.com/mooncake-ai-test/mooncake) | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | - |
+<table data-cache-audit>
+  <thead>
+    <tr>
+      <th rowspan="2">Repo</th>
+      <th rowspan="2">PyPI</th>
+      <th rowspan="2">APT</th>
+      <th rowspan="2">CCache</th>
+      <th rowspan="2">uv</th>
+      <th rowspan="2">BuildKit</th>
+      <th rowspan="2">Squid</th>
+      <th rowspan="2">git-cdn</th>
+      <th rowspan="2">runs&#8209;on</th>
+      <th colspan="2">Karmada Integration</th>
+    </tr>
+    <tr>
+      <th>a2</th>
+      <th>a3</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="repo"><a href="https://github.com/vllm-project/vllm-ascend"><span class="repo-org">vllm-project/</span><wbr><span class="repo-name">vllm-ascend</span></a></td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td><td>-</td><td>-</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/vllm-project/vllm-omni"><span class="repo-org">vllm-project/</span><wbr><span class="repo-name">vllm-omni</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>❌</td><td>❌</td></tr>
+    <tr><td class="repo"><a href="https://github.com/sgl-project/sgl-kernel-npu"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sgl-kernel-npu</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/sgl-project/sglang"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/verl"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl</span></a></td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/hiyouga/LlamaFactory"><span class="repo-org">hiyouga/</span><wbr><span class="repo-name">LlamaFactory</span></a></td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/modelscope/ms-swift"><span class="repo-org">modelscope/</span><wbr><span class="repo-name">ms-swift</span></a></td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/triton-lang/triton-ascend"><span class="repo-org">triton-lang/</span><wbr><span class="repo-name">triton-ascend</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/vllm-ascend/vllm-ascend-recipes"><span class="repo-org">vllm-ascend/</span><wbr><span class="repo-name">vllm-ascend-recipes</span></a></td><td>❌</td><td>-</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/verl-omni"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-omni</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/Ascend/pytorch"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">pytorch</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/Ascend/sglang"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/alibaba/ROLL"><span class="repo-org">alibaba/</span><wbr><span class="repo-name">ROLL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/areal-project/AReaL"><span class="repo-org">areal-project/</span><wbr><span class="repo-name">AReaL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/fla-org/flash-linear-attention"><span class="repo-org">fla-org/</span><wbr><span class="repo-name">flash-linear-attention</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang-mlir-ascend"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang-mlir-ascend</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/verl-SpeCo"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-SpeCo</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/Ascend/cann-container-image"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">cann-container-image</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/XPU-Forces/mojo_opset"><span class="repo-org">XPU-Forces/</span><wbr><span class="repo-name">mojo_opset</span></a></td><td>❌</td><td>-</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/sgl-project/sglang-omni"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang-omni</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang</span></a></td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/uni-agent"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">uni-agent</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/mooncake-ai-test/mooncake"><span class="repo-org">mooncake-ai-test/</span><wbr><span class="repo-name">mooncake</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
+  </tbody>
+</table>
 <!-- CACHE_AUDIT_TABLE_END -->
 
 > Cache audit runs daily (full scan).
 >
-> ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown
+> ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown (a2/a3 columns: ✅ = switched to federation via alias · 🟡 = fed registered, traffic not yet switched · ❌ = in use but no federation tier · - = not applicable / unused)
 >
 > Last checked: 2026-12-02
 >

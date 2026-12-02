@@ -295,9 +295,34 @@
 .md-typeset table[data-cache-audit] th.sortable {
   white-space: normal;
 }
-/* Allow long org/repo names to wrap instead of forcing width */
+/* Repo column: the only legal break point is the explicit <wbr> after
+   "org/". Keeping each half nowrap stops the browser from also breaking at
+   hyphens, which used to leave one-letter orphans like "image". */
+.md-typeset table[data-cache-audit] td.repo {
+  min-width: 9rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.md-typeset table[data-cache-audit] td.repo .repo-org,
+.md-typeset table[data-cache-audit] td.repo .repo-name {
+  white-space: nowrap;
+}
+/* Center status cells (the HTML table no longer uses Markdown `:---:`) */
+.md-typeset table[data-cache-audit] th,
+.md-typeset table[data-cache-audit] td {
+  text-align: center;
+}
+.md-typeset table[data-cache-audit] th:first-child,
 .md-typeset table[data-cache-audit] td:first-child {
-  overflow-wrap: anywhere;
+  text-align: left;
+}
+/* Status cells are single glyphs — keep them on one line so the icons line
+   up vertically down each column */
+.md-typeset table[data-cache-audit] td:not(.repo) {
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------ */
