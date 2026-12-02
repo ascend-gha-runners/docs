@@ -1,0 +1,51 @@
+name: "🔎 CI 故障（Agent 排查）"
+description: "正文只写现象，控制在一屏内；根因和排查过程用评论补充。"
+title: "[缺陷]: "
+labels: ["bug", "type: needs-investigation"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **正文只写现象，控制在一屏内。**
+        根因、排查过程、长日志请提交后用评论补充；规范见 `.claude/skills/ci-incident-triage/SKILL.md`。
+
+  - type: textarea
+    id: symptom
+    attributes:
+      label: "现象"
+      description: "任务/run/job + 实际结果 + 预期结果。不要写根因。"
+      placeholder: |
+        - 任务/仓库：
+        - run/job：
+        - 实际结果：
+        - 预期结果：
+    validations:
+      required: true
+
+  - type: textarea
+    id: error
+    attributes:
+      label: "错误信息"
+      description: "原样粘贴错误码、异常类名、关键日志行。"
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: impact
+    attributes:
+      label: "影响与环境"
+      description: "首次/最近出现、范围、集群/runs-on、镜像/CANN/driver。"
+      placeholder: |
+        - 首次/最近：
+        - 范围：
+        - 集群/runs-on：
+        - 镜像/CANN/driver：
+    validations:
+      required: true
+
+  - type: input
+    id: related
+    attributes:
+      label: "关联（可选）"
+      description: "相关 issue / PR / 上游 issue。"
