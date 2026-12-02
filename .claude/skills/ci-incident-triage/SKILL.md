@@ -9,15 +9,18 @@ description: Use when creating or updating an issue or PR in ascend-gha-runners/
 
 ## 建 issue
 
-1. 先搜重复：`gh issue list -R ascend-gha-runners/docs --state all --search '<错误码/现象>'`
+1. 先搜相关 issue：`gh issue list -R ascend-gha-runners/docs --state all --search '<错误码/现象>'`
+   - 有匹配：在原 issue 补评论，不新建。
+   - 没有匹配：才新建。
 2. 用 `.github/ISSUE_TEMPLATE/ci-incident-agent.yml`，标题：
    `[缺陷]: <集群>/<组件> <一句话现象>`
-3. 正文只填 4 块：
+3. 一条 issue 只对应一个问题/一个根因；多个独立故障拆开。
+4. 正文只填 4 块：
    - 现象：任务/run/job + 实际 vs 预期
    - 错误信息：错误码/异常类名/关键日志行
    - 影响与环境：首次/最近、范围、集群/runs-on、镜像/CANN/driver
    - 关联：相关 issue/PR（可选）
-4. 不要贴整段日志、不要写“根因是……”。已排除项写在第一条排查评论。
+5. 不要贴整段日志、不要写“根因是……”。已排除项写在第一条排查评论。
 
 ## 排查评论
 
