@@ -11,29 +11,29 @@
 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
 | [verl-project/verl](https://github.com/verl-project/verl) | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | - |
 | [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
-| [modelscope/ms-swift](https://github.com/modelscope/ms-swift) | ❌ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
+| [modelscope/ms-swift](https://github.com/modelscope/ms-swift) | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
 | [triton-lang/triton-ascend](https://github.com/triton-lang/triton-ascend) | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | [vllm-ascend/vllm-ascend-recipes](https://github.com/vllm-ascend/vllm-ascend-recipes) | ❌ | - | ❌ | ❌ | - | ✅ | ✅ | - |
 | [verl-project/verl-omni](https://github.com/verl-project/verl-omni) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | - |
 | [Ascend/pytorch](https://github.com/Ascend/pytorch) | ❌ | ❌ | ✅ | ❌ | - | ✅ | ✅ | - |
-| [Ascend/sglang](https://github.com/Ascend/sglang) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | - |
+| [Ascend/sglang](https://github.com/Ascend/sglang) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
 | [alibaba/ROLL](https://github.com/alibaba/ROLL) | ❌ | - | ✅ | ❌ | - | - | ✅ | ✅ |
 | [areal-project/AReaL](https://github.com/areal-project/AReaL) | ❌ | - | ✅ | ❌ | ❌ | ✅ | ✅ | - |
 | [fla-org/flash-linear-attention](https://github.com/fla-org/flash-linear-attention) | ❌ | - | ✅ | ❌ | - | ✅ | ✅ | ✅ |
-| [tile-ai/tilelang-mlir-ascend](https://github.com/tile-ai/tilelang-mlir-ascend) | ❌ | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | - |
+| [tile-ai/tilelang-mlir-ascend](https://github.com/tile-ai/tilelang-mlir-ascend) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
 | [verl-project/verl-SpeCo](https://github.com/verl-project/verl-SpeCo) | ❌ | - | ✅ | ❌ | ❌ | ✅ | ✅ | - |
 | [Ascend/cann-container-image](https://github.com/Ascend/cann-container-image) | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | ✅ | - |
 | [XPU-Forces/mojo_opset](https://github.com/XPU-Forces/mojo_opset) | ❌ | - | ❌ | ❌ | ❌ | ✅ | ✅ | - |
 | [sgl-project/sglang-omni](https://github.com/sgl-project/sglang-omni) | - | - | - | - | - | - | - | - |
 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | ❌ | - | ✅ | ✅ | - | ✅ | ✅ | - |
-| [verl-project/uni-agent](https://github.com/verl-project/uni-agent) | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | ✅ |
+| [verl-project/uni-agent](https://github.com/verl-project/uni-agent) | ✅ | ❌ | ✅ | ✅ | - | ✅ | ✅ | ✅ |
 | [mooncake-ai-test/mooncake](https://github.com/mooncake-ai-test/mooncake) | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | - |
 <!-- CACHE_AUDIT_TABLE_END -->
 
-> Cache audit runs daily (incremental).
+> Cache audit runs daily (full scan).
 >
 > ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown
 >
-> Last checked: 2026-12-02
+> Last checked: 2026-12-03
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/46871697124](https://github.com/ascend-gha-runners/docs/actions/runs/46871697124)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47005669800](https://github.com/ascend-gha-runners/docs/actions/runs/47005669800)
