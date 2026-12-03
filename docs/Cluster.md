@@ -14,7 +14,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">460</span>
+    <span class="stat-num">464</span>
     <span class="stat-label">Labels</span>
   </div>
 </div>
@@ -22,14 +22,14 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <input type="search" id="cluster-filter" class="cluster-filter" placeholder="Filter by keywords (space-separated)" aria-label="Filter clusters">
 <select id="cluster-npu" class="cluster-npu-filter" aria-label="Filter by hardware">
   <option value="">All hardware</option>
-  <option value="ascend-1980">ascend-1980 · 345</option>
+  <option value="ascend-1980">ascend-1980 · 349</option>
   <option value="cpu">CPU (no NPU) · 54</option>
   <option value="npu">npu · 41</option>
   <option value="on-demand">on-demand · 11</option>
   <option value="ascend-310">ascend-310 · 5</option>
   <option value="Ascend910">Ascend910 · 4</option>
 </select>
-<span class="cluster-hint">10 clusters · 460 labels</span>
+<span class="cluster-hint">10 clusters · 464 labels</span>
 </div>
 <div class="cluster-grid" id="cluster-grid">
 
@@ -702,7 +702,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <div class="cluster-card" data-name="Karmada Federated Scheduling">
   <div class="cluster-card-header">
     <span class="cluster-name">Karmada Federated Scheduling</span>
-    <span class="cluster-meta">21 projects · 186 labels</span>
+    <span class="cluster-meta">21 projects · 190 labels</span>
   </div>
   <div class="cluster-body">
     <div class="project-row" data-search="Ascend/pytorch linux-aarch64-a3-800i-pytorch-feds-2 linux-aarch64-a3-800i-pytorch-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-pytorch-feds-4 linux-aarch64-a3-800i-pytorch-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-pytorch-feds-8 linux-aarch64-a3-800i-pytorch-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-pytorch-feds-16 linux-aarch64-a3-800i-pytorch-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-pytorch-karc-feds-2 linux-aarch64-a3-800i-pytorch-karc-fed-2 karc linux-aarch64-a3-800i-pytorch-karc-feds-4 linux-aarch64-a3-800i-pytorch-karc-fed-4 karc linux-aarch64-a3-800i-pytorch-karc-feds-8 linux-aarch64-a3-800i-pytorch-karc-fed-8 karc linux-aarch64-a3-800i-pytorch-karc-feds-16 linux-aarch64-a3-800i-pytorch-karc-fed-16 karc">
@@ -915,18 +915,18 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
         <div class="project-ns">namespace: <code>arc-fedsched-a3-n</code></div>
       </div>
     </div>
-    <div class="project-row" data-search="vllm-ascend/vllm-ascend-recipes linux-aarch64-a3-800i-recipes-feds-2 linux-aarch64-a3-800i-recipes-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-recipes-feds-4 linux-aarch64-a3-800i-recipes-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-recipes-feds-8 linux-aarch64-a3-800i-recipes-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-recipes-feds-16 linux-aarch64-a3-800i-recipes-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001">
+    <div class="project-row" data-search="vllm-ascend/vllm-ascend-recipes linux-aarch64-a2b4-recipes-fed-1 linux-aarch64-a2b4-1 linux-aarch64-a2b4-recipes-fed-2 linux-aarch64-a2b4-2 linux-aarch64-a2b4-recipes-fed-4 linux-aarch64-a2b4-4 linux-aarch64-a2b4-recipes-fed-8 linux-aarch64-a2b4-8 linux-aarch64-a3-800i-recipes-feds-2 linux-aarch64-a3-800i-recipes-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-recipes-feds-4 linux-aarch64-a3-800i-recipes-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-recipes-feds-8 linux-aarch64-a3-800i-recipes-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-recipes-feds-16 linux-aarch64-a3-800i-recipes-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001">
       <div class="project-line">
         <button type="button" class="project-head" aria-expanded="false">
           <span class="project-toggle"></span>
           <span class="project-name-text">vllm-ascend/vllm-ascend-recipes</span>
-          <span class="project-count">4 labels</span>
+          <span class="project-count">8 labels</span>
         </button>
         <a class="project-link" href="https://github.com/vllm-ascend/vllm-ascend-recipes" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
       </div>
       <div class="machine-list" hidden>
-        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-2 + linux-aarch64-a3-800i-recipes-fed-2 + linux-aarch64-a3-800i-2 + linux-aarch64-a3-800i-2-cn12-001</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-4 + linux-aarch64-a3-800i-recipes-fed-4 + linux-aarch64-a3-800i-4 + linux-aarch64-a3-800i-4-cn12-001</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-8 + linux-aarch64-a3-800i-recipes-fed-8 + linux-aarch64-a3-800i-8 + linux-aarch64-a3-800i-8-cn12-001</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-16 + linux-aarch64-a3-800i-recipes-fed-16 + linux-aarch64-a3-800i-16 + linux-aarch64-a3-800i-16-cn12-001</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
-        <div class="project-ns">namespace: <code>arc-fedsched-a3-n</code></div>
+        <div class="machine" data-label="linux-aarch64-a2b4-recipes-fed-1" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-recipes-fed-1 + linux-aarch64-a2b4-1</span><span class="machine-npu"> · 1 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-recipes-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-recipes-fed-2 + linux-aarch64-a2b4-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-recipes-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-recipes-fed-4 + linux-aarch64-a2b4-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-recipes-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-recipes-fed-8 + linux-aarch64-a2b4-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-2 + linux-aarch64-a3-800i-recipes-fed-2 + linux-aarch64-a3-800i-2 + linux-aarch64-a3-800i-2-cn12-001</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-4 + linux-aarch64-a3-800i-recipes-fed-4 + linux-aarch64-a3-800i-4 + linux-aarch64-a3-800i-4-cn12-001</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-8 + linux-aarch64-a3-800i-recipes-fed-8 + linux-aarch64-a3-800i-8 + linux-aarch64-a3-800i-8-cn12-001</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-recipes-feds-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-recipes-feds-16 + linux-aarch64-a3-800i-recipes-fed-16 + linux-aarch64-a3-800i-16 + linux-aarch64-a3-800i-16-cn12-001</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
+        <div class="project-ns">namespace: <code>arc-fedsched-a2</code></div>
       </div>
     </div>
     <div class="project-row" data-search="vllm-project/vllm-ascend linux-aarch64-a2-fed-1 linux-aarch64-a2-fed-2 linux-aarch64-a2-fed-4 linux-aarch64-a2-fed-8 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 linux-aarch64-a2b3-fed-1 linux-aarch64-a2b3-1 linux-aarch64-a2b3-fed-2 linux-aarch64-a2b3-2 linux-aarch64-a2b3-fed-4 linux-aarch64-a2b3-4 linux-aarch64-a2b3-fed-8 linux-aarch64-a2b3-8 linux-aarch64-a2b4-fed-1 linux-aarch64-a2b4-fed-2 linux-aarch64-a2b4-fed-4 linux-aarch64-a2b4-fed-8 linux-aarch64-a2b1b3-fed-1 linux-aarch64-a2b1b3-1-hk-001 linux-aarch64-a2b1b3-fed-2 linux-aarch64-a2b1b3-2-hk-001 linux-aarch64-a2b1b3-fed-4 linux-aarch64-a2b1b3-4-hk-001 linux-aarch64-a2b1b3-fed-8 linux-aarch64-a2b1b3-8-hk-001 linux-aarch64-a3-800i-feds-2 linux-aarch64-a3-800i-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-feds-4 linux-aarch64-a3-800i-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-feds-8 linux-aarch64-a3-800i-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a2b3-karc-fed-1 karc linux-aarch64-a2b3-karc-fed-2 karc linux-aarch64-a2b3-karc-fed-4 karc linux-aarch64-a2b3-karc-fed-8 karc linux-aarch64-a3-800i-feds-16 linux-aarch64-a3-800i-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-karc-feds-2 linux-aarch64-a3-800i-karc-fed-2 karc linux-aarch64-a3-800i-karc-feds-4 linux-aarch64-a3-800i-karc-fed-4 karc linux-aarch64-a3-800i-karc-feds-8 linux-aarch64-a3-800i-karc-fed-8 karc linux-aarch64-a3-800i-karc-feds-16 linux-aarch64-a3-800i-karc-fed-16 karc linux-aarch64-a3-vllm-ascend-fed-2 linux-aarch64-a3-2 linux-aarch64-a3-vllm-ascend-fed-4 linux-aarch64-a3-4 linux-aarch64-a3-vllm-ascend-fed-8 linux-aarch64-a3-8 linux-aarch64-a3-vllm-ascend-fed-16 linux-aarch64-a3-16 linux-aarch64-a3-800t-vllm-ascend-feds-2 linux-aarch64-a3-800t-vllm-ascend-fed-2 linux-aarch64-a3-800t-vllm-ascend-feds-4 linux-aarch64-a3-800t-vllm-ascend-fed-4 linux-aarch64-a3-800t-vllm-ascend-feds-8 linux-aarch64-a3-800t-vllm-ascend-fed-8 linux-aarch64-a3-800t-vllm-ascend-feds-16 linux-aarch64-a3-800t-vllm-ascend-fed-16">
