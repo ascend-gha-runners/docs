@@ -1,0 +1,128 @@
+name: Update Model Library
+
+# Daily inventory of the models physically present on the CI shared disks.
+#
+# The disk scan itself lives in ascend-gha-runners/sync-tools (ledger-scan.yml,
+# 02:37 UTC).  That workflow opens a ledger PR for new models and publishes a
+# ledger/scan-<date>-<run> branch containing the scan result.  This workflow
+# reads the newest such branch, overlays it on main, checks every model against
+# the upstream HuggingFace / ModelScope API, and updates docs/Model-Library.md.
+
+on:
+  schedule:
+    - cron: "17 4 * * *" # 12:17 北京时间, after the 10:37 CST disk scan
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: model-library
+  cancel-in-progress: false
+
+jobs:
+  update:
+    # The workflow commits straight to main; never run it from a feature ref.
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # main is protected by a PR-only ruleset; this is the same PAT the
+          # cache-audit workflow uses to push its daily Repo.md update.
+          token: ${{ secrets.CACHE_AUDIT_TOKEN }}
+          fetch-depth: 0
+
+      - name: Save previous page/stats for the guard
+        run: |
+          if [ -f docs/Model-Library.md ]; then
+            cp docs/Model-Library.md /tmp/old-model-library.md
+          else
+            rm -f /tmp/old-model-library.md
+          fi
+          if [ -f docs/assets/model-library-stats.json ]; then
+            cp docs/assets/model-library-stats.json /tmp/old-model-library-stats.json
+          else
+            rm -f /tmp/old-model-library-stats.json
+          fi
+
+      - name: Generate model library page
+        env:
+          # Optional: lifts HuggingFace API rate limits for large inventories.
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          python3 scripts/model-inventory/update_model_library.py \
+            --out docs/Model-Library.md \
+            --stats-out docs/assets/model-library-stats.json
+
+      - name: Guard against sensitive strings
+        run: |
+          # Keep the generated page inside the same boundary as ci.yml's
+          # sensitive-check (model names are upstream-controlled text).
+          pattern='(10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]{1,3}\.[0-9]{1,3}'
+          pattern="$pattern|[A-Za-z0-9][A-Za-z0-9.-]*\.internal"
+          pattern="$pattern|base_image/ascend-ci"
+          if grep -nE "$pattern" docs/Model-Library.md; then
+            echo "::error::generated page matched the internal-identifier pattern"
+            exit 1
+          fi
+
+      - name: Guard against partial API / scan failures
+        run: |
+          test -s docs/Model-Library.md
+          test -s docs/assets/model-library-stats.json
+          python3 - <<'PY'
+          import json, sys, pathlib
+          stats = json.loads(pathlib.Path("docs/assets/model-library-stats.json").read_text())
+          total = int(stats["total"])
+          unknown = int(stats["unknown"])
+          if total == 0:
+              sys.exit("empty inventory; refusing to publish")
+          old_path = pathlib.Path("/tmp/old-model-library-stats.json")
+          if not old_path.exists():
+              sys.exit(0)
+          old = json.loads(old_path.read_text())
+          old_total = int(old["total"])
+          old_unknown = int(old["unknown"])
+          if old_total and total < old_total * 0.9:
+              sys.exit(f"model count dropped {old_total} -> {total}; refusing to publish")
+          # A burst of unknown statuses usually means the upstream API was
+          # throttled or the scan branch lost its revision metadata.  Newly
+          # discovered models are allowed to be unknown until their first
+          # enriched scan, so budget one unknown per net-new model.
+          allowed_unknown = old_unknown + max(25, int(old_total * 0.15)) + max(0, total - old_total)
+          if unknown > allowed_unknown:
+              sys.exit(f"unknown statuses jumped {old_unknown} -> {unknown} "
+                       f"(allowed {allowed_unknown}); refusing to publish")
+          print(f"guard ok: total {old_total}->{total}, unknown {old_unknown}->{unknown}")
+          PY
+
+      - name: Commit updated page
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/Model-Library.md docs/assets/model-library-stats.json
+          if git diff --cached --quiet; then
+            echo "No model library changes"
+            exit 0
+          fi
+          git commit -m "docs: update model library ($(date -u +%F))"
+
+          REMOTE="https://x-access-token:${{ secrets.CACHE_AUDIT_TOKEN }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3; do
+            if git push "$REMOTE" HEAD:main; then
+              echo "push succeeded (attempt $attempt)"
+              exit 0
+            fi
+            echo "push attempt $attempt failed, rebasing"
+            git pull --rebase --autostash "$REMOTE" main || true
+          done
+          echo "::error::could not push docs/Model-Library.md"
+          exit 1
+
+      - name: Write job summary
+        if: always()
+        run: |
+          echo "## Model Library" >> "$GITHUB_STEP_SUMMARY"
+          sed -n '1,12p' docs/Model-Library.md >> "$GITHUB_STEP_SUMMARY" || true
