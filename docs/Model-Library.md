@@ -2,9 +2,9 @@
 
 Model repositories physically present on the CI shared disks, reconciled daily from the [sync-tools](https://github.com/ascend-gha-runners/sync-tools) disk scan and compared with the upstream HuggingFace / ModelScope repositories.
 
-- **Model repositories:** 824 across 11 clusters
-- **Up to date:** 0 · **Upstream updated:** 0 · **Unknown:** 824
-- **Source:** `ledger/scan-20261202-46731380418 (overlay on main)`
+- **Model repositories:** 825 across 11 clusters
+- **Up to date:** 0 · **Upstream updated:** 0 · **Unknown:** 825
+- **Source:** `ledger/scan-20261203-47008200784 (overlay on main)`
 - **Version check:** HuggingFace exact commit (`refs/main` vs API `sha`); ModelScope download time vs upstream `LastUpdatedTime`
 
 > `✅ up to date` = local copy matches the upstream revision · `⬆️ upstream updated` = upstream has a newer revision than at least one copy on disk · `❓ unknown` = gated/private repo, API error, or the scan ledger has no local revision yet.
@@ -24,7 +24,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | `gy003` | 416 | 0 | 0 | 416 | 159 |
 | `gy001` | 487 | 0 | 0 | 487 | 96 |
 | `wlcb001` | 435 | 0 | 0 | 435 | 97 |
-| `sh001` | 130 | 0 | 0 | 130 | 34 |
+| `sh001` | 131 | 0 | 0 | 131 | 34 |
 | `sh002` | 9 | 0 | 0 | 9 | 3 |
 
 ## Models
@@ -758,6 +758,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [z-lab/Qwen3.8-27B-DFlash2](https://modelscope.cn/models/z-lab/Qwen3.8-27B-DFlash2) | MS | gy003, gy001, wlcb001 | - | master · 2026-08-19 | ❓ unknown | no local download timestamp |
 | [niannianxu/Qwen3.8-27B-LiLiCorr-block8-epoch0](https://modelscope.cn/models/niannianxu/Qwen3.8-27B-LiLiCorr-block8-epoch0) | MS | gy004, gy005, gy003 | - | master · 2026-10-29 | ❓ unknown | no local download timestamp |
 | [Eco-Tech/Qwen3.8-27B-w8a8](https://modelscope.cn/models/Eco-Tech/Qwen3.8-27B-w8a8) | MS | gy003, gy001, wlcb001, sh001 | - | master · 2026-10-28 | ❓ unknown | no local download timestamp |
+| [Eco-Tech/Qwen3.8-27B-w8a8-mxfp8](https://modelscope.cn/models/Eco-Tech/Qwen3.8-27B-w8a8-mxfp8) | MS | sh001 | - | master · 2026-08-21 | ❓ unknown | no local download timestamp |
 | [Eco-Tech/Qwen3.8-Flash-Next-w4a8-mxfp](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w4a8-mxfp) | MS | sh001 | - | master · 2026-12-01 | ❓ unknown | no local download timestamp |
 | [Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp) | MS | gy003 | - | master · 2026-11-05 | ❓ unknown | no local download timestamp |
 | [Eco-Tech/Qwen3.8-Flash-Next-w8a8-mxfp8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w8a8-mxfp8-mtp) | MS | sh001 | - | master · 2026-09-11 | ❓ unknown | no local download timestamp |
