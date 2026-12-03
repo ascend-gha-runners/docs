@@ -310,14 +310,17 @@
 .md-typeset table[data-cache-audit] td.repo .repo-name {
   white-space: nowrap;
 }
-/* Center status cells (the HTML table no longer uses Markdown `:---:`) */
+/* Center status cells (the HTML table no longer uses Markdown `:---:`).
+   `!important` is needed: Material's `.md-typeset table:not([class]) th:not([align])`
+   has higher specificity because this table carries `data-cache-audit`
+   instead of a class. */
 .md-typeset table[data-cache-audit] th,
 .md-typeset table[data-cache-audit] td {
-  text-align: center;
+  text-align: center !important;
 }
 .md-typeset table[data-cache-audit] th:first-child,
 .md-typeset table[data-cache-audit] td:first-child {
-  text-align: left;
+  text-align: left !important;
 }
 /* Status cells are single glyphs — keep them on one line so the icons line
    up vertically down each column */
