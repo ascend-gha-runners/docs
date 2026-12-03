@@ -11,10 +11,10 @@
 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
 | [verl-project/verl](https://github.com/verl-project/verl) | ❌ | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | - |
 | [hiyouga/LlamaFactory](https://github.com/hiyouga/LlamaFactory) | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
-| [modelscope/ms-swift](https://github.com/modelscope/ms-swift) | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
-| [triton-lang/triton-ascend](https://github.com/triton-lang/triton-ascend) | ✅ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
+| [modelscope/ms-swift](https://github.com/modelscope/ms-swift) | ❌ | ✅ | ❌ | ✅ | - | ✅ | ✅ | - |
+| [triton-lang/triton-ascend](https://github.com/triton-lang/triton-ascend) | ❌ | ❌ | ✅ | ❌ | ✅ | ✅ | ✅ | ✅ |
 | [vllm-ascend/vllm-ascend-recipes](https://github.com/vllm-ascend/vllm-ascend-recipes) | ❌ | - | ❌ | ❌ | - | ✅ | ✅ | - |
-| [verl-project/verl-omni](https://github.com/verl-project/verl-omni) | ❌ | ❌ | ✅ | ❌ | ❌ | ✅ | ✅ | - |
+| [verl-project/verl-omni](https://github.com/verl-project/verl-omni) | ❌ | ❌ | ❌ | ❌ | ❌ | ✅ | ✅ | - |
 | [Ascend/pytorch](https://github.com/Ascend/pytorch) | ❌ | ❌ | ✅ | ❌ | - | ✅ | ✅ | - |
 | [Ascend/sglang](https://github.com/Ascend/sglang) | ❌ | ❌ | ✅ | ✅ | ❌ | ✅ | ✅ | - |
 | [alibaba/ROLL](https://github.com/alibaba/ROLL) | ❌ | - | ✅ | ❌ | - | - | ✅ | ✅ |
@@ -26,14 +26,14 @@
 | [XPU-Forces/mojo_opset](https://github.com/XPU-Forces/mojo_opset) | ❌ | - | ❌ | ❌ | ❌ | ✅ | ✅ | - |
 | [sgl-project/sglang-omni](https://github.com/sgl-project/sglang-omni) | - | - | - | - | - | - | - | - |
 | [tile-ai/tilelang](https://github.com/tile-ai/tilelang) | ❌ | - | ✅ | ✅ | - | ✅ | ✅ | - |
-| [verl-project/uni-agent](https://github.com/verl-project/uni-agent) | ✅ | ❌ | ✅ | ✅ | - | ✅ | ✅ | ✅ |
+| [verl-project/uni-agent](https://github.com/verl-project/uni-agent) | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | ✅ |
 | [mooncake-ai-test/mooncake](https://github.com/mooncake-ai-test/mooncake) | ❌ | ❌ | ❌ | ❌ | - | ✅ | ✅ | - |
 <!-- CACHE_AUDIT_TABLE_END -->
 
-> Cache audit runs daily (full scan).
+> Cache audit runs daily (incremental).
 >
 > ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown
 >
 > Last checked: 2026-12-03
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47005669800](https://github.com/ascend-gha-runners/docs/actions/runs/47005669800)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47020318029](https://github.com/ascend-gha-runners/docs/actions/runs/47020318029)
