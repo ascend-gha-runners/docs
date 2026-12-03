@@ -413,6 +413,12 @@
       "linux-aarch64-a2b3-verl-speco-fed-4",
       "linux-aarch64-a2b3-verl-speco-fed-8"
     ],
+    "verl-project/verl-ascend-recipe": [
+      "linux-aarch64-a3-verl-recipe-fed-16",
+      "linux-aarch64-a3-verl-recipe-fed-2",
+      "linux-aarch64-a3-verl-recipe-fed-4",
+      "linux-aarch64-a3-verl-recipe-fed-8"
+    ],
     "verl-project/verl-omni": [
       "linux-aarch64-a2b4-2",
       "linux-aarch64-a2b4-4",
@@ -1619,6 +1625,18 @@
     ],
     "linux-aarch64-a3-test-16-gy005": [
       "openmerlin-guiyang-005-cluster"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-8": [
+      "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-vllm-ascend-fed-16": [
       "Karmada Federated Scheduling"

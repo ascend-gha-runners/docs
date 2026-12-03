@@ -10,11 +10,11 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
     <span class="stat-label">Clusters</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">23</span>
+    <span class="stat-num">24</span>
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">535</span>
+    <span class="stat-num">539</span>
     <span class="stat-label">Labels</span>
   </div>
 </div>
@@ -22,14 +22,14 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <input type="search" id="cluster-filter" class="cluster-filter" placeholder="Filter by keywords (space-separated)" aria-label="Filter clusters">
 <select id="cluster-npu" class="cluster-npu-filter" aria-label="Filter by hardware">
   <option value="">All hardware</option>
-  <option value="ascend-1980">ascend-1980 · 420</option>
+  <option value="ascend-1980">ascend-1980 · 424</option>
   <option value="cpu">CPU (no NPU) · 54</option>
   <option value="npu">npu · 41</option>
   <option value="on-demand">on-demand · 11</option>
   <option value="ascend-310">ascend-310 · 5</option>
   <option value="Ascend910">Ascend910 · 4</option>
 </select>
-<span class="cluster-hint">10 clusters · 535 labels</span>
+<span class="cluster-hint">10 clusters · 539 labels</span>
 </div>
 <div class="cluster-grid" id="cluster-grid">
 
@@ -702,7 +702,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <div class="cluster-card" data-name="Karmada Federated Scheduling">
   <div class="cluster-card-header">
     <span class="cluster-name">Karmada Federated Scheduling</span>
-    <span class="cluster-meta">20 projects · 262 labels</span>
+    <span class="cluster-meta">21 projects · 266 labels</span>
   </div>
   <div class="cluster-body">
     <div class="project-row" data-search="Ascend/pytorch linux-aarch64-a3-800i-pytorch-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-pytorch-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-pytorch-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-pytorch-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-pytorch-feds-2 linux-aarch64-a3-800i-pytorch-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-pytorch-feds-4 linux-aarch64-a3-800i-pytorch-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-pytorch-feds-8 linux-aarch64-a3-800i-pytorch-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-pytorch-feds-16 linux-aarch64-a3-800i-pytorch-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-pytorch-karc-fed-2 karc linux-aarch64-a3-800i-pytorch-karc-fed-4 karc linux-aarch64-a3-800i-pytorch-karc-fed-8 karc linux-aarch64-a3-800i-pytorch-karc-fed-16 karc linux-aarch64-a3-800i-pytorch-karc-feds-2 linux-aarch64-a3-800i-pytorch-karc-fed-2 karc linux-aarch64-a3-800i-pytorch-karc-feds-4 linux-aarch64-a3-800i-pytorch-karc-fed-4 karc linux-aarch64-a3-800i-pytorch-karc-feds-8 linux-aarch64-a3-800i-pytorch-karc-fed-8 karc linux-aarch64-a3-800i-pytorch-karc-feds-16 linux-aarch64-a3-800i-pytorch-karc-fed-16 karc">
@@ -899,6 +899,20 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
       <div class="machine-list" hidden>
         <div class="machine" data-label="linux-aarch64-a2-triton-fed-1" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-triton-fed-1 + linux-aarch64-a2b1-1</span><span class="machine-npu"> · 1 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-triton-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-triton-fed-2 + linux-aarch64-a2b1-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-triton-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-triton-fed-4 + linux-aarch64-a2b1-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-triton-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-triton-fed-8 + linux-aarch64-a2b1-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-fed-2 + linux-aarch64-a3-800i-2 + linux-aarch64-a3-800i-2-cn12-001</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-fed-4 + linux-aarch64-a3-800i-4 + linux-aarch64-a3-800i-4-cn12-001</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-fed-8 + linux-aarch64-a3-800i-8 + linux-aarch64-a3-800i-8-cn12-001</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-fed-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-fed-16 + linux-aarch64-a3-800i-16 + linux-aarch64-a3-800i-16-cn12-001</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-feds-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-feds-2 + linux-aarch64-a3-800i-triton-fed-2 + linux-aarch64-a3-800i-2 + linux-aarch64-a3-800i-2-cn12-001</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-feds-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-feds-4 + linux-aarch64-a3-800i-triton-fed-4 + linux-aarch64-a3-800i-4 + linux-aarch64-a3-800i-4-cn12-001</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-feds-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-feds-8 + linux-aarch64-a3-800i-triton-fed-8 + linux-aarch64-a3-800i-8 + linux-aarch64-a3-800i-8-cn12-001</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-feds-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-feds-16 + linux-aarch64-a3-800i-triton-fed-16 + linux-aarch64-a3-800i-16 + linux-aarch64-a3-800i-16-cn12-001</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-fed-2 + karc</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-fed-4 + karc</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-fed-8 + karc</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-fed-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-fed-16 + karc</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-feds-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-feds-2 + linux-aarch64-a3-800i-triton-karc-fed-2 + karc</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-feds-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-feds-4 + linux-aarch64-a3-800i-triton-karc-fed-4 + karc</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-feds-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-feds-8 + linux-aarch64-a3-800i-triton-karc-fed-8 + karc</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-800i-triton-karc-feds-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-800i-triton-karc-feds-16 + linux-aarch64-a3-800i-triton-karc-fed-16 + karc</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
         <div class="project-ns">namespace: <code>triton-ascend</code></div>
+      </div>
+    </div>
+    <div class="project-row" data-search="verl-project/verl-ascend-recipe linux-aarch64-a3-verl-recipe-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-verl-recipe-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-verl-recipe-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-verl-recipe-fed-16 linux-aarch64-a3-800i-16">
+      <div class="project-line">
+        <button type="button" class="project-head" aria-expanded="false">
+          <span class="project-toggle"></span>
+          <span class="project-name-text">verl-project/verl-ascend-recipe</span>
+          <span class="project-count">4 labels</span>
+        </button>
+        <a class="project-link" href="https://github.com/verl-project/verl-ascend-recipe" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
+      </div>
+      <div class="machine-list" hidden>
+        <div class="machine" data-label="linux-aarch64-a3-verl-recipe-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-verl-recipe-fed-2 + linux-aarch64-a3-800i-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-verl-recipe-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-verl-recipe-fed-4 + linux-aarch64-a3-800i-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-verl-recipe-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-verl-recipe-fed-8 + linux-aarch64-a3-800i-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-verl-recipe-fed-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-verl-recipe-fed-16 + linux-aarch64-a3-800i-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
+        <div class="project-ns">namespace: <code>arc-fedsched-a3-n</code></div>
       </div>
     </div>
     <div class="project-row" data-search="vllm-ascend/vllm-ascend-recipes linux-aarch64-a3-800i-recipes-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-recipes-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-recipes-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-recipes-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-recipes-feds-2 linux-aarch64-a3-800i-recipes-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-recipes-feds-4 linux-aarch64-a3-800i-recipes-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-recipes-feds-8 linux-aarch64-a3-800i-recipes-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-recipes-feds-16 linux-aarch64-a3-800i-recipes-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001">

@@ -46,6 +46,7 @@
     <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang</span></a></td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/uni-agent"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">uni-agent</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/mooncake-ai-test/mooncake"><span class="repo-org">mooncake-ai-test/</span><wbr><span class="repo-name">mooncake</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/verl-ascend-recipe"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-ascend-recipe</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
   </tbody>
 </table>
 <!-- CACHE_AUDIT_TABLE_END -->
@@ -56,4 +57,4 @@
 >
 > Last checked: 2026-12-03
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47057192592](https://github.com/ascend-gha-runners/docs/actions/runs/47057192592)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47066590717](https://github.com/ascend-gha-runners/docs/actions/runs/47066590717)
