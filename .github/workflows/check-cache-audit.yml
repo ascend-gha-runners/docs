@@ -87,8 +87,7 @@ jobs:
       # ================================================================
       - name: Generate repos list from Repo.md
         run: |
-          REPOS=$(grep -oE '\[([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)\]\(https://github\.com/' docs/Repo.md \
-            | grep -oE '[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+')
+          REPOS=$(python3 scripts/ci-audit/list_repos.py docs/Repo.md)
 
           > /tmp/audit_repos.txt
           while IFS= read -r REPO; do

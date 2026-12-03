@@ -19,8 +19,10 @@ import tempfile
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repo_table  # noqa: E402  (同目录共享的表格解析/渲染模块)
+
 DEPLOY_REPO = "opensourceways/ascend-ci-deployment"
-TABLE_END   = "<!-- CACHE_AUDIT_TABLE_END -->"
 URL_RE      = re.compile(
     r"githubConfigUrl:\s*https?://github\.com/([^/\s]+)/([^/\s]+)"
 )
@@ -131,19 +133,25 @@ def resolve_repo(org, repo):
 
 
 # ---------------------------------------------------------------------------
-# Removal helpers
+# Removal / rename helpers（直接操作解析后的数据模型，Markdown / HTML 表通用）
 # ---------------------------------------------------------------------------
 
-def _remove_from_md(content, repos):
-    """Drop rows referencing the given repos from Repo.md table."""
-    out = []
-    removed = 0
-    for line in content.splitlines():
-        if any(f"[{r}](https://github.com/{r})" in line for r in repos):
-            removed += 1
-            continue
-        out.append(line)
-    return "\n".join(out), removed
+def _remove_repos(order, rows, repos):
+    """Drop rows for the given repos; returns (order, rows)."""
+    drop = set(repos)
+    order = [r for r in order if r not in drop]
+    for r in drop:
+        rows.pop(r, None)
+    return order, rows
+
+
+def _rename_repos(order, rows, renames):
+    """Rename repo keys / rows in place; returns (order, rows)."""
+    for old, new in renames.items():
+        if old in rows:
+            rows[new] = rows.pop(old)
+        order = [new if r == old else r for r in order]
+    return order, rows
 
 
 def _remove_from_txt(content, repos):
@@ -151,16 +159,6 @@ def _remove_from_txt(content, repos):
     out = [ln for ln in content.splitlines()
            if ln and not any(ln.startswith(f"{r}|") for r in repos)]
     return "\n".join(out) + ("\n" if out else "")
-
-
-def _rename_in_md(content, renames):
-    """Rename repo rows (preserving the rest of the row) in Repo.md."""
-    for old, new in renames.items():
-        content = content.replace(
-            f"[{old}](https://github.com/{old})",
-            f"[{new}](https://github.com/{new})",
-        )
-    return content
 
 
 def _rename_in_txt(content, renames):
@@ -188,10 +186,8 @@ def main():
     # ---- Read known repos from Repo.md ----
     with open("docs/Repo.md", encoding="utf-8") as f:
         repo_md = f.read()
-    known = set(re.findall(
-        r"\[([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)\]\(https://github\.com/",
-        repo_md,
-    ))
+    order, rows = repo_table.parse(repo_md)
+    known = set(order)
     print(f"Known repos in Repo.md: {len(known)}")
 
     # ---- Scan deployment repo projects/ ----
@@ -225,9 +221,7 @@ def main():
             known.add(real)
     if renamed:
         print(f"Renamed tracked repos: {renamed}")
-        repo_md = _rename_in_md(repo_md, renamed)
-        with open("docs/Repo.md", "w", encoding="utf-8") as f:
-            f.write(repo_md)
+        order, rows = _rename_repos(order, rows, renamed)
         with open("scripts/ci-audit/repos.txt", encoding="utf-8") as f:
             repos_txt = f.read()
         with open("scripts/ci-audit/repos.txt", "w", encoding="utf-8") as f:
@@ -252,9 +246,7 @@ def main():
         )
     if removed:
         print(f"Removed repos (gone from deployment projects/): {removed}")
-        repo_md, _ = _remove_from_md(repo_md, removed)
-        with open("docs/Repo.md", "w", encoding="utf-8") as f:
-            f.write(repo_md)
+        order, rows = _remove_repos(order, rows, removed)
         with open("scripts/ci-audit/repos.txt", encoding="utf-8") as f:
             repos_txt = f.read()
         with open("scripts/ci-audit/repos.txt", "w", encoding="utf-8") as f:
@@ -266,7 +258,7 @@ def main():
         f.write("\n".join(new_repos) + ("\n" if new_repos else ""))
 
     github_output = os.environ.get("GITHUB_OUTPUT", "")
-    if not new_repos and not removed:
+    if not new_repos and not removed and not renamed:
         print("No repo changes.")
         if github_output:
             with open(github_output, "a") as f:
@@ -275,17 +267,14 @@ def main():
 
     print(f"New repos to add: {new_repos}")
 
-    # ---- Update Repo.md with new rows ----
-    # Row format matches the 8 cache dims; update_repo_md.py rewrites all
-    # cells later, the link is the only thing that matters here.
-    new_rows = "".join(
-        f"| [{r}](https://github.com/{r}) | - | - | - | - | - | - | - | - |\n"
-        for r in new_repos
-    )
-    if TABLE_END in repo_md:
-        repo_md = repo_md.replace(TABLE_END, new_rows + TABLE_END)
-    else:
-        repo_md = repo_md.rstrip() + "\n" + new_rows
+    # ---- Update Repo.md ----
+    # 新行只占位（全部 "-"），update_repo_md.py 随后会刷新缓存格；
+    # 表格形态（Markdown / HTML）由 repo_table 自动保持。
+    for r in new_repos:
+        if r not in rows:
+            order.append(r)
+            rows[r] = ["-"] * repo_table.CELL_COUNT
+    repo_md = repo_table.replace_table(repo_md, order, rows)
     with open("docs/Repo.md", "w", encoding="utf-8") as f:
         f.write(repo_md)
     print(f"Inserted {len(new_repos)} row(s) into docs/Repo.md")

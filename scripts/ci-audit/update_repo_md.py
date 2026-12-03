@@ -11,9 +11,13 @@
   表格不再包含「Last Checked」列：审计时间统一写入表格下方的 footer 说明。
 """
 
+import os
 import re
 import sys
 from datetime import datetime, timezone, timedelta
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repo_table  # noqa: E402  (同目录共享的表格解析/渲染模块)
 
 AUDIT_FILE   = sys.argv[1]
 REPOS_FILE   = sys.argv[2]
@@ -31,10 +35,7 @@ CHECK_MARK = "\u2705"  # ✅
 CROSS_MARK = "\u274c"  # ❌
 
 # 缓存维度顺序（必须与 check_cache_from_logs.sh 输出列顺序一致）
-DIMS = ("pypi", "apt", "ccache", "uv", "buildkit", "squid", "gitcdn", "runson")
-TABLE_HEADER = ("| Repo | PyPI | APT | CCache | uv "
-                "| BuildKit | Squid | git-cdn | runs-on |")
-TABLE_ALIGN  = "| :--- | " + " | ".join([":---:"] * len(DIMS)) + " |"
+DIMS = repo_table.CACHE_DIMS
 
 
 def empty_marks():
@@ -65,38 +66,19 @@ with open(REPO_MD) as f:
     content = f.read()
 
 # ---------- 解析现有表格值（保留旧值用） ----------
-# 新格式: | Repository | PyPI | APT | CCache | uv | BuildKit | Squid | runs-on/cache |
-#          split("|") 后: cols[0]="" cols[1]=repo cols[2..2+len(DIMS)]=缓存格
-# 旧格式: | Repository | PyPI | APT | CCache | uv | Last Checked |
-#          （兼容迁移：只取前 4 维，其余维视为无旧值）
+# 支持两种表格形态（见 repo_table.py）：
+#   - Markdown 表：8 个缓存列（历史格式）
+#   - HTML 表：8 个缓存列 + a2/a3 两列（Repo 页的 Karmada Integration 分组表头）
+# a2/a3 由人工维护，这里只负责原样保留，审计脚本不覆盖。
 existing = {}
+existing_full = {}
+repos_ordered = []
 if TABLE_START in content and TABLE_END in content:
-    m = re.search(re.escape(TABLE_START) + r"(.*?)" + re.escape(TABLE_END), content, re.DOTALL)
-    if m:
-        for line in m.group(1).split("\n"):
-            if not line.startswith("| "):
-                continue
-            cols = [c.strip() for c in line.split("|")]
-            if len(cols) < 3:
-                continue
-            if "Repository" in cols[1] or "---" in cols[1]:
-                continue
-            rm = re.search(r'([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)', cols[1])
-            if not rm:
-                continue
-            repo = rm.group(1)
-            # 行形如 "| repo | m1..mN |"：split 后元素数 = N+3（首尾空元素）
-            if len(cols) >= len(DIMS) + 3:
-                # 新格式（8 个缓存列）
-                existing[repo] = tuple(cols[2:2 + len(DIMS)])
-            elif len(cols) == len(DIMS) + 2:
-                # 7 列旧格式（pypi..squid..runson，无 gitcdn）：
-                # 在 squid 之后插入 gitcdn='-'，其余旧值保留
-                old7 = cols[2:9]
-                existing[repo] = tuple(old7[:6]) + ("-",) + tuple(old7[6:])
-            elif len(cols) >= 8:
-                # 旧格式（4 个缓存列 + Last Checked），迁移时补足为 len(DIMS) 维
-                existing[repo] = tuple(cols[2:6]) + tuple("-" for _ in range(len(DIMS) - 4))
+    order, parsed_rows = repo_table.parse(content)
+    repos_ordered = order
+    for repo, cells in parsed_rows.items():
+        existing_full[repo] = list(cells)
+        existing[repo] = tuple(cells[:len(DIMS)])
 
 # ---------- 解析审计结果（原始脚本输出） ----------
 # 审计行: | repo | run | runner | pypi | apt | ccache | uv | buildkit | squid | runson | evidence |
@@ -115,15 +97,6 @@ with open(AUDIT_FILE, newline='\n') as f:
         if not rm:
             continue
         raw_results[rm.group(1)] = tuple(cols[4:4 + len(DIMS)])
-
-# ---------- 提取仓库顺序（从 Repo.md 链接） ----------
-repos_in_md = re.findall(r'\[([a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+)\]\(https://github\.com/', content)
-seen = set()
-repos_ordered = []
-for r in repos_in_md:
-    if r not in seen:
-        seen.add(r)
-        repos_ordered.append(r)
 
 # ---------- 工具函数 ----------
 def fmt(val):
@@ -146,8 +119,7 @@ def resolve_cell(raw_val, old_val, default_val):
     return default_val, False
 
 # ---------- 生成新表格 ----------
-rows = [TABLE_HEADER, TABLE_ALIGN]
-
+rows = {}
 for repo in repos_ordered:
     raw = raw_results.get(repo, empty_marks())
     old = existing.get(repo, empty_marks())
@@ -158,16 +130,20 @@ for repo in repos_ordered:
         val, _updated = resolve_cell(raw[i], old[i], defs[i])
         cells.append(fmt(val))
 
-    rows.append(f"| [{repo}](https://github.com/{repo}) | " + " | ".join(cells) + " |")
+    # a2/a3 两列（仅 HTML 表存在）：沿用 Repo.md 里的人工维护值，缺省为 "-"
+    karmada = list(existing_full.get(repo, ()))[len(DIMS):]
+    karmada = (karmada + ["-", "-"])[:len(repo_table.KARMADA_DIMS)]
+    rows[repo] = cells + karmada
 
-new_table = "\n".join([TABLE_START] + rows + [TABLE_END])
+new_table = repo_table.TABLE_START + "\n" + repo_table.render(content, repos_ordered, rows) \
+    + "\n" + repo_table.TABLE_END
 
 # ---------- 构建注释 footer（图例 / 时间 / 来源各自独立成行） ----------
 mode_label = "incremental" if INCREMENTAL else "full scan"
 footer_lines = [
     f"> Cache audit runs daily ({mode_label}).",
     ">",
-    f"> {CHECK_MARK} = confirmed in use \u00b7 {CROSS_MARK} = confirmed NOT in use \u00b7 - = unknown",
+    "> " + repo_table.legend(content),
     ">",
     f"> Last checked: {TODAY}",
 ]

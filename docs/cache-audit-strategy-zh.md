@@ -109,6 +109,14 @@ B 类第三个维度 git-cdn 此前没有列。v5 起表格为 8 列（PyPI / AP
 BuildKit / Squid / git-cdn / runs-on），`update_repo_md.py` 会把 7 列旧表自动迁移
 （在 Squid 后插入 git-cdn 列，旧值保留）。
 
+## 表格形态与 Karmada Integration 列
+
+Repo 页表格现在有两种形态：历史 Markdown 表，以及带 `Karmada Integration` 分组表头、
+末尾追加 a2 / a3 两列的 HTML 表（`colspan`/`rowspan` 排版需要）。`scripts/ci-audit/repo_table.py`
+负责识别形态并**按原形态渲染**；`update_repo_md.py`、`discover_new_repos.py` 都经由它
+读写表格，workflow 的仓库清单也改由 `scripts/ci-audit/list_repos.py` 输出，不再依赖
+Markdown 链接正则。a2 / a3 两列人工维护，bot 只原样保留、不覆盖。
+
 ## 已知局限
 
 - **并集判定不区分 scale set**：接线判定对项目根目录整体取并集——任一 scale set/config
@@ -141,6 +149,8 @@ BuildKit / Squid / git-cdn / runs-on），`update_repo_md.py` 会把 7 列旧表
 | :--- | :--- |
 | `.github/workflows/check-cache-audit.yml` | 每日调度；克隆部署仓库；调审计脚本；回写 Repo.md |
 | `scripts/ci-audit/check_cache_from_logs.sh` | 主体：Phase 1 收集 NPU job 候选，Phase 2 聚合日志证据，部署侧接线判定（`scan_deployment_wiring`） |
-| `scripts/ci-audit/update_repo_md.py` | 把审计结果合并进 Repo.md 表格（8 维 + 旧表迁移） |
+| `scripts/ci-audit/update_repo_md.py` | 把审计结果合并进 Repo.md 表格（8 维 + 旧表迁移 + 按原形态写回） |
+| `scripts/ci-audit/repo_table.py` | Repo.md 表格的共享解析 / 渲染（Markdown 与 HTML 双形态，保留 a2/a3 列） |
+| `scripts/ci-audit/list_repos.py` | 输出 Repo.md 中登记的仓库清单（workflow 审计输入） |
 | `scripts/ci-audit/discover_new_repos.py` | 从部署仓库 projects/ 发现新接入仓库 |
 | `scripts/ci-audit/repos.txt` | 仓库清单 + 各维度默认值（8 列） |
