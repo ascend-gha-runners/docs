@@ -20,10 +20,35 @@
     return a < b ? -1 : a > b ? 1 : 0;
   }
 
-  function applySort(table, colIdx, dir) {
+  /* Map each header cell to its effective body column index, accounting for
+     rowspan / colspan in grouped (multi-row) headers. Only leaf cells
+     (rowspan = 1, colspan = 1) are sortable. */
+  function headerMap(table) {
+    var rows = Array.from(table.querySelectorAll("thead tr"));
+    var occupied = []; // occupied[r][c] = true when a cell above already spans here
+    var map = [];
+    rows.forEach(function (tr, r) {
+      occupied[r] = occupied[r] || [];
+      var col = 0;
+      Array.from(tr.children).forEach(function (th) {
+        while (occupied[r][col]) col++;
+        var cs = th.colSpan || 1;
+        var rs = th.rowSpan || 1;
+        for (var rr = r; rr < r + rs; rr++) {
+          occupied[rr] = occupied[rr] || [];
+          for (var cc = col; cc < col + cs; cc++) occupied[rr][cc] = true;
+        }
+        map.push({ th: th, col: col, span: cs, leaf: cs === 1 && r + rs >= rows.length });
+        col += cs;
+      });
+    });
+    return map;
+  }
+
+  function applySort(table, colIdx, dir, marker) {
     var tbody = table.querySelector("tbody");
-    var ths = Array.from(table.querySelectorAll("thead th"));
-    if (!tbody || colIdx >= ths.length) return;
+    var map = headerMap(table);
+    if (!tbody || colIdx < 0) return;
 
     var rows = Array.from(tbody.querySelectorAll("tr"));
     var numeric = rows.every(function (r) {
@@ -40,17 +65,18 @@
     });
     rows.forEach(function (r) { tbody.appendChild(r); });
 
-    ths.forEach(function (t) { t.dataset.sortDir = ""; });
-    ths[colIdx].dataset.sortDir = dir;
+    map.forEach(function (h) { h.th.dataset.sortDir = ""; });
+    var target = marker || (map.filter(function (h) { return h.col === colIdx && h.leaf; })[0] || {}).th;
+    if (target) target.dataset.sortDir = dir;
   }
 
   function sortTable(th) {
     var table = th.closest("table");
-    var ths = Array.from(table.querySelectorAll("thead th"));
-    var colIdx = ths.indexOf(th);
+    var colIdx = parseInt(th.dataset.col, 10);
+    if (isNaN(colIdx)) return;
     var s = state.get(table) || { col: -1, dir: "" };
     var dir = (s.col === colIdx && s.dir === "asc") ? "desc" : "asc";
-    applySort(table, colIdx, dir);
+    applySort(table, colIdx, dir, th);
     state.set(table, { col: colIdx, dir: dir });
   }
 
@@ -60,10 +86,12 @@
     var tbody = table.querySelector("tbody");
     if (!thead || !tbody) return;
     state.set(table, { col: -1, dir: "" });
-    thead.querySelectorAll("th").forEach(function (th) {
-      th.classList.add("sortable");
-      th.title = "Click to sort (click again to reverse)";
-      th.addEventListener("click", function () { sortTable(th); });
+    headerMap(table).forEach(function (h) {
+      if (!h.leaf) return; // group header cell (colspan) is not sortable
+      h.th.dataset.col = String(h.col);
+      h.th.classList.add("sortable");
+      h.th.title = "Click to sort (click again to reverse)";
+      h.th.addEventListener("click", function () { sortTable(h.th); });
     });
   }
 

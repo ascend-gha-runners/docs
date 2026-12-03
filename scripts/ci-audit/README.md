@@ -51,3 +51,11 @@ A Markdown table with one row per repo: run/runner metadata, 8 cache marks
 (✅ confirmed in use / ❌ confirmed NOT in use / `-` unknown) and the evidence
 snippet that produced each mark. Consumed by `update_repo_md.py` to maintain
 `docs/Repo.md`.
+
+## Repo.md table formats
+
+`docs/Repo.md` may carry either a plain Markdown table or the HTML table used by
+the Repo page (grouped `Karmada Integration` header + `a2`/`a3` columns). All
+scripts read/write it through `repo_table.py`, which keeps the current format
+and preserves the manually maintained `a2`/`a3` cells; the workflow's repo list
+comes from `list_repos.py`, so neither depends on the Markdown link syntax.

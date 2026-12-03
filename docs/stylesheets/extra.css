@@ -295,9 +295,39 @@
 .md-typeset table[data-cache-audit] th.sortable {
   white-space: normal;
 }
-/* Allow long org/repo names to wrap instead of forcing width */
-.md-typeset table[data-cache-audit] td:first-child {
-  overflow-wrap: anywhere;
+/* Repo column: the only legal break point is the explicit <wbr> after
+   "org/". Keeping each half nowrap stops the browser from also breaking at
+   hyphens, which used to leave one-letter orphans like "image". */
+.md-typeset table[data-cache-audit] td.repo {
+  min-width: 9rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.md-typeset table[data-cache-audit] td.repo .repo-org,
+.md-typeset table[data-cache-audit] td.repo .repo-name {
+  white-space: nowrap;
+}
+/* Center status cells (the HTML table no longer uses Markdown `:---:`).
+   `!important` is needed: Material's `.md-typeset table:not([class]) th:not([align])`
+   has higher specificity because this table carries `data-cache-audit`
+   instead of a class. */
+.md-typeset table[data-cache-audit] th,
+.md-typeset table[data-cache-audit] td {
+  text-align: center !important;
+}
+/* Only the Repo column is left-aligned. Scope to the *first* header row so
+   the grouped header's first leaf cell (a2) is not caught by :first-child. */
+.md-typeset table[data-cache-audit] thead tr:first-child > th:first-child,
+.md-typeset table[data-cache-audit] tbody > tr > td:first-child {
+  text-align: left !important;
+}
+/* Status cells are single glyphs — keep them on one line so the icons line
+   up vertically down each column */
+.md-typeset table[data-cache-audit] td:not(.repo) {
+  white-space: nowrap;
 }
 
 /* ------------------------------------------------------------------ */
