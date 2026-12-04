@@ -3,8 +3,8 @@
 Model repositories physically present on the CI shared disks, reconciled daily from the [sync-tools](https://github.com/ascend-gha-runners/sync-tools) disk scan and compared with the upstream HuggingFace / ModelScope repositories.
 
 - **Model repositories:** 1123 across 11 clusters
-- **Up to date:** 831 · **Upstream updated:** 183 · **Unknown:** 109
-- **Source:** `ledger/scan-20261204-47253211567 (overlay on main)`
+- **Up to date:** 830 · **Upstream updated:** 184 · **Unknown:** 109
+- **Source:** `ledger/scan-20261204-47260117536 (overlay on main)`
 - **Version check:** HuggingFace exact commit (`refs/main` vs API `sha`); ModelScope download time vs upstream `LastUpdatedTime`
 
 > `✅ up to date` = local copy matches the upstream revision · `⬆️ upstream updated` = upstream has a newer revision than at least one copy on disk · `❓ unknown` = gated/private repo, API error, or the scan ledger has no local revision yet.
@@ -15,7 +15,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 
 | Cluster | Models | Up to date | Upstream updated | Unknown | Datasets |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `hk001` | 596 | 497 | 87 | 12 | 98 |
+| `hk001` | 596 | 496 | 88 | 12 | 98 |
 | `cn12-001` | 460 | 319 | 100 | 41 | 135 |
 | `mind3` | 342 | 235 | 64 | 43 | 73 |
 | `aiframe` | 322 | 227 | 63 | 32 | 81 |
@@ -207,6 +207,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [HuggingFaceTB/SmolVLM-256M-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM-256M-Instruct) | HF | hk001, gy001, wlcb001 | `7e3e67ed` (gy001, wlcb001), `d039ab0d` (hk001) | `d039ab0d` · 2026-11-13 | ⬆️ upstream updated | local commit differs from upstream |
 | [HuggingFaceTB/SmolVLM2-2.2B-Instruct](https://huggingface.co/HuggingFaceTB/SmolVLM2-2.2B-Instruct) | HF | hk001, gy001, wlcb001 | `482adb53` | `be92141c` · 2026-11-12 | ⬆️ upstream updated | local commit differs from upstream |
 | [Eco-Tech/Step-3.7-Flash-w8a8-mxfp8](https://modelscope.cn/models/Eco-Tech/Step-3.7-Flash-w8a8-mxfp8) | MS | sh001 | master · 2026-10-27 | master · 2026-11-06 | ⬆️ upstream updated | upstream updated after download |
+| [trl-internal-testing/tiny-LlavaForConditionalGeneration](https://huggingface.co/trl-internal-testing/tiny-LlavaForConditionalGeneration) | HF | hk001 | `cd71a22c` | `3738203c` · 2026-12-04 | ⬆️ upstream updated | local commit differs from upstream |
 | [nm-testing/TinyLlama-1.1B-Chat-v1.0-W8A8_channel_weight_static_per_tensor-e2e](https://huggingface.co/nm-testing/TinyLlama-1.1B-Chat-v1.0-W8A8_channel_weight_static_per_tensor-e2e) | HF | cn12-001 | `febb1edd` | `685f692f` · 2026-11-06 | ⬆️ upstream updated | local commit differs from upstream |
 | [TomoroAI/tomoro-colqwen3-embed-4b](https://huggingface.co/TomoroAI/tomoro-colqwen3-embed-4b) | HF | hk001, gy001, wlcb001 | `bf790bd8` | `13517a29` · 2026-08-21 | ⬆️ upstream updated | local commit differs from upstream |
 | [arcee-ai/Trinity-Mini](https://modelscope.cn/models/arcee-ai/Trinity-Mini) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-11-16 | master · 2026-11-18 | ⬆️ upstream updated | upstream updated after download |
@@ -1096,7 +1097,6 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [shibing624/text2vec-base-chinese-sentence](https://huggingface.co/shibing624/text2vec-base-chinese-sentence) | HF | hk001, gy001, wlcb001 | `01d763c5` | `01d763c5` · 2024-10-28 | ✅ up to date | - |
 | [hf-internal-testing/tiny-clap-htsat-unfused](https://huggingface.co/hf-internal-testing/tiny-clap-htsat-unfused) | HF | hk001 | `3d78bc14` | `3d78bc14` · 2024-12-13 | ✅ up to date | - |
 | [hf-internal-testing/tiny-gpt2-with-chatml-template](https://huggingface.co/hf-internal-testing/tiny-gpt2-with-chatml-template) | HF | hk001 | `8769e987` | `8769e987` · 2024-02-09 | ✅ up to date | - |
-| [trl-internal-testing/tiny-LlavaForConditionalGeneration](https://huggingface.co/trl-internal-testing/tiny-LlavaForConditionalGeneration) | HF | hk001 | `cd71a22c` | `cd71a22c` · 2026-05-21 | ✅ up to date | - |
 | [sshleifer/tiny-mbart](https://huggingface.co/sshleifer/tiny-mbart) | HF | hk001 | `9d6b9b3b` | `9d6b9b3b` · 2021-08-26 | ✅ up to date | - |
 | [TitanML/tiny-mixtral](https://huggingface.co/TitanML/tiny-mixtral) | HF | hk001, gy001, wlcb001 | `40b934a7` | `40b934a7` · 2024-07-04 | ✅ up to date | - |
 | [trl-internal-testing/tiny-Qwen2ForCausalLM-2.5](https://huggingface.co/trl-internal-testing/tiny-Qwen2ForCausalLM-2.5) | HF | hk001 | `edca8277` | `edca8277` · 2026-11-07 | ✅ up to date | - |
