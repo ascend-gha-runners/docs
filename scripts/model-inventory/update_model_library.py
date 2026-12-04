@@ -355,37 +355,70 @@ class ModelRecord:
         return self.platform, self.org, self.name
 
 
+def scan_run_id(ref: str) -> str | None:
+    match = re.fullmatch(r"ledger/scan-\d{8}-(\d+)", ref)
+    return match.group(1) if match else None
+
+
 def aggregate(repo: str, scan_ref: str, main_ref: str, clusters: list[str]):
     models: dict[tuple[str, str, str], ModelRecord] = {}
     dataset_count: dict[str, int] = {}
+    run_id = scan_run_id(scan_ref)
     for cluster in clusters:
         main_ledger = load_ledger(repo, main_ref, cluster)
         scan_ledger = load_ledger(repo, scan_ref, cluster) if scan_ref != main_ref else None
         if main_ledger is None and scan_ledger is None:
             continue
 
-        merged: dict[tuple[str, str, str], dict[str, Any]] = {}
-        for entry in ((main_ledger or {}).get("models") or []):
-            key = model_key(entry)
-            if key:
-                merged[key] = dict(entry)
-        # Scan branch wins: it carries the fresh local revision metadata.
-        for entry in ((scan_ledger or {}).get("models") or []):
-            key = model_key(entry)
-            if not key:
-                continue
-            merged[key] = {**merged.get(key, {}), **entry}
+        if scan_ledger is not None:
+            scan_models = list(scan_ledger.get("models") or [])
+            scan_datasets = list(scan_ledger.get("datasets") or [])
+            scan_ids = {str(e.get("scan_id")) for e in scan_models if e.get("scan_id")}
+            dataset_ids = {str(e.get("scan_id")) for e in scan_datasets if e.get("scan_id")}
+            if scan_ids and run_id:
+                # New scanner format: exact run id, so stale entries from a
+                # previous scan are excluded even if they still carry metadata.
+                scan_models = [e for e in scan_models if str(e.get("scan_id")) == run_id]
+                if dataset_ids:
+                    scan_datasets = [e for e in scan_datasets if str(e.get("scan_id")) == run_id]
+            else:
+                # Backward-compatible: the scanner writes local_revision or
+                # local_updated_at for every model it actually saw.  A ledger
+                # entry without either came from main only (empty shell/stale).
+                scan_models = [
+                    e for e in scan_models
+                    if e.get("local_revision") or e.get("local_updated_at")
+                ]
+
+            main_by_key: dict[tuple[str, str, str], dict[str, Any]] = {}
+            for entry in ((main_ledger or {}).get("models") or []):
+                key = model_key(entry)
+                if key:
+                    main_by_key[key] = entry
+            merged: dict[tuple[str, str, str], dict[str, Any]] = {}
+            for entry in scan_models:
+                key = model_key(entry)
+                if not key:
+                    continue
+                # Keep main-only fields (e.g. legacy_layout), scan fields win.
+                merged[key] = {**main_by_key.get(key, {}), **entry}
+        else:
+            # No scan branch for this cluster: keep main as a fallback rather
+            # than dropping the whole cluster on a transient scan failure.
+            merged = {}
+            for entry in ((main_ledger or {}).get("models") or []):
+                key = model_key(entry)
+                if key:
+                    merged[key] = dict(entry)
+            scan_datasets = list((main_ledger or {}).get("datasets") or [])
 
         for key, entry in merged.items():
             rec = models.setdefault(key[0:3], ModelRecord(*key))
             rec.clusters.add(cluster)
             rec.entries[cluster] = entry
 
-        datasets = []
-        for ledger in (main_ledger or {}, scan_ledger or {}):
-            datasets.extend(ledger.get("datasets") or [])
         dataset_count[cluster] = len({
-            key for key in (dataset_key(e) for e in datasets) if key
+            key for key in (dataset_key(e) for e in scan_datasets) if key
         })
     return models, dataset_count
 
@@ -500,7 +533,8 @@ def render(models: dict[tuple[str, str, str], ModelRecord],
            statuses: dict[tuple[str, str, str], str],
            details: dict[tuple[str, str, str], str],
            upstream: dict[tuple[str, str, str], Upstream],
-           source_note: str) -> str:
+           source_note: str,
+           disk_scan: bool) -> str:
     total = len(models)
     counts = {s: 0 for s in STATUS_ORDER}
     for status in statuses.values():
@@ -548,6 +582,13 @@ def render(models: dict[tuple[str, str, str], ModelRecord],
             "local revision metadata yet, so every model is reported as unknown. "
             "The scanner records HuggingFace `refs/main` commits and ModelScope "
             "download timestamps on subsequent scans."
+        )
+    if disk_scan:
+        lines.append("")
+        lines.append(
+            "> Only entries seen by the latest disk scan are listed; ledger "
+            "entries that were not found on disk (empty shells, deleted or "
+            "not-yet-scanned paths) are omitted."
         )
     lines.append("")
 
@@ -691,7 +732,8 @@ def main() -> int:
             log(f"wrote {args.stats_out}")
 
         markdown = render(models, dataset_count, clusters,
-                          statuses, details, upstream, source_note)
+                          statuses, details, upstream, source_note,
+                          disk_scan=used_ref != main_ref)
 
         if args.out == "-":
             print(markdown)
