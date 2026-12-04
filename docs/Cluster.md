@@ -14,7 +14,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">468</span>
+    <span class="stat-num">469</span>
     <span class="stat-label">Labels</span>
   </div>
 </div>
@@ -22,14 +22,14 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <input type="search" id="cluster-filter" class="cluster-filter" placeholder="Filter by keywords (space-separated)" aria-label="Filter clusters">
 <select id="cluster-npu" class="cluster-npu-filter" aria-label="Filter by hardware">
   <option value="">All hardware</option>
-  <option value="ascend-1980">ascend-1980 · 349</option>
+  <option value="ascend-1980">ascend-1980 · 350</option>
   <option value="cpu">CPU (no NPU) · 54</option>
   <option value="npu">npu · 45</option>
   <option value="on-demand">on-demand · 11</option>
   <option value="ascend-310">ascend-310 · 5</option>
   <option value="Ascend910">Ascend910 · 4</option>
 </select>
-<span class="cluster-hint">10 clusters · 468 labels</span>
+<span class="cluster-hint">10 clusters · 469 labels</span>
 </div>
 <div class="cluster-grid" id="cluster-grid">
 
@@ -599,7 +599,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <div class="cluster-card" data-name="openmerlin-guiyang-005-cluster">
   <div class="cluster-card-header">
     <span class="cluster-name">openmerlin-guiyang-005-cluster</span>
-    <span class="cluster-meta">3 projects · 15 labels</span>
+    <span class="cluster-meta">3 projects · 16 labels</span>
   </div>
   <div class="cluster-body">
     <div class="project-row" data-search="Ascend/pytorch linux-aarch64-cpu-24">
@@ -630,17 +630,17 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
         <div class="project-ns">namespace: <code>triton-ascend</code></div>
       </div>
     </div>
-    <div class="project-row" data-search="vllm-project/vllm-ascend linux-arm64-cpu-8 linux-arm64-cpu-16 linux-aarch64-a3-loop-16 linux-aarch64-nightly-a3-2 linux-aarch64-nightly-a3-4 linux-aarch64-nightly-a3-8 linux-aarch64-nightly-a3-16 linux-aarch64-a3-test-16-gy005">
+    <div class="project-row" data-search="vllm-project/vllm-ascend linux-arm64-cpu-8 linux-arm64-cpu-16 linux-aarch64-a3-loop-2 linux-aarch64-a3-loop-16 linux-aarch64-nightly-a3-2 linux-aarch64-nightly-a3-4 linux-aarch64-nightly-a3-8 linux-aarch64-nightly-a3-16 linux-aarch64-a3-test-16-gy005">
       <div class="project-line">
         <button type="button" class="project-head" aria-expanded="false">
           <span class="project-toggle"></span>
           <span class="project-name-text">vllm-project/vllm-ascend</span>
-          <span class="project-count">8 labels</span>
+          <span class="project-count">9 labels</span>
         </button>
         <a class="project-link" href="https://github.com/vllm-project/vllm-ascend" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
       </div>
       <div class="machine-list" hidden>
-        <div class="machine machine--cpu" data-label="linux-arm64-cpu-8" data-npu="cpu"><span class="machine-label">linux-arm64-cpu-8</span><span class="machine-npu"> · cpu</span></div>        <div class="machine machine--cpu" data-label="linux-arm64-cpu-16" data-npu="cpu"><span class="machine-label">linux-arm64-cpu-16</span><span class="machine-npu"> · cpu</span></div>        <div class="machine" data-label="linux-aarch64-a3-loop-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-loop-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-test-16-gy005" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-test-16-gy005</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
+        <div class="machine machine--cpu" data-label="linux-arm64-cpu-8" data-npu="cpu"><span class="machine-label">linux-arm64-cpu-8</span><span class="machine-npu"> · cpu</span></div>        <div class="machine machine--cpu" data-label="linux-arm64-cpu-16" data-npu="cpu"><span class="machine-label">linux-arm64-cpu-16</span><span class="machine-npu"> · cpu</span></div>        <div class="machine" data-label="linux-aarch64-a3-loop-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-loop-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-loop-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-loop-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-nightly-a3-16" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-nightly-a3-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a3-test-16-gy005" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a3-test-16-gy005</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
         <div class="project-ns">namespace: <code>vllm-project</code></div>
       </div>
     </div>
