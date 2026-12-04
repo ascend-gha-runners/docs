@@ -14,7 +14,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">464</span>
+    <span class="stat-num">468</span>
     <span class="stat-label">Labels</span>
   </div>
 </div>
@@ -24,12 +24,12 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
   <option value="">All hardware</option>
   <option value="ascend-1980">ascend-1980 · 349</option>
   <option value="cpu">CPU (no NPU) · 54</option>
-  <option value="npu">npu · 41</option>
+  <option value="npu">npu · 45</option>
   <option value="on-demand">on-demand · 11</option>
   <option value="ascend-310">ascend-310 · 5</option>
   <option value="Ascend910">Ascend910 · 4</option>
 </select>
-<span class="cluster-hint">10 clusters · 464 labels</span>
+<span class="cluster-hint">10 clusters · 468 labels</span>
 </div>
 <div class="cluster-grid" id="cluster-grid">
 
@@ -702,7 +702,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <div class="cluster-card" data-name="Karmada Federated Scheduling">
   <div class="cluster-card-header">
     <span class="cluster-name">Karmada Federated Scheduling</span>
-    <span class="cluster-meta">21 projects · 190 labels</span>
+    <span class="cluster-meta">21 projects · 194 labels</span>
   </div>
   <div class="cluster-body">
     <div class="project-row" data-search="Ascend/pytorch linux-aarch64-a3-800i-pytorch-feds-2 linux-aarch64-a3-800i-pytorch-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-pytorch-feds-4 linux-aarch64-a3-800i-pytorch-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-pytorch-feds-8 linux-aarch64-a3-800i-pytorch-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-pytorch-feds-16 linux-aarch64-a3-800i-pytorch-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-pytorch-karc-feds-2 linux-aarch64-a3-800i-pytorch-karc-fed-2 karc linux-aarch64-a3-800i-pytorch-karc-feds-4 linux-aarch64-a3-800i-pytorch-karc-fed-4 karc linux-aarch64-a3-800i-pytorch-karc-feds-8 linux-aarch64-a3-800i-pytorch-karc-fed-8 karc linux-aarch64-a3-800i-pytorch-karc-feds-16 linux-aarch64-a3-800i-pytorch-karc-fed-16 karc">
@@ -775,17 +775,17 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
         <div class="project-ns">namespace: <code>arc-fedsched-a3-n</code></div>
       </div>
     </div>
-    <div class="project-row" data-search="fla-org/flash-linear-attention linux-aarch64-a5-fed-1 linux-aarch64-a5-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-8 linux-aarch64-a2-fla-fed-1 linux-aarch64-a2-1 linux-aarch64-a2-fla-fed-2 linux-aarch64-a2-2 linux-aarch64-a2-fla-fed-4 linux-aarch64-a2-4 linux-aarch64-a2-fla-fed-8 linux-aarch64-a2-8">
+    <div class="project-row" data-search="fla-org/flash-linear-attention linux-aarch64-a5-fed-1 linux-aarch64-a5-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-8 linux-amd64-a5-fla-fed-1 linux-aarch64-a5-1 linux-amd64-a5-1 linux-amd64-a5-fla-fed-2 linux-aarch64-a5-2 linux-amd64-a5-2 linux-amd64-a5-fla-fed-4 linux-aarch64-a5-4 linux-amd64-a5-4 linux-amd64-a5-fla-fed-8 linux-aarch64-a5-8 linux-amd64-a5-8 linux-aarch64-a2-fla-fed-1 linux-aarch64-a2-1 linux-aarch64-a2-fla-fed-2 linux-aarch64-a2-2 linux-aarch64-a2-fla-fed-4 linux-aarch64-a2-4 linux-aarch64-a2-fla-fed-8 linux-aarch64-a2-8">
       <div class="project-line">
         <button type="button" class="project-head" aria-expanded="false">
           <span class="project-toggle"></span>
           <span class="project-name-text">fla-org/flash-linear-attention</span>
-          <span class="project-count">8 labels</span>
+          <span class="project-count">12 labels</span>
         </button>
         <a class="project-link" href="https://github.com/fla-org/flash-linear-attention" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
       </div>
       <div class="machine-list" hidden>
-        <div class="machine" data-label="linux-aarch64-a5-fed-1" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-1 + linux-aarch64-a5-1</span><span class="machine-npu"> · 1 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-fed-2" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-2 + linux-aarch64-a5-2</span><span class="machine-npu"> · 2 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-fed-4" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-4 + linux-aarch64-a5-4</span><span class="machine-npu"> · 4 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-fed-8" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-8 + linux-aarch64-a5-8</span><span class="machine-npu"> · 8 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-1" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-1 + linux-aarch64-a2-1</span><span class="machine-npu"> · 1 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-2 + linux-aarch64-a2-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-4 + linux-aarch64-a2-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-8 + linux-aarch64-a2-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>
+        <div class="machine" data-label="linux-aarch64-a5-fed-1" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-1 + linux-aarch64-a5-1</span><span class="machine-npu"> · 1 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-fed-2" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-2 + linux-aarch64-a5-2</span><span class="machine-npu"> · 2 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-fed-4" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-4 + linux-aarch64-a5-4</span><span class="machine-npu"> · 4 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-fed-8" data-npu="npu"><span class="machine-label">linux-aarch64-a5-fed-8 + linux-aarch64-a5-8</span><span class="machine-npu"> · 8 × npu</span></div>        <div class="machine" data-label="linux-amd64-a5-fla-fed-1" data-npu="npu"><span class="machine-label">linux-amd64-a5-fla-fed-1 + linux-aarch64-a5-1 + linux-amd64-a5-1</span><span class="machine-npu"> · 1 × npu</span></div>        <div class="machine" data-label="linux-amd64-a5-fla-fed-2" data-npu="npu"><span class="machine-label">linux-amd64-a5-fla-fed-2 + linux-aarch64-a5-2 + linux-amd64-a5-2</span><span class="machine-npu"> · 2 × npu</span></div>        <div class="machine" data-label="linux-amd64-a5-fla-fed-4" data-npu="npu"><span class="machine-label">linux-amd64-a5-fla-fed-4 + linux-aarch64-a5-4 + linux-amd64-a5-4</span><span class="machine-npu"> · 4 × npu</span></div>        <div class="machine" data-label="linux-amd64-a5-fla-fed-8" data-npu="npu"><span class="machine-label">linux-amd64-a5-fla-fed-8 + linux-aarch64-a5-8 + linux-amd64-a5-8</span><span class="machine-npu"> · 8 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-1" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-1 + linux-aarch64-a2-1</span><span class="machine-npu"> · 1 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-2 + linux-aarch64-a2-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-4 + linux-aarch64-a2-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2-fla-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2-fla-fed-8 + linux-aarch64-a2-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>
         <div class="project-ns">namespace: <code>arc-fedsched-a5</code></div>
       </div>
     </div>
