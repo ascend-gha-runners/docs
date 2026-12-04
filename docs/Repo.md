@@ -34,7 +34,7 @@
     <tr><td class="repo"><a href="https://github.com/vllm-ascend/vllm-ascend-recipes"><span class="repo-org">vllm-ascend/</span><wbr><span class="repo-name">vllm-ascend-recipes</span></a></td><td>❌</td><td>-</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-omni"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-omni</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/Ascend/pytorch"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">pytorch</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
-    <tr><td class="repo"><a href="https://github.com/Ascend/sglang"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/Ascend/sglang"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/alibaba/ROLL"><span class="repo-org">alibaba/</span><wbr><span class="repo-name">ROLL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/areal-project/AReaL"><span class="repo-org">areal-project/</span><wbr><span class="repo-name">AReaL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/fla-org/flash-linear-attention"><span class="repo-org">fla-org/</span><wbr><span class="repo-name">flash-linear-attention</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
@@ -57,4 +57,4 @@
 >
 > Last checked: 2026-12-04
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47324923074](https://github.com/ascend-gha-runners/docs/actions/runs/47324923074)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47330140886](https://github.com/ascend-gha-runners/docs/actions/runs/47330140886)
