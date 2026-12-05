@@ -3,8 +3,8 @@
 Model repositories physically present on the CI shared disks, reconciled daily from the [sync-tools](https://github.com/ascend-gha-runners/sync-tools) disk scan and compared with the upstream HuggingFace / ModelScope repositories.
 
 - **Model repositories:** 1123 across 11 clusters
-- **Up to date:** 830 · **Upstream updated:** 184 · **Unknown:** 109
-- **Source:** `ledger/scan-20261204-47260117536 (overlay on main)`
+- **Up to date:** 830 · **Upstream updated:** 185 · **Unknown:** 108
+- **Source:** `ledger/scan-20261205-47512986181 (overlay on main)`
 - **Version check:** HuggingFace exact commit (`refs/main` vs API `sha`); ModelScope download time vs upstream `LastUpdatedTime`
 
 > `✅ up to date` = local copy matches the upstream revision · `⬆️ upstream updated` = upstream has a newer revision than at least one copy on disk · `❓ unknown` = gated/private repo, API error, or the scan ledger has no local revision yet.
@@ -15,13 +15,13 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 
 | Cluster | Models | Up to date | Upstream updated | Unknown | Datasets |
 | :--- | ---: | ---: | ---: | ---: | ---: |
-| `hk001` | 596 | 496 | 88 | 12 | 98 |
-| `cn12-001` | 460 | 319 | 100 | 41 | 135 |
-| `mind3` | 342 | 235 | 64 | 43 | 73 |
-| `aiframe` | 322 | 227 | 63 | 32 | 81 |
-| `gy004` | 271 | 172 | 54 | 45 | 44 |
-| `gy005` | 435 | 297 | 90 | 48 | 160 |
-| `gy003` | 435 | 297 | 90 | 48 | 160 |
+| `hk001` | 596 | 495 | 89 | 12 | 98 |
+| `cn12-001` | 461 | 320 | 100 | 41 | 136 |
+| `mind3` | 343 | 236 | 64 | 43 | 73 |
+| `aiframe` | 323 | 228 | 63 | 32 | 81 |
+| `gy004` | 277 | 178 | 54 | 45 | 44 |
+| `gy005` | 435 | 298 | 90 | 47 | 160 |
+| `gy003` | 435 | 298 | 90 | 47 | 160 |
 | `gy001` | 533 | 426 | 95 | 12 | 96 |
 | `wlcb001` | 467 | 379 | 77 | 11 | 97 |
 | `sh001` | 132 | 91 | 25 | 16 | 34 |
@@ -66,7 +66,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/GLM-5-w4a8](https://modelscope.cn/models/Eco-Tech/GLM-5-w4a8) | MS | cn12-001, gy005, gy003 | master · 2026-07-30 | master · 2026-08-10 | ⬆️ upstream updated | upstream updated after download |
 | [Eco-Tech/GLM-5.1-w4a8](https://modelscope.cn/models/Eco-Tech/GLM-5.1-w4a8) | MS | cn12-001, gy004, gy005, gy003 | master · 2026-04-28 | master · 2026-08-10 | ⬆️ upstream updated | upstream updated after download |
 | [Eco-Tech/GLM-5.1-w8a8c8](https://modelscope.cn/models/Eco-Tech/GLM-5.1-w8a8c8) | MS | gy005, gy003 | master · 2026-08-06 | master · 2026-08-14 | ⬆️ upstream updated | upstream updated after download |
-| [RedHatAI/GLM-5.2-speculator.dspark](https://modelscope.cn/models/RedHatAI/GLM-5.2-speculator.dspark) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-03 | master · 2026-08-28 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [RedHatAI/GLM-5.2-speculator.dspark](https://modelscope.cn/models/RedHatAI/GLM-5.2-speculator.dspark) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-08-28 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/GLM-5.2-w8a8](https://modelscope.cn/models/Eco-Tech/GLM-5.2-w8a8) | MS | gy004, gy005, gy003 | master · 2026-09-10 | master · 2026-08-10 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/GLM-5.2-w8a8c8](https://modelscope.cn/models/Eco-Tech/GLM-5.2-w8a8c8) | MS | cn12-001, gy005, gy003 | master · 2026-09-04 | master · 2026-11-14 | ⬆️ upstream updated | upstream updated after download |
 | [Eco-Tech/GLM-5.2-W8A8C8-mxfp8](https://modelscope.cn/models/Eco-Tech/GLM-5.2-W8A8C8-mxfp8) | MS | gy005, gy003, sh001 | master · 2026-09-29 | master · 2026-11-14 | ⬆️ upstream updated | upstream updated after download |
@@ -121,7 +121,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [lightx2v/Minimax-h3-Turbo](https://huggingface.co/lightx2v/Minimax-h3-Turbo) | HF | hk001, cn12-001, mind3, aiframe, gy005, gy003, sh001 | `30f485ed` (aiframe, mind3), `3ec17a32` (gy003, gy005), `9bc1f3c0` (cn12-001), `a29e57d1` (hk001, sh001) | `ff0edf44` · 2026-11-24 | ⬆️ upstream updated | local commit differs from upstream |
 | [MiniMaxAI/MiniMax-M2](https://huggingface.co/MiniMaxAI/MiniMax-M2) | HF | hk001, gy001, wlcb001 | `04312f0c` (hk001), `757303d4` (gy001, wlcb001) | `2a610462` · 2026-11-19 | ⬆️ upstream updated | local commit differs from upstream |
 | [sgl-npu/MiniMax-M2.5-eagel-model-0318](https://modelscope.cn/models/sgl-npu/MiniMax-M2.5-eagel-model-0318) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-10-13 | master · 2026-09-28 | ⬆️ upstream updated | timestamp check; upstream updated after download |
-| [MiniMax/MiniMax-M3](https://modelscope.cn/models/MiniMax/MiniMax-M3) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-11-19 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [MiniMax/MiniMax-M3](https://modelscope.cn/models/MiniMax/MiniMax-M3) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-11-19 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [MiniMaxAI/MiniMax-Music3](https://huggingface.co/MiniMaxAI/MiniMax-Music3) | HF | gy005, gy003 | `fbdf52fb` | `1b525ccb` · 2026-10-26 | ⬆️ upstream updated | local commit differs from upstream |
 | [LBH-123-AI/Minimax_h3_latent_Upscaler](https://huggingface.co/LBH-123-AI/Minimax_h3_latent_Upscaler) | HF | hk001, cn12-001, mind3, aiframe, gy005, gy003, sh001 | `3f941d5d` | `85a01870` · 2026-11-10 | ⬆️ upstream updated | local commit differs from upstream |
 | [mistralai/Ministral-3-3B-Instruct-2512](https://huggingface.co/mistralai/Ministral-3-3B-Instruct-2512) | HF | hk001, gy001, wlcb001 | `cfcb068f` | `d07744a1` · 2026-11-24 | ⬆️ upstream updated | local commit differs from upstream |
@@ -132,13 +132,14 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [mistralai/Mistral-7B-Instruct-v0.2](https://modelscope.cn/models/mistralai/Mistral-7B-Instruct-v0.2) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-11 | master · 2026-11-30 | ⬆️ upstream updated | upstream updated after download |
 | [mistralai/Mistral-Small-3.1-24B-Instruct-2503](https://modelscope.cn/models/mistralai/Mistral-Small-3.1-24B-Instruct-2503) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-09-11 | master · 2026-11-30 | ⬆️ upstream updated | upstream updated after download |
 | [mistralai/Mistral-Small-4-119B-2603](https://huggingface.co/mistralai/Mistral-Small-4-119B-2603) | HF | hk001, gy001, wlcb001 | `7ecb947b` (hk001), `a11f36be` (gy001, wlcb001) | `7ecb947b` · 2026-11-24 | ⬆️ upstream updated | local commit differs from upstream |
-| [mistralai/Mixtral-8x7B-Instruct-v0.1](https://modelscope.cn/models/mistralai/Mixtral-8x7B-Instruct-v0.1) | MS | hk001, cn12-001, gy001, wlcb001 | master · 2026-12-03 | master · 2026-11-30 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [mistralai/Mixtral-8x7B-Instruct-v0.1](https://modelscope.cn/models/mistralai/Mixtral-8x7B-Instruct-v0.1) | MS | hk001, cn12-001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-11-30 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [mistralai/Mixtral-8x7B-Instruct-v0.1](https://huggingface.co/mistralai/Mixtral-8x7B-Instruct-v0.1) | HF | mind3 | `eba92302` | `602298b3` · 2026-11-24 | ⬆️ upstream updated | local commit differs from upstream |
 | [neuralmagic/Mixtral-8x7B-Instruct-v0.1-FP8](https://modelscope.cn/models/neuralmagic/Mixtral-8x7B-Instruct-v0.1-FP8) | MS | cn12-001 | master · 2025-09-04 | master · 2026-11-30 | ⬆️ upstream updated | upstream updated after download |
 | [OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5](https://huggingface.co/OpenMOSS-Team/MOSS-TTS-Local-Transformer-v1.5) | HF | hk001, cn12-001, mind3, aiframe, gy001, wlcb001, sh001 | `be7766a6` | `d6c6076c` · 2026-11-28 | ⬆️ upstream updated | local commit differs from upstream |
 | [openmoss/MOSS-VL-Instruct-0708](https://modelscope.cn/models/openmoss/MOSS-VL-Instruct-0708) | MS | hk001, gy001, wlcb001 | master · 2026-11-18 | master · 2026-11-27 | ⬆️ upstream updated | upstream updated after download |
 | [cross-encoder/ms-marco-MiniLM-L-6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L-6-v2) | HF | hk001, gy001, wlcb001 | `233902d2` (hk001), `c5ee24cb` (gy001, wlcb001) | `233902d2` · 2026-08-09 | ⬆️ upstream updated | local commit differs from upstream |
 | [cross-encoder/ms-marco-MiniLM-L6-v2](https://huggingface.co/cross-encoder/ms-marco-MiniLM-L6-v2) | HF | cn12-001, mind3, aiframe, gy004, gy005, gy003 | `c5ee24cb` | `233902d2` · 2026-08-09 | ⬆️ upstream updated | local commit differs from upstream |
+| [nvidia/Nemotron-3.5-Parse](https://huggingface.co/nvidia/Nemotron-3.5-Parse) | HF | hk001 | `ea2e1fe4` | `b2df0e5f` · 2026-12-05 | ⬆️ upstream updated | local commit differs from upstream |
 | [nvidia/NVIDIA-Nemotron-Parse-v1.1](https://huggingface.co/nvidia/NVIDIA-Nemotron-Parse-v1.1) | HF | hk001, gy001, wlcb001 | `d96d5d0e` | `6c8e17ba` · 2026-10-20 | ⬆️ upstream updated | local commit differs from upstream |
 | [omlab/omdet-turbo-swin-tiny-hf](https://huggingface.co/omlab/omdet-turbo-swin-tiny-hf) | HF | hk001 | `7fe93cec` | `0baefcd0` · 2026-12-01 | ⬆️ upstream updated | local commit differs from upstream |
 | [xlangai/OpenCUA-7B](https://modelscope.cn/models/xlangai/OpenCUA-7B) | MS | hk001, gy001, wlcb001 | master · 2025-12-13 | master · 2026-02-02 | ⬆️ upstream updated | upstream updated after download |
@@ -182,8 +183,8 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Qwen/Qwen3-Reranker-0.6B](https://modelscope.cn/models/Qwen/Qwen3-Reranker-0.6B) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-10-31 | master · 2026-08-07 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Qwen/Qwen3-VL-4B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-4B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-11-16 | master · 2026-03-02 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [cpatonn-mirror/Qwen3-VL-4B-Thinking-AWQ-4bit](https://modelscope.cn/models/cpatonn-mirror/Qwen3-VL-4B-Thinking-AWQ-4bit) | MS | gy005, gy003 | master · 2026-03-03 | master · 2026-10-26 | ⬆️ upstream updated | upstream updated after download |
-| [Qwen/Qwen3-VL-8B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-03 | master · 2026-03-02 | ⬆️ upstream updated | timestamp check; upstream updated after download |
-| [Qwen/Qwen3-VL-Embedding-2B](https://modelscope.cn/models/Qwen/Qwen3-VL-Embedding-2B) | MS | cn12-001, mind3, aiframe, gy005, gy003, gy001 | master · 2026-12-04 | master · 2026-08-07 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [Qwen/Qwen3-VL-8B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-8B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-05 | master · 2026-03-02 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [Qwen/Qwen3-VL-Embedding-2B](https://modelscope.cn/models/Qwen/Qwen3-VL-Embedding-2B) | MS | cn12-001, mind3, aiframe, gy005, gy003, gy001 | master · 2026-12-05 | master · 2026-08-07 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Qwen/Qwen3-VL-Embedding-8B](https://modelscope.cn/models/Qwen/Qwen3-VL-Embedding-8B) | MS | gy001 | master · 2026-01-20 | master · 2026-08-07 | ⬆️ upstream updated | upstream updated after download |
 | [Qwen/Qwen3-VL-Reranker-2B](https://modelscope.cn/models/Qwen/Qwen3-VL-Reranker-2B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-10-31 | master · 2026-08-07 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Qwen/Qwen3-VL-Reranker-8B](https://modelscope.cn/models/Qwen/Qwen3-VL-Reranker-8B) | MS | gy001 | master · 2026-01-20 | master · 2026-08-07 | ⬆️ upstream updated | upstream updated after download |
@@ -192,14 +193,14 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/Qwen3.5-122B-A10B-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.5-122B-A10B-w8a8-mtp) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-09-22 | master · 2026-05-21 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Qwen/Qwen3.5-27B](https://modelscope.cn/models/Qwen/Qwen3.5-27B) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, wlcb001 | master · 2026-08-25 | master · 2026-11-20 | ⬆️ upstream updated | upstream updated after download |
 | [Eco-Tech/Qwen3.5-27B-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.5-27B-w8a8-mtp) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-11-27 | master · 2026-05-29 | ⬆️ upstream updated | timestamp check; upstream updated after download |
-| [Qwen/Qwen3.5-35B-A3B](https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-04 | master · 2026-11-20 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [Qwen/Qwen3.5-35B-A3B](https://modelscope.cn/models/Qwen/Qwen3.5-35B-A3B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-05 | master · 2026-11-20 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/Qwen3.5-35B-A3B-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.5-35B-A3B-w8a8-mtp) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-08-25 | master · 2026-05-28 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/Qwen3.5-397B-A17B-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.5-397B-A17B-w8a8-mtp) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-12-02 | master · 2026-09-04 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Qwen/Qwen3.6-27B](https://modelscope.cn/models/Qwen/Qwen3.6-27B) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, wlcb001, +1 | master · 2026-10-18 | master · 2026-11-20 | ⬆️ upstream updated | upstream updated after download |
 | [Eco-Tech/Qwen3.6-27B-w8a8](https://modelscope.cn/models/Eco-Tech/Qwen3.6-27B-w8a8) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-02 | master · 2026-09-14 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/Qwen3.6-27B-w8a8-mxfp8](https://modelscope.cn/models/Eco-Tech/Qwen3.6-27B-w8a8-mxfp8) | MS | sh001 | master · 2026-09-28 | master · 2026-10-14 | ⬆️ upstream updated | upstream updated after download |
 | [Qwen/Qwen3.6-35B-A3B](https://modelscope.cn/models/Qwen/Qwen3.6-35B-A3B) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, sh001 | master · 2026-10-18 | master · 2026-11-07 | ⬆️ upstream updated | upstream updated after download |
-| [Qwen/Qwen3.8-27B](https://modelscope.cn/models/Qwen/Qwen3.8-27B) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-11-07 | ⬆️ upstream updated | timestamp check; upstream updated after download |
+| [Qwen/Qwen3.8-27B](https://modelscope.cn/models/Qwen/Qwen3.8-27B) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-11-07 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/Qwen3.8-27B-w8a8](https://modelscope.cn/models/Eco-Tech/Qwen3.8-27B-w8a8) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-04 | master · 2026-10-28 | ⬆️ upstream updated | timestamp check; upstream updated after download |
 | [Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w8a8-mtp) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-11-02 | master · 2026-11-05 | ⬆️ upstream updated | upstream updated after download |
 | [sensenova/SenseNova-U1.5-8B-MoT](https://modelscope.cn/models/sensenova/SenseNova-U1.5-8B-MoT) | MS | gy004 | master · 2026-11-30 | master · 2026-12-03 | ⬆️ upstream updated | upstream updated after download |
@@ -222,7 +223,6 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Howeee/DeepSeek-R1-0528-w8a8](https://modelscope.cn/models/Howeee/DeepSeek-R1-0528-w8a8) | MS | gy004, gy005, gy003 | master · 2026-08-03 | - | ❓ unknown | HTTP 404 (not found) |
 | [Eco-Tech/DeepSeek-V3.1-w4a4c8-mxfp4](https://modelscope.cn/models/Eco-Tech/DeepSeek-V3.1-w4a4c8-mxfp4) | MS | sh001 | master · 2026-09-28 | - | ❓ unknown | HTTP 404 (not found) |
 | [Eco-Tech/DeepSeek-V3.1-w8a8c8-mxfp8](https://modelscope.cn/models/Eco-Tech/DeepSeek-V3.1-w8a8c8-mxfp8) | MS | sh001 | master · 2026-09-28 | - | ❓ unknown | HTTP 404 (not found) |
-| [Eco-Tech/DeepSeek-V4-Flash-0731-w8a8.old-20261203](https://modelscope.cn/models/Eco-Tech/DeepSeek-V4-Flash-0731-w8a8.old-20261203) | MS | gy005, gy003 | master · 2026-09-09 | - | ❓ unknown | HTTP 404 (not found) |
 | [deepseek-ai/DeepSeek-V4-Flash-BF16](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-BF16) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-24 | - | ❓ unknown | HTTP 404 (not found) |
 | [rednote-hilab/dots.ocr](https://modelscope.cn/models/rednote-hilab/dots.ocr) | MS | cn12-001, mind3, gy004, gy005, gy003 | master · 2026-11-19 | - | ❓ unknown | HTTP 404 (not found) |
 | [Qwen/Eagle3-Qwen3-8B-zh](https://modelscope.cn/models/Qwen/Eagle3-Qwen3-8B-zh) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-03-23 | - | ❓ unknown | HTTP 404 (not found) |
@@ -231,7 +231,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [algoprog/fact-generation-llama-3.1-8b-instruct-lora](https://modelscope.cn/models/algoprog/fact-generation-llama-3.1-8b-instruct-lora) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-14 | - | ❓ unknown | HTTP 404 (not found) |
 | [openmoss/FLUX.2-klein-4B](https://modelscope.cn/models/openmoss/FLUX.2-klein-4B) | MS | gy004 | master · 2026-08-18 | - | ❓ unknown | HTTP 404 (not found) |
 | [zai-org/GLM-4.1V-9B-Thinking](https://modelscope.cn/models/zai-org/GLM-4.1V-9B-Thinking) | MS | hk001, cn12-001, gy001, wlcb001 | master · 2026-05-20 | - | ❓ unknown | HTTP 404 (not found) |
-| [zai-org/GLM-5.1](https://modelscope.cn/models/zai-org/GLM-5.1) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | - | ❓ unknown | HTTP 404 (not found) |
+| [zai-org/GLM-5.1](https://modelscope.cn/models/zai-org/GLM-5.1) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | - | ❓ unknown | HTTP 404 (not found) |
 | [Eco-Tech/GLM-5.2-w4a8.deleteable](https://modelscope.cn/models/Eco-Tech/GLM-5.2-w4a8.deleteable) | MS | gy004 | master · 2026-08-31 | - | ❓ unknown | HTTP 404 (not found) |
 | [Eco-Tech/GLM-5.2-w4a8c8.deleteable](https://modelscope.cn/models/Eco-Tech/GLM-5.2-w4a8c8.deleteable) | MS | gy004 | master · 2026-08-29 | - | ❓ unknown | HTTP 404 (not found) |
 | [zai-org/GLM-5.3-Flash](https://modelscope.cn/models/zai-org/GLM-5.3-Flash) | MS | mind3 | master · 2026-11-11 | - | ❓ unknown | HTTP 404 (not found) |
@@ -345,12 +345,12 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [BAAI/bge-base-en-v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5) | HF | hk001, gy001, wlcb001 | `a5beb1e3` | `a5beb1e3` · 2024-02-21 | ✅ up to date | - |
 | [BAAI/bge-code-v1](https://huggingface.co/BAAI/bge-code-v1) | HF | hk001, gy001, wlcb001 | `bd678520` | `bd678520` · 2025-05-20 | ✅ up to date | - |
 | [BAAI/bge-m3](https://huggingface.co/BAAI/bge-m3) | HF | hk001, gy001, wlcb001 | `5617a9f6` | `5617a9f6` · 2024-07-03 | ✅ up to date | - |
-| [BAAI/bge-m3](https://modelscope.cn/models/BAAI/bge-m3) | MS | hk001, cn12-001, mind3, gy004, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2024-09-14 | ✅ up to date | timestamp check |
+| [BAAI/bge-m3](https://modelscope.cn/models/BAAI/bge-m3) | MS | hk001, cn12-001, mind3, gy004, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2024-09-14 | ✅ up to date | timestamp check |
 | [BAAI/bge-multilingual-gemma2](https://huggingface.co/BAAI/bge-multilingual-gemma2) | HF | hk001, gy001, wlcb001 | `8365500e` | `8365500e` · 2025-10-13 | ✅ up to date | - |
 | [BAAI/bge-reranker-base](https://huggingface.co/BAAI/bge-reranker-base) | HF | hk001, gy001, wlcb001 | `2cfc18c9` | `2cfc18c9` · 2024-06-24 | ✅ up to date | - |
 | [BAAI/bge-reranker-v2-gemma](https://huggingface.co/BAAI/bge-reranker-v2-gemma) | HF | hk001, gy001, wlcb001 | `1787044f` | `1787044f` · 2024-03-19 | ✅ up to date | - |
 | [BAAI/bge-reranker-v2-m3](https://huggingface.co/BAAI/bge-reranker-v2-m3) | HF | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | `953dc6f6` | `953dc6f6` · 2024-06-24 | ✅ up to date | - |
-| [BAAI/bge-reranker-v2-m3](https://modelscope.cn/models/BAAI/bge-reranker-v2-m3) | MS | hk001, cn12-001, mind3, gy004, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2024-09-13 | ✅ up to date | timestamp check |
+| [BAAI/bge-reranker-v2-m3](https://modelscope.cn/models/BAAI/bge-reranker-v2-m3) | MS | hk001, cn12-001, mind3, gy004, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2024-09-13 | ✅ up to date | timestamp check |
 | [google/bigbird-pegasus-large-arxiv](https://huggingface.co/google/bigbird-pegasus-large-arxiv) | HF | hk001 | `c5ae494f` | `c5ae494f` · 2023-01-24 | ✅ up to date | - |
 | [CohereForAI/c4ai-command-r-v01](https://modelscope.cn/models/CohereForAI/c4ai-command-r-v01) | MS | cn12-001, mind3, gy004, gy005, gy003 | master · 2026-11-19 | master · 2025-04-16 | ✅ up to date | timestamp check |
 | [zai-org/chatglm3-6b](https://huggingface.co/zai-org/chatglm3-6b) | HF | hk001, gy001, wlcb001 | `e9e0406d` | `e9e0406d` · 2024-12-05 | ✅ up to date | - |
@@ -420,18 +420,18 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [vllm-ascend/DeepSeek-V3.2-W8A8](https://modelscope.cn/models/vllm-ascend/DeepSeek-V3.2-W8A8) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-21 | master · 2025-12-18 | ✅ up to date | timestamp check |
 | [vllm-ascend/DeepSeek-V3.2-W8A8-Pruning](https://modelscope.cn/models/vllm-ascend/DeepSeek-V3.2-W8A8-Pruning) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-10-13 | master · 2026-01-15 | ✅ up to date | timestamp check |
 | [deepseek-ai/DeepSeek-V4-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash) | HF | hk001 | `60d8d707` | `60d8d707` · 2026-06-22 | ✅ up to date | - |
-| [deepseek-ai/DeepSeek-V4-Flash](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash) | MS | cn12-001, mind3, aiframe, sh001, sh002 | master · 2026-11-30 | master · 2026-06-22 | ✅ up to date | timestamp check |
+| [deepseek-ai/DeepSeek-V4-Flash](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash) | MS | cn12-001, mind3, aiframe, sh001, sh002 | master · 2026-12-04 | master · 2026-06-22 | ✅ up to date | timestamp check |
 | [deepseek-ai/DeepSeek-V4-Flash-0731](https://huggingface.co/deepseek-ai/DeepSeek-V4-Flash-0731) | HF | hk001 | `7872f01b` | `7872f01b` · 2026-08-01 | ✅ up to date | - |
-| [deepseek-ai/DeepSeek-V4-Flash-0731](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731) | MS | cn12-001, mind3, aiframe, sh001, sh002 | master · 2026-11-30 | master · 2026-07-31 | ✅ up to date | timestamp check |
+| [deepseek-ai/DeepSeek-V4-Flash-0731](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-0731) | MS | cn12-001, mind3, aiframe, sh001, sh002 | master · 2026-12-04 | master · 2026-07-31 | ✅ up to date | timestamp check |
 | [metax-tech/DeepSeek-V4-Flash-0731-W4A8](https://modelscope.cn/models/metax-tech/DeepSeek-V4-Flash-0731-W4A8) | MS | sh001 | master · 2026-10-29 | master · 2026-10-22 | ✅ up to date | timestamp check |
-| [UploadWeight/DeepSeek-V4-Flash-DSpark-w4a8-test](https://modelscope.cn/models/UploadWeight/DeepSeek-V4-Flash-DSpark-w4a8-test) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-04 | master · 2026-07-20 | ✅ up to date | timestamp check |
-| [deepseek-ai/DeepSeek-V4-Flash-Vision-Exp](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp) | MS | cn12-001, mind3, aiframe | master · 2026-12-04 | master · 2026-09-01 | ✅ up to date | timestamp check |
-| [gdydems/DeepSeek-V4-Flash-w4a8-mtp](https://modelscope.cn/models/gdydems/DeepSeek-V4-Flash-w4a8-mtp) | MS | cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-05-21 | ✅ up to date | timestamp check |
+| [UploadWeight/DeepSeek-V4-Flash-DSpark-w4a8-test](https://modelscope.cn/models/UploadWeight/DeepSeek-V4-Flash-DSpark-w4a8-test) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-05 | master · 2026-07-20 | ✅ up to date | timestamp check |
+| [deepseek-ai/DeepSeek-V4-Flash-Vision-Exp](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4-Flash-Vision-Exp) | MS | cn12-001, mind3, aiframe | master · 2026-12-05 | master · 2026-09-01 | ✅ up to date | timestamp check |
+| [gdydems/DeepSeek-V4-Flash-w4a8-mtp](https://modelscope.cn/models/gdydems/DeepSeek-V4-Flash-w4a8-mtp) | MS | cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-05-21 | ✅ up to date | timestamp check |
 | [Eco-Tech/DeepSeek-V4-Flash-w8a8-mtp](https://modelscope.cn/models/Eco-Tech/DeepSeek-V4-Flash-w8a8-mtp) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-04 | master · 2026-05-07 | ✅ up to date | timestamp check |
 | [deepseek-ai/DeepSeek-V4-Pro](https://huggingface.co/deepseek-ai/DeepSeek-V4-Pro) | HF | hk001 | `b5968e91` | `b5968e91` · 2026-06-22 | ✅ up to date | - |
 | [Eco-Tech/DeepSeek-V4-Pro-w4a8-mtp](https://modelscope.cn/models/Eco-Tech/DeepSeek-V4-Pro-w4a8-mtp) | MS | hk001, gy005, gy003, gy001, wlcb001 | master · 2026-08-01 | master · 2026-06-03 | ✅ up to date | timestamp check |
 | [deepseek-ai/DeepSeek-V4.1-Flash](https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash) | HF | hk001 | `314113f8` | `314113f8` · 2026-10-16 | ✅ up to date | - |
-| [deepseek-ai/DeepSeek-V4.1-Flash](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash) | MS | cn12-001, mind3, aiframe, sh001 | master · 2026-12-04 | master · 2026-10-16 | ✅ up to date | timestamp check |
+| [deepseek-ai/DeepSeek-V4.1-Flash](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash) | MS | cn12-001, mind3, aiframe, sh001 | master · 2026-12-05 | master · 2026-10-16 | ✅ up to date | timestamp check |
 | [deepseek-ai/DeepSeek-V4.1-Flash-1017](https://modelscope.cn/models/deepseek-ai/DeepSeek-V4.1-Flash-1017) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, sh001, sh002 | master · 2026-11-30 | master · 2026-11-10 | ✅ up to date | timestamp check |
 | [Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8](https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-1017-w4a8) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-11-30 | master · 2026-11-09 | ✅ up to date | timestamp check |
 | [Eco-Tech/DeepSeek-V4.1-Flash-w4a8](https://modelscope.cn/models/Eco-Tech/DeepSeek-V4.1-Flash-w4a8) | MS | hk001, gy001, wlcb001 | master · 2026-11-23 | master · 2026-10-28 | ✅ up to date | timestamp check |
@@ -503,7 +503,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/GLM-5.2-w4a8](https://modelscope.cn/models/Eco-Tech/GLM-5.2-w4a8) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-08-25 | master · 2026-07-27 | ✅ up to date | timestamp check |
 | [Eco-Tech/GLM-5.2-w4a8c8](https://modelscope.cn/models/Eco-Tech/GLM-5.2-w4a8c8) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-09-22 | master · 2026-08-10 | ✅ up to date | timestamp check |
 | [zai-org/GLM-5.3-Flash](https://huggingface.co/zai-org/GLM-5.3-Flash) | HF | hk001 | `46a050be` | `46a050be` · 2026-10-15 | ✅ up to date | - |
-| [ZhipuAI/GLM-5.3-Flash](https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash) | MS | cn12-001, mind3, aiframe | master · 2026-12-04 | master · 2026-10-15 | ✅ up to date | timestamp check |
+| [ZhipuAI/GLM-5.3-Flash](https://modelscope.cn/models/ZhipuAI/GLM-5.3-Flash) | MS | cn12-001, mind3, aiframe | master · 2026-12-05 | master · 2026-10-15 | ✅ up to date | timestamp check |
 | [vllm-ascend/GLM-5.3-Flash-W8A8-MXFP8-9L-MTP1](https://modelscope.cn/models/vllm-ascend/GLM-5.3-Flash-W8A8-MXFP8-9L-MTP1) | MS | sh001, sh002 | master · 2026-11-26 | master · 2026-11-25 | ✅ up to date | timestamp check |
 | [Eco-Tech/GLM-5.3-w8a8](https://modelscope.cn/models/Eco-Tech/GLM-5.3-w8a8) | MS | cn12-001, gy004, gy005, gy003 | master · 2026-11-13 | master · 2026-08-30 | ✅ up to date | timestamp check |
 | [vllm-ascend/GLM-5.3-W8A8C8-MXFP8-1D7M1MTP](https://modelscope.cn/models/vllm-ascend/GLM-5.3-W8A8C8-MXFP8-1D7M1MTP) | MS | gy005, gy003 | master · 2026-11-24 | master · 2026-11-21 | ✅ up to date | timestamp check |
@@ -604,6 +604,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/Kimi-K2.6-W4A8](https://modelscope.cn/models/Eco-Tech/Kimi-K2.6-W4A8) | MS | cn12-001, mind3, aiframe | master · 2026-09-16 | master · 2026-04-27 | ✅ up to date | timestamp check |
 | [Eco-Tech/Kimi-K2.7-Code-w4a8](https://modelscope.cn/models/Eco-Tech/Kimi-K2.7-Code-w4a8) | MS | gy005, gy003 | master · 2026-08-10 | master · 2026-06-17 | ✅ up to date | timestamp check |
 | [RadixArk/Kimi-K3-DSpark](https://modelscope.cn/models/RadixArk/Kimi-K3-DSpark) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-11 | master · 2026-08-17 | ✅ up to date | timestamp check |
+| [wangdongleix/Kimi-K3-expert16-top8-100B-CountBenchQA](https://modelscope.cn/models/wangdongleix/Kimi-K3-expert16-top8-100B-CountBenchQA) | MS | cn12-001, mind3, aiframe | master · 2026-12-04 | master · 2026-10-14 | ✅ up to date | timestamp check |
 | [Eco-Tech/Kimi-K3-w4a8](https://modelscope.cn/models/Eco-Tech/Kimi-K3-w4a8) | MS | gy005, gy003 | master · 2026-10-26 | master · 2026-08-28 | ✅ up to date | timestamp check |
 | [sgl-npu/Kimi-K3-W4A8](https://modelscope.cn/models/sgl-npu/Kimi-K3-W4A8) | MS | cn12-001, gy004, gy005, gy003 | master · 2026-08-26 | master · 2026-07-28 | ✅ up to date | timestamp check |
 | [Eco-Tech/Kimi-K3.1-Pro-w4a8](https://modelscope.cn/models/Eco-Tech/Kimi-K3.1-Pro-w4a8) | MS | cn12-001, mind3, gy005, gy003 | master · 2026-11-11 | master · 2026-11-04 | ✅ up to date | timestamp check |
@@ -707,12 +708,12 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [MiniMax/MiniMax-M3-MXFP8](https://modelscope.cn/models/MiniMax/MiniMax-M3-MXFP8) | MS | sh001, sh002 | master · 2026-11-25 | master · 2026-07-11 | ✅ up to date | timestamp check |
 | [Eco-Tech/MiniMax-M3-w8a8](https://modelscope.cn/models/Eco-Tech/MiniMax-M3-w8a8) | MS | cn12-001, gy005, gy003 | master · 2026-08-03 | master · 2026-07-07 | ✅ up to date | timestamp check |
 | [Eco-Tech/MiniMax-M3-w8a8-0626](https://modelscope.cn/models/Eco-Tech/MiniMax-M3-w8a8-0626) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-10-09 | master · 2026-07-12 | ✅ up to date | timestamp check |
-| [MiniMax/MiniMax-M3.1-Flash](https://modelscope.cn/models/MiniMax/MiniMax-M3.1-Flash) | MS | cn12-001, mind3, aiframe | master · 2026-12-04 | master · 2026-11-05 | ✅ up to date | timestamp check |
+| [MiniMax/MiniMax-M3.1-Flash](https://modelscope.cn/models/MiniMax/MiniMax-M3.1-Flash) | MS | cn12-001, mind3, aiframe | master · 2026-12-05 | master · 2026-11-05 | ✅ up to date | timestamp check |
 | [vllm-ascend/MiniMax-M3.1-Flash-W4A8](https://modelscope.cn/models/vllm-ascend/MiniMax-M3.1-Flash-W4A8) | MS | cn12-001, gy004, gy005, gy003 | master · 2026-11-26 | master · 2026-11-25 | ✅ up to date | timestamp check |
 | [MiniMaxAI/MiniMax-VL-01](https://huggingface.co/MiniMaxAI/MiniMax-VL-01) | HF | hk001, gy001, wlcb001 | `308b7993` | `308b7993` · 2025-07-03 | ✅ up to date | - |
 | [mistralai/Ministral-8B-Instruct-2410](https://huggingface.co/mistralai/Ministral-8B-Instruct-2410) | HF | hk001, gy001, wlcb001 | `2f494a19` | `2f494a19` · 2025-07-31 | ✅ up to date | - |
 | [mistralai/Ministral-8B-Instruct-2410](https://modelscope.cn/models/mistralai/Ministral-8B-Instruct-2410) | MS | gy001 | master · 2026-01-20 | master · 2025-07-31 | ✅ up to date | timestamp check |
-| [nv-community/Minitron-8B-Base](https://modelscope.cn/models/nv-community/Minitron-8B-Base) | MS | hk001, gy001, wlcb001 | master · 2026-12-03 | master · 2025-02-15 | ✅ up to date | timestamp check |
+| [nv-community/Minitron-8B-Base](https://modelscope.cn/models/nv-community/Minitron-8B-Base) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2025-02-15 | ✅ up to date | timestamp check |
 | [nvidia/Minitron-8B-Base](https://huggingface.co/nvidia/Minitron-8B-Base) | HF | mind3 | `e2c30f2d` | `e2c30f2d` · 2025-02-14 | ✅ up to date | - |
 | [LLM-Research/Mistral-7B-Instruct-v0.3](https://modelscope.cn/models/LLM-Research/Mistral-7B-Instruct-v0.3) | MS | cn12-001, gy004, gy005, gy003 | master · 2026-08-18 | master · 2024-09-11 | ✅ up to date | timestamp check |
 | [mistralai/Mistral-7B-Instruct-v0.3](https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.3) | HF | hk001, gy001, wlcb001 | `c170c708` | `c170c708` · 2025-12-03 | ✅ up to date | - |
@@ -735,7 +736,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Rami/multi-label-class-classification-on-github-issues](https://huggingface.co/Rami/multi-label-class-classification-on-github-issues) | HF | hk001, gy001, wlcb001 | `2d82089b` | `2d82089b` · 2023-01-11 | ✅ up to date | - |
 | [intfloat/multilingual-e5-base](https://huggingface.co/intfloat/multilingual-e5-base) | HF | hk001, gy001, wlcb001 | `d1287505` | `d1287505` · 2026-04-02 | ✅ up to date | - |
 | [intfloat/multilingual-e5-small](https://huggingface.co/intfloat/multilingual-e5-small) | HF | hk001, gy001, wlcb001 | `614241f6` | `614241f6` · 2026-04-02 | ✅ up to date | - |
-| [intfloat/multilingual-e5-small](https://modelscope.cn/models/intfloat/multilingual-e5-small) | MS | hk001, cn12-001, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-04-03 | ✅ up to date | timestamp check |
+| [intfloat/multilingual-e5-small](https://modelscope.cn/models/intfloat/multilingual-e5-small) | MS | hk001, cn12-001, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-04-03 | ✅ up to date | timestamp check |
 | [ylacombe/musicgen-melody](https://huggingface.co/ylacombe/musicgen-melody) | HF | hk001 | `35bf61e4` | `35bf61e4` · 2024-02-06 | ✅ up to date | - |
 | [facebook/musicgen-small](https://huggingface.co/facebook/musicgen-small) | HF | hk001 | `4c8334b0` | `4c8334b0` · 2023-11-17 | ✅ up to date | - |
 | [ylacombe/musicgen-stereo-melody](https://huggingface.co/ylacombe/musicgen-stereo-melody) | HF | hk001 | `c874bbff` | `c874bbff` · 2024-02-06 | ✅ up to date | - |
@@ -743,7 +744,6 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [RUCAIBox/mvp](https://huggingface.co/RUCAIBox/mvp) | HF | hk001 | `c1d9aeb8` | `c1d9aeb8` · 2022-06-27 | ✅ up to date | - |
 | [mixedbread-ai/mxbai-rerank-base-v2](https://huggingface.co/mixedbread-ai/mxbai-rerank-base-v2) | HF | hk001, gy001, wlcb001 | `3ea9d4df` | `3ea9d4df` · 2026-04-08 | ✅ up to date | - |
 | [hf-internal-testing/namespace_meta-llama_repo_name_Llama-2-7b-hf](https://huggingface.co/hf-internal-testing/namespace_meta-llama_repo_name_Llama-2-7b-hf) | HF | hk001 | `f654fc07` | `f654fc07` · 2025-08-21 | ✅ up to date | - |
-| [nvidia/Nemotron-3.5-Parse](https://huggingface.co/nvidia/Nemotron-3.5-Parse) | HF | hk001 | `ea2e1fe4` | `ea2e1fe4` · 2026-11-14 | ✅ up to date | - |
 | [nvidia/nemotron-colembed-vl-4b-v2](https://huggingface.co/nvidia/nemotron-colembed-vl-4b-v2) | HF | hk001, gy001, wlcb001 | `0ed152d9` | `0ed152d9` · 2026-02-21 | ✅ up to date | - |
 | [AI-ModelScope/Nemotron-Mini-4B-Instruct](https://modelscope.cn/models/AI-ModelScope/Nemotron-Mini-4B-Instruct) | MS | hk001, gy001, wlcb001 | master · 2026-11-18 | master · 2025-02-15 | ✅ up to date | timestamp check |
 | [facebook/nougat-base](https://huggingface.co/facebook/nougat-base) | HF | hk001 | `abfecedb` | `abfecedb` · 2023-11-20 | ✅ up to date | - |
@@ -758,7 +758,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [allenai/OLMoE-1B-7B-0125-Instruct](https://modelscope.cn/models/allenai/OLMoE-1B-7B-0125-Instruct) | MS | hk001, cn12-001, mind3, gy005, gy003, gy001, wlcb001 | master · 2026-09-01 | master · 2025-02-12 | ✅ up to date | timestamp check |
 | [allenai/OLMoE-1B-7B-0924](https://huggingface.co/allenai/OLMoE-1B-7B-0924) | HF | hk001, gy001, wlcb001 | `6d84c485` | `6d84c485` · 2024-10-19 | ✅ up to date | - |
 | [allenai/OLMoE-1B-7B-0924](https://modelscope.cn/models/allenai/OLMoE-1B-7B-0924) | MS | cn12-001, gy004, gy005, gy003 | master · 2025-12-13 | master · 2025-01-10 | ✅ up to date | timestamp check |
-| [vllm-ascend/olmoe-instruct-text2sql-spider](https://modelscope.cn/models/vllm-ascend/olmoe-instruct-text2sql-spider) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-04 | master · 2026-06-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/olmoe-instruct-text2sql-spider](https://modelscope.cn/models/vllm-ascend/olmoe-instruct-text2sql-spider) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-05 | master · 2026-06-25 | ✅ up to date | timestamp check |
 | [shi-labs/oneformer_ade20k_swin_tiny](https://huggingface.co/shi-labs/oneformer_ade20k_swin_tiny) | HF | hk001 | `05f2812b` | `05f2812b` · 2023-01-19 | ✅ up to date | - |
 | [OpenOneRec/OneRec-1.7B](https://huggingface.co/OpenOneRec/OneRec-1.7B) | HF | hk001 | `cc4d0b5b` | `cc4d0b5b` · 2026-01-05 | ✅ up to date | - |
 | [OpenSearch-AI/Ops-Colqwen3-4B](https://huggingface.co/OpenSearch-AI/Ops-Colqwen3-4B) | HF | hk001, gy001, wlcb001 | `e9046ac9` | `e9046ac9` · 2026-01-26 | ✅ up to date | - |
@@ -792,7 +792,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Qwen/Qwen-Image-Edit-2511](https://huggingface.co/Qwen/Qwen-Image-Edit-2511) | HF | hk001, cn12-001, mind3, aiframe, gy001, wlcb001, sh001 | `6f3ccc0b` | `6f3ccc0b` · 2025-12-23 | ✅ up to date | - |
 | [Qwen/Qwen-Image-Edit-2511](https://modelscope.cn/models/Qwen/Qwen-Image-Edit-2511) | MS | gy004, gy001, wlcb001 | master · 2026-11-30 | master · 2025-12-23 | ✅ up to date | timestamp check |
 | [Qwen/Qwen-Image-Layered](https://modelscope.cn/models/Qwen/Qwen-Image-Layered) | MS | gy001, wlcb001 | master · 2025-12-30 | master · 2025-12-20 | ✅ up to date | timestamp check |
-| [vllm-ascend/qwen-linear-algebra-coder](https://modelscope.cn/models/vllm-ascend/qwen-linear-algebra-coder) | MS | hk001, gy001, wlcb001 | master · 2026-12-04 | master · 2026-03-18 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen-linear-algebra-coder](https://modelscope.cn/models/vllm-ascend/qwen-linear-algebra-coder) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-03-18 | ✅ up to date | timestamp check |
 | [Qwen/Qwen-VL](https://huggingface.co/Qwen/Qwen-VL) | HF | hk001, gy001, wlcb001 | `0547ed36` | `0547ed36` · 2024-01-25 | ✅ up to date | - |
 | [Qwen/Qwen-VL-Chat](https://huggingface.co/Qwen/Qwen-VL-Chat) | HF | hk001, gy001, wlcb001 | `f57cfbd3` | `f57cfbd3` · 2024-01-25 | ✅ up to date | - |
 | [qwen/Qwen1.5-0.5B-Chat](https://modelscope.cn/models/qwen/Qwen1.5-0.5B-Chat) | MS | hk001, gy001, wlcb001 | master · 2026-05-12 | master · 2025-02-26 | ✅ up to date | timestamp check |
@@ -806,15 +806,15 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [ssmits/Qwen2-7B-Instruct-embed-base](https://huggingface.co/ssmits/Qwen2-7B-Instruct-embed-base) | HF | hk001, gy001, wlcb001 | `e86f50b9` | `e86f50b9` · 2024-06-10 | ✅ up to date | - |
 | [AI-ModelScope/Qwen2-Audio-7B-Instruct](https://modelscope.cn/models/AI-ModelScope/Qwen2-Audio-7B-Instruct) | MS | cn12-001 | master · 2025-12-13 | master · 2025-01-12 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2-Audio-7B-Instruct](https://huggingface.co/Qwen/Qwen2-Audio-7B-Instruct) | HF | hk001, gy001, wlcb001 | `0a095220` | `0a095220` · 2025-01-12 | ✅ up to date | - |
-| [Qwen/Qwen2-Audio-7B-Instruct](https://modelscope.cn/models/Qwen/Qwen2-Audio-7B-Instruct) | MS | hk001, cn12-001, gy001, wlcb001, sh001 | master · 2026-12-03 | master · 2025-01-12 | ✅ up to date | timestamp check |
+| [Qwen/Qwen2-Audio-7B-Instruct](https://modelscope.cn/models/Qwen/Qwen2-Audio-7B-Instruct) | MS | hk001, cn12-001, gy001, wlcb001, sh001 | master · 2026-12-05 | master · 2025-01-12 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2-VL-7B](https://modelscope.cn/models/Qwen/Qwen2-VL-7B) | MS | gy001 | master · 2025-08-05 | master · 2025-01-03 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2-VL-7B-Instruct](https://modelscope.cn/models/Qwen/Qwen2-VL-7B-Instruct) | MS | gy001 | master · 2025-11-29 | master · 2025-03-07 | ✅ up to date | timestamp check |
 | [jeeejeee/qwen2-vl-lora-pokemon](https://huggingface.co/jeeejeee/qwen2-vl-lora-pokemon) | HF | hk001, gy001, wlcb001 | `c7df8140` | `c7df8140` · 2025-01-01 | ✅ up to date | - |
-| [vllm-ascend/qwen2-vl-lora-pokemon](https://modelscope.cn/models/vllm-ascend/qwen2-vl-lora-pokemon) | MS | hk001, cn12-001, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen2-vl-lora-pokemon](https://modelscope.cn/models/vllm-ascend/qwen2-vl-lora-pokemon) | MS | hk001, cn12-001, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2.5-0.5B](https://huggingface.co/Qwen/Qwen2.5-0.5B) | HF | cn12-001, mind3, aiframe | `060db649` | `060db649` · 2024-09-25 | ✅ up to date | - |
-| [Qwen/Qwen2.5-0.5B](https://modelscope.cn/models/Qwen/Qwen2.5-0.5B) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-11-20 | master · 2024-09-25 | ✅ up to date | timestamp check |
+| [Qwen/Qwen2.5-0.5B](https://modelscope.cn/models/Qwen/Qwen2.5-0.5B) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-12-04 | master · 2024-09-25 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2.5-0.5B-Instruct](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct) | HF | hk001, cn12-001, mind3, aiframe, gy001, wlcb001 | `7ae55760` | `7ae55760` · 2024-09-25 | ✅ up to date | - |
-| [Qwen/Qwen2.5-0.5B-Instruct](https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-03 | master · 2025-02-26 | ✅ up to date | timestamp check |
+| [Qwen/Qwen2.5-0.5B-Instruct](https://modelscope.cn/models/Qwen/Qwen2.5-0.5B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-04 | master · 2025-02-26 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen2.5-0.5B-Instruct-fa3](https://modelscope.cn/models/vllm-ascend/Qwen2.5-0.5B-Instruct-fa3) | MS | hk001, gy001, wlcb001 | master · 2025-07-18 | master · 2025-07-15 | ✅ up to date | timestamp check |
 | [RedHatAI/Qwen2.5-0.5B-Instruct-quantized.w8a8](https://modelscope.cn/models/RedHatAI/Qwen2.5-0.5B-Instruct-quantized.w8a8) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-11-13 | master · 2025-07-17 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen2.5-0.5B-Instruct-W8A8](https://modelscope.cn/models/vllm-ascend/Qwen2.5-0.5B-Instruct-W8A8) | MS | hk001, gy001, wlcb001 | master · 2025-12-30 | master · 2025-06-10 | ✅ up to date | timestamp check |
@@ -830,7 +830,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Qwen/Qwen2.5-3B-Instruct](https://huggingface.co/Qwen/Qwen2.5-3B-Instruct) | HF | cn12-001, mind3, aiframe | `aa8e7253` | `aa8e7253` · 2024-09-25 | ✅ up to date | - |
 | [neuralmagic/Qwen2.5-3B-quantized.w8a8](https://modelscope.cn/models/neuralmagic/Qwen2.5-3B-quantized.w8a8) | MS | hk001, gy001, wlcb001 | master · 2026-01-20 | master · 2025-01-29 | ✅ up to date | timestamp check |
 | [EpochEcho/qwen2.5-3b-vl-lora-vision-connector](https://huggingface.co/EpochEcho/qwen2.5-3b-vl-lora-vision-connector) | HF | hk001, gy001, wlcb001 | `861cbedc` | `861cbedc` · 2025-12-26 | ✅ up to date | - |
-| [vllm-ascend/qwen2.5-3b-vl-lora-vision-connector](https://modelscope.cn/models/vllm-ascend/qwen2.5-3b-vl-lora-vision-connector) | MS | hk001, gy001, wlcb001 | master · 2026-12-03 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen2.5-3b-vl-lora-vision-connector](https://modelscope.cn/models/vllm-ascend/qwen2.5-3b-vl-lora-vision-connector) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2.5-72B-Instruct](https://modelscope.cn/models/Qwen/Qwen2.5-72B-Instruct) | MS | cn12-001 | master · 2026-10-15 | master · 2025-03-07 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2.5-7B](https://modelscope.cn/models/Qwen/Qwen2.5-7B) | MS | gy001 | master · 2025-10-31 | master · 2024-09-25 | ✅ up to date | timestamp check |
 | [Qwen/Qwen2.5-7B-Instruct](https://modelscope.cn/models/Qwen/Qwen2.5-7B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-11-18 | master · 2025-03-07 | ✅ up to date | timestamp check |
@@ -852,18 +852,18 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Qwen/Qwen2.5-VL-7B-Instruct](https://huggingface.co/Qwen/Qwen2.5-VL-7B-Instruct) | HF | hk001, mind3, aiframe | `cc594898` | `cc594898` · 2025-04-06 | ✅ up to date | - |
 | [Qwen/Qwen2.5-VL-7B-Instruct](https://modelscope.cn/models/Qwen/Qwen2.5-VL-7B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-02 | master · 2025-04-06 | ✅ up to date | timestamp check |
 | [jeeejeee/qwen25-vl-lora-pokemon](https://huggingface.co/jeeejeee/qwen25-vl-lora-pokemon) | HF | hk001, gy001, wlcb001 | `2d1df9eb` | `2d1df9eb` · 2025-02-19 | ✅ up to date | - |
-| [vllm-ascend/qwen25-vl-lora-pokemon](https://modelscope.cn/models/vllm-ascend/qwen25-vl-lora-pokemon) | MS | hk001, gy001, wlcb001 | master · 2026-12-03 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen25-vl-lora-pokemon](https://modelscope.cn/models/vllm-ascend/qwen25-vl-lora-pokemon) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [prashanth058/qwen2vl-flickr-lora-language](https://huggingface.co/prashanth058/qwen2vl-flickr-lora-language) | HF | hk001, gy001, wlcb001 | `9a9b9bdc` | `9a9b9bdc` · 2025-11-13 | ✅ up to date | - |
-| [vllm-ascend/qwen2vl-flickr-lora-language](https://modelscope.cn/models/vllm-ascend/qwen2vl-flickr-lora-language) | MS | hk001, gy001, wlcb001 | master · 2026-12-04 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen2vl-flickr-lora-language](https://modelscope.cn/models/vllm-ascend/qwen2vl-flickr-lora-language) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [vllm-project/qwen2vl-flickr-lora-language](https://huggingface.co/vllm-project/qwen2vl-flickr-lora-language) | HF | hk001 | `e1a40359` | `e1a40359` · 2026-10-30 | ✅ up to date | - |
 | [prashanth058/qwen2vl-flickr-lora-tower](https://huggingface.co/prashanth058/qwen2vl-flickr-lora-tower) | HF | hk001, gy001, wlcb001 | `bdf3869e` | `bdf3869e` · 2025-11-13 | ✅ up to date | - |
-| [vllm-ascend/qwen2vl-flickr-lora-tower](https://modelscope.cn/models/vllm-ascend/qwen2vl-flickr-lora-tower) | MS | hk001, gy001, wlcb001 | master · 2026-12-04 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen2vl-flickr-lora-tower](https://modelscope.cn/models/vllm-ascend/qwen2vl-flickr-lora-tower) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [vllm-project/qwen2vl-flickr-lora-tower](https://huggingface.co/vllm-project/qwen2vl-flickr-lora-tower) | HF | hk001 | `314aa76f` | `314aa76f` · 2026-10-30 | ✅ up to date | - |
 | [prashanth058/qwen2vl-flickr-lora-tower-connector](https://huggingface.co/prashanth058/qwen2vl-flickr-lora-tower-connector) | HF | hk001, gy001, wlcb001 | `852d920d` | `852d920d` · 2025-11-13 | ✅ up to date | - |
-| [vllm-ascend/qwen2vl-flickr-lora-tower-connector](https://modelscope.cn/models/vllm-ascend/qwen2vl-flickr-lora-tower-connector) | MS | hk001, gy001, wlcb001 | master · 2026-12-04 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen2vl-flickr-lora-tower-connector](https://modelscope.cn/models/vllm-ascend/qwen2vl-flickr-lora-tower-connector) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [vllm-project/qwen2vl-flickr-lora-tower-connector](https://huggingface.co/vllm-project/qwen2vl-flickr-lora-tower-connector) | HF | hk001 | `e5d70776` | `e5d70776` · 2026-10-30 | ✅ up to date | - |
 | [Qwen/Qwen3-0.6B](https://huggingface.co/Qwen/Qwen3-0.6B) | HF | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +3 | `c1899de2` | `c1899de2` · 2025-07-26 | ✅ up to date | - |
-| [Qwen/Qwen3-0.6B](https://modelscope.cn/models/Qwen/Qwen3-0.6B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-04 | master · 2025-07-26 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-0.6B](https://modelscope.cn/models/Qwen/Qwen3-0.6B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-05 | master · 2025-07-26 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen3-0.6B](https://modelscope.cn/models/vllm-ascend/Qwen3-0.6B) | MS | hk001, gy001, wlcb001 | master · 2026-01-20 | master · 2025-11-10 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-0.6B-Base](https://huggingface.co/Qwen/Qwen3-0.6B-Base) | HF | hk001 | `da87bfb6` | `da87bfb6` · 2025-07-26 | ✅ up to date | - |
 | [Qwen/Qwen3-0.6B-Base](https://modelscope.cn/models/Qwen/Qwen3-0.6B-Base) | MS | gy001 | master · 2025-11-21 | master · 2025-07-26 | ✅ up to date | timestamp check |
@@ -888,7 +888,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [vllm-ascend/Qwen3-235B-A22B-w8a8](https://modelscope.cn/models/vllm-ascend/Qwen3-235B-A22B-w8a8) | MS | hk001, gy005, gy003, gy001, wlcb001, sh001 | master · 2026-09-29 | master · 2025-08-28 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen3-235B-A22B-w8a8-mxfp8](https://modelscope.cn/models/vllm-ascend/Qwen3-235B-A22B-w8a8-mxfp8) | MS | sh001 | master · 2026-10-26 | master · 2026-10-26 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-30B-A3B](https://huggingface.co/Qwen/Qwen3-30B-A3B) | HF | hk001, gy001, wlcb001 | `ad44e777` | `ad44e777` · 2025-07-26 | ✅ up to date | - |
-| [Qwen/Qwen3-30B-A3B](https://modelscope.cn/models/Qwen/Qwen3-30B-A3B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-04 | master · 2025-07-26 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-30B-A3B](https://modelscope.cn/models/Qwen/Qwen3-30B-A3B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-05 | master · 2025-07-26 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-30B-A3B-Base](https://huggingface.co/Qwen/Qwen3-30B-A3B-Base) | HF | hk001 | `1b75feb7` | `1b75feb7` · 2025-07-26 | ✅ up to date | - |
 | [Qwen/Qwen3-30B-A3B-GGUF](https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-GGUF) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-12 | master · 2025-05-21 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-30B-A3B-GPTQ-Int4](https://modelscope.cn/models/Qwen/Qwen3-30B-A3B-GPTQ-Int4) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-08-29 | master · 2025-05-21 | ✅ up to date | timestamp check |
@@ -924,16 +924,16 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [TanXS/Qwen3-4B-LoRA-ZH-WebNovelty-v0.0](https://huggingface.co/TanXS/Qwen3-4B-LoRA-ZH-WebNovelty-v0.0) | HF | mind3, aiframe | `b55efbbb` | `b55efbbb` · 2025-05-16 | ✅ up to date | - |
 | [Qwen/Qwen3-4B-Thinking-2507](https://huggingface.co/Qwen/Qwen3-4B-Thinking-2507) | HF | hk001, gy001, wlcb001 | `768f209d` | `768f209d` · 2025-08-06 | ✅ up to date | - |
 | [EpochEcho/qwen3-4b-vl-lora-vision-connector](https://huggingface.co/EpochEcho/qwen3-4b-vl-lora-vision-connector) | HF | hk001, gy001, wlcb001 | `32e223fc` | `32e223fc` · 2025-12-26 | ✅ up to date | - |
-| [vllm-ascend/qwen3-4b-vl-lora-vision-connector](https://modelscope.cn/models/vllm-ascend/qwen3-4b-vl-lora-vision-connector) | MS | hk001, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-02-25 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen3-4b-vl-lora-vision-connector](https://modelscope.cn/models/vllm-ascend/qwen3-4b-vl-lora-vision-connector) | MS | hk001, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-02-25 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-8B](https://huggingface.co/Qwen/Qwen3-8B) | HF | hk001, aiframe, gy001, wlcb001 | `b968826d` | `b968826d` · 2025-07-26 | ✅ up to date | - |
-| [Qwen/Qwen3-8B](https://modelscope.cn/models/Qwen/Qwen3-8B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-04 | master · 2025-07-26 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-8B](https://modelscope.cn/models/Qwen/Qwen3-8B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-05 | master · 2025-07-26 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-8b](https://modelscope.cn/models/Qwen/Qwen3-8b) | MS | hk001, gy001, wlcb001 | master · 2026-03-20 | master · 2025-07-26 | ✅ up to date | timestamp check |
-| [Qwen/Qwen3-8B-Base](https://modelscope.cn/models/Qwen/Qwen3-8B-Base) | MS | cn12-001, mind3, aiframe, gy001 | master · 2026-09-16 | master · 2025-05-21 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-8B-Base](https://modelscope.cn/models/Qwen/Qwen3-8B-Base) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001 | master · 2026-12-04 | master · 2025-05-21 | ✅ up to date | timestamp check |
 | [z-lab/Qwen3-8B-DFlash-b16](https://modelscope.cn/models/z-lab/Qwen3-8B-DFlash-b16) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy001, wlcb001, sh001 | master · 2026-11-24 | master · 2026-04-08 | ✅ up to date | timestamp check |
 | [z-lab/Qwen3-8B-DFlash-b16](https://huggingface.co/z-lab/Qwen3-8B-DFlash-b16) | HF | aiframe, gy001, wlcb001 | `9b41424b` | `9b41424b` · 2026-04-07 | ✅ up to date | - |
 | [Intel/Qwen3-8B-int4-AutoRound](https://modelscope.cn/models/Intel/Qwen3-8B-int4-AutoRound) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-08-29 | master · 2025-09-16 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen3-8B-W4A8](https://modelscope.cn/models/vllm-ascend/Qwen3-8B-W4A8) | MS | hk001, gy001, wlcb001 | master · 2025-12-30 | master · 2025-06-19 | ✅ up to date | timestamp check |
-| [vllm-ascend/Qwen3-8B-W8A8](https://modelscope.cn/models/vllm-ascend/Qwen3-8B-W8A8) | MS | hk001, cn12-001, gy005, gy003, gy001, wlcb001, sh001 | master · 2026-12-03 | master · 2025-06-05 | ✅ up to date | timestamp check |
+| [vllm-ascend/Qwen3-8B-W8A8](https://modelscope.cn/models/vllm-ascend/Qwen3-8B-W8A8) | MS | hk001, cn12-001, gy005, gy003, gy001, wlcb001, sh001 | master · 2026-12-05 | master · 2025-06-05 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen3-8B-w8a8sc-310-vllm-tp1](https://modelscope.cn/models/vllm-ascend/Qwen3-8B-w8a8sc-310-vllm-tp1) | MS | hk001, gy005, gy003, gy001, wlcb001 | master · 2026-07-14 | master · 2026-07-10 | ✅ up to date | timestamp check |
 | [AngelSlim/Qwen3-8B_eagle3](https://huggingface.co/AngelSlim/Qwen3-8B_eagle3) | HF | hk001, aiframe, gy001, wlcb001 | `9629dfce` | `9629dfce` · 2026-01-13 | ✅ up to date | - |
 | [AngelSlim/Qwen3-8B_eagle3](https://modelscope.cn/models/AngelSlim/Qwen3-8B_eagle3) | MS | mind3, aiframe | master · 2026-08-31 | master · 2026-07-18 | ✅ up to date | timestamp check |
@@ -947,17 +947,17 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/Qwen3-Coder-30B-A3B-Instruct-w8a8](https://modelscope.cn/models/Eco-Tech/Qwen3-Coder-30B-A3B-Instruct-w8a8) | MS | cn12-001, mind3, aiframe | master · 2026-11-19 | master · 2026-02-05 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3-Coder-480B-A35B-Instruct-w8a8-QuaRot](https://modelscope.cn/models/Eco-Tech/Qwen3-Coder-480B-A35B-Instruct-w8a8-QuaRot) | MS | mind3, aiframe | master · 2026-11-16 | master · 2026-04-29 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-Embedding-0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | HF | hk001, gy001, wlcb001 | `97b0c614` | `97b0c614` · 2026-04-20 | ✅ up to date | - |
-| [Qwen/Qwen3-Embedding-0.6B](https://modelscope.cn/models/Qwen/Qwen3-Embedding-0.6B) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-08-07 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-Embedding-0.6B](https://modelscope.cn/models/Qwen/Qwen3-Embedding-0.6B) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-08-07 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-Embedding-8B](https://modelscope.cn/models/Qwen/Qwen3-Embedding-8B) | MS | cn12-001, gy004, gy005, gy003, gy001 | master · 2025-12-18 | master · 2025-07-07 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-ForcedAligner-0.6B](https://huggingface.co/Qwen/Qwen3-ForcedAligner-0.6B) | HF | hk001, gy001, wlcb001 | `c7cbfc20` | `c7cbfc20` · 2026-01-30 | ✅ up to date | - |
 | [jeeejeee/qwen3-moe-text2sql-spider](https://huggingface.co/jeeejeee/qwen3-moe-text2sql-spider) | HF | hk001, gy001, wlcb001 | `9050939c` | `9050939c` · 2025-10-14 | ✅ up to date | - |
-| [vllm-ascend/qwen3-moe-text2sql-spider](https://modelscope.cn/models/vllm-ascend/qwen3-moe-text2sql-spider) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-04 | master · 2026-01-22 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen3-moe-text2sql-spider](https://modelscope.cn/models/vllm-ascend/qwen3-moe-text2sql-spider) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-05 | master · 2026-01-22 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-Next-80B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Instruct) | HF | hk001, gy005, gy003 | `9c7f2fbe` | `9c7f2fbe` · 2025-09-17 | ✅ up to date | - |
-| [Qwen/Qwen3-Next-80B-A3B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-03 | master · 2025-09-17 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-Next-80B-A3B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-Next-80B-A3B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-05 | master · 2025-09-17 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen3-Next-80B-A3B-Instruct-W8A8-Pruning](https://modelscope.cn/models/vllm-ascend/Qwen3-Next-80B-A3B-Instruct-W8A8-Pruning) | MS | hk001, gy001, wlcb001 | master · 2025-12-16 | master · 2025-11-19 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-Next-80B-A3B-Thinking](https://huggingface.co/Qwen/Qwen3-Next-80B-A3B-Thinking) | HF | hk001 | `e502dd41` | `e502dd41` · 2025-09-15 | ✅ up to date | - |
 | [tiny-random/qwen3-next-moe](https://huggingface.co/tiny-random/qwen3-next-moe) | HF | hk001 | `fab38e08` | `fab38e08` · 2025-09-12 | ✅ up to date | - |
-| [Qwen/Qwen3-Omni-30B-A3B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-03 | master · 2025-09-23 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-Omni-30B-A3B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-05 | master · 2025-09-23 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-Omni-30B-A3B-Instruct](https://huggingface.co/Qwen/Qwen3-Omni-30B-A3B-Instruct) | HF | cn12-001, mind3, aiframe, sh001 | `26291f79` | `26291f79` · 2025-09-22 | ✅ up to date | - |
 | [Intel/Qwen3-Omni-30B-A3B-Instruct-int4-AutoRound](https://huggingface.co/Intel/Qwen3-Omni-30B-A3B-Instruct-int4-AutoRound) | HF | gy005, gy003 | `c3ef7bbf` | `c3ef7bbf` · 2026-04-16 | ✅ up to date | - |
 | [Qwen/Qwen3-Omni-30B-A3B-Thinking](https://modelscope.cn/models/Qwen/Qwen3-Omni-30B-A3B-Thinking) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-09-11 | master · 2025-09-22 | ✅ up to date | timestamp check |
@@ -975,23 +975,23 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [tclf90/Qwen3-VL-235B-A22B-Instruct-AWQ](https://modelscope.cn/models/tclf90/Qwen3-VL-235B-A22B-Instruct-AWQ) | MS | hk001, gy001, wlcb001 | master · 2025-11-25 | master · 2025-10-08 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3-VL-235B-A22B-Instruct-w8a8-QuaRot](https://modelscope.cn/models/Eco-Tech/Qwen3-VL-235B-A22B-Instruct-w8a8-QuaRot) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-09-03 | master · 2025-12-11 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-2B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-2B-Instruct) | HF | hk001, gy001, wlcb001 | `89644892` | `89644892` · 2025-10-23 | ✅ up to date | - |
-| [Qwen/Qwen3-VL-2B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | MS | cn12-001, mind3, aiframe, gy005, gy003, gy001 | master · 2026-08-25 | master · 2025-10-23 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-VL-2B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-2B-Instruct) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001 | master · 2026-12-04 | master · 2025-10-23 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-2B-Thinking](https://huggingface.co/Qwen/Qwen3-VL-2B-Thinking) | HF | cn12-001, gy004, gy005, gy003 | `33e0ad94` | `33e0ad94` · 2025-10-20 | ✅ up to date | - |
-| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-03 | master · 2025-11-26 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3-VL-30B-A3B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Instruct) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-05 | master · 2025-11-26 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-30B-A3B-Thinking](https://modelscope.cn/models/Qwen/Qwen3-VL-30B-A3B-Thinking) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-08-29 | master · 2025-11-26 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-32B-Instruct](https://modelscope.cn/models/Qwen/Qwen3-VL-32B-Instruct) | MS | cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-11-17 | master · 2025-10-22 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3-VL-32B-Instruct-w8a8-QuaRot](https://modelscope.cn/models/Eco-Tech/Qwen3-VL-32B-Instruct-w8a8-QuaRot) | MS | hk001, gy001, wlcb001 | master · 2026-04-03 | master · 2026-03-09 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-4B-Instruct](https://huggingface.co/Qwen/Qwen3-VL-4B-Instruct) | HF | hk001, gy001, wlcb001 | `ebb281ec` | `ebb281ec` · 2025-10-15 | ✅ up to date | - |
 | [MNN/Qwen3-VL-8B-Instruct-Eagle3](https://modelscope.cn/models/MNN/Qwen3-VL-8B-Instruct-Eagle3) | MS | sh001 | master · 2026-09-29 | master · 2025-11-14 | ✅ up to date | timestamp check |
 | [taobao-mnn/Qwen3-VL-8B-Instruct-Eagle3](https://huggingface.co/taobao-mnn/Qwen3-VL-8B-Instruct-Eagle3) | HF | mind3, aiframe | `6aa70d2e` | `6aa70d2e` · 2025-11-14 | ✅ up to date | - |
-| [vllm-ascend/Qwen3-VL-8B-Instruct-W8A8](https://modelscope.cn/models/vllm-ascend/Qwen3-VL-8B-Instruct-W8A8) | MS | hk001, gy001, wlcb001 | master · 2026-12-03 | master · 2026-03-17 | ✅ up to date | timestamp check |
+| [vllm-ascend/Qwen3-VL-8B-Instruct-W8A8](https://modelscope.cn/models/vllm-ascend/Qwen3-VL-8B-Instruct-W8A8) | MS | hk001, gy001, wlcb001 | master · 2026-12-05 | master · 2026-03-17 | ✅ up to date | timestamp check |
 | [vllm-ascend/Qwen3-VL-8B-Instruct-w8a8sc-310-vllm-tp1](https://modelscope.cn/models/vllm-ascend/Qwen3-VL-8B-Instruct-w8a8sc-310-vllm-tp1) | MS | hk001, gy005, gy003, gy001, wlcb001 | master · 2026-09-09 | master · 2026-09-07 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-8B-Thinking](https://modelscope.cn/models/Qwen/Qwen3-VL-8B-Thinking) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-08-29 | master · 2026-03-02 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3-VL-Reranker-2B](https://huggingface.co/Qwen/Qwen3-VL-Reranker-2B) | HF | hk001, gy001, wlcb001 | `4bd860ac` | `4bd860ac` · 2026-04-16 | ✅ up to date | - |
 | [Qwen/Qwen3.5-0.8B](https://huggingface.co/Qwen/Qwen3.5-0.8B) | HF | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | `2fc06364` | `2fc06364` · 2026-03-02 | ✅ up to date | - |
 | [Qwen/Qwen3.5-0.8B-Base](https://huggingface.co/Qwen/Qwen3.5-0.8B-Base) | HF | hk001 | `dc7cdfe2` | `dc7cdfe2` · 2026-04-23 | ✅ up to date | - |
 | [Qwen/Qwen3.5-122B-A10B](https://modelscope.cn/models/Qwen/Qwen3.5-122B-A10B) | MS | gy004, gy005, gy003 | master · 2026-11-12 | master · 2026-04-24 | ✅ up to date | timestamp check |
-| [Qwen/Qwen3.5-2B](https://modelscope.cn/models/Qwen/Qwen3.5-2B) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-01 | master · 2026-07-18 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3.5-2B](https://modelscope.cn/models/Qwen/Qwen3.5-2B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-12-04 | master · 2026-07-18 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3.5-2B](https://huggingface.co/Qwen/Qwen3.5-2B) | HF | cn12-001, mind3, aiframe | `15852e8c` | `15852e8c` · 2026-03-02 | ✅ up to date | - |
 | [RedHatAI/Qwen3.5-35B-A3B-FP8-dynamic](https://modelscope.cn/models/RedHatAI/Qwen3.5-35B-A3B-FP8-dynamic) | MS | sh001 | master · 2026-09-28 | master · 2026-04-29 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3.5-397B-A17B](https://huggingface.co/Qwen/Qwen3.5-397B-A17B) | HF | hk001, gy001, wlcb001 | `84726181` | `84726181` · 2026-04-24 | ✅ up to date | - |
@@ -1000,7 +1000,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/Qwen3.5-397B-A17B-w4a8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.5-397B-A17B-w4a8-mtp) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +1 | master · 2026-07-30 | master · 2026-03-26 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.5-397B-A17B-w8a8-mxfp8](https://modelscope.cn/models/Eco-Tech/Qwen3.5-397B-A17B-w8a8-mxfp8) | MS | sh001 | master · 2026-09-26 | master · 2026-08-15 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3.5-4B](https://huggingface.co/Qwen/Qwen3.5-4B) | HF | hk001, cn12-001, mind3, gy001, wlcb001 | `851bf6e8` | `851bf6e8` · 2026-03-02 | ✅ up to date | - |
-| [Qwen/Qwen3.5-4B](https://modelscope.cn/models/Qwen/Qwen3.5-4B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-04 | master · 2026-07-18 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3.5-4B](https://modelscope.cn/models/Qwen/Qwen3.5-4B) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003, gy001, +2 | master · 2026-12-05 | master · 2026-07-18 | ✅ up to date | timestamp check |
 | [jamezoon/qwen3.5-4b-mcat-lora](https://huggingface.co/jamezoon/qwen3.5-4b-mcat-lora) | HF | mind3, aiframe | `4c0fb0ae` | `4c0fb0ae` · 2026-04-06 | ✅ up to date | - |
 | [Aswinkv07/qwen3.5-4b-neo4j-text2cypher-lora](https://huggingface.co/Aswinkv07/qwen3.5-4b-neo4j-text2cypher-lora) | HF | mind3, gy004, gy005, gy003 | `83f90020` | `83f90020` · 2026-07-14 | ✅ up to date | - |
 | [Qwen/Qwen3.5-9B](https://modelscope.cn/models/Qwen/Qwen3.5-9B) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003, wlcb001 | master · 2026-11-23 | master · 2026-07-18 | ✅ up to date | timestamp check |
@@ -1013,21 +1013,21 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [Eco-Tech/Qwen3.6-27B-w8a8c8-mxfp8](https://modelscope.cn/models/Eco-Tech/Qwen3.6-27B-w8a8c8-mxfp8) | MS | sh001 | master · 2026-10-29 | master · 2026-10-26 | ✅ up to date | timestamp check |
 | [z-lab/Qwen3.6-35B-A3B-DFlash](https://modelscope.cn/models/z-lab/Qwen3.6-35B-A3B-DFlash) | MS | mind3, aiframe, gy005, gy003 | master · 2026-09-08 | master · 2026-06-21 | ✅ up to date | timestamp check |
 | [RedHatAI/Qwen3.6-35B-A3B-speculator.dspark](https://huggingface.co/RedHatAI/Qwen3.6-35B-A3B-speculator.dspark) | HF | hk001, cn12-001, gy005, gy003, gy001, wlcb001 | `53814b23` | `53814b23` · 2026-08-05 | ✅ up to date | - |
-| [RedHatAI/Qwen3.6-35B-A3B-speculator.dspark](https://modelscope.cn/models/RedHatAI/Qwen3.6-35B-A3B-speculator.dspark) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-04 | master · 2026-08-06 | ✅ up to date | timestamp check |
+| [RedHatAI/Qwen3.6-35B-A3B-speculator.dspark](https://modelscope.cn/models/RedHatAI/Qwen3.6-35B-A3B-speculator.dspark) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-05 | master · 2026-08-06 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.6-35B-A3B-w4a8-mxfp](https://modelscope.cn/models/Eco-Tech/Qwen3.6-35B-A3B-w4a8-mxfp) | MS | sh001 | master · 2026-10-29 | master · 2026-10-26 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.6-35B-A3B-w8a8](https://modelscope.cn/models/Eco-Tech/Qwen3.6-35B-A3B-w8a8) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-12-02 | master · 2026-04-17 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.6-35B-A3B-w8a8-mxfp8](https://modelscope.cn/models/Eco-Tech/Qwen3.6-35B-A3B-w8a8-mxfp8) | MS | cn12-001, mind3, aiframe, gy005, gy003, sh001 | master · 2026-11-20 | master · 2026-08-29 | ✅ up to date | timestamp check |
 | [Qwen/Qwen3.8-27B](https://huggingface.co/Qwen/Qwen3.8-27B) | HF | gy005, gy003 | `37561816` | `37561816` · 2026-11-07 | ✅ up to date | - |
 | [z-lab/Qwen3.8-27B-DFlash2](https://modelscope.cn/models/z-lab/Qwen3.8-27B-DFlash2) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-10-15 | master · 2026-08-19 | ✅ up to date | timestamp check |
 | [tencent-community/Qwen3.8-27B-DSpine-b16](https://modelscope.cn/models/tencent-community/Qwen3.8-27B-DSpine-b16) | MS | cn12-001, mind3, aiframe | master · 2026-12-03 | master · 2026-11-15 | ✅ up to date | timestamp check |
-| [niannianxu/Qwen3.8-27B-LiLiCorr-block8-epoch0](https://modelscope.cn/models/niannianxu/Qwen3.8-27B-LiLiCorr-block8-epoch0) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-12-04 | master · 2026-10-29 | ✅ up to date | timestamp check |
+| [niannianxu/Qwen3.8-27B-LiLiCorr-block8-epoch0](https://modelscope.cn/models/niannianxu/Qwen3.8-27B-LiLiCorr-block8-epoch0) | MS | hk001, cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-12-05 | master · 2026-10-29 | ✅ up to date | timestamp check |
 | [nvidia/Qwen3.8-27B-NVFP4](https://huggingface.co/nvidia/Qwen3.8-27B-NVFP4) | HF | hk001 | `482ca0f3` | `482ca0f3` · 2026-09-17 | ✅ up to date | - |
 | [Eco-Tech/Qwen3.8-27B-w8a8-mxfp8](https://modelscope.cn/models/Eco-Tech/Qwen3.8-27B-w8a8-mxfp8) | MS | sh001 | master · 2026-12-02 | master · 2026-08-21 | ✅ up to date | timestamp check |
-| [Qwen/Qwen3.8-Flash-Next](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next) | MS | cn12-001, mind3, aiframe | master · 2026-12-04 | master · 2026-11-07 | ✅ up to date | timestamp check |
+| [Qwen/Qwen3.8-Flash-Next](https://modelscope.cn/models/Qwen/Qwen3.8-Flash-Next) | MS | cn12-001, mind3, aiframe | master · 2026-12-05 | master · 2026-11-07 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.8-Flash-Next-w4a8](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w4a8) | MS | cn12-001, mind3, aiframe | master · 2026-12-01 | master · 2026-12-01 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.8-Flash-Next-w4a8-mxfp](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w4a8-mxfp) | MS | sh001 | master · 2026-12-01 | master · 2026-12-01 | ✅ up to date | timestamp check |
 | [Eco-Tech/Qwen3.8-Flash-Next-w8a8-mxfp8-mtp](https://modelscope.cn/models/Eco-Tech/Qwen3.8-Flash-Next-w8a8-mxfp8-mtp) | MS | sh001 | master · 2026-11-02 | master · 2026-09-11 | ✅ up to date | timestamp check |
-| [vllm-ascend/qwen35-4b-text-only-sql-lora](https://modelscope.cn/models/vllm-ascend/qwen35-4b-text-only-sql-lora) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-04 | master · 2026-05-09 | ✅ up to date | timestamp check |
+| [vllm-ascend/qwen35-4b-text-only-sql-lora](https://modelscope.cn/models/vllm-ascend/qwen35-4b-text-only-sql-lora) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001, +1 | master · 2026-12-05 | master · 2026-05-09 | ✅ up to date | timestamp check |
 | [vllm-ascend/qwen36-35ba3b-2d-weights-poken-lora](https://modelscope.cn/models/vllm-ascend/qwen36-35ba3b-2d-weights-poken-lora) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-09-23 | master · 2026-08-10 | ✅ up to date | timestamp check |
 | [vllm-ascend/qwen36-35ba3b-moe-all-linear-poken-lora](https://modelscope.cn/models/vllm-ascend/qwen36-35ba3b-moe-all-linear-poken-lora) | MS | hk001, cn12-001, mind3, aiframe, gy005, gy003, gy001, wlcb001 | master · 2026-09-23 | master · 2026-08-10 | ✅ up to date | timestamp check |
 | [Tengyunw/qwen3_30b_moe_eagle3](https://huggingface.co/Tengyunw/qwen3_30b_moe_eagle3) | HF | gy004, gy005, gy003 | `8e921090` | `8e921090` · 2025-11-05 | ✅ up to date | - |
@@ -1061,7 +1061,7 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 | [google/siglip2-giant-opt-patch16-384](https://huggingface.co/google/siglip2-giant-opt-patch16-384) | HF | hk001, gy001, wlcb001 | `a713301b` | `a713301b` · 2025-02-21 | ✅ up to date | - |
 | [AI-ModelScope/Skywork-Reward-Gemma-2-27B-v0.2](https://modelscope.cn/models/AI-ModelScope/Skywork-Reward-Gemma-2-27B-v0.2) | MS | mind3, aiframe, gy004 | master · 2026-09-11 | master · 2024-12-31 | ✅ up to date | timestamp check |
 | [Skywork/Skywork-Reward-Llama-3.1-8B-v0.2](https://huggingface.co/Skywork/Skywork-Reward-Llama-3.1-8B-v0.2) | HF | cn12-001, mind3, aiframe, gy004, gy005, gy003 | `d4117fbf` | `d4117fbf` · 2024-10-25 | ✅ up to date | - |
-| [Skywork/Skywork-Reward-V2-Llama-3.2-1B](https://modelscope.cn/models/Skywork/Skywork-Reward-V2-Llama-3.2-1B) | MS | cn12-001, mind3, aiframe, gy005, gy003 | master · 2026-11-20 | master · 2025-07-07 | ✅ up to date | timestamp check |
+| [Skywork/Skywork-Reward-V2-Llama-3.2-1B](https://modelscope.cn/models/Skywork/Skywork-Reward-V2-Llama-3.2-1B) | MS | cn12-001, mind3, aiframe, gy004, gy005, gy003 | master · 2026-12-04 | master · 2025-07-07 | ✅ up to date | timestamp check |
 | [Skywork/Skywork-Reward-V2-Qwen3-0.6B](https://huggingface.co/Skywork/Skywork-Reward-V2-Qwen3-0.6B) | HF | hk001 | `8c14a4e9` | `8c14a4e9` · 2025-07-06 | ✅ up to date | - |
 | [HuggingFaceTB/SmolLM-1.7B](https://modelscope.cn/models/HuggingFaceTB/SmolLM-1.7B) | MS | cn12-001 | master · 2025-12-13 | master · 2024-11-01 | ✅ up to date | timestamp check |
 | [jekunz/smollm-135m-lora-fineweb-faroese](https://huggingface.co/jekunz/smollm-135m-lora-fineweb-faroese) | HF | hk001, gy001, wlcb001 | `e55c7de0` | `e55c7de0` · 2025-01-31 | ✅ up to date | - |
