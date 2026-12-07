@@ -38,23 +38,23 @@
     <tr><td class="repo"><a href="https://github.com/alibaba/ROLL"><span class="repo-org">alibaba/</span><wbr><span class="repo-name">ROLL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/areal-project/AReaL"><span class="repo-org">areal-project/</span><wbr><span class="repo-name">AReaL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/fla-org/flash-linear-attention"><span class="repo-org">fla-org/</span><wbr><span class="repo-name">flash-linear-attention</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
-    <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang-mlir-ascend"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang-mlir-ascend</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang-mlir-ascend"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang-mlir-ascend</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-SpeCo"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-SpeCo</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/Ascend/cann-container-image"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">cann-container-image</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/XPU-Forces/mojo_opset"><span class="repo-org">XPU-Forces/</span><wbr><span class="repo-name">mojo_opset</span></a></td><td>❌</td><td>-</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/sgl-project/sglang-omni"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang-omni</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang</span></a></td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
-    <tr><td class="repo"><a href="https://github.com/verl-project/uni-agent"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">uni-agent</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/uni-agent"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">uni-agent</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/mooncake-ai-test/mooncake"><span class="repo-org">mooncake-ai-test/</span><wbr><span class="repo-name">mooncake</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-ascend-recipe"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-ascend-recipe</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
   </tbody>
 </table>
 <!-- CACHE_AUDIT_TABLE_END -->
 
-> Cache audit runs daily (full scan).
+> Cache audit runs daily (incremental).
 >
 > ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown (a2/a3 columns: ✅ = switched to federation via alias · 🟡 = fed registered, traffic not yet switched · ❌ = in use but no federation tier · - = not applicable / unused)
 >
 > Last checked: 2026-12-07
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47813689449](https://github.com/ascend-gha-runners/docs/actions/runs/47813689449)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/47814131027](https://github.com/ascend-gha-runners/docs/actions/runs/47814131027)
