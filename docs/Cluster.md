@@ -6,7 +6,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <p class="cluster-legend">Each row is one label: <code>runner label</code> · <code>N × NPU model</code>. Projects claim resources via these labels and queue for available machines. <code>· cpu</code> = CPU-only · <code>· on-demand</code> = elastic pool (business starts pods itself). Click a project to show its labels.</p>
 <div class="cluster-stats">
   <div class="stat-card">
-    <span class="stat-num">11</span>
+    <span class="stat-num">10</span>
     <span class="stat-label">Clusters</span>
   </div>
   <div class="stat-card">
@@ -14,7 +14,7 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">486</span>
+    <span class="stat-num">481</span>
     <span class="stat-label">Labels</span>
   </div>
 </div>
@@ -23,13 +23,13 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
 <select id="cluster-npu" class="cluster-npu-filter" aria-label="Filter by hardware">
   <option value="">All hardware</option>
   <option value="ascend-1980">ascend-1980 · 354</option>
-  <option value="npu">npu · 57</option>
   <option value="cpu">CPU (no NPU) · 54</option>
-  <option value="on-demand">on-demand · 12</option>
+  <option value="npu">npu · 53</option>
+  <option value="on-demand">on-demand · 11</option>
   <option value="ascend-310">ascend-310 · 5</option>
   <option value="Ascend910">Ascend910 · 4</option>
 </select>
-<span class="cluster-hint">11 clusters · 486 labels</span>
+<span class="cluster-hint">10 clusters · 481 labels</span>
 </div>
 <div class="cluster-grid" id="cluster-grid">
 
@@ -997,29 +997,6 @@ Auto-generated from CI deployment configuration: each runner's cluster is derive
       <div class="machine-list" hidden>
         <div class="machine" data-label="linux-aarch64-a2b4-omni-fed-1" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-fed-1 + linux-aarch64-a2b4-1</span><span class="machine-npu"> · 1 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-fed-2 + linux-aarch64-a2b4-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-fed-4 + linux-aarch64-a2b4-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-fed-8 + linux-aarch64-a2b4-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-karc-fed-1" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-karc-fed-1 + karc</span><span class="machine-npu"> · 1 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-karc-fed-2" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-karc-fed-2 + karc</span><span class="machine-npu"> · 2 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-karc-fed-4" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-karc-fed-4 + karc</span><span class="machine-npu"> · 4 × ascend-1980</span></div>        <div class="machine" data-label="linux-aarch64-a2b4-omni-karc-fed-8" data-npu="ascend-1980"><span class="machine-label">linux-aarch64-a2b4-omni-karc-fed-8 + karc</span><span class="machine-npu"> · 8 × ascend-1980</span></div>
         <div class="project-ns">namespace: <code>arc-fedsched-a2</code></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="cluster-card" data-name="ascend-infra-wlcb-cluster-002">
-  <div class="cluster-card-header">
-    <span class="cluster-name">ascend-infra-wlcb-cluster-002</span>
-    <span class="cluster-meta">1 project · 5 labels</span>
-  </div>
-  <div class="cluster-body">
-    <div class="project-row" data-search="vllm-project/vllm-ascend linux-aarch64-a5-wlcb002-0 wlcb002 linux-aarch64-a5-wlcb002-1 wlcb002 linux-aarch64-a5-wlcb002-2 wlcb002 linux-aarch64-a5-wlcb002-4 wlcb002 linux-aarch64-a5-wlcb002-8 wlcb002">
-      <div class="project-line">
-        <button type="button" class="project-head" aria-expanded="false">
-          <span class="project-toggle"></span>
-          <span class="project-name-text">vllm-project/vllm-ascend</span>
-          <span class="project-count">5 labels</span>
-        </button>
-        <a class="project-link" href="https://github.com/vllm-project/vllm-ascend" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-      </div>
-      <div class="machine-list" hidden>
-        <div class="machine machine--ondemand" data-label="linux-aarch64-a5-wlcb002-0" data-npu="on-demand"><span class="machine-label">linux-aarch64-a5-wlcb002-0 + wlcb002</span><span class="machine-npu"> · on-demand</span></div>        <div class="machine" data-label="linux-aarch64-a5-wlcb002-1" data-npu="npu"><span class="machine-label">linux-aarch64-a5-wlcb002-1 + wlcb002</span><span class="machine-npu"> · 1 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-wlcb002-2" data-npu="npu"><span class="machine-label">linux-aarch64-a5-wlcb002-2 + wlcb002</span><span class="machine-npu"> · 2 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-wlcb002-4" data-npu="npu"><span class="machine-label">linux-aarch64-a5-wlcb002-4 + wlcb002</span><span class="machine-npu"> · 4 × npu</span></div>        <div class="machine" data-label="linux-aarch64-a5-wlcb002-8" data-npu="npu"><span class="machine-label">linux-aarch64-a5-wlcb002-8 + wlcb002</span><span class="machine-npu"> · 8 × npu</span></div>
-        <div class="project-ns">namespace: <code>vllm-project</code></div>
       </div>
     </div>
   </div>
