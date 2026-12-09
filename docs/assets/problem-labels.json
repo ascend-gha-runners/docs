@@ -470,6 +470,10 @@
       "linux-aarch64-a3-800i-feds-2",
       "linux-aarch64-a3-800i-feds-4",
       "linux-aarch64-a3-800i-feds-8",
+      "linux-aarch64-a3-800i-feds-high-16",
+      "linux-aarch64-a3-800i-feds-high-2",
+      "linux-aarch64-a3-800i-feds-high-4",
+      "linux-aarch64-a3-800i-feds-high-8",
       "linux-aarch64-a3-800i-karc-feds-16",
       "linux-aarch64-a3-800i-karc-feds-2",
       "linux-aarch64-a3-800i-karc-feds-4",
@@ -1050,6 +1054,18 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-feds-8": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-feds-high-16": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-feds-high-2": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-feds-high-4": [
+      "Karmada Federated Scheduling"
+    ],
+    "linux-aarch64-a3-800i-feds-high-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800i-karc-feds-16": [
