@@ -26,7 +26,7 @@
     <tr><td class="repo"><a href="https://github.com/vllm-project/vllm-ascend"><span class="repo-org">vllm-project/</span><wbr><span class="repo-name">vllm-ascend</span></a></td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td><td>-</td><td>-</td><td>✅</td><td>✅</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/vllm-project/vllm-omni"><span class="repo-org">vllm-project/</span><wbr><span class="repo-name">vllm-omni</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>❌</td><td>❌</td></tr>
     <tr><td class="repo"><a href="https://github.com/sgl-project/sgl-kernel-npu"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sgl-kernel-npu</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
-    <tr><td class="repo"><a href="https://github.com/sgl-project/sglang"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/sgl-project/sglang"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl</span></a></td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/hiyouga/LlamaFactory"><span class="repo-org">hiyouga/</span><wbr><span class="repo-name">LlamaFactory</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/modelscope/ms-swift"><span class="repo-org">modelscope/</span><wbr><span class="repo-name">ms-swift</span></a></td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
@@ -57,4 +57,4 @@
 >
 > Last checked: 2026-12-09
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/48268695850](https://github.com/ascend-gha-runners/docs/actions/runs/48268695850)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/48275467846](https://github.com/ascend-gha-runners/docs/actions/runs/48275467846)
