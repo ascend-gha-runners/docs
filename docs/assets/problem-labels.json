@@ -501,10 +501,6 @@
       "linux-aarch64-a3-800t-vllm-ascend-feds-2",
       "linux-aarch64-a3-800t-vllm-ascend-feds-4",
       "linux-aarch64-a3-800t-vllm-ascend-feds-8",
-      "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-16",
-      "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-2",
-      "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-4",
-      "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-8",
       "linux-aarch64-a3-loop-16",
       "linux-aarch64-a3-loop-2",
       "linux-aarch64-a3-test-16-gy005",
@@ -1354,18 +1350,6 @@
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-800t-vllm-ascend-feds-8": [
-      "Karmada Federated Scheduling"
-    ],
-    "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-16": [
-      "Karmada Federated Scheduling"
-    ],
-    "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-2": [
-      "Karmada Federated Scheduling"
-    ],
-    "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-4": [
-      "Karmada Federated Scheduling"
-    ],
-    "linux-aarch64-a3-800t-vllm-ascend-feds-nightly-8": [
       "Karmada Federated Scheduling"
     ],
     "linux-aarch64-a3-ascend-sglang-fed-16": [
