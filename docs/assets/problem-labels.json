@@ -126,6 +126,11 @@
       "linux-aarch64-a2-llamafactory-fed-4",
       "linux-aarch64-a2-llamafactory-fed-8"
     ],
+    "mock-vllm/ai-review-service": [
+      "linux-amd64-cpu-1-hk",
+      "linux-amd64-cpu-2-hk",
+      "linux-amd64-cpu-4-hk"
+    ],
     "modelscope/ms-swift": [
       "linux-aarch64-a2-1",
       "linux-aarch64-a2-2",

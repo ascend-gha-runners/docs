@@ -25,3 +25,4 @@ Ascend/cann-container-image|||||||||
 XPU-Forces/mojo_opset|||||||||
 mooncake-ai-test/mooncake||||||||
 verl-project/verl-ascend-recipe||||||||
+mock-vllm/ai-review-service||||||||
