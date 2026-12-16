@@ -38,6 +38,7 @@ extra_javascript:
   - javascripts/tablesort.js
   - javascripts/cluster-map.js
   - javascripts/problem-report.js
+  - javascripts/cluster-resources.js
 
 plugins:
   - search
@@ -67,7 +68,9 @@ nav:
   - Model Library: Model-Library.md
   - Cache Audit Strategy:
     - 中文: cache-audit-strategy-zh.md
-  - Cluster Map: Cluster.md
+  - Cluster:
+    - Cluster Map: Cluster.md
+    - Cluster Resources: cluster-resources.md
   - Features: feature.md
   - Job Failure Reference:
     - English: error-types.md

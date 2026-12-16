@@ -362,3 +362,256 @@ article table th[data-sort-dir="desc"]::after {
   content: "↓";
   color: var(--md-primary-fg-color);
 }
+
+/* ------------------------------------------------------------------ */
+/* Cluster resources (cluster-resources.md)                            */
+/* ------------------------------------------------------------------ */
+
+.resource-table-wrap,
+.resource-result-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0 1rem;
+}
+
+.md-typeset table.resource-table {
+  width: max-content;
+  min-width: 100%;
+  font-size: 0.68rem;
+  border-collapse: collapse;
+}
+
+.md-typeset table.resource-result-table {
+  width: 100%;
+  font-size: 0.72rem;
+  border-collapse: collapse;
+}
+
+.md-typeset table.resource-table th,
+.md-typeset table.resource-table td,
+.md-typeset table.resource-result-table th,
+.md-typeset table.resource-result-table td {
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.md-typeset table.resource-table th,
+.md-typeset table.resource-table td {
+  padding: 0.2rem 0.2rem;
+  font-size: 0.61rem;
+}
+
+.md-typeset table.resource-table tr.resource-table-head th {
+  text-align: center;
+}
+
+.md-typeset table.resource-table th.resource-cluster-col {
+  text-align: left;
+}
+
+.md-typeset table.resource-table th.resource-group-col {
+  color: var(--md-primary-fg-color);
+  font-weight: 700;
+}
+
+.md-typeset table.resource-table th.resource-subcol {
+  white-space: normal;
+  min-width: 2.7rem;
+}
+
+.resource-subkey {
+  display: block;
+  font-weight: 700;
+}
+
+.resource-subhead {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.52rem;
+  font-weight: 400;
+}
+
+.md-typeset table.resource-table td.resource-cluster-cell {
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.md-typeset table.resource-table .resource-cluster-name,
+.md-typeset table.resource-table .resource-cluster-region {
+  display: block;
+}
+.md-typeset table.resource-table .resource-cluster-region {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.52rem;
+  font-weight: 400;
+}
+.md-typeset table.resource-table th.resource-group-inactive,
+.md-typeset table.resource-table th.resource-subcol-inactive,
+.md-typeset table.resource-table td.resource-cell-inactive,
+.md-typeset table.resource-table td.resource-cell-inactive .resource-cell,
+.md-typeset table.resource-table tr.resource-row-inactive .resource-cluster-name {
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset table.resource-table td.resource-cell-inactive {
+  background: var(--md-default-bg-color--light);
+}
+
+.md-typeset table.resource-table td.resource-cell-empty {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset table.resource-table td.resource-total-cell,
+.md-typeset table.resource-table th.resource-total-col {
+  background: var(--md-default-bg-color--light);
+  font-weight: 700;
+}
+
+.md-typeset table.resource-table tr.resource-total-row td {
+  border-top: 2px solid var(--md-default-fg-color--lighter);
+  font-weight: 700;
+}
+
+.md-typeset table.resource-result-table td {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.md-typeset table.resource-result-table th {
+  background: var(--md-default-bg-color--light);
+  text-align: left;
+}
+
+.resource-targets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.resource-chip {
+  display: inline-block;
+  padding: 0.04rem 0.35rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  font-size: 0.66rem;
+}
+.resource-chip--missing {
+  border-style: dashed;
+  background: var(--md-default-bg-color--light);
+  color: var(--md-default-fg-color--lighter);
+}
+.resource-chip-sep {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.resource-tag {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 999px;
+  color: var(--md-primary-fg-color);
+  font-weight: 700;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.resource-pool-total {
+  margin-top: 0.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.resource-target {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  background: var(--md-default-bg-color--light);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.resource-target--empty {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset details.resource-labels {
+  margin: 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 0.68rem;
+}
+
+.md-typeset details.resource-labels > summary {
+  padding: 0.25rem 0.5rem 0.25rem 1.6rem;
+  white-space: nowrap;
+}
+
+.md-typeset details.resource-labels > .resource-label-list {
+  padding: 0.25rem 0.5rem 0.45rem;
+}
+
+.resource-label-list code {
+  display: inline-block;
+  margin: 0.12rem 0.2rem 0 0;
+  font-size: 0.62rem;
+}
+
+.resource-alias-list {
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+}
+
+.resource-alias-tag {
+  display: inline-block;
+  margin-right: 0.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+}
+
+.resource-alias-list code {
+  color: var(--md-default-fg-color--light);
+}
+
+.resource-repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.1rem 0 1rem;
+}
+
+.resource-repo-chips[hidden] {
+  display: none;
+}
+
+.resource-repo-chip,
+.resource-clear {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  color: var(--md-typeset-color);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.resource-repo-chip:hover,
+.resource-clear:hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.resource-repo-result {
+  margin: 0 0 1.25rem;
+}
+
+.resource-repo-result h3 {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 1rem;
+}

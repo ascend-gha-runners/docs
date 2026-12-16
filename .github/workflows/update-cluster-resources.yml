@@ -1,0 +1,80 @@
+name: Update Cluster Resources
+
+on:
+  schedule:
+    - cron: "0 4 * * *" # 12:00 北京时间 (UTC+8)
+    - cron: "0 10 * * *" # 18:00 北京时间 (UTC+8)
+  workflow_dispatch:
+  repository_dispatch:
+    types: [ci-config-update]
+
+concurrency:
+  group: update-cluster-resources
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ secrets.CACHE_AUDIT_TOKEN }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.CACHE_AUDIT_TOKEN }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install pyyaml
+
+      - name: Regenerate cluster resource assets
+        run: python3 scripts/cluster-resources/update_cluster_resources.py
+
+      - name: Sensitive check on generated docs
+        run: |
+          fail=0
+          pattern='(10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]{1,3}\.[0-9]{1,3}'
+          pattern="$pattern|[A-Za-z0-9][A-Za-z0-9.-]*\.internal"
+          pattern="$pattern|base_image/ascend-ci"
+          pattern="$pattern|liqo\.io/managed-by-namespace-map[[:space:]]*[=:][[:space:]]*[^[:space:]<>]+"
+          pattern="$pattern|opensourceways/ascend-ci-deployment/(pull|issues)/[0-9]+"
+          pattern="$pattern|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
+          pattern="$pattern|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+          hits=$(grep -rnE "$pattern" docs/cluster-resources.md docs/assets/cluster-resources.json || true)
+          if [ -n "$hits" ]; then
+            echo "::error::sensitive pattern detected in generated cluster resources"
+            echo "$hits"
+            fail=1
+          fi
+          exit $fail
+
+      - name: Commit updated cluster resources
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+
+          git add docs/cluster-resources.md docs/assets/cluster-resources.json
+          if git diff --cached --quiet; then
+            echo "No changes to cluster resources"
+            exit 0
+          fi
+          git commit -m "docs: refresh cluster resources"
+
+          for attempt in 1 2 3; do
+            git fetch origin main
+            git rebase origin/main
+            if git push "https://x-access-token:${{ secrets.CACHE_AUDIT_TOKEN }}@github.com/${{ github.repository }}.git" HEAD:main; then
+              echo "Push succeeded (attempt $attempt)"
+              exit 0
+            fi
+            if [ "$attempt" -lt 3 ]; then
+              echo "Push attempt $attempt failed, retrying after rebase..."
+            fi
+          done
+          echo "::error::All push attempts failed"
+          exit 1

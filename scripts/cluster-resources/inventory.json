@@ -1,0 +1,125 @@
+{
+  "generated_at": "2026-12-16",
+  "clusters": {
+    "ascend-hk-001": {
+      "910B3": {
+        "machines": 13,
+        "cards": 104
+      }
+    },
+    "wlcb-001": {
+      "910B3": {
+        "machines": 8,
+        "cards": 64
+      }
+    },
+    "gy-001": {
+      "310P3": {
+        "machines": 1,
+        "cards": 8
+      },
+      "910B1": {
+        "machines": 4,
+        "cards": 32
+      },
+      "910B4": {
+        "machines": 6,
+        "cards": 48
+      }
+    },
+    "openmerlin-guiyang-006": {
+      "910B4": {
+        "machines": 1,
+        "cards": 8
+      }
+    },
+    "karc": {
+      "910B2": {
+        "machines": 4,
+        "cards": 32
+      },
+      "910B3": {
+        "machines": 4,
+        "cards": 32
+      },
+      "910B4": {
+        "machines": 4,
+        "cards": 32
+      },
+      "910B4-1": {
+        "machines": 2,
+        "cards": 16
+      },
+      "Ascend910": {
+        "machines": 3,
+        "cards": 48
+      },
+      "Ascend950DT": {
+        "machines": 2,
+        "cards": 16
+      },
+      "Ascend950PR": {
+        "machines": 2,
+        "cards": 16
+      }
+    },
+    "cn12-001": {
+      "Ascend910": {
+        "machines": 12,
+        "cards": 192
+      }
+    },
+    "aiframework": {
+      "Ascend910": {
+        "machines": 7,
+        "cards": 112
+      }
+    },
+    "mind-third-ci": {
+      "Ascend910": {
+        "machines": 9,
+        "cards": 144
+      }
+    },
+    "openmerlin-guiyang-004": {
+      "Ascend910": {
+        "machines": 14,
+        "cards": 224
+      }
+    },
+    "openmerlin-guiyang-005": {
+      "Ascend910": {
+        "machines": 9,
+        "cards": 144
+      }
+    },
+    "sh-001": {
+      "Ascend950DT": {
+        "machines": 2,
+        "cards": 16
+      },
+      "Ascend950PR": {
+        "machines": 1,
+        "cards": 8
+      }
+    },
+    "sh-002": {
+      "Ascend950PR": {
+        "machines": 7,
+        "cards": 56
+      }
+    },
+    "wlcb-002": {
+      "Ascend950DT": {
+        "machines": 8,
+        "cards": 64
+      }
+    },
+    "openmerlin-guiyang-003": {
+      "310P3": {
+        "machines": 9,
+        "cards": 72
+      }
+    }
+  }
+}
