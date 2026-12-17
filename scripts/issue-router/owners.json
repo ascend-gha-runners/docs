@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "timezone_offset_hours": 8,
+  "domains": [
+    {
+      "key": "deps-cache-code",
+      "name": "依赖/缓存/代码获取",
+      "label": "domain:deps-cache-code",
+      "color": "1D76DB",
+      "owner": "ccijunk"
+    },
+    {
+      "key": "image-build",
+      "name": "镜像与构建",
+      "label": "domain:image-build",
+      "color": "5319E7",
+      "owner": "JavaPythonAIForBAT"
+    },
+    {
+      "key": "scheduling",
+      "name": "调度/资源供给",
+      "label": "domain:scheduling",
+      "color": "D93F0B",
+      "owner": "Goalina"
+    },
+    {
+      "key": "npu-driver",
+      "name": "NPU/驱动/通信",
+      "label": "domain:npu-driver",
+      "color": "0E8A16",
+      "owner": null
+    },
+    {
+      "key": "control-plane",
+      "name": "平台控制面",
+      "label": "domain:control-plane",
+      "color": "B60205",
+      "owner": null
+    },
+    {
+      "key": "container-init",
+      "name": "容器初始化/启动",
+      "label": "domain:container-init",
+      "color": "FBCA04",
+      "owner": null
+    },
+    {
+      "key": "storage",
+      "name": "存储/共享盘",
+      "label": "domain:storage",
+      "color": "C2E0C6",
+      "owner": null
+    },
+    {
+      "key": "network",
+      "name": "网络/出口",
+      "label": "domain:network",
+      "color": "006B75",
+      "owner": null
+    },
+    {
+      "key": "summary",
+      "name": "周期汇总",
+      "label": "domain:summary",
+      "color": "D4C5F9",
+      "owner": null
+    },
+    {
+      "key": "unknown",
+      "name": "未分类/其他",
+      "label": "domain:unknown",
+      "color": "EDEDED",
+      "owner": null
+    }
+  ],
+  "weekday_owners": {
+    "0": "KadenZhang3321",
+    "1": "KadenZhang3321",
+    "2": "KadenZhang3321",
+    "3": "Longwt123",
+    "4": "Longwt123",
+    "5": "KadenZhang3321",
+    "6": "KadenZhang3321"
+  },
+  "min_score": 8,
+  "min_margin": 3,
+  "skip_title_regex": [
+    "^\\[周报指标",
+    "^\\[自助解决\\]",
+    "兜底打标验证"
+  ],
+  "min_score_title": 6,
+  "min_margin_title": 2
+}
