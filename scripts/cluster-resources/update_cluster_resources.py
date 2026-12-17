@@ -548,7 +548,7 @@ def render_block(data):
     lines.append("</div>")
     lines.append(
         '<p class="cluster-legend">'
-        f'最近更新：<code>{esc(data["generated_at"])}</code> · '
+        f'生成时间：<code>{esc(data["generated_at"])}</code> · '
         f'物理盘点：<code>{esc(inv.get("generated_at", ""))}</code> · '
         "单元格格式：<code>机器台数 / NPU 卡数</code>，"
         "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"

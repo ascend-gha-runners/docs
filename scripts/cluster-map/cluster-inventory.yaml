@@ -1,0 +1,303 @@
+# Static NPU machine inventory for the cluster map page.
+#
+# Source of truth for section 1 ("Clusters & hardware") and for resolving the
+# models behind federation member selectors in section 2 ("Runners").
+# The generator does not query Kubernetes (GitHub Actions only has GH_TOKEN),
+# so update this file when nodes are added/removed or a cluster joins Karmada.
+#
+# Snapshot: 2026-12-17, collected from Karmada member cluster Node objects
+# (excluding Liqo virtual nodes). `aliases` map ArgoCD destination names and
+# legacy cluster names to the canonical Karmada member name.
+#
+# Each model row:
+#   name           human-readable model / machine family
+#   short          compact label used in runner target chips
+#   arch           node architecture (arm64 / amd64)
+#   nodes          number of nodes of this model
+#   cards_per_node NPU cards allocatable per node
+#   total_cards    nodes x cards_per_node
+#   labels         node labels matched against federation / member nodeSelector
+clusters:
+- name: cn12-001
+  aliases:
+  - ascend-cn12-001-cluster
+  models:
+  - name: Atlas 800I A3 (910C, 560T)
+    short: 910C 800I
+    arch: arm64
+    nodes: 12
+    cards_per_node: 16
+    total_cards: 192
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      accelerator-type: module-a3-16
+      accelerator/huawei-npu: ascend-snt9c
+- name: gy-001
+  aliases:
+  - ascend-infra-guiyang-cluster-001
+  models:
+  - name: Ascend 310P3
+    short: 310P3
+    arch: arm64
+    nodes: 1
+    cards_per_node: 8
+    total_cards: 8
+    labels:
+      node.kubernetes.io/npu.chip.name: 310P3
+      accelerator/huawei-npu: ascend-310
+  - name: Ascend 910B1
+    short: 910B1
+    arch: arm64
+    nodes: 4
+    cards_per_node: 8
+    total_cards: 32
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B1
+      accelerator-type: module-910b-8
+      accelerator/huawei-npu: ascend-1980
+  - name: Ascend 910B4
+    short: 910B4
+    arch: arm64
+    nodes: 6
+    cards_per_node: 8
+    total_cards: 48
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B4
+      accelerator-type: module-910b-8
+      accelerator/huawei-npu: ascend-1980
+- name: ascend-hk-001
+  aliases:
+  - ascend-hk-001-cluster
+  models:
+  - name: Ascend 910B3
+    short: 910B3
+    arch: arm64
+    nodes: 13
+    cards_per_node: 8
+    total_cards: 104
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B3
+      accelerator-type: module-910b-8
+      accelerator/huawei-npu: ascend-1980
+- name: wlcb-001
+  aliases:
+  - ascend-infra-wlcb-cluster-001
+  models:
+  - name: Ascend 910B3
+    short: 910B3
+    arch: arm64
+    nodes: 8
+    cards_per_node: 8
+    total_cards: 64
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B3
+      accelerator-type: module-910b-8
+      accelerator/huawei-npu: ascend-1980
+- name: wlcb-002
+  aliases:
+  - ascend-infra-wlcb-cluster-002
+  models:
+  - name: Ascend 950DT
+    short: 950DT
+    arch: arm64
+    nodes: 8
+    cards_per_node: 8
+    total_cards: 64
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950DT
+- name: openmerlin-guiyang-003
+  aliases:
+  - openmerlin-guiyang-003-cluster
+  models:
+  - name: Ascend 310P3
+    short: 310P3
+    arch: arm64
+    nodes: 9
+    cards_per_node: 8
+    total_cards: 72
+    labels:
+      node.kubernetes.io/npu.chip.name: 310P3
+      accelerator/huawei-npu: ascend-310
+- name: openmerlin-guiyang-004
+  aliases:
+  - openmerlin-guiyang-004-cluster
+  models:
+  - name: Atlas 800T A3 (910C, 752T)
+    short: 910C 800T
+    arch: arm64
+    nodes: 14
+    cards_per_node: 16
+    total_cards: 224
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      accelerator-type: module-a3-16
+      accelerator/huawei-npu: ascend-snt9c
+- name: openmerlin-guiyang-005
+  aliases:
+  - openmerlin-guiyang-005-cluster
+  models:
+  - name: Atlas 800T A3 (910C, 752T)
+    short: 910C 800T
+    arch: arm64
+    nodes: 9
+    cards_per_node: 16
+    total_cards: 144
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      accelerator-type: module-a3-16
+      accelerator/huawei-npu: ascend-snt9c
+- name: openmerlin-guiyang-006
+  aliases:
+  - openmerlin-guiyang-006-cluster
+  models:
+  - name: Ascend 910B4
+    short: 910B4
+    arch: arm64
+    nodes: 1
+    cards_per_node: 8
+    total_cards: 8
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B4
+      accelerator/huawei-npu: ascend-1980
+- name: aiframework
+  aliases:
+  - ascend-aiframework
+  models:
+  - name: Atlas 800I A3 (910C, 560T)
+    short: 910C 800I
+    arch: arm64
+    nodes: 7
+    cards_per_node: 16
+    total_cards: 112
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      accelerator-type: module-a3-16
+      accelerator/huawei-npu: ascend-snt9c
+- name: mind-third-ci
+  aliases:
+  - ascend-mind-third-ci
+  models:
+  - name: Atlas 800I A3 (910C, 560T)
+    short: 910C 800I
+    arch: arm64
+    nodes: 9
+    cards_per_node: 16
+    total_cards: 144
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      accelerator-type: module-a3-16
+      accelerator/huawei-npu: ascend-snt9c
+- name: sh-001
+  aliases:
+  - openmerlin-sh-001-cluster
+  models:
+  - name: Ascend 950DT
+    short: 950DT
+    arch: arm64
+    nodes: 2
+    cards_per_node: 8
+    total_cards: 16
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950DT
+  - name: Ascend 950PR
+    short: 950PR
+    arch: arm64
+    nodes: 1
+    cards_per_node: 8
+    total_cards: 8
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950PR
+- name: sh-002
+  aliases:
+  - openmerlin-sh-002-cluster
+  models:
+  - name: Ascend 950PR
+    short: 950PR
+    arch: amd64
+    nodes: 7
+    cards_per_node: 8
+    total_cards: 56
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950PR
+- name: karc
+  aliases:
+  - suzhou-lab-shanghai1-cluster
+  - in-cluster
+  models:
+  - name: Ascend 910B2
+    short: 910B2
+    arch: arm64
+    nodes: 4
+    cards_per_node: 8
+    total_cards: 32
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B2
+      device-model: Atlas-800T-A2
+      accelerator-type: module-910b-8
+  - name: Ascend 910B3
+    short: 910B3
+    arch: arm64
+    nodes: 4
+    cards_per_node: 8
+    total_cards: 32
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B3
+      device-model: Atlas-800T-A2
+      accelerator-type: module-910b-8
+  - name: Ascend 910B4
+    short: 910B4
+    arch: arm64
+    nodes: 4
+    cards_per_node: 8
+    total_cards: 32
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B4
+      device-model: Atlas-800T-A2
+      accelerator-type: module-910b-8
+  - name: Ascend 910B4-1
+    short: 910B4-1
+    arch: arm64
+    nodes: 2
+    cards_per_node: 8
+    total_cards: 16
+    labels:
+      node.kubernetes.io/npu.chip.name: 910B4-1
+      device-model: Atlas-800T-A2
+      accelerator-type: module-910b-8
+  - name: Atlas 800T-A3 (910C)
+    short: 910C 800T-A3
+    arch: arm64
+    nodes: 3
+    cards_per_node: 16
+    total_cards: 48
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      device-model: Atlas-800T-A3
+      accelerator-type: module-a3-16
+  - name: Ascend 950DT
+    short: 950DT
+    arch: arm64
+    nodes: 2
+    cards_per_node: 8
+    total_cards: 16
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950DT
+      device-model: TS200-2280H-V2
+  - name: Ascend 950PR (amd64)
+    short: 950PR (amd64)
+    arch: amd64
+    nodes: 1
+    cards_per_node: 8
+    total_cards: 8
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950PR
+      device-model: TS200-2280H-V2
+  - name: Ascend 950PR (arm64)
+    short: 950PR (arm64)
+    arch: arm64
+    nodes: 1
+    cards_per_node: 8
+    total_cards: 8
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend950PR
+      device-model: TS200-2280H-V2

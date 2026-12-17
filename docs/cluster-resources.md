@@ -1,6 +1,6 @@
 # Cluster Resources
 
-本页汇总各集群当前的昇腾 NPU 物理资源，以及仓库的 Karmada 联邦 runner 标签会路由到哪些集群和芯片。页面内容由脚本自动生成，更新周期见「数据更新」。
+本页汇总各集群当前的昇腾 NPU 物理资源，以及仓库的 Karmada 联邦 runner 标签会路由到哪些集群和芯片。物理盘点时间见资源总览。
 
 ## 资源总览
 
@@ -23,7 +23,7 @@
     <span class="stat-label">联邦仓库</span>
   </div>
 </div>
-<p class="cluster-legend">最近更新：<code>2026-12-17 11:19 CST</code> · 物理盘点：<code>2026-12-16</code> · 单元格格式：<code>机器台数 / NPU 卡数</code>，灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
+<p class="cluster-legend">生成时间：<code>2026-12-17 11:19 CST</code> · 物理盘点：<code>2026-12-16</code> · 单元格格式：<code>机器台数 / NPU 卡数</code>，灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
 <div class="resource-table-wrap">
 <table class="resource-table" data-resource-overview>
   <thead>
@@ -251,7 +251,3 @@
 <div id="resource-repo-results"></div>
 
 > 查询结果按「资源池」聚合：同一仓库、同一芯片集合、同一联邦成员集合的 runner 合并为一行。`a2b1b3` 等混合标签表示同一资源池可接收多种 A2 芯片；目标集群显示的是该集群内满足芯片选择器的物理机器台数与卡数，不是独占配额。每个 runner 的 `scaleSetLabels` 只把首个名称记为主标签，其余兼容名称（如 `karc`、`cn12-001`）单独标为「别名」。灰色芯片表示选择器包含但当前成员集群没有该芯片节点（如 `verl` 的 `a2` 中 `910B4-1`），不会计入目标集群资源。
-
-## 数据更新
-
-- GitHub Actions 工作流 `update-cluster-resources.yml` 每日 **12:00 / 18:00（北京时间）** 自动执行，根据 `ascend-ci-deployment` 的联邦配置与项目 runner 配置重新生成仓库映射和资源表。
