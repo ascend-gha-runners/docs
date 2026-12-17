@@ -8,7 +8,8 @@
       "linux-aarch64-a3-800i-pytorch-karc-feds-16",
       "linux-aarch64-a3-800i-pytorch-karc-feds-2",
       "linux-aarch64-a3-800i-pytorch-karc-feds-4",
-      "linux-aarch64-a3-800i-pytorch-karc-feds-8"
+      "linux-aarch64-a3-800i-pytorch-karc-feds-8",
+      "linux-aarch64-a3-800i-pytorch-test-feds-16"
     ],
     "Ascend/sglang": [
       "linux-aarch64-a3-800i-ascend-sglang-feds-16",
@@ -32,19 +33,22 @@
       "linux-aarch64-a3-800i-mojo-feds-16",
       "linux-aarch64-a3-800i-mojo-feds-2",
       "linux-aarch64-a3-800i-mojo-feds-4",
-      "linux-aarch64-a3-800i-mojo-feds-8"
+      "linux-aarch64-a3-800i-mojo-feds-8",
+      "linux-aarch64-a3-800i-mojo-test-feds-16"
     ],
     "alibaba/ROLL": [
       "linux-aarch64-a3-800i-roll-feds-16",
       "linux-aarch64-a3-800i-roll-feds-2",
       "linux-aarch64-a3-800i-roll-feds-4",
-      "linux-aarch64-a3-800i-roll-feds-8"
+      "linux-aarch64-a3-800i-roll-feds-8",
+      "linux-aarch64-a3-800i-roll-test-feds-16"
     ],
     "areal-project/AReaL": [
       "linux-aarch64-a3-800i-areal-feds-16",
       "linux-aarch64-a3-800i-areal-feds-2",
       "linux-aarch64-a3-800i-areal-feds-4",
-      "linux-aarch64-a3-800i-areal-feds-8"
+      "linux-aarch64-a3-800i-areal-feds-8",
+      "linux-aarch64-a3-800i-areal-test-feds-16"
     ],
     "fla-org/flash-linear-attention": [
       "linux-aarch64-a2-fla-fed-1",
@@ -80,6 +84,7 @@
       "linux-aarch64-a3-800i-mooncake-feds-2",
       "linux-aarch64-a3-800i-mooncake-feds-4",
       "linux-aarch64-a3-800i-mooncake-feds-8",
+      "linux-aarch64-a3-800i-mooncake-test-feds-16",
       "linux-amd64-a5-mooncake-fed-2",
       "linux-amd64-a5-mooncake-fed-4",
       "linux-amd64-a5-mooncake-fed-8"
@@ -89,6 +94,7 @@
       "linux-aarch64-a3-800i-sgl-kernel-feds-2",
       "linux-aarch64-a3-800i-sgl-kernel-feds-4",
       "linux-aarch64-a3-800i-sgl-kernel-feds-8",
+      "linux-aarch64-a3-800i-sgl-kernel-test-feds-16",
       "linux-aarch64-a3-800t-sgl-kernel-feds-16",
       "linux-aarch64-a3-800t-sgl-kernel-feds-2",
       "linux-aarch64-a3-800t-sgl-kernel-feds-4",
@@ -126,7 +132,8 @@
       "linux-aarch64-a3-800i-tilelang-feds-16",
       "linux-aarch64-a3-800i-tilelang-feds-2",
       "linux-aarch64-a3-800i-tilelang-feds-4",
-      "linux-aarch64-a3-800i-tilelang-feds-8"
+      "linux-aarch64-a3-800i-tilelang-feds-8",
+      "linux-aarch64-a3-800i-tilelang-test-feds-16"
     ],
     "triton-lang/triton-ascend": [
       "linux-aarch64-a2-triton-fed-1",
@@ -140,7 +147,8 @@
       "linux-aarch64-a3-800i-triton-karc-feds-16",
       "linux-aarch64-a3-800i-triton-karc-feds-2",
       "linux-aarch64-a3-800i-triton-karc-feds-4",
-      "linux-aarch64-a3-800i-triton-karc-feds-8"
+      "linux-aarch64-a3-800i-triton-karc-feds-8",
+      "linux-aarch64-a3-800i-triton-test-feds-16"
     ],
     "verl-project/uni-agent": [
       "linux-aarch64-a2-uni-agent-fed-1",
@@ -645,6 +653,11 @@
       "cn12-001",
       "mind-third-ci"
     ],
+    "linux-aarch64-a3-800i-areal-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
     "linux-aarch64-a3-800i-ascend-sglang-feds-16": [
       "aiframework",
       "cn12-001",
@@ -757,6 +770,11 @@
       "cn12-001",
       "mind-third-ci"
     ],
+    "linux-aarch64-a3-800i-mojo-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
     "linux-aarch64-a3-800i-mooncake-feds-16": [
       "aiframework",
       "cn12-001",
@@ -773,6 +791,11 @@
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-mooncake-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mooncake-test-feds-16": [
       "aiframework",
       "cn12-001",
       "mind-third-ci"
@@ -812,6 +835,12 @@
     ],
     "linux-aarch64-a3-800i-pytorch-karc-feds-8": [
       "karc"
+    ],
+    "linux-aarch64-a3-800i-pytorch-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-recipes-feds-16": [
       "aiframework",
@@ -853,6 +882,11 @@
       "cn12-001",
       "mind-third-ci"
     ],
+    "linux-aarch64-a3-800i-roll-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
     "linux-aarch64-a3-800i-sgl-kernel-feds-16": [
       "aiframework",
       "cn12-001",
@@ -869,6 +903,11 @@
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-sgl-kernel-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-test-feds-16": [
       "aiframework",
       "cn12-001",
       "mind-third-ci"
@@ -925,6 +964,11 @@
       "cn12-001",
       "mind-third-ci"
     ],
+    "linux-aarch64-a3-800i-tilelang-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
     "linux-aarch64-a3-800i-triton-feds-16": [
       "aiframework",
       "cn12-001",
@@ -956,6 +1000,11 @@
     ],
     "linux-aarch64-a3-800i-triton-karc-feds-8": [
       "karc"
+    ],
+    "linux-aarch64-a3-800i-triton-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-verl-feds-16": [
       "aiframework",

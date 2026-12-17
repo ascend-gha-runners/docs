@@ -25,7 +25,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">226</span>
+    <span class="stat-num">234</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -433,13 +433,13 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
   <option value="910B3">910B3 · 59</option>
   <option value="910B4">910B4 · 47</option>
   <option value="910B4-1">910B4-1 · 16</option>
-  <option value="910C 800I">910C 800I · 84</option>
+  <option value="910C 800I">910C 800I · 92</option>
   <option value="910C 800T">910C 800T · 40</option>
-  <option value="910C 800T-A3">910C 800T-A3 · 28</option>
+  <option value="910C 800T-A3">910C 800T-A3 · 29</option>
   <option value="950PR">950PR · 15</option>
   <option value="950DT">950DT · 4</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="21 projects · 226 runners">21 projects · 226 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="21 projects · 234 runners">21 projects · 234 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -448,7 +448,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">Ascend/pytorch</span>
-        <span class="project-count">2 groups · 8 runners</span>
+        <span class="project-count">3 groups · 9 runners</span>
       </button>
       <a class="project-link" href="https://github.com/Ascend/pytorch" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -457,6 +457,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-pytorch-feds-{2,4,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-pytorch-test-feds-16" data-labels="linux-aarch64-a3-800i-pytorch-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci karc" data-models="910C 800I|910C 800T-A3" data-search="linux-aarch64-a3-800i-pytorch-test-feds-16 linux-aarch64-a3-800i-pytorch-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-pytorch-test-feds-16 linux-aarch64-a3-800i-pytorch-test-feds-16 aiframework cn12-001 mind-third-ci karc 910C 800I 910C 800T-A3 Atlas 800I A3 (910C, 560T) Atlas 800T-A3 (910C)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-pytorch-test-feds-16</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
     </div>
@@ -510,7 +516,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">XPU-Forces/mojo_opset</span>
-        <span class="project-count">2 groups · 8 runners</span>
+        <span class="project-count">3 groups · 9 runners</span>
       </button>
       <a class="project-link" href="https://github.com/XPU-Forces/mojo_opset" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -529,6 +535,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-mojo-test-feds-16" data-labels="linux-aarch64-a3-800i-mojo-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-mojo-test-feds-16 linux-aarch64-a3-800i-mojo-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-mojo-test-feds-16 linux-aarch64-a3-800i-mojo-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-mojo-test-feds-16</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
     </div>
   </div>
 
@@ -537,7 +549,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">alibaba/ROLL</span>
-        <span class="project-count">1 group · 4 runners</span>
+        <span class="project-count">2 groups · 5 runners</span>
       </button>
       <a class="project-link" href="https://github.com/alibaba/ROLL" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -549,6 +561,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-roll-test-feds-16" data-labels="linux-aarch64-a3-800i-roll-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-roll-test-feds-16 linux-aarch64-a3-800i-roll-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-roll-test-feds-16 linux-aarch64-a3-800i-roll-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-roll-test-feds-16</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
     </div>
   </div>
 
@@ -557,7 +575,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">areal-project/AReaL</span>
-        <span class="project-count">1 group · 4 runners</span>
+        <span class="project-count">2 groups · 5 runners</span>
       </button>
       <a class="project-link" href="https://github.com/areal-project/AReaL" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -566,6 +584,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-areal-feds-{2,4,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-areal-test-feds-16" data-labels="linux-aarch64-a3-800i-areal-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-areal-test-feds-16 linux-aarch64-a3-800i-areal-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-areal-test-feds-16 linux-aarch64-a3-800i-areal-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-areal-test-feds-16</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
@@ -653,7 +677,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">mooncake-ai-test/mooncake</span>
-        <span class="project-count">3 groups · 10 runners</span>
+        <span class="project-count">4 groups · 11 runners</span>
       </button>
       <a class="project-link" href="https://github.com/mooncake-ai-test/mooncake" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -679,6 +703,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-mooncake-test-feds-16" data-labels="linux-aarch64-a3-800i-mooncake-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-mooncake-test-feds-16 linux-aarch64-a3-800i-mooncake-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-mooncake-test-feds-16 linux-aarch64-a3-800i-mooncake-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-mooncake-test-feds-16</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
     </div>
   </div>
 
@@ -687,7 +717,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">sgl-project/sgl-kernel-npu</span>
-        <span class="project-count">3 groups · 12 runners</span>
+        <span class="project-count">4 groups · 13 runners</span>
       </button>
       <a class="project-link" href="https://github.com/sgl-project/sgl-kernel-npu" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -712,6 +742,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800t-sgl-kernel-feds-{2,4,8,16}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-sgl-kernel-test-feds-16" data-labels="linux-aarch64-a3-800i-sgl-kernel-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-sgl-kernel-test-feds-16 linux-aarch64-a3-800i-sgl-kernel-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-sgl-kernel-test-feds-16 linux-aarch64-a3-800i-sgl-kernel-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-sgl-kernel-test-feds-16</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
       <div class="project-ns">project namespace: <code>sgl-kernel-npu</code></div>
     </div>
@@ -784,7 +820,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">tile-ai/tilelang-mlir-ascend</span>
-        <span class="project-count">1 group · 4 runners</span>
+        <span class="project-count">2 groups · 5 runners</span>
       </button>
       <a class="project-link" href="https://github.com/tile-ai/tilelang-mlir-ascend" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -796,6 +832,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-tilelang-test-feds-16" data-labels="linux-aarch64-a3-800i-tilelang-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-tilelang-test-feds-16 linux-aarch64-a3-800i-tilelang-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-tilelang-test-feds-16 linux-aarch64-a3-800i-tilelang-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-tilelang-test-feds-16</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
     </div>
   </div>
 
@@ -804,7 +846,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">triton-lang/triton-ascend</span>
-        <span class="project-count">3 groups · 12 runners</span>
+        <span class="project-count">4 groups · 13 runners</span>
       </button>
       <a class="project-link" href="https://github.com/triton-lang/triton-ascend" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -820,6 +862,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-triton-feds-{2,4,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-triton-test-feds-16" data-labels="linux-aarch64-a3-800i-triton-test-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-triton-test-feds-16 linux-aarch64-a3-800i-triton-test-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-triton-test-feds-16 linux-aarch64-a3-800i-triton-test-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-triton-test-feds-16</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
