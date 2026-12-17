@@ -128,20 +128,23 @@
 
 .cluster-card-header {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.25rem 0.5rem;
   padding: 0.7rem 1rem;
   border-bottom: 1px solid var(--md-default-fg-color--lightest);
   background: var(--md-default-bg-color--lighter);
 }
 .cluster-name {
+  flex: 1 1 auto;
+  min-width: 0;
   font-weight: 600;
   font-size: 0.9rem;
   color: var(--md-typeset-color);
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
 }
 .cluster-meta {
   flex-shrink: 0;
@@ -151,6 +154,7 @@
   border: 1px solid var(--md-default-fg-color--lightest);
   border-radius: 999px;
   padding: 0.08rem 0.6rem;
+  white-space: nowrap;
 }
 
 .cluster-body {
@@ -361,4 +365,193 @@ article table th[data-sort-dir="asc"]::after {
 article table th[data-sort-dir="desc"]::after {
   content: "↓";
   color: var(--md-primary-fg-color);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cluster & Runner Map — inventory + runner targets                   */
+/* ------------------------------------------------------------------ */
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.md-typeset .inventory-table,
+.md-typeset .inventory-table th,
+.md-typeset .inventory-table td {
+  box-sizing: border-box;
+}
+.md-typeset .inventory-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.74rem;
+}
+.md-typeset .inventory-table th,
+.md-typeset .inventory-table td {
+  min-width: 0;
+  padding: 0.28rem 0.35rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-align: left;
+}
+.md-typeset .inventory-table th {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color--lighter);
+  white-space: normal;
+  line-height: 1.15;
+}
+.md-typeset .inventory-table td {
+  white-space: nowrap;
+}
+.md-typeset .inventory-table th:first-child,
+.md-typeset .inventory-table td:first-child {
+  width: 42%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.md-typeset .inventory-table th:nth-child(2),
+.md-typeset .inventory-table td:nth-child(2) {
+  width: 16%;
+}
+.md-typeset .inventory-table th:nth-child(3),
+.md-typeset .inventory-table td:nth-child(3) {
+  width: 13%;
+}
+.md-typeset .inventory-table th:nth-child(4),
+.md-typeset .inventory-table td:nth-child(4) {
+  width: 14%;
+}
+.md-typeset .inventory-table th:nth-child(5),
+.md-typeset .inventory-table td:nth-child(5) {
+  width: 15%;
+  padding-right: 0.15rem;
+}
+.md-typeset .inventory-table td:nth-child(n + 3),
+.md-typeset .inventory-table th:nth-child(n + 3) {
+  text-align: right;
+}
+.md-typeset .inventory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.model-name {
+  font-weight: 500;
+}
+.cluster-aliases {
+  margin-top: 0.45rem;
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.runner-map {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0;
+  padding: 0.25rem 1rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-default-bg-color--light);
+}
+.runner-map .project-row {
+  border-bottom: 1px dashed var(--md-default-fg-color--lightest);
+}
+.runner-map .project-row:last-child {
+  border-bottom: none;
+}
+.runner-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem 0 0.5rem;
+}
+.runner-row + .runner-row {
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+}
+.runner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.runner-label {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color--lighter);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+}
+.runner-dir {
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--lighter);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.runner-npu {
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+.runner-kind {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color--lighter);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.04rem 0.45rem;
+  white-space: nowrap;
+}
+.runner-kind--fed {
+  color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color--light, var(--md-primary-fg-color));
+}
+.runner-ns {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--lighter);
+  white-space: nowrap;
+}
+.runner-ns code {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--lighter);
+  background: none;
+  padding: 0;
+}
+.runner-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.runner-target {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.06rem 0.5rem;
+  white-space: nowrap;
+}
+.target-cluster {
+  font-weight: 600;
+}
+.target-models {
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+}
+.runner-target--unknown {
+  color: var(--md-default-fg-color--light);
+}
+.model-row.is-hidden,
+.runner-row.is-hidden {
+  display: none;
 }

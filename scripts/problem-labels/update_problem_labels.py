@@ -26,26 +26,55 @@ def load_label_map(cluster_md):
     """解析 Cluster.md：
        - repos: {仓库: [runs-on 标签, ...]}（跨集群去重）
        - label_clusters: {标签: [集群, ...]}（一个标签可能出现在多个集群）
+       新两段式 Cluster.md 从 runner-row 的 data-label / data-clusters 读取；
+       旧单集群 cluster-card 格式保留兼容解析。
     """
     with open(cluster_md, encoding="utf-8") as f:
         text = f.read()
     repos = {}
     label_clusters = {}
-    for card in re.split(r'<div class="cluster-card"', text)[1:]:
-        m = re.search(r'data-name="([^"]+)"', card)
-        cluster = m.group(1).strip() if m else None
-        for block in re.split(r'<div class="project-row"', card)[1:]:
-            pm = re.search(r'<span class="project-name-text">([^<]+)</span>', block)
-            if not pm:
-                continue
-            repo = pm.group(1).strip()
-            labels = set(re.findall(r'data-label="([^"]+)"', block))
+
+    # New two-section format: every runner row carries its target clusters
+    # (space-separated) in data-clusters.
+    for block in re.split(r'<div class="project-row"', text)[1:]:
+        pm = re.search(r'<span class="project-name-text">([^<]+)</span>', block)
+        if not pm:
+            continue
+        repo = pm.group(1).strip()
+        for attrs in re.findall(r'<div class="runner-row"([^>]*)>', block):
+            la = re.search(r'data-labels="([^"]*)"', attrs)
+            if la:
+                labels = [x for x in la.group(1).split("|") if x]
+            else:
+                lm = re.search(r'data-label="([^"]+)"', attrs)
+                labels = [lm.group(1).strip()] if lm else []
             if not labels:
                 continue
-            repos.setdefault(repo, set()).update(labels)
-            if cluster:
-                for lab in labels:
+            cm = re.search(r'data-clusters="([^"]*)"', attrs)
+            clusters = [c for c in (cm.group(1).split() if cm else []) if c]
+            for lab in labels:
+                repos.setdefault(repo, set()).add(lab)
+                for cluster in clusters:
                     label_clusters.setdefault(lab, set()).add(cluster)
+
+    # Legacy single-cluster card format (kept for parsing old Cluster.md files).
+    if not repos:
+        for card in re.split(r'<div class="cluster-card"', text)[1:]:
+            m = re.search(r'data-name="([^"]+)"', card)
+            cluster = m.group(1).strip() if m else None
+            for block in re.split(r'<div class="project-row"', card)[1:]:
+                pm = re.search(r'<span class="project-name-text">([^<]+)</span>', block)
+                if not pm:
+                    continue
+                repo = pm.group(1).strip()
+                labels = set(re.findall(r'data-label="([^"]+)"', block))
+                if not labels:
+                    continue
+                repos.setdefault(repo, set()).update(labels)
+                if cluster:
+                    for lab in labels:
+                        label_clusters.setdefault(lab, set()).add(cluster)
+
     return (
         {r: sorted(s) for r, s in repos.items()},
         {l: sorted(cs) for l, cs in label_clusters.items()},
