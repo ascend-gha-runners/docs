@@ -1,0 +1,43 @@
+name: Auto-assign issue by domain
+
+# 新 issue 按「标题 + 正文」关键词判断故障域，打 domain:* 标签并 assign 负责人。
+# 规则与负责人配置在 scripts/issue-router/，改规则不需要改本文件。
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  issues: write
+  contents: read
+
+concurrency:
+  group: auto-assign-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  route:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts/issue-router
+
+      # 标签不存在时 gh issue edit --add-label 会失败，这里先兜底建一遍（幂等）
+      - name: Ensure domain labels
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 scripts/issue-router/backfill.py --setup-labels --repo "${{ github.repository }}"
+
+      - name: Classify issue
+        id: classify
+        run: python3 scripts/issue-router/classify_issue.py --event "$GITHUB_EVENT_PATH" --format github >> "$GITHUB_OUTPUT"
+
+      - name: Label and assign
+        if: steps.classify.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh issue edit "${{ github.event.issue.number }}" -R "${{ github.repository }}" \
+            --add-label "${{ steps.classify.outputs.label }}" \
+            --add-assignee "${{ steps.classify.outputs.owner }}"
+          echo "已分流：${{ steps.classify.outputs.domain }} → ${{ steps.classify.outputs.owner }}" >> "$GITHUB_STEP_SUMMARY"
