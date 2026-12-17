@@ -49,10 +49,9 @@ def gh(args, check=True):
 
 
 def ensure_labels(repo, cfg):
-    existing = set()
-    proc = gh(["label", "list", "-R", repo, "--limit", "200", "--json", "name"])
-    for item in json.loads(proc.stdout or "[]"):
-        existing.add(item["name"])
+    # 用 REST API 而不是 gh label（老版本 gh 没有 label 子命令）
+    proc = gh(["api", f"repos/{repo}/labels?per_page=100", "--paginate", "--jq", ".[].name"])
+    existing = set(proc.stdout.splitlines())
 
     for domain in cfg["domains"]:
         name = domain["label"]
@@ -60,12 +59,17 @@ def ensure_labels(repo, cfg):
             print(f"标签已存在: {name}")
             continue
         proc = gh([
-            "label", "create", name, "-R", repo,
-            "--color", domain.get("color", "EDEDED"),
-            "--description", f"故障域: {domain['name']}",
-            "--force",
-        ])
-        print(f"已创建标签: {name}")
+            "api", "-X", "POST", f"repos/{repo}/labels",
+            "-f", f"name={name}",
+            "-f", f"color={domain.get('color', 'EDEDED')}",
+            "-f", f"description=故障域: {domain['name']}",
+        ], check=False)
+        if proc.returncode == 0:
+            print(f"已创建标签: {name}")
+        elif "already_exists" in (proc.stderr or ""):
+            print(f"标签已存在: {name}")
+        else:
+            raise RuntimeError(f"创建标签 {name} 失败:\n{proc.stderr.strip()}")
 
 
 def fetch_issues(repo, state):
