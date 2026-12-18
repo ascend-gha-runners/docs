@@ -40,6 +40,12 @@ python scripts/case-induction/export_tree_view.py
 
 产出 `case-induction/tree-view.md`：与 git HEAD 已提交版本对比，新增/变化的路径自动标 🆕 并生成可勾选复查清单。
 
+改完决策树或案例库标题后先运行校验脚本（CI 的 `docs-build` 会跑同一检查，失败则 PR 变红）：
+
+```bash
+python3 scripts/case-induction/check_problem_tree.py
+```
+
 ### 4. 人工检查
 
 - review：逐项勾选（`- [x]` 采纳；不采纳的删除或备注原因）
