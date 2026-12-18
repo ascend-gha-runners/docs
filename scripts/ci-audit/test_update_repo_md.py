@@ -276,7 +276,9 @@ def test_targeted_repos_txt_entry_applies_to_its_repo(tmp_path):
 
 
 def test_default_columns_without_workflow_slot_are_off_by_one(tmp_path):
-    # 与 README Usage 的描述不一致：README 说 org/repo 后可直接跟 8 列默认值，
-    # 脚本却固定从第 3 个字段起读，这种行会整体错位一格。按实际行为编写，待确认。
+    # 回归保护：仓库名后直接跟 8 列默认值、漏掉第 2 列（workflow 槽位）的行不符合
+    # README Usage 的格式（默认值固定从第 3 个字段起读）。这种行会整体错位一格：
+    # 第 1 个默认值（PyPI）落在 workflow 列里、不会被读取，其余默认值依次前移一格，
+    # 最后一个维度（runs-on）取不到默认值。本测试固定脚本对这种错误写法的实际行为。
     out = run_update(tmp_path, audit_result(audit_row("org/beta", DASHES)), repos="|".join(("org/beta",) + BETA_DEFAULTS) + "\n")
     assert cells(out, "org/beta") == ("❌", "✅", "❌", "✅", "❌", "✅", "❌", "-")
