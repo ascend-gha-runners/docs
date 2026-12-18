@@ -43,7 +43,35 @@ jobs:
           fi
 
           exit $fail
+  docs-build:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: pip install mkdocs-material mkdocs-glightbox
+      - name: Docs strict build gate
+        run: mkdocs build --strict
+        env:
+          NO_MKDOCS_2_WARNING: '1'
+      - name: Problem tree check
+        run: python3 scripts/case-induction/check_problem_tree.py
+  unit-tests:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: 3.x
+      - run: pip install pytest
+      - run: python -m pytest -q
   deploy:
+    needs: docs-build
     if: github.event_name == 'push'
     runs-on: ubuntu-latest
     steps:

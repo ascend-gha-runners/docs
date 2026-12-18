@@ -57,7 +57,9 @@ markdown_extensions:
 nav:
   - Home:
     - Getting Started: index.md
-    - Future Plans: "#future-plans"
+    # mkdocs 1.6 的 nav 不支持 page.md#anchor 写法（那是页内链接语法，nav 条目
+    # 会按整串查文件、查不到即告警）；指向站内锚点需用站点完整 URL。
+    - Future Plans: https://ascend-gha-runners.github.io/docs/#future-plans
   - GitHub Actions Guide:
     - English: user-manual-gha-en.md
     - 中文: user-manual-gha-zh.md

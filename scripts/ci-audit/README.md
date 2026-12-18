@@ -59,3 +59,12 @@ the Repo page (grouped `Karmada Integration` header + `a2`/`a3` columns). All
 scripts read/write it through `repo_table.py`, which keeps the current format
 and preserves the manually maintained `a2`/`a3` cells; the workflow's repo list
 comes from `list_repos.py`, so neither depends on the Markdown link syntax.
+
+## Tests
+
+`update_repo_md.py` is covered by `test_update_repo_md.py` in this directory.
+Run the tests from the repository root:
+
+```bash
+python -m pytest -q scripts/ci-audit
+```
