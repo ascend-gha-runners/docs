@@ -162,12 +162,12 @@ GitHub App 权限更安全，但是需要组织管理者权限。如果觉得很
 
 ||组织|仓库|
 |--|--|--|
-|GitHub App|[安装方式](#通过-github-app-将-runner-安装到组织)|[安装方式](#通过-github-app-将-runner-安装到仓库)|
-|PAT|[安装方式](#通过-pat-将-runner-安装到组织)|[安装方式](#通过-pat-将-runner-安装到仓库)|
+|GitHub App|[安装方式](#install-runner-to-organization-via-github-app)|[安装方式](#install-runner-to-repository-via-github-app)|
+|PAT|[安装方式](#install-runner-to-organization-via-pat)|[安装方式](#install-runner-to-repository-via-pat)|
 
 ---
 
-## 通过 GitHub App 将 runner 安装到组织
+## 通过 GitHub App 将 runner 安装到组织 { #install-runner-to-organization-via-github-app }
 
 ### 准备工作
 
@@ -215,7 +215,7 @@ GitHub App 安装完成后，我们团队将直接协助您完成接入，无需
 
 ---
 
-## 通过 GitHub App 将 runner 安装到仓库
+## 通过 GitHub App 将 runner 安装到仓库 { #install-runner-to-repository-via-github-app }
 
 ### 准备工作
 
@@ -246,13 +246,13 @@ GitHub App 安装完成后，我们团队将直接协助您完成接入，无需
 
 ---
 
-## 通过 PAT 将 runner 安装到组织
+## 通过 PAT 将 runner 安装到组织 { #install-runner-to-organization-via-pat }
 
 ### 准备工作
 
 需要具备组织的管理权限。
 
-### [可选:安装-runner-group](#可选安装-runner-group)
+### [可选:安装-runner-group](#optional-install-runner-group) { #optional-install-runner-group }
 
 ### 创建 token
 
@@ -290,7 +290,7 @@ expire-at: 30days
 
 ---
 
-## 通过 PAT 将 runner 安装到仓库
+## 通过 PAT 将 runner 安装到仓库 { #install-runner-to-repository-via-pat }
 
 ### 准备工作
 
