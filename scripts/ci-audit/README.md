@@ -21,9 +21,16 @@ In short:
 
 ## Usage
 
-1. `repos.txt` lists one entry per line: `org/repo` or
-   `org/repo|workflow-file.yml` (targeted mode), optionally followed by 8
-   default-value columns (pypi/apt/ccache/uv/buildkit/squid/gitcdn/runson).
+1. `repos.txt` lists one entry per line. Keep column 2 on every line, even when
+   it is empty (`org/repo|` is enough): the audit scripts also accept a bare
+   `org/repo`, but `discover_new_repos.py` matches entries by their
+   `org/repo|` prefix, so a bare line is never renamed or removed and may get
+   a duplicate appended. Columns:
+   `org/repo|workflow-file.yml|pypi|apt|ccache|uv|buildkit|squid|gitcdn|runson`.
+   Column 1 is the repo; column 2 is the workflow file for targeted mode (empty
+   in automatic mode); columns 3-10 are the optional default values. Defaults
+   are read from column 3, so keep column 2 (it may be empty) when supplying
+   them; see the comments at the top of `repos.txt` for when they apply.
 2. Run:
    ```bash
    # with the deployment repo available (enables infra-wiring detection):
