@@ -1283,19 +1283,15 @@
       "sh-001"
     ],
     "linux-aarch64-a5-vllm-ascend-950dt-fed-1": [
-      "sh-001",
       "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950dt-fed-2": [
-      "sh-001",
       "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950dt-fed-4": [
-      "sh-001",
       "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950dt-fed-8": [
-      "sh-001",
       "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950pr-fed-1": [
