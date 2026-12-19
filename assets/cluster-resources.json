@@ -1,0 +1,3289 @@
+{
+  "generated_at": "2026-12-17 11:19 CST",
+  "inventory_updated_at": "2026-12-16",
+  "inventory": {
+    "generated_at": "2026-12-16",
+    "clusters": {
+      "ascend-hk-001": {
+        "910B3": {
+          "machines": 13,
+          "cards": 104
+        }
+      },
+      "wlcb-001": {
+        "910B3": {
+          "machines": 8,
+          "cards": 64
+        }
+      },
+      "gy-001": {
+        "310P3": {
+          "machines": 1,
+          "cards": 8
+        },
+        "910B1": {
+          "machines": 4,
+          "cards": 32
+        },
+        "910B4": {
+          "machines": 6,
+          "cards": 48
+        }
+      },
+      "openmerlin-guiyang-006": {
+        "910B4": {
+          "machines": 1,
+          "cards": 8
+        }
+      },
+      "karc": {
+        "910B2": {
+          "machines": 4,
+          "cards": 32
+        },
+        "910B3": {
+          "machines": 4,
+          "cards": 32
+        },
+        "910B4": {
+          "machines": 4,
+          "cards": 32
+        },
+        "910B4-1": {
+          "machines": 2,
+          "cards": 16
+        },
+        "Ascend910": {
+          "machines": 3,
+          "cards": 48
+        },
+        "Ascend950DT": {
+          "machines": 2,
+          "cards": 16
+        },
+        "Ascend950PR": {
+          "machines": 2,
+          "cards": 16
+        }
+      },
+      "cn12-001": {
+        "Ascend910": {
+          "machines": 12,
+          "cards": 192
+        }
+      },
+      "aiframework": {
+        "Ascend910": {
+          "machines": 7,
+          "cards": 112
+        }
+      },
+      "mind-third-ci": {
+        "Ascend910": {
+          "machines": 9,
+          "cards": 144
+        }
+      },
+      "openmerlin-guiyang-004": {
+        "Ascend910": {
+          "machines": 14,
+          "cards": 224
+        }
+      },
+      "openmerlin-guiyang-005": {
+        "Ascend910": {
+          "machines": 9,
+          "cards": 144
+        }
+      },
+      "sh-001": {
+        "Ascend950DT": {
+          "machines": 2,
+          "cards": 16
+        },
+        "Ascend950PR": {
+          "machines": 1,
+          "cards": 8
+        }
+      },
+      "sh-002": {
+        "Ascend950PR": {
+          "machines": 7,
+          "cards": 56
+        }
+      },
+      "wlcb-002": {
+        "Ascend950DT": {
+          "machines": 8,
+          "cards": 64
+        }
+      },
+      "openmerlin-guiyang-003": {
+        "310P3": {
+          "machines": 9,
+          "cards": 72
+        }
+      }
+    }
+  },
+  "overview": {
+    "groups": [
+      "A2",
+      "A3",
+      "A5",
+      "310P"
+    ],
+    "clusters": [
+      "aiframework",
+      "ascend-hk-001",
+      "cn12-001",
+      "gy-001",
+      "karc",
+      "mind-third-ci",
+      "openmerlin-guiyang-003",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005",
+      "openmerlin-guiyang-006",
+      "sh-001",
+      "sh-002",
+      "wlcb-001",
+      "wlcb-002"
+    ],
+    "cluster_regions": {
+      "aiframework": "华北三",
+      "ascend-hk-001": "香港",
+      "cn12-001": "华北三",
+      "gy-001": "贵阳",
+      "karc": "苏州（线下）",
+      "mind-third-ci": "华北三",
+      "openmerlin-guiyang-003": "贵阳",
+      "openmerlin-guiyang-004": "贵阳",
+      "openmerlin-guiyang-005": "贵阳",
+      "openmerlin-guiyang-006": "贵阳",
+      "sh-001": "上海",
+      "sh-002": "上海",
+      "wlcb-001": "乌兰察布",
+      "wlcb-002": "乌兰察布"
+    },
+    "rows": [
+      {
+        "group": "A2",
+        "key": "a2b1",
+        "chip_label": "910B1",
+        "short": "910B1",
+        "chips": [
+          "910B1"
+        ],
+        "clusters": {
+          "gy-001": {
+            "machines": 4,
+            "cards": 32,
+            "active": true
+          }
+        },
+        "machines": 4,
+        "cards": 32,
+        "active": true
+      },
+      {
+        "group": "A2",
+        "key": "a2b2",
+        "chip_label": "910B2（线下 karc）",
+        "short": "910B2",
+        "chips": [
+          "910B2"
+        ],
+        "clusters": {
+          "karc": {
+            "machines": 4,
+            "cards": 32,
+            "active": false
+          }
+        },
+        "machines": 4,
+        "cards": 32,
+        "active": false
+      },
+      {
+        "group": "A2",
+        "key": "a2b3",
+        "chip_label": "910B3",
+        "short": "910B3",
+        "chips": [
+          "910B3"
+        ],
+        "clusters": {
+          "ascend-hk-001": {
+            "machines": 13,
+            "cards": 104,
+            "active": true
+          },
+          "karc": {
+            "machines": 4,
+            "cards": 32,
+            "active": true
+          },
+          "wlcb-001": {
+            "machines": 8,
+            "cards": 64,
+            "active": true
+          }
+        },
+        "machines": 25,
+        "cards": 200,
+        "active": true
+      },
+      {
+        "group": "A2",
+        "key": "a2b4",
+        "chip_label": "910B4 / 910B4-1",
+        "short": "910B4 / B4-1",
+        "chips": [
+          "910B4",
+          "910B4-1"
+        ],
+        "clusters": {
+          "gy-001": {
+            "machines": 6,
+            "cards": 48,
+            "active": true
+          },
+          "karc": {
+            "machines": 6,
+            "cards": 48,
+            "active": true
+          },
+          "openmerlin-guiyang-006": {
+            "machines": 1,
+            "cards": 8,
+            "active": false
+          }
+        },
+        "machines": 13,
+        "cards": 104,
+        "active": true
+      },
+      {
+        "group": "A3",
+        "key": "a3",
+        "chip_label": "Ascend910（910C）",
+        "short": "Ascend910",
+        "chips": [
+          "Ascend910"
+        ],
+        "clusters": {
+          "aiframework": {
+            "machines": 7,
+            "cards": 112,
+            "active": true
+          },
+          "cn12-001": {
+            "machines": 12,
+            "cards": 192,
+            "active": true
+          },
+          "karc": {
+            "machines": 3,
+            "cards": 48,
+            "active": true
+          },
+          "mind-third-ci": {
+            "machines": 9,
+            "cards": 144,
+            "active": true
+          },
+          "openmerlin-guiyang-004": {
+            "machines": 14,
+            "cards": 224,
+            "active": true
+          },
+          "openmerlin-guiyang-005": {
+            "machines": 9,
+            "cards": 144,
+            "active": true
+          }
+        },
+        "machines": 54,
+        "cards": 864,
+        "active": true
+      },
+      {
+        "group": "A5",
+        "key": "a5-950pr",
+        "chip_label": "Ascend950PR",
+        "short": "950PR",
+        "chips": [
+          "Ascend950PR"
+        ],
+        "clusters": {
+          "karc": {
+            "machines": 2,
+            "cards": 16,
+            "active": false
+          },
+          "sh-001": {
+            "machines": 1,
+            "cards": 8,
+            "active": true
+          },
+          "sh-002": {
+            "machines": 7,
+            "cards": 56,
+            "active": true
+          }
+        },
+        "machines": 10,
+        "cards": 80,
+        "active": true
+      },
+      {
+        "group": "A5",
+        "key": "a5-950dt",
+        "chip_label": "Ascend950DT",
+        "short": "950DT",
+        "chips": [
+          "Ascend950DT"
+        ],
+        "clusters": {
+          "karc": {
+            "machines": 2,
+            "cards": 16,
+            "active": false
+          },
+          "sh-001": {
+            "machines": 2,
+            "cards": 16,
+            "active": true
+          },
+          "wlcb-002": {
+            "machines": 8,
+            "cards": 64,
+            "active": true
+          }
+        },
+        "machines": 12,
+        "cards": 96,
+        "active": true
+      },
+      {
+        "group": "310P",
+        "key": "310p3",
+        "chip_label": "310P3",
+        "short": "310P3",
+        "chips": [
+          "310P3"
+        ],
+        "clusters": {
+          "gy-001": {
+            "machines": 1,
+            "cards": 8,
+            "active": false
+          },
+          "openmerlin-guiyang-003": {
+            "machines": 9,
+            "cards": 72,
+            "active": false
+          }
+        },
+        "machines": 10,
+        "cards": 80,
+        "active": false
+      }
+    ],
+    "cluster_totals": {
+      "aiframework": {
+        "machines": 7,
+        "cards": 112
+      },
+      "ascend-hk-001": {
+        "machines": 13,
+        "cards": 104
+      },
+      "cn12-001": {
+        "machines": 12,
+        "cards": 192
+      },
+      "gy-001": {
+        "machines": 11,
+        "cards": 88
+      },
+      "karc": {
+        "machines": 21,
+        "cards": 192
+      },
+      "mind-third-ci": {
+        "machines": 9,
+        "cards": 144
+      },
+      "openmerlin-guiyang-003": {
+        "machines": 9,
+        "cards": 72
+      },
+      "openmerlin-guiyang-004": {
+        "machines": 14,
+        "cards": 224
+      },
+      "openmerlin-guiyang-005": {
+        "machines": 9,
+        "cards": 144
+      },
+      "openmerlin-guiyang-006": {
+        "machines": 1,
+        "cards": 8
+      },
+      "sh-001": {
+        "machines": 3,
+        "cards": 24
+      },
+      "sh-002": {
+        "machines": 7,
+        "cards": 56
+      },
+      "wlcb-001": {
+        "machines": 8,
+        "cards": 64
+      },
+      "wlcb-002": {
+        "machines": 8,
+        "cards": 64
+      }
+    },
+    "total_machines": 132,
+    "total_cards": 1488
+  },
+  "repos": {
+    "alibaba/ROLL": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-roll-feds-2",
+            "linux-aarch64-a3-800i-roll-feds-4",
+            "linux-aarch64-a3-800i-roll-feds-8",
+            "linux-aarch64-a3-800i-roll-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-roll-fed-2",
+            "linux-aarch64-a3-800i-roll-fed-4",
+            "linux-aarch64-a3-800i-roll-fed-8",
+            "linux-aarch64-a3-800i-roll-fed-16"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 13,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "areal-project/AReaL": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-areal-feds-2",
+            "linux-aarch64-a3-800i-areal-feds-4",
+            "linux-aarch64-a3-800i-areal-feds-8",
+            "linux-aarch64-a3-800i-areal-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-areal-fed-2",
+            "linux-aarch64-a3-800i-areal-fed-4",
+            "linux-aarch64-a3-800i-areal-fed-8",
+            "linux-aarch64-a3-800i-areal-fed-16"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 8,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "Ascend/pytorch": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 496,
+          "labels": [
+            "linux-aarch64-a3-800i-pytorch-feds-2",
+            "linux-aarch64-a3-800i-pytorch-feds-4",
+            "linux-aarch64-a3-800i-pytorch-feds-8",
+            "linux-aarch64-a3-800i-pytorch-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-pytorch-fed-2",
+            "linux-aarch64-a3-800i-pytorch-fed-4",
+            "linux-aarch64-a3-800i-pytorch-fed-8",
+            "linux-aarch64-a3-800i-pytorch-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            }
+          ],
+          "total_machines": 3,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a3-800i-pytorch-karc-feds-2",
+            "linux-aarch64-a3-800i-pytorch-karc-feds-4",
+            "linux-aarch64-a3-800i-pytorch-karc-feds-8",
+            "linux-aarch64-a3-800i-pytorch-karc-feds-16"
+          ],
+          "aliases": [
+            "karc",
+            "linux-aarch64-a3-800i-pytorch-karc-fed-2",
+            "linux-aarch64-a3-800i-pytorch-karc-fed-4",
+            "linux-aarch64-a3-800i-pytorch-karc-fed-8",
+            "linux-aarch64-a3-800i-pytorch-karc-fed-16"
+          ]
+        }
+      ],
+      "label_count": 8,
+      "alias_count": 18,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "Ascend/sglang": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-ascend-sglang-feds-2",
+            "linux-aarch64-a3-800i-ascend-sglang-feds-4",
+            "linux-aarch64-a3-800i-ascend-sglang-feds-8",
+            "linux-aarch64-a3-800i-ascend-sglang-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-ascend-sglang-fed-2",
+            "linux-aarch64-a3-800i-ascend-sglang-fed-4",
+            "linux-aarch64-a3-800i-ascend-sglang-fed-8",
+            "linux-aarch64-a3-800i-ascend-sglang-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800t",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 23,
+          "total_cards": 368,
+          "labels": [
+            "linux-aarch64-a3-800t-ascend-sglang-feds-2",
+            "linux-aarch64-a3-800t-ascend-sglang-feds-4",
+            "linux-aarch64-a3-800t-ascend-sglang-feds-8",
+            "linux-aarch64-a3-800t-ascend-sglang-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800t-2",
+            "linux-aarch64-a3-800t-4",
+            "linux-aarch64-a3-800t-8",
+            "linux-aarch64-a3-800t-16",
+            "linux-aarch64-a3-800t-ascend-sglang-fed-2",
+            "linux-aarch64-a3-800t-ascend-sglang-fed-4",
+            "linux-aarch64-a3-800t-ascend-sglang-fed-8",
+            "linux-aarch64-a3-800t-ascend-sglang-fed-16"
+          ]
+        },
+        {
+          "tag": "a3",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            },
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 51,
+          "total_cards": 816,
+          "labels": [
+            "linux-aarch64-a3-ascend-sglang-fed-2",
+            "linux-aarch64-a3-ascend-sglang-fed-4",
+            "linux-aarch64-a3-ascend-sglang-fed-8",
+            "linux-aarch64-a3-ascend-sglang-fed-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-2",
+            "linux-aarch64-a3-2-",
+            "linux-aarch64-a3-4",
+            "linux-aarch64-a3-4-",
+            "linux-aarch64-a3-8",
+            "linux-aarch64-a3-8-",
+            "linux-aarch64-a3-16",
+            "linux-aarch64-a3-16-"
+          ]
+        }
+      ],
+      "label_count": 12,
+      "alias_count": 24,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "fla-org/flash-linear-attention": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-fla-fed-1",
+            "linux-aarch64-a2-fla-fed-2",
+            "linux-aarch64-a2-fla-fed-4",
+            "linux-aarch64-a2-fla-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-1",
+            "linux-aarch64-a2-2",
+            "linux-aarch64-a2-4",
+            "linux-aarch64-a2-8"
+          ]
+        },
+        {
+          "tag": "a5-950pr",
+          "chips": [
+            "Ascend950PR"
+          ],
+          "present_chips": [
+            "Ascend950PR"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a5",
+          "family_label": "A5（950 系列）",
+          "members": [
+            "sh-001"
+          ],
+          "targets": [
+            {
+              "cluster": "sh-001",
+              "machines": 1,
+              "cards": 8
+            }
+          ],
+          "total_machines": 1,
+          "total_cards": 8,
+          "labels": [
+            "linux-aarch64-a5-fed-1",
+            "linux-aarch64-a5-fed-2",
+            "linux-aarch64-a5-fed-4",
+            "linux-aarch64-a5-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a5-1",
+            "linux-aarch64-a5-2",
+            "linux-aarch64-a5-4",
+            "linux-aarch64-a5-8"
+          ]
+        },
+        {
+          "tag": "a5-950pr",
+          "chips": [
+            "Ascend950PR"
+          ],
+          "present_chips": [
+            "Ascend950PR"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a5",
+          "family_label": "A5（950 系列）",
+          "members": [
+            "sh-002"
+          ],
+          "targets": [
+            {
+              "cluster": "sh-002",
+              "machines": 7,
+              "cards": 56
+            }
+          ],
+          "total_machines": 7,
+          "total_cards": 56,
+          "labels": [
+            "linux-amd64-a5-fla-fed-1",
+            "linux-amd64-a5-fla-fed-2",
+            "linux-amd64-a5-fla-fed-4",
+            "linux-amd64-a5-fla-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a5-1",
+            "linux-aarch64-a5-2",
+            "linux-aarch64-a5-4",
+            "linux-aarch64-a5-8",
+            "linux-amd64-a5-1",
+            "linux-amd64-a5-2",
+            "linux-amd64-a5-4",
+            "linux-amd64-a5-8"
+          ]
+        }
+      ],
+      "label_count": 12,
+      "alias_count": 12,
+      "federations": [
+        "a2-1980",
+        "a5"
+      ]
+    },
+    "hiyouga/LlamaFactory": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-llamafactory-fed-1",
+            "linux-aarch64-a2-llamafactory-fed-2",
+            "linux-aarch64-a2-llamafactory-fed-4",
+            "linux-aarch64-a2-llamafactory-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-1",
+            "linux-aarch64-a2-2",
+            "linux-aarch64-a2-4",
+            "linux-aarch64-a2-8"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a2-1980"
+      ]
+    },
+    "modelscope/ms-swift": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-swift-fed-1",
+            "linux-aarch64-a2-swift-fed-2",
+            "linux-aarch64-a2-swift-fed-4",
+            "linux-aarch64-a2-swift-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-1",
+            "linux-aarch64-a2-2",
+            "linux-aarch64-a2-4",
+            "linux-aarch64-a2-8"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a2-1980"
+      ]
+    },
+    "mooncake-ai-test/mooncake": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-mooncake-fed-2",
+            "linux-aarch64-a2-mooncake-fed-4",
+            "linux-aarch64-a2-mooncake-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-2-",
+            "linux-aarch64-a2-4-",
+            "linux-aarch64-a2-8-"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-mooncake-feds-2",
+            "linux-aarch64-a3-800i-mooncake-feds-4",
+            "linux-aarch64-a3-800i-mooncake-feds-8",
+            "linux-aarch64-a3-800i-mooncake-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2-",
+            "linux-aarch64-a3-800i-4-",
+            "linux-aarch64-a3-800i-8-",
+            "linux-aarch64-a3-800i-16-",
+            "linux-aarch64-a3-800i-mooncake-fed-2",
+            "linux-aarch64-a3-800i-mooncake-fed-4",
+            "linux-aarch64-a3-800i-mooncake-fed-8",
+            "linux-aarch64-a3-800i-mooncake-fed-16"
+          ]
+        },
+        {
+          "tag": "a5-950pr",
+          "chips": [
+            "Ascend950PR"
+          ],
+          "present_chips": [
+            "Ascend950PR"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a5",
+          "family_label": "A5（950 系列）",
+          "members": [
+            "sh-002"
+          ],
+          "targets": [
+            {
+              "cluster": "sh-002",
+              "machines": 7,
+              "cards": 56
+            }
+          ],
+          "total_machines": 7,
+          "total_cards": 56,
+          "labels": [
+            "linux-amd64-a5-mooncake-fed-2",
+            "linux-amd64-a5-mooncake-fed-4",
+            "linux-amd64-a5-mooncake-fed-8"
+          ],
+          "aliases": [
+            "linux-amd64-a5-2-",
+            "linux-amd64-a5-4-",
+            "linux-amd64-a5-8-"
+          ]
+        }
+      ],
+      "label_count": 10,
+      "alias_count": 14,
+      "federations": [
+        "a2-1980",
+        "a3-n",
+        "a5"
+      ]
+    },
+    "sgl-project/sgl-kernel-npu": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-sgl-kernel-feds-2",
+            "linux-aarch64-a3-800i-sgl-kernel-feds-4",
+            "linux-aarch64-a3-800i-sgl-kernel-feds-8",
+            "linux-aarch64-a3-800i-sgl-kernel-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-sgl-kernel-fed-2",
+            "linux-aarch64-a3-800i-sgl-kernel-fed-4",
+            "linux-aarch64-a3-800i-sgl-kernel-fed-8",
+            "linux-aarch64-a3-800i-sgl-kernel-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800t",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 23,
+          "total_cards": 368,
+          "labels": [
+            "linux-aarch64-a3-800t-sgl-kernel-feds-2",
+            "linux-aarch64-a3-800t-sgl-kernel-feds-4",
+            "linux-aarch64-a3-800t-sgl-kernel-feds-8",
+            "linux-aarch64-a3-800t-sgl-kernel-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800t-2",
+            "linux-aarch64-a3-800t-4",
+            "linux-aarch64-a3-800t-8",
+            "linux-aarch64-a3-800t-16",
+            "linux-aarch64-a3-800t-sgl-kernel-fed-2",
+            "linux-aarch64-a3-800t-sgl-kernel-fed-4",
+            "linux-aarch64-a3-800t-sgl-kernel-fed-8",
+            "linux-aarch64-a3-800t-sgl-kernel-fed-16"
+          ]
+        },
+        {
+          "tag": "a3",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            },
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 51,
+          "total_cards": 816,
+          "labels": [
+            "linux-aarch64-a3-sgl-kernel-fed-2",
+            "linux-aarch64-a3-sgl-kernel-fed-4",
+            "linux-aarch64-a3-sgl-kernel-fed-8",
+            "linux-aarch64-a3-sgl-kernel-fed-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-2",
+            "linux-aarch64-a3-2-",
+            "linux-aarch64-a3-4",
+            "linux-aarch64-a3-4-",
+            "linux-aarch64-a3-8",
+            "linux-aarch64-a3-8-",
+            "linux-aarch64-a3-16",
+            "linux-aarch64-a3-16-"
+          ]
+        }
+      ],
+      "label_count": 12,
+      "alias_count": 24,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "sgl-project/sglang": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-sglang-feds-2",
+            "linux-aarch64-a3-800i-sglang-feds-4",
+            "linux-aarch64-a3-800i-sglang-feds-8",
+            "linux-aarch64-a3-800i-sglang-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-sglang-fed-2",
+            "linux-aarch64-a3-800i-sglang-fed-4",
+            "linux-aarch64-a3-800i-sglang-fed-8",
+            "linux-aarch64-a3-800i-sglang-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            }
+          ],
+          "total_machines": 3,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a3-800i-sglang-karc-feds-2",
+            "linux-aarch64-a3-800i-sglang-karc-feds-4",
+            "linux-aarch64-a3-800i-sglang-karc-feds-8",
+            "linux-aarch64-a3-800i-sglang-karc-feds-16"
+          ],
+          "aliases": [
+            "karc",
+            "linux-aarch64-a3-800i-sglang-karc-fed-2",
+            "linux-aarch64-a3-800i-sglang-karc-fed-4",
+            "linux-aarch64-a3-800i-sglang-karc-fed-8",
+            "linux-aarch64-a3-800i-sglang-karc-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800t",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 23,
+          "total_cards": 368,
+          "labels": [
+            "linux-aarch64-a3-800t-sglang-feds-2",
+            "linux-aarch64-a3-800t-sglang-feds-4",
+            "linux-aarch64-a3-800t-sglang-feds-8",
+            "linux-aarch64-a3-800t-sglang-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800t-2",
+            "linux-aarch64-a3-800t-4",
+            "linux-aarch64-a3-800t-8",
+            "linux-aarch64-a3-800t-16",
+            "linux-aarch64-a3-800t-sglang-fed-2",
+            "linux-aarch64-a3-800t-sglang-fed-4",
+            "linux-aarch64-a3-800t-sglang-fed-8",
+            "linux-aarch64-a3-800t-sglang-fed-16"
+          ]
+        },
+        {
+          "tag": "a3",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            },
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 51,
+          "total_cards": 816,
+          "labels": [
+            "linux-aarch64-a3-sglang-fed-2",
+            "linux-aarch64-a3-sglang-fed-4",
+            "linux-aarch64-a3-sglang-fed-8",
+            "linux-aarch64-a3-sglang-fed-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-2-",
+            "linux-aarch64-a3-4-",
+            "linux-aarch64-a3-8-",
+            "linux-aarch64-a3-16-"
+          ]
+        }
+      ],
+      "label_count": 16,
+      "alias_count": 25,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "sgl-project/sglang-omni": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-sglang-omni-fed-1",
+            "linux-aarch64-a2-sglang-omni-fed-2",
+            "linux-aarch64-a2-sglang-omni-fed-4",
+            "linux-aarch64-a2-sglang-omni-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-1",
+            "linux-aarch64-a2-2",
+            "linux-aarch64-a2-4",
+            "linux-aarch64-a2-8"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a2-1980"
+      ]
+    },
+    "tile-ai/tilelang-mlir-ascend": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-tilelang-feds-2",
+            "linux-aarch64-a3-800i-tilelang-feds-4",
+            "linux-aarch64-a3-800i-tilelang-feds-8",
+            "linux-aarch64-a3-800i-tilelang-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-tilelang-fed-2",
+            "linux-aarch64-a3-800i-tilelang-fed-4",
+            "linux-aarch64-a3-800i-tilelang-fed-8",
+            "linux-aarch64-a3-800i-tilelang-fed-16"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 13,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "triton-lang/triton-ascend": {
+      "pools": [
+        {
+          "tag": "a2b1",
+          "chips": [
+            "910B1"
+          ],
+          "present_chips": [
+            "910B1"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "gy-001",
+              "machines": 4,
+              "cards": 32
+            }
+          ],
+          "total_machines": 4,
+          "total_cards": 32,
+          "labels": [
+            "linux-aarch64-a2-triton-fed-1",
+            "linux-aarch64-a2-triton-fed-2",
+            "linux-aarch64-a2-triton-fed-4",
+            "linux-aarch64-a2-triton-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b1-1",
+            "linux-aarch64-a2b1-2",
+            "linux-aarch64-a2b1-4",
+            "linux-aarch64-a2b1-8"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-triton-feds-2",
+            "linux-aarch64-a3-800i-triton-feds-4",
+            "linux-aarch64-a3-800i-triton-feds-8",
+            "linux-aarch64-a3-800i-triton-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-triton-fed-2",
+            "linux-aarch64-a3-800i-triton-fed-4",
+            "linux-aarch64-a3-800i-triton-fed-8",
+            "linux-aarch64-a3-800i-triton-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            }
+          ],
+          "total_machines": 3,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a3-800i-triton-karc-feds-2",
+            "linux-aarch64-a3-800i-triton-karc-feds-4",
+            "linux-aarch64-a3-800i-triton-karc-feds-8",
+            "linux-aarch64-a3-800i-triton-karc-feds-16"
+          ],
+          "aliases": [
+            "karc",
+            "linux-aarch64-a3-800i-triton-karc-fed-2",
+            "linux-aarch64-a3-800i-triton-karc-fed-4",
+            "linux-aarch64-a3-800i-triton-karc-fed-8",
+            "linux-aarch64-a3-800i-triton-karc-fed-16"
+          ]
+        }
+      ],
+      "label_count": 12,
+      "alias_count": 22,
+      "federations": [
+        "a2-1980",
+        "a3-n"
+      ]
+    },
+    "verl-project/uni-agent": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-uni-agent-fed-1",
+            "linux-aarch64-a2-uni-agent-fed-2",
+            "linux-aarch64-a2-uni-agent-fed-4",
+            "linux-aarch64-a2-uni-agent-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-1",
+            "linux-aarch64-a2-2",
+            "linux-aarch64-a2-4",
+            "linux-aarch64-a2-8"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a2-1980"
+      ]
+    },
+    "verl-project/verl": {
+      "pools": [
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 31,
+          "total_cards": 248,
+          "labels": [
+            "linux-aarch64-a2-verl-fed-1",
+            "linux-aarch64-a2-verl-fed-2",
+            "linux-aarch64-a2-verl-fed-4",
+            "linux-aarch64-a2-verl-fed-8"
+          ],
+          "aliases": []
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-verl-feds-2",
+            "linux-aarch64-a3-800i-verl-feds-4",
+            "linux-aarch64-a3-800i-verl-feds-8",
+            "linux-aarch64-a3-800i-verl-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-verl-fed-2",
+            "linux-aarch64-a3-800i-verl-fed-4",
+            "linux-aarch64-a3-800i-verl-fed-8",
+            "linux-aarch64-a3-800i-verl-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            }
+          ],
+          "total_machines": 3,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a3-800i-verl-karc-feds-2",
+            "linux-aarch64-a3-800i-verl-karc-feds-4",
+            "linux-aarch64-a3-800i-verl-karc-feds-8",
+            "linux-aarch64-a3-800i-verl-karc-feds-16"
+          ],
+          "aliases": [
+            "karc"
+          ]
+        },
+        {
+          "tag": "a3",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "openmerlin-guiyang-004",
+            "openmerlin-guiyang-005",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            },
+            {
+              "cluster": "openmerlin-guiyang-004",
+              "machines": 14,
+              "cards": 224
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 54,
+          "total_cards": 864,
+          "labels": [
+            "linux-aarch64-a3-verl-feds-2",
+            "linux-aarch64-a3-verl-feds-4",
+            "linux-aarch64-a3-verl-feds-8",
+            "linux-aarch64-a3-verl-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-2",
+            "linux-aarch64-a3-4",
+            "linux-aarch64-a3-8",
+            "linux-aarch64-a3-16"
+          ]
+        }
+      ],
+      "label_count": 16,
+      "alias_count": 18,
+      "federations": [
+        "a2-1980",
+        "a3-n"
+      ]
+    },
+    "verl-project/verl-ascend-recipe": {
+      "pools": [
+        {
+          "tag": "a3",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-verl-recipe-fed-2",
+            "linux-aarch64-a3-verl-recipe-fed-4",
+            "linux-aarch64-a3-verl-recipe-fed-8",
+            "linux-aarch64-a3-verl-recipe-fed-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a3-n"
+      ]
+    },
+    "verl-project/verl-omni": {
+      "pools": [
+        {
+          "tag": "a2b4",
+          "chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "gy-001",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "gy-001",
+              "machines": 6,
+              "cards": 48
+            },
+            {
+              "cluster": "karc",
+              "machines": 6,
+              "cards": 48
+            }
+          ],
+          "total_machines": 12,
+          "total_cards": 96,
+          "labels": [
+            "linux-aarch64-a2b4-omni-fed-1",
+            "linux-aarch64-a2b4-omni-fed-2",
+            "linux-aarch64-a2b4-omni-fed-4",
+            "linux-aarch64-a2b4-omni-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b4-1",
+            "linux-aarch64-a2b4-2",
+            "linux-aarch64-a2b4-4",
+            "linux-aarch64-a2b4-8"
+          ]
+        },
+        {
+          "tag": "a2b4",
+          "chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 6,
+              "cards": 48
+            }
+          ],
+          "total_machines": 6,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a2b4-omni-karc-fed-1",
+            "linux-aarch64-a2b4-omni-karc-fed-2",
+            "linux-aarch64-a2b4-omni-karc-fed-4",
+            "linux-aarch64-a2b4-omni-karc-fed-8"
+          ],
+          "aliases": [
+            "karc"
+          ]
+        }
+      ],
+      "label_count": 8,
+      "alias_count": 5,
+      "federations": [
+        "a2-1980"
+      ]
+    },
+    "verl-project/verl-SpeCo": {
+      "pools": [
+        {
+          "tag": "a2b3",
+          "chips": [
+            "910B3"
+          ],
+          "present_chips": [
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 21,
+          "total_cards": 168,
+          "labels": [
+            "linux-aarch64-a2-verl-speco-fed-1",
+            "linux-aarch64-a2-verl-speco-fed-2",
+            "linux-aarch64-a2-verl-speco-fed-4",
+            "linux-aarch64-a2-verl-speco-fed-8",
+            "linux-aarch64-a2b3-verl-speco-fed-1",
+            "linux-aarch64-a2b3-verl-speco-fed-2",
+            "linux-aarch64-a2b3-verl-speco-fed-4",
+            "linux-aarch64-a2b3-verl-speco-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2-1",
+            "linux-aarch64-a2-2",
+            "linux-aarch64-a2-4",
+            "linux-aarch64-a2-8",
+            "linux-aarch64-a2b3-1",
+            "linux-aarch64-a2b3-2",
+            "linux-aarch64-a2b3-4",
+            "linux-aarch64-a2b3-8"
+          ]
+        }
+      ],
+      "label_count": 8,
+      "alias_count": 8,
+      "federations": [
+        "a2-1980"
+      ]
+    },
+    "vllm-ascend/vllm-ascend-recipes": {
+      "pools": [
+        {
+          "tag": "a2b4",
+          "chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B4"
+          ],
+          "missing_chips": [
+            "910B4-1"
+          ],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "gy-001",
+              "machines": 6,
+              "cards": 48
+            }
+          ],
+          "total_machines": 6,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a2b4-recipes-fed-1",
+            "linux-aarch64-a2b4-recipes-fed-2",
+            "linux-aarch64-a2b4-recipes-fed-4",
+            "linux-aarch64-a2b4-recipes-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b4-1",
+            "linux-aarch64-a2b4-2",
+            "linux-aarch64-a2b4-4",
+            "linux-aarch64-a2b4-8"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-recipes-feds-2",
+            "linux-aarch64-a3-800i-recipes-feds-4",
+            "linux-aarch64-a3-800i-recipes-feds-8",
+            "linux-aarch64-a3-800i-recipes-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-recipes-fed-2",
+            "linux-aarch64-a3-800i-recipes-fed-4",
+            "linux-aarch64-a3-800i-recipes-fed-8",
+            "linux-aarch64-a3-800i-recipes-fed-16"
+          ]
+        }
+      ],
+      "label_count": 8,
+      "alias_count": 17,
+      "federations": [
+        "a2-1980",
+        "a3-n"
+      ]
+    },
+    "vllm-project/vllm-ascend": {
+      "pools": [
+        {
+          "tag": "a2b1",
+          "chips": [
+            "910B1"
+          ],
+          "present_chips": [
+            "910B1"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "gy-001",
+              "machines": 4,
+              "cards": 32
+            }
+          ],
+          "total_machines": 4,
+          "total_cards": 32,
+          "labels": [
+            "linux-aarch64-a2b1-fed-1",
+            "linux-aarch64-a2b1-fed-2",
+            "linux-aarch64-a2b1-fed-4",
+            "linux-aarch64-a2b1-fed-8"
+          ],
+          "aliases": []
+        },
+        {
+          "tag": "a2b3",
+          "chips": [
+            "910B3"
+          ],
+          "present_chips": [
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 21,
+          "total_cards": 168,
+          "labels": [
+            "linux-aarch64-a2b3-nightly-fed-1",
+            "linux-aarch64-a2b3-nightly-fed-2",
+            "linux-aarch64-a2b3-nightly-fed-4",
+            "linux-aarch64-a2b3-nightly-fed-8"
+          ],
+          "aliases": []
+        },
+        {
+          "tag": "a2b3",
+          "chips": [
+            "910B3"
+          ],
+          "present_chips": [
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "karc",
+              "machines": 4,
+              "cards": 32
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 25,
+          "total_cards": 200,
+          "labels": [
+            "linux-aarch64-a2b3-fed-1",
+            "linux-aarch64-a2b3-fed-2",
+            "linux-aarch64-a2b3-fed-4",
+            "linux-aarch64-a2b3-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b3-1",
+            "linux-aarch64-a2b3-2",
+            "linux-aarch64-a2b3-4",
+            "linux-aarch64-a2b3-8"
+          ]
+        },
+        {
+          "tag": "a2b3",
+          "chips": [
+            "910B3"
+          ],
+          "present_chips": [
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 4,
+              "cards": 32
+            }
+          ],
+          "total_machines": 4,
+          "total_cards": 32,
+          "labels": [
+            "linux-aarch64-a2b3-karc-fed-1",
+            "linux-aarch64-a2b3-karc-fed-2",
+            "linux-aarch64-a2b3-karc-fed-4",
+            "linux-aarch64-a2b3-karc-fed-8"
+          ],
+          "aliases": [
+            "karc"
+          ]
+        },
+        {
+          "tag": "a2b4",
+          "chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B4",
+            "910B4-1"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "gy-001",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "gy-001",
+              "machines": 6,
+              "cards": 48
+            },
+            {
+              "cluster": "karc",
+              "machines": 6,
+              "cards": 48
+            }
+          ],
+          "total_machines": 12,
+          "total_cards": 96,
+          "labels": [
+            "linux-aarch64-a2b4-fed-1",
+            "linux-aarch64-a2b4-fed-2",
+            "linux-aarch64-a2b4-fed-4",
+            "linux-aarch64-a2b4-fed-8"
+          ],
+          "aliases": []
+        },
+        {
+          "tag": "a2b1b3",
+          "chips": [
+            "910B1",
+            "910B3"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 4,
+              "cards": 32
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 25,
+          "total_cards": 200,
+          "labels": [
+            "linux-aarch64-a2b1b3-fed-1",
+            "linux-aarch64-a2b1b3-fed-2",
+            "linux-aarch64-a2b1b3-fed-4",
+            "linux-aarch64-a2b1b3-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b1b3-1-hk-001",
+            "linux-aarch64-a2b1b3-2-hk-001",
+            "linux-aarch64-a2b1b3-4-hk-001",
+            "linux-aarch64-a2b1b3-8-hk-001"
+          ]
+        },
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B3",
+            "910B4",
+            "910B4-1"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "karc",
+            "wlcb-001",
+            "gy-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "karc",
+              "machines": 10,
+              "cards": 80
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 41,
+          "total_cards": 328,
+          "labels": [
+            "linux-aarch64-a2-fed-1",
+            "linux-aarch64-a2-fed-2",
+            "linux-aarch64-a2-fed-4",
+            "linux-aarch64-a2-fed-8"
+          ],
+          "aliases": []
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-feds-2",
+            "linux-aarch64-a3-800i-feds-4",
+            "linux-aarch64-a3-800i-feds-8",
+            "linux-aarch64-a3-800i-feds-16",
+            "linux-aarch64-a3-800i-feds-high-2",
+            "linux-aarch64-a3-800i-feds-high-4",
+            "linux-aarch64-a3-800i-feds-high-8",
+            "linux-aarch64-a3-800i-feds-high-16",
+            "linux-aarch64-a3-800i-feds-nightly-2",
+            "linux-aarch64-a3-800i-feds-nightly-4",
+            "linux-aarch64-a3-800i-feds-nightly-8",
+            "linux-aarch64-a3-800i-feds-nightly-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-fed-2",
+            "linux-aarch64-a3-800i-fed-4",
+            "linux-aarch64-a3-800i-fed-8",
+            "linux-aarch64-a3-800i-fed-16",
+            "linux-aarch64-a3-800i-fed-high-2",
+            "linux-aarch64-a3-800i-fed-high-4",
+            "linux-aarch64-a3-800i-fed-high-8",
+            "linux-aarch64-a3-800i-fed-high-16",
+            "linux-aarch64-a3-800i-fed-nightly-2",
+            "linux-aarch64-a3-800i-fed-nightly-4",
+            "linux-aarch64-a3-800i-fed-nightly-8",
+            "linux-aarch64-a3-800i-fed-nightly-16",
+            "linux-aarch64-a3-800i-high-2",
+            "linux-aarch64-a3-800i-high-4",
+            "linux-aarch64-a3-800i-high-8",
+            "linux-aarch64-a3-800i-high-16",
+            "linux-aarch64-a3-800i-nightly-2",
+            "linux-aarch64-a3-800i-nightly-4",
+            "linux-aarch64-a3-800i-nightly-8",
+            "linux-aarch64-a3-800i-nightly-16"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "cards": 48
+            }
+          ],
+          "total_machines": 3,
+          "total_cards": 48,
+          "labels": [
+            "linux-aarch64-a3-800i-karc-feds-2",
+            "linux-aarch64-a3-800i-karc-feds-4",
+            "linux-aarch64-a3-800i-karc-feds-8",
+            "linux-aarch64-a3-800i-karc-feds-16"
+          ],
+          "aliases": [
+            "karc",
+            "linux-aarch64-a3-800i-karc-fed-2",
+            "linux-aarch64-a3-800i-karc-fed-4",
+            "linux-aarch64-a3-800i-karc-fed-8",
+            "linux-aarch64-a3-800i-karc-fed-16"
+          ]
+        },
+        {
+          "tag": "a3-800t",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 9,
+          "total_cards": 144,
+          "labels": [
+            "linux-aarch64-a3-800t-feds-nightly-2",
+            "linux-aarch64-a3-800t-feds-nightly-4",
+            "linux-aarch64-a3-800t-feds-nightly-8",
+            "linux-aarch64-a3-800t-feds-nightly-16",
+            "linux-aarch64-a3-800t-vllm-ascend-feds-2",
+            "linux-aarch64-a3-800t-vllm-ascend-feds-4",
+            "linux-aarch64-a3-800t-vllm-ascend-feds-8",
+            "linux-aarch64-a3-800t-vllm-ascend-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800t-fed-nightly-2",
+            "linux-aarch64-a3-800t-fed-nightly-4",
+            "linux-aarch64-a3-800t-fed-nightly-8",
+            "linux-aarch64-a3-800t-fed-nightly-16",
+            "linux-aarch64-a3-800t-nightly-2",
+            "linux-aarch64-a3-800t-nightly-4",
+            "linux-aarch64-a3-800t-nightly-8",
+            "linux-aarch64-a3-800t-nightly-16",
+            "linux-aarch64-a3-800t-vllm-ascend-fed-2",
+            "linux-aarch64-a3-800t-vllm-ascend-fed-4",
+            "linux-aarch64-a3-800t-vllm-ascend-fed-8",
+            "linux-aarch64-a3-800t-vllm-ascend-fed-16"
+          ]
+        },
+        {
+          "tag": "a3",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "openmerlin-guiyang-005"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            },
+            {
+              "cluster": "openmerlin-guiyang-005",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 37,
+          "total_cards": 592,
+          "labels": [
+            "linux-aarch64-a3-vllm-ascend-fed-2",
+            "linux-aarch64-a3-vllm-ascend-fed-4",
+            "linux-aarch64-a3-vllm-ascend-fed-8",
+            "linux-aarch64-a3-vllm-ascend-fed-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-2",
+            "linux-aarch64-a3-4",
+            "linux-aarch64-a3-8",
+            "linux-aarch64-a3-16"
+          ]
+        },
+        {
+          "tag": "a5-950pr",
+          "chips": [
+            "Ascend950PR"
+          ],
+          "present_chips": [
+            "Ascend950PR"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a5",
+          "family_label": "A5（950 系列）",
+          "members": [
+            "sh-001"
+          ],
+          "targets": [
+            {
+              "cluster": "sh-001",
+              "machines": 1,
+              "cards": 8
+            }
+          ],
+          "total_machines": 1,
+          "total_cards": 8,
+          "labels": [
+            "linux-aarch64-a5-vllm-ascend-950pr-fed-1",
+            "linux-aarch64-a5-vllm-ascend-950pr-fed-2",
+            "linux-aarch64-a5-vllm-ascend-950pr-fed-4",
+            "linux-aarch64-a5-vllm-ascend-950pr-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a5-950pr-fed-1",
+            "linux-aarch64-a5-950pr-fed-2",
+            "linux-aarch64-a5-950pr-fed-4",
+            "linux-aarch64-a5-950pr-fed-8",
+            "linux-aarch64-a5-fed-1",
+            "linux-aarch64-a5-fed-2",
+            "linux-aarch64-a5-fed-4",
+            "linux-aarch64-a5-fed-8"
+          ]
+        },
+        {
+          "tag": "a5-950dt",
+          "chips": [
+            "Ascend950DT"
+          ],
+          "present_chips": [
+            "Ascend950DT"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a5",
+          "family_label": "A5（950 系列）",
+          "members": [
+            "sh-001",
+            "wlcb-002"
+          ],
+          "targets": [
+            {
+              "cluster": "sh-001",
+              "machines": 2,
+              "cards": 16
+            },
+            {
+              "cluster": "wlcb-002",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 10,
+          "total_cards": 80,
+          "labels": [
+            "linux-aarch64-a5-vllm-ascend-950dt-fed-1",
+            "linux-aarch64-a5-vllm-ascend-950dt-fed-2",
+            "linux-aarch64-a5-vllm-ascend-950dt-fed-4",
+            "linux-aarch64-a5-vllm-ascend-950dt-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a5-950dt-fed-1",
+            "linux-aarch64-a5-950dt-fed-2",
+            "linux-aarch64-a5-950dt-fed-4",
+            "linux-aarch64-a5-950dt-fed-8",
+            "linux-aarch64-a5-fed-1",
+            "linux-aarch64-a5-fed-2",
+            "linux-aarch64-a5-fed-4",
+            "linux-aarch64-a5-fed-8"
+          ]
+        }
+      ],
+      "label_count": 64,
+      "alias_count": 65,
+      "federations": [
+        "a2-1980",
+        "a3-n",
+        "a5"
+      ]
+    },
+    "XPU-Forces/mojo_opset": {
+      "pools": [
+        {
+          "tag": "a2b3",
+          "chips": [
+            "910B3"
+          ],
+          "present_chips": [
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "cards": 104
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "cards": 64
+            }
+          ],
+          "total_machines": 21,
+          "total_cards": 168,
+          "labels": [
+            "linux-aarch64-a2-mojo-fed-1",
+            "linux-aarch64-a2-mojo-fed-2",
+            "linux-aarch64-a2-mojo-fed-4",
+            "linux-aarch64-a2-mojo-fed-8"
+          ],
+          "aliases": [
+            "hk-001",
+            "linux-aarch64-a2b3-1",
+            "linux-aarch64-a2b3-1-hk-001",
+            "linux-aarch64-a2b3-2",
+            "linux-aarch64-a2b3-2-hk-001",
+            "linux-aarch64-a2b3-4",
+            "linux-aarch64-a2b3-4-hk-001",
+            "linux-aarch64-a2b3-8",
+            "linux-aarch64-a2b3-8-hk-001"
+          ]
+        },
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "cards": 112
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "cards": 192
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "cards": 144
+            }
+          ],
+          "total_machines": 28,
+          "total_cards": 448,
+          "labels": [
+            "linux-aarch64-a3-800i-mojo-feds-2",
+            "linux-aarch64-a3-800i-mojo-feds-4",
+            "linux-aarch64-a3-800i-mojo-feds-8",
+            "linux-aarch64-a3-800i-mojo-feds-16"
+          ],
+          "aliases": [
+            "cn12-001",
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-2-cn12-001",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-4-cn12-001",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-8-cn12-001",
+            "linux-aarch64-a3-800i-16",
+            "linux-aarch64-a3-800i-16-cn12-001",
+            "linux-aarch64-a3-800i-mojo-fed-2",
+            "linux-aarch64-a3-800i-mojo-fed-4",
+            "linux-aarch64-a3-800i-mojo-fed-8",
+            "linux-aarch64-a3-800i-mojo-fed-16"
+          ]
+        }
+      ],
+      "label_count": 8,
+      "alias_count": 22,
+      "federations": [
+        "a2-1980",
+        "a3-n"
+      ]
+    }
+  }
+}
