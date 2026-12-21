@@ -14,6 +14,8 @@
 | Pending | 镜像 | [镜像未同步到 SWR（not found）](#image-not-synced-to-swr) |
 | Pending | 镜像 | [镜像拉取失败：仓库证书过期（ImagePullBackOff）](#image-pull-cert-expired) |
 | Pending | 镜像 | [镜像拉取慢（Initialize containers 卡住）](#image-pull-slow) |
+| Pending | 镜像 | [镜像拉取失败：节点访问不了 docker.io](#image-pull-no-docker-io) |
+| Pending | 调度 | [Pod 被 ephemeral-storage 驱逐](#ephemeral-storage-evicted) |
 | Pending | 容器创建 | [Secret / ConfigMap 配置错误](#createcontainerconfigerror) |
 | Pending | 容器创建 | [容器启动即死（postStart 钩子 exit 137）](#poststart-exit-137) |
 | Pending | 容器创建 | [novolume 模式失败 / 额外耗时](#novolume-hook-failures) |
@@ -34,9 +36,13 @@
 | Running | Workflow | [任务耗时异常（模型加载 / checkout）](#ci-slow) |
 | Running | Workflow | [checkout / 子模块拉取失败（断流 early EOF / DNS 解析失败）](#checkout-submodule-fetch-failed) |
 | Running | Workflow | [依赖工件下载 404（上游 release 资产已下线）](#dependency-artifact-404) |
+| Running | Workflow | [pip 缓存 wheel 文件丢失（多机并发写共享盘）](#pip-cache-wheel-missing) |
 | Running | 任务卡死 | [任务长时间卡住 / 超时（引擎进程挂起）](#vllm-v1-streaming-hang) |
 | Running | 构建 | [构建缓存损坏（BuildKit parent snapshot）](#buildkit-cache-corrupt) |
+| Running | 构建 | [buildkitd 被磁盘驱逐（graceful_stop）](#buildkitd-evicted-graceful-stop) |
 | Running | 通信 | [HCCL 通信端口被占用](#hccl-port-already-bound) |
+| Running | 通信 | [HCCL 建链失败（950PR 缺 /etc/hccl_rootinfo.json）](#hccl-rootinfo-missing) |
+| Running | 通信 | [KV 传输端点匹配失败（HIXL EndpointMatcher）](#hixl-endpoint-matcher) |
 | Running | 环境 | [模型缓存缺失 / 不完整](#incomplete-model-snapshot) |
 | Running | 环境 | [NPU 卡数口径不一致（双 chip 封装，自检误判卡数不足）](#npu-card-count-convention) |
 | Running | 算子 | [NPU 算子 / 内核层报错（EZ3002 / 500002）](#npu-operator-kernel-error) |
@@ -52,6 +58,11 @@
 | 平台 | 弹性伸缩 | [弹性节点被 drift 驱逐（exit 130）](#karpenter-drift-interruption) |
 | 平台 | Runner | [Runner 名额被残留 EphemeralRunner 占用](#ephemeralrunner-stuck) |
 | 平台 | Runner | [Runner 版本过旧（GitHub 提升最低版本）](#runner-version-eol) |
+| 平台 | 调度 | [联邦调度异常（任务堆到单一集群 / 成员闲置）](#fedsched-break-glass) |
+| 平台 | 调度 | [排队很久但部分节点 NPU 空闲（双调度器预留冲突）](#dual-scheduler-reservation) |
+| 平台 | 镜像 | [listener 批量 ImagePullBackOff（镜像代理故障）](#arc-listener-image-pull) |
+| 平台 | 控制面 | [EphemeralRunner 已 Running 但无 Pod（准入 Webhook 不可用）](#admission-webhook-unavailable) |
+| 平台 | 节点异常 | [Pod 长期 Terminating（驱动 D 状态 / cgroup 删除失败）](#pod-terminating-dstate) |
 <!-- ERROR_SUMMARY_TABLE_END -->
 
 ---
@@ -172,6 +183,36 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 > [#271](https://github.com/ascend-gha-runners/docs/issues/271)
 > [#121](https://github.com/ascend-gha-runners/docs/issues/121)
 > [#308](https://github.com/ascend-gha-runners/docs/issues/308)
+
+#### 镜像拉取失败：节点访问不了 docker.io（联邦成员出口不一致） { #image-pull-no-docker-io }
+
+**现象**：联邦池标签（如 `linux-aarch64-a2-swift-fed-1`）落到 wlcb-001 后持续 `Back-off pulling image "ascendai/cann:8.3.rc2-910b-ubuntu22.04-py3.11"`，`ImagePullBackOff (failed for 300s, exceeding the 300s grace period)`，Pod Pending 5m32s 后 exit 1；同日 07:48 同镜像在 hk-001 的 `linux-aarch64-a2-1` 上运行成功（issue #349）。
+
+**根因**：wlcb-001 节点访问 docker.io 不通（直连 TLS handshake 被 reset，走集群 squid 超时），而 hk-001 可通；联邦成员镜像出口能力不一致。`imagePullPolicy: Always` 下即使节点有缓存也要校验 manifest，因此在 wlcb-001 节点上预热同样无效。
+
+**解决**：
+
+1. 确认失败是否只发生在部分成员集群（同标签其它成员 / 同日同镜像是否成功）；
+2. 把 workflow 中的 docker.io 镜像改为 **SWR 同源地址**（如 `swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann:8.3.rc2-910b-ubuntu22.04-py3.11`，digest 一致），无需改标签或 scale set；
+3. 重跑验证；长期由平台侧统一联邦成员镜像出口（配置 mirror / 代理，或规范联邦池统一走 SWR）。
+
+> **Ref:**
+> [#349](https://github.com/ascend-gha-runners/docs/issues/349)
+
+#### Pod 被 ephemeral-storage 驱逐（节点 nodefs/imageFs 同盘不足） { #ephemeral-storage-evicted }
+
+**现象**：cn12-001 `linux-*-cpu-4` 镜像构建 runner 池的 workflow Pod 在 `Initialize containers` 阶段反复被 kubelet **Evicted**，job 未跑先失败；事件报 `The node was low on resource: ephemeral-storage`（issue #373）。
+
+**根因**：节点 98Gi 盘同时承载 kubelet nodefs 与 containerd image store，调度账面 allocatable 未扣已落盘镜像层；多个构建 Pod 叠在同一热节点后可用量击穿驱逐线（9.79Gi），且 GC 无法释放仍在引用的镜像。
+
+**解决**：
+
+1. 查 Pod 事件是否为 Evicted 且原因为 `ephemeral-storage`（Initialize containers 阶段失败、无业务日志）；
+2. 直接 **Re-run failed jobs**；
+3. 反复出现时反馈 CI 侧（已通过节点盘扩容 98G→197G + 构建池软打散 + `ephemeral-storage` request 30Gi 缓解，并补磁盘告警）。
+
+> **Ref:**
+> [#373](https://github.com/ascend-gha-runners/docs/issues/373)
 
 ### 容器创建错误
 
@@ -487,6 +528,21 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 > **Ref:**
 > [#332](https://github.com/ascend-gha-runners/docs/issues/332)
 
+#### pip 缓存 wheel 文件丢失（多机并发写共享盘） { #pip-cache-wheel-missing }
+
+**现象**：安装构建依赖时 pip 选中了一个缓存 wheel，但打开时报 **`No such file or directory: '/root/.cache/pip/wheels/60/2a/1f/.../arctic_inference-0.1.1-cp312-cp312-linux_aarch64.whl'`**（issue #353）。
+
+**根因**：该缓存不是平台侧提供的缓存；业务方多机任务同时挂载同一个共享盘，任务并发写导致文件丢失，需业务侧自行定位是否并发引起。
+
+**解决**：
+
+1. 确认是否仅在多机并发任务共写共享盘时出现；
+2. 业务侧改为各自独立缓存 / 临时目录，或对共享盘写入加锁，避免并发写同一路径；
+3. 重跑验证。
+
+> **Ref:**
+> [#353](https://github.com/ascend-gha-runners/docs/issues/353)
+
 #### 任务耗时异常（模型加载 / checkout） { #ci-slow }
 
 **现象**：模型加载 70G 耗时约 **1100s**（issue #13）；checkout 偶发特别慢（issue #202）。
@@ -537,6 +593,21 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 > **Ref:**
 > [#291](https://github.com/ascend-gha-runners/docs/issues/291)
 
+#### buildkitd 被磁盘驱逐（buildctl 报 graceful_stop） { #buildkitd-evicted-graceful-stop }
+
+**现象**：`buildctl build` 在收尾 / 推镜像阶段报 **`error: failed to receive status: rpc error: code = Unavailable desc = closing transport due to: connection error: desc = "error reading from server: EOF", received prior goaway: code: NO_ERROR, debug data: "graceful_stop"`**，step 直接失败，看起来像网络抖动（issue #348）。
+
+**根因**：`received prior goaway` 说明服务端先发了 `GOAWAY(NO_ERROR, graceful_stop)`，即 **buildkitd 自身执行了 GracefulStop（收到 SIGTERM）**。buildkitd 被节点 `ephemeral-storage` 驱逐（容器无 ephemeral-storage request，排驱逐第一），而 GC 阈值按 491GB 盘配置（100/200GB reserved + 300/400GB max）在 98GiB 节点上永不触发；节点磁盘周期性打满导致驱逐循环。
+
+**解决**：
+
+1. 看到 `received prior goaway ... graceful_stop` 按**服务端主动关闭**处理，不要按网络抖动 / grpc bug 降级排查；
+2. 查节点 `DiskPressure` / `Evicted` 事件与 buildkitd Pod 重建记录；
+3. 反馈 CI 侧修正 GC 阈值 / 盘规格 / 驱逐策略后重跑（本次已回退到原节点，并增加「磁盘策略不能超过节点磁盘大小」的监控）。
+
+> **Ref:**
+> [#348](https://github.com/ascend-gha-runners/docs/issues/348)
+
 ### 任务卡死 / 超时
 
 #### 任务长时间卡住 / 超时（引擎进程挂起） { #vllm-v1-streaming-hang }
@@ -573,6 +644,46 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 
 > **Ref:**
 > [#219](https://github.com/ascend-gha-runners/docs/issues/219)
+
+#### HCCL 建链失败（950PR 缺 /etc/hccl_rootinfo.json / RootInfoDetect） { #hccl-rootinfo-missing }
+
+**现象**：多卡 A5 作业在第一个 torch 集合通信建链处失败（`dist.all_reduce`）：
+
+- `hcclCommInitRootInfoConfig` **error code 4（INTERNAL）** + `EI0015 Communication_Error_Ranktable_Detect: RootInfoDetect failed`；
+- 恶化时单卡 **error code 19（HCCL_E_NPU_WORK）**，其余 rank 等约 120s 后 `EI0006 Communication_Error_Get_Socket ... some NPUs in the cluster are abnormal`；
+- 宿主机 `npu-smi` 健康检查 / ECC / pcie 全 OK（issue #275）。
+
+**根因**：950PR 机内 8 卡走 UB mesh（免 ranktable），容器 pod 的 netns 里探测不到板载口 EID / 拓扑，HCCL 回退读取约定的静态拓扑描述文件 `/etc/hccl_rootinfo.json`；**新 A5 节点缺少该文件 / 未挂载进容器**，RootInfoDetect 无数据源直接失败。文件中最机器相关的字段是 `net_instance_id`（本机 endvnic MAC），需逐机生成 / 核对。
+
+**解决**：
+
+1. 在宿主机确认 `/etc/hccl_rootinfo.json` 是否存在，并确认已挂载进 runner pod；
+2. 新 A5 节点按接入 checklist 逐机生成 / 核对（参考同机型健康节点的内容与 `net_instance_id`）；
+3. 重新调度验证；反馈平台侧把该项加入 A5 机器接入 checklist。
+
+> **Ref:**
+> [#275](https://github.com/ascend-gha-runners/docs/issues/275)
+
+#### KV 传输端点匹配失败（HIXL EndpointMatcher） { #hixl-endpoint-matcher }
+
+**现象**：A5-4 PD 分离用例服务正常启动、模型加载完成、首次 prefill 请求 200，KV 传输阶段 decode 500，日志报：
+
+```text
+EndpointMatcher::MatchEndpoints(local_endpoint_list, remote_endpoint_list, ...) failed  (hixl_client.cc:72)
+Failed to create HixlClient, remote_engine:<ip>:20381
+Mooncake KV transfer failed / TransferSync read failed
+```
+
+**根因**（按 issue #377 结论）：业务用例把 4 卡机器拆成两个 P/D 组（各看 2 卡），各自独立做端点发现时只看到本组 2 卡，跨组的 HIXL 通信端点缺失、双向匹配失败；**非基础设施配置问题**（deployment 侧注入通信 env 的尝试均为干扰，已回退，环境已是官方默认仍复现）。
+
+**解决**：
+
+1. 确认是否同一 PD 分离用例 / 分组形态稳定复现（本地同型号 14/14 通过、社区 runner 失败）；
+2. 反馈业务方按官方 A5 默认配置（A5 只需 `ASCEND_LOCAL_COMM_RES={"version":"1.3"}`，不设 `protocol_desc` / 多余 GLOBAL env）；用例侧改为**四卡全可见探针**生成完整通信资源，再让各组按物理卡号加载对应资源文件（vllm-ascend PR #22314 模式）；
+3. 重跑验证。
+
+> **Ref:**
+> [#377](https://github.com/ascend-gha-runners/docs/issues/377)
 
 ### 环境错误
 
@@ -889,6 +1000,99 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 > [#61](https://github.com/ascend-gha-runners/docs/issues/61)
 > [#116](https://github.com/ascend-gha-runners/docs/issues/116)
 
+### 联邦调度
+
+#### 联邦调度异常（任务堆到单一集群 / 成员闲置） { #fedsched-break-glass }
+
+**现象**：A3 系列联邦（a3-800i / a3-n / a3-560t）的 ARC runner pod **全部堆到 cn12-001，mind-third-ci 零接单**；cn12 上大量 runner Pending（`0/47 nodes are available: No node has enough available NPU slots`），CI 排队，而 mind / aiframework 闲置；成员集群 Ready、无 taint（issue #365）。
+
+**根因**：a3-560t dispatcher 挂死（`tick failed ... err="live: incomplete logical reservation recovery scope"`），watchdog 拉起 break-glass 原生 `karmada-scheduler-arc`；该兜底调度器无 estimator，按成员静态总容量整包投放，必然选择最大集群 cn12，并持续在「原生调度器 vs dispatcher」抢单中把其它健康联邦的新 RB 也绑走。
+
+**解决**：
+
+1. 确认是否多个联邦 Pod 集中单集群、其它成员空转（平台侧调度事件）；
+2. 反馈 CI 侧处理挂死 dispatcher / 清理被误绑到 cn12 且 Pending 的 RB；dispatcher 恢复后 watchdog 会自动缩回 `karmada-scheduler-arc`；
+3. 恢复后重跑；平台侧后续改进 break-glass 放置策略与 watchdog 触发粒度。
+
+> **Ref:**
+> [#365](https://github.com/ascend-gha-runners/docs/issues/365)
+
+#### 排队很久但部分节点 NPU 空闲（双调度器预留冲突 / LWS PodGroup） { #dual-scheduler-reservation }
+
+**现象**：sh-001 A5 8 卡作业排队 5.5–9 小时，同期 2 台节点 NPU 请求持续为 0、节点 Ready 无污点、allocatable NPU=8；pending 卡数长期 28–34；同期存在 LWS 多机任务及未消散的 PodGroup（issue #403 / #402）。
+
+**根因**：集群同时使用 **volcano**（workflow 调度，LWS 创建的 PodGroup 由 gang 插件预留 2 台 950DT 整机）与 **npu-scheduler**（runner 与 LWS pod 预留卡），两者互不感知；LWS 多机任务卡住后 PodGroup 不消散、持续在 volcano 侧预留整机，npu-scheduler 侧又被 runner 预留，形成循环，直到多机任务超时结束。
+
+**解决**：
+
+1. 确认是否存在未消散的 LWS PodGroup 与空闲节点并存；
+2. 等待多机任务超时 / 结束或人工清理后可恢复；
+3. 反馈平台侧推动 LWS 取消 PodGroup 调度或做双调度器资源打通（当前无彻底方案，机器少 + 多机任务排队长会放大）。
+
+> **Ref:**
+> [#403](https://github.com/ascend-gha-runners/docs/issues/403)
+> [#402](https://github.com/ascend-gha-runners/docs/issues/402)
+
+### 镜像代理
+
+#### listener 批量 ImagePullBackOff（镜像代理故障） { #arc-listener-image-pull }
+
+**现象**：同一集群多个 runner 标签持续 queued，`arc-systems` 下最多 87 个 listener Pod ImagePullBackOff；报 `unexpected status from HEAD request to .../gha-runner-scale-set-controller/manifests/0.14.2: 502 Bad Gateway`（issue #396）。
+
+**根因**：镜像代理 `ghcr.nju.edu.cn` 返回 502，新节点无 listener 镜像缓存，controller 重建后新 listener 全部拉取失败，CPU / NPU 池失去接单能力；该集群 controller 仍是 chart 默认的 nju 镜像，没有 SWR 兜底。
+
+**解决**：
+
+1. 检查 listener Pod 是否为 ImagePullBackOff 及镜像源错误；
+2. 属平台侧故障：反馈 CI 侧把 controller 镜像切到 SWR 多架构镜像（listener 镜像由 controller 继承），等待恢复；
+3. 恢复后重跑。
+
+> **Ref:**
+> [#396](https://github.com/ascend-gha-runners/docs/issues/396)
+
+### 控制面
+
+#### EphemeralRunner 已 Running 但无 Pod（准入 Webhook 后端不可用） { #admission-webhook-unavailable }
+
+**现象**：任务持续 queued；带 `liqo.io/scheduling-enabled=true` 的命名空间全集群 0 个 Pod，但 ARC 侧 EphemeralRunner CR 已是 `phase=Running`、`ready=true`；admission 报：
+
+```text
+failed calling webhook "pod.mutate.liqo.io": failed to call webhook:
+Post "https://liqo-webhook.liqo.svc:9443/mutate-core-v1-pod?timeout=10s":
+dial tcp <clusterIP>:9443: connect: connection refused
+```
+
+同时 liqo 全栈 5 个 Deployment 镜像 ImagePullBackOff（issue #398）。
+
+**根因**：`ghcr.nju.edu.cn` 镜像代理故障导致 liqo 全栈组件拉取失败、`liqo-webhook` 无 Ready 端点；`pod.mutate.liqo.io` 为 `failurePolicy: Fail`，阻断受影响命名空间的所有 Pod 创建，ARC 建不出 runner Pod；EphemeralRunner 卡 Running 只是连带症状。
+
+**解决**：
+
+1. 查 EphemeralRunner CR 与 Pod 数量是否不一致，以及 admission webhook 报错；
+2. 属平台侧故障：反馈 CI 侧把镜像源切到 SWR / 官方源，并给 webhook 增加 `failurePolicy: Ignore` 兜底；
+3. 恢复后 ARC 会自动补 Pod，无需手工删 CR；重跑验证。
+
+> **Ref:**
+> [#398](https://github.com/ascend-gha-runners/docs/issues/398)
+
+### 节点异常（补充）
+
+#### Pod 长期 Terminating（驱动 D 状态 / cgroup 删除失败） { #pod-terminating-dstate }
+
+**现象**：job 结束后 Pod 一直停在 `Terminating` 6–10 小时；kubelet 每 ~10s 重试 `failed to delete cgroup paths ... device or resource busy`；旧 Pod 占用的 NPU 不释放，替换 Pod 一直 Pending；`/proc/<pid>/stack` 显示进程处于 D 状态卡在 `__synchronize_srcu`（Ascend 驱动退出路径）（issue #408）。
+
+**根因**（按 issue #408 结论）：job 运行超过 6h 被 cancel，日志收集收尾窗口仅 5 分钟且前后限制严格；日志文件很大时 5 分钟内收不完，导致 delete 没有真正执行，形成孤儿资源；驱动退出路径卡死使 cgroup 无法删除，节点需重启恢复。业务侧已规避，根治需业务方修改回收策略。
+
+**解决**：
+
+1. 确认 Pod Terminating 时长与 kubelet cgroup 删除报错；
+2. 反馈业务方调整日志收集 / 回收策略（避免大日志在 5 分钟收尾窗口内收不完）；
+3. 节点需重启恢复（force delete 只删 API 对象，不释放 NPU）；
+4. 平台侧补充 Terminating 异常监控。
+
+> **Ref:**
+> [#408](https://github.com/ascend-gha-runners/docs/issues/408)
+
 ---
 
 ## 支持
@@ -897,5 +1101,5 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 
 ---
 
-**Document version:** v2.6
-**Last updated:** 2026-11-05
+**Document version:** v2.7
+**Last updated:** 2026-12-21

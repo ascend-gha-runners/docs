@@ -14,6 +14,8 @@ Expected pod state transitions for a successful run: **Pending → Running → S
 | Pending | Image | [Image not synced to SWR (not found)](#image-not-synced-to-swr) |
 | Pending | Image | [Image pull failed: registry TLS certificate expired](#image-pull-cert-expired) |
 | Pending | Image | [Image pull slow (Initialize containers stuck)](#image-pull-slow) |
+| Pending | Image | [Image pull failed: node cannot reach docker.io](#image-pull-no-docker-io) |
+| Pending | Scheduling | [Pod evicted for ephemeral-storage](#ephemeral-storage-evicted) |
 | Pending | Container Creation | [Secret / ConfigMap config error](#createcontainerconfigerror) |
 | Pending | Container Creation | [Container dies immediately (postStart hook exit 137)](#poststart-exit-137) |
 | Pending | Container Creation | [novolume mode failures / extra time](#novolume-hook-failures) |
@@ -34,9 +36,13 @@ Expected pod state transitions for a successful run: **Pending → Running → S
 | Running | Workflow | [Abnormally slow steps (model load / checkout)](#ci-slow) |
 | Running | Workflow | [checkout / submodule fetch failed (stream break early EOF / DNS resolution)](#checkout-submodule-fetch-failed) |
 | Running | Workflow | [Dependency artifact 404 (upstream release asset removed)](#dependency-artifact-404) |
+| Running | Workflow | [pip cached wheel file missing (concurrent writes to shared disk)](#pip-cache-wheel-missing) |
 | Running | Task Hang | [Task hang / timeout (engine process stuck)](#vllm-v1-streaming-hang) |
 | Running | Build | [BuildKit cache corrupt (parent snapshot not found)](#buildkit-cache-corrupt) |
+| Running | Build | [buildkitd evicted by disk pressure (graceful_stop)](#buildkitd-evicted-graceful-stop) |
 | Running | Communication | [HCCL Port Already Bound](#hccl-port-already-bound) |
+| Running | Communication | [HCCL init failed (950PR missing /etc/hccl_rootinfo.json)](#hccl-rootinfo-missing) |
+| Running | Communication | [KV transfer endpoint mismatch (HIXL EndpointMatcher)](#hixl-endpoint-matcher) |
 | Running | Environment | [Model Cache Missing / Incomplete](#incomplete-model-snapshot) |
 | Running | Environment | [NPU card-count convention mismatch (dual-chip package)](#npu-card-count-convention) |
 | Running | Operator | [NPU operator / kernel error (EZ3002 / 500002)](#npu-operator-kernel-error) |
@@ -52,6 +58,11 @@ Expected pod state transitions for a successful run: **Pending → Running → S
 | Platform | Autoscaling | [Elastic node drift-evicted (exit 130)](#karpenter-drift-interruption) |
 | Platform | Runner | [Runner slots held by stuck EphemeralRunners](#ephemeralrunner-stuck) |
 | Platform | Runner | [Runner version too old (GitHub minimum bumped)](#runner-version-eol) |
+| Platform | Scheduling | [Federated scheduling anomaly (pods piled on one cluster / members idle)](#fedsched-break-glass) |
+| Platform | Scheduling | [Long queue with idle NPU nodes (dual-scheduler reservation conflict)](#dual-scheduler-reservation) |
+| Platform | Image | [Listeners ImagePullBackOff at scale (registry proxy failure)](#arc-listener-image-pull) |
+| Platform | Control Plane | [EphemeralRunner Running but no Pod (admission webhook backend unavailable)](#admission-webhook-unavailable) |
+| Platform | Node | [Pod stuck Terminating (driver D state / cgroup deletion failure)](#pod-terminating-dstate) |
 <!-- ERROR_SUMMARY_TABLE_END -->
 
 ---
@@ -120,6 +131,20 @@ The pod sits at **Initialize containers** for a long time: the image has no cach
 > [#271](https://github.com/ascend-gha-runners/docs/issues/271)
 > [#121](https://github.com/ascend-gha-runners/docs/issues/121)
 > [#308](https://github.com/ascend-gha-runners/docs/issues/308)
+
+#### Image pull failed: node cannot reach docker.io { #image-pull-no-docker-io }
+
+A federated-pool label (e.g. `linux-aarch64-a2-swift-fed-1`) lands on wlcb-001 and keeps failing with `Back-off pulling image "ascendai/cann:..."` / `ImagePullBackOff (failed for 300s, exceeding the 300s grace period)`; the pod stays Pending for 5m32s and exits 1. The same image succeeds on hk-001 (`linux-aarch64-a2-1`) in the same day (issue #349). The wlcb-001 node cannot reach docker.io (direct TLS handshake reset, cluster squid timeout) while hk-001 can; federated members have inconsistent registry egress. With `imagePullPolicy: Always` pre-pulling on the node does not help. Confirm the failure only hits some members, switch the workflow image to the **same SWR copy** (same digest, e.g. `swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann:...`), then re-run; long-term the platform side should unify federated-member registry egress.
+
+> **Ref:**
+> [#349](https://github.com/ascend-gha-runners/docs/issues/349)
+
+#### Pod evicted for ephemeral-storage { #ephemeral-storage-evicted }
+
+Workflow pods of the cn12-001 `linux-*-cpu-4` image-build pool are repeatedly **Evicted** by kubelet during `Initialize containers`, before any job work starts; the event reports `The node was low on resource: ephemeral-storage` (issue #373). The node's 98Gi disk hosts both kubelet nodefs and the containerd image store, and the schedulable bookkeeping does not subtract on-disk image layers; stacking several build pods on one hot node crosses the eviction threshold (9.79Gi) while GC cannot free images still in use. Check the pod event for Evicted + ephemeral-storage, **Re-run failed jobs**, and report repeated occurrences to the CI side (mitigated by expanding the disk 98G→197G, soft spreading build pools, adding a 30Gi ephemeral-storage request, and adding disk alerts).
+
+> **Ref:**
+> [#373](https://github.com/ascend-gha-runners/docs/issues/373)
 
 ### Container Creation Errors
 
@@ -294,6 +319,13 @@ The dependency-install step returns **404** four times in a row, every later tes
 > **Ref:**
 > [#332](https://github.com/ascend-gha-runners/docs/issues/332)
 
+#### pip cached wheel file missing (concurrent writes to shared disk) { #pip-cache-wheel-missing }
+
+While installing build dependencies pip selects a cached wheel and then fails to open it: **`No such file or directory: '/root/.cache/pip/wheels/60/2a/1f/.../arctic_inference-0.1.1-cp312-cp312-linux_aarch64.whl'`** (issue #353). This cache is not provided by the platform; the business side mounts the same shared disk from multiple machines and writes concurrently, losing the file — they need to investigate the concurrency cause themselves. Confirm it only happens with concurrent multi-machine tasks sharing the disk; use per-task cache / temp directories or add a write lock; then re-run.
+
+> **Ref:**
+> [#353](https://github.com/ascend-gha-runners/docs/issues/353)
+
 #### Abnormally slow steps (model load / checkout) { #ci-slow }
 
 Loading a 70G model takes about **1100s** (issue #13); checkout is occasionally very slow (issue #202). Storage bandwidth is insufficient (issue #13 reached 1GB/s after moving the model to local storage); checkout's network traffic goes out the same IP used by model downloads and gets saturated (issue #202). Check whether model-load / checkout times are clearly abnormal; upgrade storage / split the traffic (keep checkout and model downloads off the same egress); and contact the infrastructure team for infrastructure-level issues.
@@ -319,6 +351,13 @@ Image build reports **`ERROR: failed to solve: failed to compute cache key: pare
 > **Ref:**
 > [#291](https://github.com/ascend-gha-runners/docs/issues/291)
 
+#### buildkitd evicted by disk pressure (graceful_stop) { #buildkitd-evicted-graceful-stop }
+
+`buildctl build` reports **`error: failed to receive status: rpc error: code = Unavailable desc = closing transport due to: connection error: desc = "error reading from server: EOF", received prior goaway: code: NO_ERROR, debug data: "graceful_stop"`** during image push / teardown, and the step fails — it looks like network jitter (issue #348). `received prior goaway` means the server sent `GOAWAY(NO_ERROR, graceful_stop)` first: **buildkitd itself called GracefulStop (got SIGTERM)**. It was evicted by node `ephemeral-storage` (the container declares no ephemeral-storage request, so it is evicted first), while its GC thresholds (100/200GB reserved + 300/400GB max, set for a 491GB disk) never trigger on a 98GiB node; the disk fills and eviction loops. Treat `received prior goaway ... graceful_stop` as a server-initiated shutdown (not network jitter or a grpc bug); check node `DiskPressure` / `Evicted` events and buildkitd pod recreation; report to the CI side to fix GC thresholds / disk size / eviction policy, then re-run (this time rolled back to the original node and added a monitor that disk policies must not exceed the node disk size).
+
+> **Ref:**
+> [#348](https://github.com/ascend-gha-runners/docs/issues/348)
+
 ### Task Hang / Timeout
 
 #### Task hang / timeout (engine process stuck) { #vllm-v1-streaming-hang }
@@ -336,6 +375,28 @@ Multi-node job fails in Running phase with `Communication_Error_Bind_IP_Port(EI0
 
 > **Ref:**
 > [#219](https://github.com/ascend-gha-runners/docs/issues/219)
+
+#### HCCL init failed (950PR missing /etc/hccl_rootinfo.json) { #hccl-rootinfo-missing }
+
+A multi-card A5 job fails at the first torch collective (e.g. `dist.all_reduce`): `hcclCommInitRootInfoConfig` **error code 4 (INTERNAL)** + `EI0015 Communication_Error_Ranktable_Detect: RootInfoDetect failed`; when it worsens one card hits **error code 19 (HCCL_E_NPU_WORK)** and the other ranks report `EI0006 Communication_Error_Get_Socket ... some NPUs in the cluster are abnormal` after ~120s; host `npu-smi` health / ECC / pcie are all OK (issue #275). 950PR intra-node connectivity uses the UB mesh (no rank table), the container netns cannot see board-port EIDs / topology, so HCCL falls back to the static description `/etc/hccl_rootinfo.json`; **new A5 nodes lack this file / do not mount it into the container**, leaving RootInfoDetect with no data source. Its machine-specific field is `net_instance_id` (the host endvnic MAC), so generate / verify it per machine. Check the file exists on the host and is mounted into the pod; on new A5 nodes follow the onboarding checklist to generate / verify per machine; re-schedule and verify, and ask the platform side to add this to the A5 node onboarding checklist.
+
+> **Ref:**
+> [#275](https://github.com/ascend-gha-runners/docs/issues/275)
+
+#### KV transfer endpoint mismatch (HIXL EndpointMatcher) { #hixl-endpoint-matcher }
+
+An A5-4 PD-disaggregated case starts services and loads the model fine, the first prefill returns 200, then decode returns 500 in KV transfer:
+
+```text
+EndpointMatcher::MatchEndpoints(local_endpoint_list, remote_endpoint_list, ...) failed  (hixl_client.cc:72)
+Failed to create HixlClient, remote_engine:<ip>:20381
+Mooncake KV transfer failed / TransferSync read failed
+```
+
+Per issue #377, the business test splits a 4-card machine into two P/D groups (2 cards each); each group discovers endpoints independently and only sees its own 2 cards, so cross-group HIXL endpoints are missing and bidirectional matching fails — **not an infrastructure config issue** (injected communication env vars in deployment were distractors and were reverted; the environment with official defaults still reproduces). Confirm the same PD-disaggregated case reproduces stably; tell the business side to use official A5 defaults (A5 only needs `ASCEND_LOCAL_COMM_RES={"version":"1.3"}`, no `protocol_desc` / extra GLOBAL env) and to generate complete communication resources with a four-card-visible probe before loading per-group resources by physical card id (the vllm-ascend PR #22314 pattern); then re-run.
+
+> **Ref:**
+> [#377](https://github.com/ascend-gha-runners/docs/issues/377)
 
 ### Environment Errors
 
@@ -496,6 +557,58 @@ After GitHub announces a raised minimum version for self-hosted runners, runners
 > [#61](https://github.com/ascend-gha-runners/docs/issues/61)
 > [#116](https://github.com/ascend-gha-runners/docs/issues/116)
 
+### Federated Scheduling
+
+#### Federated scheduling anomaly (pods piled on one cluster / members idle) { #fedsched-break-glass }
+
+ARC runner pods of the A3 federations (a3-800i / a3-n / a3-560t) all pile onto **cn12-001** while mind-third-ci gets zero; many runner pods Pending on cn12 (`0/47 nodes are available: No node has enough available NPU slots`), CI queues, while mind / aiframework sit idle; member clusters are Ready with no taints (issue #365). The a3-560t dispatcher hung (`tick failed ... err="live: incomplete logical reservation recovery scope"`), the watchdog raised the break-glass native `karmada-scheduler-arc`, which has no estimator and places by static total capacity — inevitably picking the largest cluster cn12 — and keeps stealing new RB of other healthy federations in the race. Confirm multiple federations pile onto one cluster while other members are idle (platform scheduling event); report to the CI side to clean up the hung dispatcher / mis-bound RB (after dispatcher recovery the watchdog scales `karmada-scheduler-arc` back to 0); then re-run. The platform side plans to improve break-glass placement and watchdog granularity.
+
+> **Ref:**
+> [#365](https://github.com/ascend-gha-runners/docs/issues/365)
+
+#### Long queue with idle NPU nodes (dual-scheduler reservation conflict) { #dual-scheduler-reservation }
+
+A sh-001 A5 8-card job queues for 5.5–9 hours while 2 nodes show zero NPU requests, are Ready, untainted, with allocatable NPU=8; pending cards stay at 28–34; an LWS multi-node task and an unexpired PodGroup coexist (issues #403 / #402). The cluster uses both **volcano** (workflow scheduling; the LWS-created PodGroup reserves 2 whole 950DT nodes via the gang plugin) and **npu-scheduler** (runner and LWS pods reserve cards); they do not see each other. The stuck LWS multi-node task keeps the PodGroup alive and volcano reserves whole nodes while npu-scheduler sees runner reservations, looping until the multi-node task times out. Confirm an unexpired LWS PodGroup coexists with idle nodes; wait for the multi-node task to time out / finish or be cleaned up; report to the platform side to push LWS to drop PodGroup scheduling or bridge the two schedulers (no complete fix yet; few machines + many multi-node tasks amplify it).
+
+> **Ref:**
+> [#403](https://github.com/ascend-gha-runners/docs/issues/403)
+> [#402](https://github.com/ascend-gha-runners/docs/issues/402)
+
+### Registry Proxy
+
+#### Listeners ImagePullBackOff at scale (registry proxy failure) { #arc-listener-image-pull }
+
+Multiple runner labels on one cluster stay queued; up to 87 listener pods under `arc-systems` are ImagePullBackOff with `unexpected status from HEAD request to .../gha-runner-scale-set-controller/manifests/0.14.2: 502 Bad Gateway` (issue #396). The registry proxy `ghcr.nju.edu.cn` returns 502; new nodes have no listener image cache and after the controller rebuild all new listeners fail to pull, so CPU / NPU pools cannot accept jobs; the cluster's controller still used the chart-default nju image without an SWR fallback. Check listener pods for ImagePullBackOff and the registry error; this is a platform-side incident — report to the CI side to switch the controller image to the multi-arch SWR image (listeners inherit it) and wait for recovery; then re-run.
+
+> **Ref:**
+> [#396](https://github.com/ascend-gha-runners/docs/issues/396)
+
+### Control Plane
+
+#### EphemeralRunner Running but no Pod (admission webhook backend unavailable) { #admission-webhook-unavailable }
+
+Jobs stay queued; namespaces labeled `liqo.io/scheduling-enabled=true` have 0 pods cluster-wide while ARC shows EphemeralRunner CR `phase=Running`, `ready=true`; admission reports:
+
+```text
+failed calling webhook "pod.mutate.liqo.io": failed to call webhook:
+Post "https://liqo-webhook.liqo.svc:9443/mutate-core-v1-pod?timeout=10s":
+dial tcp <clusterIP>:9443: connect: connection refused
+```
+
+and all 5 liqo Deployments are ImagePullBackOff (issue #398). A `ghcr.nju.edu.cn` registry proxy failure made the whole liqo stack fail to pull, leaving `liqo-webhook` without Ready endpoints; `pod.mutate.liqo.io` has `failurePolicy: Fail`, blocking pod creation in the affected namespaces so ARC cannot create runner pods — the stuck Running EphemeralRunners are only a symptom. Check the mismatch between EphemeralRunner CRs and Pods plus the admission error; report to the CI side to switch the registry to SWR / upstream and add a `failurePolicy: Ignore` fallback; after recovery ARC creates the pods automatically (no need to delete CRs), then re-run.
+
+> **Ref:**
+> [#398](https://github.com/ascend-gha-runners/docs/issues/398)
+
+### Node Abnormalities (cont.)
+
+#### Pod stuck Terminating (driver D state / cgroup deletion failure) { #pod-terminating-dstate }
+
+After a job ends its Pod stays `Terminating` for 6–10 hours; kubelet retries `failed to delete cgroup paths ... device or resource busy` every ~10s; the NPU held by the old Pod is not released and replacement Pods stay Pending; `/proc/<pid>/stack` shows processes in D state stuck at `__synchronize_srcu` (Ascend driver exit path) (issue #408). Per the issue #408 conclusion: the job ran over 6h and was cancelled, the log-collection teardown window is only 5 minutes with strict bounds; with large logs it cannot finish in 5 minutes, so the delete never really runs and orphan resources remain; the stuck driver exit path makes cgroup deletion impossible and the node needs a reboot. The business side has worked around it; the ultimate fix needs the business side to change its log-collection / reclamation strategy. Check the Terminating duration and kubelet cgroup errors; tell the business side to adjust log collection / reclamation; reboot the node to recover (force delete only removes API objects, NPUs remain held); the platform side will add Terminating anomaly monitoring.
+
+> **Ref:**
+> [#408](https://github.com/ascend-gha-runners/docs/issues/408)
+
 ---
 
 ## Support
@@ -504,5 +617,5 @@ If you encounter an issue not listed on this page, please [create a discussion](
 
 ---
 
-**Document version:** v2.6
-**Last updated:** 2026-11-05
+**Document version:** v2.7
+**Last updated:** 2026-12-21
