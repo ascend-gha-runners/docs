@@ -1,6 +1,8 @@
 # org/repo|workflow-file.yml|ccache_default|uv_default|buildkit_default|squid_default|gitcdn_default|runson_default
-# 默认值仅在审计无法确认时使用（⚙️/🔍/⚠️）
-# 审计确认的 ✅ 或 ❌ 优先级高于默认值
+# 默认值列（第 3 列起，可填 ✅ 或 ❌，留空表示没有默认值）只由 update_repo_md.py 解析；check_cache_from_logs.sh 只读前两列（仓库名、workflow 文件）
+# 6 个缓存格取值优先级（只作用于 docs/Repo.md 表格里已有的仓库行）：审计确认的 ✅/❌ > 表格里已有的值（非空且非 -） > 这里的默认值
+# 默认值只在审计为 -（无证据）、且表格该格为空或 - 时写入；写入后即成为表格旧值，审计仍为 - 时改或删这里的默认值都不会改变该格
+# 权威实现是 update_repo_md.py 的 resolve_cell()，行为由 test_update_repo_md.py 固化；与注释不一致时以代码为准并同步本注释
 sgl-project/sglang|pr-test-npu.yml||||||
 vllm-project/vllm-ascend|pr_test_full.yaml||||||
 vllm-project/vllm-omni|||||||
