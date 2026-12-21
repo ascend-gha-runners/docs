@@ -193,7 +193,7 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 **解决**：
 
 1. 确认失败是否只发生在部分成员集群（同标签其它成员 / 同日同镜像是否成功）；
-2. 把 workflow 中的 docker.io 镜像改为 **SWR 同源地址**（如 `swr.cn-southwest-2.myhuaweicloud.com/base_image/ascend-ci/cann:8.3.rc2-910b-ubuntu22.04-py3.11`，digest 一致），无需改标签或 scale set；
+2. 把 workflow 中的 docker.io 镜像改为 **SWR 同源地址**（同一 SWR 镜像仓库路径下的同名镜像，digest 一致，如 `swr.<region>.myhuaweicloud.com/<namespace>/cann:8.3.rc2-910b-ubuntu22.04-py3.11`），无需改标签或 scale set；
 3. 重跑验证；长期由平台侧统一联邦成员镜像出口（配置 mirror / 代理，或规范联邦池统一走 SWR）。
 
 > **Ref:**
