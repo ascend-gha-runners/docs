@@ -28,7 +28,8 @@
         { "label": "节点异常（DNS 解析 / 时钟偏移）", "to": "leaf_node_infra_abnormal" },
         { "label": "控制面 API 瞬断（cleanup 阶段）", "to": "leaf_apiserver_transient" },
         { "label": "节点硬件故障（NPU 挂死 / NotReady）", "to": "leaf_node_hardware" },
-        { "label": "弹性节点被 drift 驱逐（任务被中断 exit 130）", "to": "leaf_karpenter_drift" }
+        { "label": "弹性节点被 drift 驱逐（任务被中断 exit 130）", "to": "leaf_karpenter_drift" },
+        { "label": "Pod 长期 Terminating（驱动 D 状态 / cgroup 删除失败）", "to": "leaf_pod_terminating_dstate" }
       ]
     },
 
@@ -56,7 +57,9 @@
         { "label": "novolume 模式失败 / 额外耗时", "to": "leaf_novolume_hook" },
         { "label": "调度失败（资源 / 节点）", "to": "leaf_scheduling" },
         { "label": "调度到架构不匹配的节点", "to": "leaf_arch_mismatch" },
-        { "label": "PVC 不存在", "to": "leaf_binding" }
+        { "label": "PVC 不存在", "to": "leaf_binding" },
+        { "label": "镜像拉取失败：节点访问不了 docker.io", "to": "leaf_image_pull_no_docker_io" },
+        { "label": "Pod 被 ephemeral-storage 驱逐（节点盘不足）", "to": "leaf_ephemeral_storage_evicted" }
       ]
     },
 
@@ -75,6 +78,9 @@
         { "label": "依赖缓存异常（pypi / rust）", "to": "leaf_dep_cache" },
         { "label": "依赖工件下载 404（上游资产已下线）", "to": "leaf_dep_artifact_404" },
         { "label": "HCCL 通信端口被占用", "to": "leaf_hccl_port_bound" },
+        { "label": "HCCL 建链失败（950PR 缺 hccl_rootinfo.json）", "to": "leaf_hccl_rootinfo_missing" },
+        { "label": "KV 传输端点匹配失败（HIXL EndpointMatcher）", "to": "leaf_hixl_endpoint_matcher" },
+        { "label": "pip 缓存 wheel 文件丢失（并发写共享盘）", "to": "leaf_pip_cache_wheel_missing" },
         { "label": "模型缓存缺失 / 不完整", "to": "leaf_incomplete_snapshot" },
         { "label": "NPU 卡数口径不一致（自检误判卡数不足）", "to": "leaf_npu_card_count" },
         { "label": "任务长时间卡住 / 超时", "to": "leaf_running_hang" },
@@ -96,7 +102,11 @@
         { "label": "Runner 可能未上线", "to": "leaf_runner_offline" },
         { "label": "Runner 名额被残留 EphemeralRunner 占用", "to": "leaf_ephemeralrunner_stuck" },
         { "label": "Runner 版本过旧（GitHub 提升最低版本）", "to": "leaf_runner_version_eol" },
-        { "label": "任务卡在虚拟节点（接管异常）", "to": "leaf_wait_liqo_offload" }
+        { "label": "任务卡在虚拟节点（接管异常）", "to": "leaf_wait_liqo_offload" },
+        { "label": "联邦调度异常（任务堆单集群 / 成员闲置）", "to": "leaf_fedsched_break_glass" },
+        { "label": "排队很久但部分节点 NPU 空闲（双调度器预留冲突）", "to": "leaf_dual_scheduler_reservation" },
+        { "label": "listener 批量 ImagePullBackOff（镜像代理故障）", "to": "leaf_listener_image_pull" },
+        { "label": "EphemeralRunner 已 Running 但无 Pod（准入 Webhook 不可用）", "to": "leaf_admission_webhook_unavailable" }
       ]
     },
 
@@ -307,6 +317,8 @@
         "在仓库 Settings → Actions → Runners 查看 Runner 状态是否 Online",
         "确认仓库 / 组织有权访问该 Runner Group",
         "若该标签对应线下集群机器，确认是否处于维护 / 下线（a2b3 苏州集群机器常变动），必要时改用线上资源标签",
+        "确认该标签对应的 runner scale set 是否已完整配置并上线（listener 是否创建）；测试 / 新建标签联系基础设施方确认上线状态",
+        "确认仓库是否已正式接入 CI（未接入时没有 runner 接单），联系对接人完成接入后重试",
         "若长期离线，联系基础设施团队排查"
       ],
       "links": [
@@ -336,6 +348,7 @@
       "text": "构建阶段具体是哪种情况？",
       "branches": [
         { "label": "构建缓存损坏（parent snapshot 不存在）", "to": "leaf_buildkit_cache" },
+        { "label": "buildkitd 被磁盘驱逐（graceful_stop）", "to": "leaf_buildkitd_evicted" },
         { "label": "构建脚本 / 依赖错误", "to": "leaf_build" }
       ]
     },
@@ -870,6 +883,182 @@
       ],
       "links": [
         { "text": "查看案例", "href": "/docs/error-types-zh/#nfs-lock-unavailable" }
+      ]
+    },
+
+    "leaf_image_pull_no_docker_io": {
+      "type": "leaf",
+      "title": "镜像拉取失败：节点访问不了 docker.io（联邦成员出口不一致）",
+      "summary": "联邦池标签落到部分成员集群后 ImagePullBackOff（failed for 300s, exceeding the 300s grace period），Pod Pending 约 5 分半后 exit 1；同镜像在其它成员可正常拉取。",
+      "symptoms": ["ImagePullBackOff", "Back-off pulling image", "registry-1.docker.io", "exceeding the 300s grace period", "connection reset by peer"],
+      "badge": "check-workflow",
+      "steps": [
+        "确认失败是否只发生在部分成员集群（同标签其它成员 / 同日同镜像是否成功）",
+        "把 workflow 中的 docker.io 镜像改为 SWR 同源地址（digest 一致）",
+        "重跑验证；长期由平台侧统一联邦成员镜像出口"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#image-pull-no-docker-io" }
+      ]
+    },
+
+    "leaf_ephemeral_storage_evicted": {
+      "type": "leaf",
+      "title": "Pod 被 ephemeral-storage 驱逐（节点 nodefs/imageFs 同盘不足）",
+      "summary": "镜像构建 runner 池的 workflow Pod 在 Initialize containers 阶段被 kubelet Evicted，事件报 The node was low on resource: ephemeral-storage。",
+      "symptoms": ["Evicted", "ephemeral-storage", "DiskPressure", "Initialize containers", "The node was low on resource"],
+      "badge": "ci-infra",
+      "steps": [
+        "查 Pod 事件是否为 Evicted 且原因为 ephemeral-storage",
+        "直接 Re-run failed jobs",
+        "反复出现时反馈 CI 侧扩盘或调整调度打散 / 增加 ephemeral-storage request"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#ephemeral-storage-evicted" }
+      ]
+    },
+
+    "leaf_buildkitd_evicted": {
+      "type": "leaf",
+      "title": "buildkitd 被磁盘驱逐（buildctl 报 graceful_stop）",
+      "summary": "buildctl build 在收尾阶段报 rpc error: code = Unavailable ... received prior goaway: code: NO_ERROR, debug data: \"graceful_stop\"；实为 buildkitd 被节点 ephemeral-storage 驱逐（SIGTERM → GracefulStop）。",
+      "symptoms": ["graceful_stop", "received prior goaway", "code = Unavailable", "closing transport", "buildctl"],
+      "badge": "ci-infra",
+      "steps": [
+        "看到 received prior goaway ... graceful_stop 按服务端主动关闭处理，不按网络抖动排查",
+        "查节点 DiskPressure / Evicted 事件与 buildkitd Pod 重建记录",
+        "反馈 CI 侧修正 GC 阈值与节点盘规格匹配后重跑"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#buildkitd-evicted-graceful-stop" }
+      ]
+    },
+
+    "leaf_fedsched_break_glass": {
+      "type": "leaf",
+      "title": "联邦调度异常（任务堆到单一集群 / 成员闲置）",
+      "summary": "A3 联邦 runner pod 全部堆到 cn12-001 并大量 Pending（No node has enough available NPU slots），CI 排队，而 mind-third-ci / aiframework 闲置；成员集群 Ready、无 taint。",
+      "symptoms": ["No node has enough available NPU slots", "arc-fedsched", "break-glass", "dispatcher", "incomplete logical reservation recovery scope"],
+      "badge": "ci-infra",
+      "steps": [
+        "确认是否多个联邦的 Pod 集中单集群且其它成员空转",
+        "属平台侧调度事件，反馈 CI 侧处理挂死 dispatcher / break-glass 与误绑 RB",
+        "恢复后重跑"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#fedsched-break-glass" }
+      ]
+    },
+
+    "leaf_hccl_rootinfo_missing": {
+      "type": "leaf",
+      "title": "HCCL 建链失败（950PR 缺 /etc/hccl_rootinfo.json / RootInfoDetect）",
+      "summary": "多卡 A5 作业在首个集合通信建链失败：hcclCommInitRootInfoConfig error code 4 (INTERNAL) + EI0015 Communication_Error_Ranktable_Detect: RootInfoDetect failed；npu-smi 健康检查全 OK。",
+      "symptoms": ["hcclCommInitRootInfoConfig", "error code 4", "EI0015", "Communication_Error_Ranktable_Detect", "RootInfoDetect failed", "EI0006", "HCCL_E_NPU_WORK", "hccl_rootinfo.json"],
+      "badge": "ci-infra",
+      "steps": [
+        "查看宿主 /etc/hccl_rootinfo.json 是否存在并已挂载进 Pod",
+        "新 A5 节点按接入 checklist 逐机生成 / 核对（net_instance_id 为机器相关字段）",
+        "重新调度验证；反馈平台侧把该项纳入 A5 机器接入 checklist"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#hccl-rootinfo-missing" }
+      ]
+    },
+
+    "leaf_hixl_endpoint_matcher": {
+      "type": "leaf",
+      "title": "KV 传输端点匹配失败（HIXL EndpointMatcher）",
+      "summary": "A5 PD 分离用例服务正常启动、首次 prefill 200，KV 传输阶段 decode 500：EndpointMatcher::MatchEndpoints failed、Failed to create HixlClient、Mooncake KV transfer failed。",
+      "symptoms": ["EndpointMatcher::MatchEndpoints", "Failed to create HixlClient", "Mooncake KV transfer failed", "TransferSync read failed", "hixl_client.cc"],
+      "badge": "check-workflow",
+      "steps": [
+        "确认是否同一 PD 分离用例 / 分组形态稳定复现",
+        "反馈业务方按官方 A5 PD 默认配置（只需 LOCAL 1.3，不设 protocol_desc），用四卡全可见探针生成完整通信资源再分组加载",
+        "重跑验证"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#hixl-endpoint-matcher" }
+      ]
+    },
+
+    "leaf_pip_cache_wheel_missing": {
+      "type": "leaf",
+      "title": "pip 缓存 wheel 文件丢失（多机并发写共享盘）",
+      "summary": "安装构建依赖时 pip 选中缓存 wheel，但打开报 No such file or directory: '/root/.cache/pip/wheels/.../xxx.whl'。",
+      "symptoms": ["No such file or directory", "/root/.cache/pip/wheels", ".whl"],
+      "badge": "check-workflow",
+      "steps": [
+        "确认是否只有多机并发任务共写共享盘时出现",
+        "业务侧改为各自独立缓存 / 临时目录或加写锁，避免并发写同一共享盘",
+        "重跑验证"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#pip-cache-wheel-missing" }
+      ]
+    },
+
+    "leaf_pod_terminating_dstate": {
+      "type": "leaf",
+      "title": "Pod 长期 Terminating（NPU 驱动 D 状态 / cgroup 删除失败）",
+      "summary": "job 结束后 Pod 一直 Terminating 数小时，kubelet 反复报 failed to delete cgroup paths ... device or resource busy；旧 Pod 占用 NPU 不释放，替换 Pod 一直 Pending。",
+      "symptoms": ["Terminating", "failed to delete cgroup paths", "device or resource busy", "__synchronize_srcu", "D state"],
+      "badge": "ci-infra",
+      "steps": [
+        "确认 Pod Terminating 时长与 kubelet cgroup 删除报错",
+        "反馈业务方调整日志收集 / 回收策略（大日志收尾超出 5 分钟会形成孤儿资源）",
+        "节点需重启恢复；反馈平台侧补充 Terminating 异常监控"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#pod-terminating-dstate" }
+      ]
+    },
+
+    "leaf_dual_scheduler_reservation": {
+      "type": "leaf",
+      "title": "排队很久但部分节点 NPU 空闲（双调度器预留冲突 / LWS PodGroup）",
+      "summary": "8 卡作业长时间 queued，同期部分节点 NPU 请求持续为 0、节点 Ready 无污点，排队期间存在 LWS 多机任务 PodGroup。",
+      "symptoms": ["PodGroup", "LeaderWorkerSet", "volcano", "npu-scheduler", "pending runner", "NPU requests 0"],
+      "badge": "ci-infra",
+      "steps": [
+        "确认是否存在未消散的 LWS PodGroup 与空闲节点并存",
+        "等待多机任务超时 / 结束或清理后可恢复",
+        "反馈平台侧推动 LWS 取消 PodGroup 调度或做双调度器资源打通"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#dual-scheduler-reservation" }
+      ]
+    },
+
+    "leaf_listener_image_pull": {
+      "type": "leaf",
+      "title": "listener 批量 ImagePullBackOff（镜像代理故障）",
+      "summary": "同一集群多个 runner 标签持续 queued，arc-systems 下大量 listener Pod ImagePullBackOff，报 502 Bad Gateway。",
+      "symptoms": ["listener", "ImagePullBackOff", "502 Bad Gateway", "gha-runner-scale-set-controller", "arc-systems"],
+      "badge": "ci-infra",
+      "steps": [
+        "检查 listener Pod 是否 ImagePullBackOff 及镜像源报错",
+        "属平台侧镜像代理故障，反馈 CI 侧切换镜像源后等待恢复",
+        "恢复后重跑"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#arc-listener-image-pull" }
+      ]
+    },
+
+    "leaf_admission_webhook_unavailable": {
+      "type": "leaf",
+      "title": "EphemeralRunner 已 Running 但无 Pod（准入 Webhook 后端不可用）",
+      "summary": "任务持续 queued，命名空间内 0 个 Pod，但 ARC 侧 EphemeralRunner CR 已是 phase=Running；admission 报 pod.mutate.liqo.io connection refused，webhook 组件 ImagePullBackOff。",
+      "symptoms": ["pod.mutate.liqo.io", "connection refused", "failurePolicy", "EphemeralRunner", "webhook"],
+      "badge": "ci-infra",
+      "steps": [
+        "查 EphemeralRunner CR 与 Pod 数量是否不一致，以及 admission webhook 报错",
+        "属平台侧事件，反馈 CI 侧修复镜像源 / webhook 并加 failurePolicy: Ignore 兜底",
+        "恢复后 ARC 自动补 Pod，无需手工删 CR；重跑验证"
+      ],
+      "links": [
+        { "text": "查看案例", "href": "/docs/error-types-zh/#admission-webhook-unavailable" }
       ]
     }
   }
