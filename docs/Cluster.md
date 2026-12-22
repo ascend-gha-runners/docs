@@ -25,7 +25,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">234</span>
+    <span class="stat-num">238</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -429,17 +429,18 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
 <input type="search" id="runner-filter" class="cluster-filter" placeholder="Filter projects / labels / clusters / models (space-separated)" aria-label="Filter runners">
 <select id="runner-model" class="cluster-npu-filter" aria-label="Filter by target model">
   <option value="">All target models</option>
-  <option value="910B1">910B1 · 43</option>
-  <option value="910B3">910B3 · 59</option>
-  <option value="910B4">910B4 · 47</option>
-  <option value="910B4-1">910B4-1 · 16</option>
+  <option value="910B1">910B1 · 47</option>
+  <option value="910B2">910B2 · 4</option>
+  <option value="910B3">910B3 · 63</option>
+  <option value="910B4">910B4 · 51</option>
+  <option value="910B4-1">910B4-1 · 20</option>
   <option value="910C 800I">910C 800I · 92</option>
   <option value="910C 800T">910C 800T · 40</option>
   <option value="910C 800T-A3">910C 800T-A3 · 34</option>
   <option value="950PR">950PR · 15</option>
   <option value="950DT">950DT · 4</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="21 projects · 234 runners">21 projects · 234 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="21 projects · 238 runners">21 projects · 238 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -1142,11 +1143,18 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">verl-project/verl-omni</span>
-        <span class="project-count">2 groups · 8 runners</span>
+        <span class="project-count">3 groups · 12 runners</span>
       </button>
       <a class="project-link" href="https://github.com/verl-project/verl-omni" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
     <div class="machine-list" hidden>
+    <div class="runner-row" data-label="linux-aarch64-a2-omni-fed-1" data-labels="linux-aarch64-a2-omni-fed-1|linux-aarch64-a2-omni-fed-2|linux-aarch64-a2-omni-fed-4|linux-aarch64-a2-omni-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001 karc" data-models="910B1|910B2|910B3|910B4|910B4-1" data-search="linux-aarch64-a2-{1,2,4,8} linux-aarch64-a2-omni-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 linux-aarch64-a2-omni-fed-1 linux-aarch64-a2-omni-fed-2 linux-aarch64-a2-omni-fed-4 linux-aarch64-a2-omni-fed-8 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 ascend-hk-001 wlcb-001 gy-001 karc 910B1 910B2 910B3 910B4 910B4-1 Ascend 910B1 Ascend 910B2 Ascend 910B3 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-{1,2,4,8}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2-omni-fed-{1,2,4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span><span class="runner-target" title="karc: Ascend 910B2 (4 nodes × 8 cards); Ascend 910B3 (4 nodes × 8 cards); Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B2, 910B3, 910B4, 910B4-1</span></span></div>
+    </div>
     <div class="runner-row" data-label="linux-aarch64-a2b4-omni-fed-1" data-labels="linux-aarch64-a2b4-omni-fed-1|linux-aarch64-a2b4-omni-fed-2|linux-aarch64-a2b4-omni-fed-4|linux-aarch64-a2b4-omni-fed-8" data-clusters="gy-001 karc" data-models="910B4|910B4-1" data-search="linux-aarch64-a2b4-{1,2,4,8} linux-aarch64-a2b4-omni-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-1 linux-aarch64-a2b4-2 linux-aarch64-a2b4-4 linux-aarch64-a2b4-8 linux-aarch64-a2b4-omni-fed-1 linux-aarch64-a2b4-omni-fed-2 linux-aarch64-a2b4-omni-fed-4 linux-aarch64-a2b4-omni-fed-8 linux-aarch64-a2b4-1 linux-aarch64-a2b4-2 linux-aarch64-a2b4-4 linux-aarch64-a2b4-8 gy-001 karc 910B4 910B4-1 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-{1,2,4,8}</span>
