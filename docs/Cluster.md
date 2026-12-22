@@ -21,11 +21,11 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Models</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">21</span>
+    <span class="stat-num">18</span>
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">242</span>
+    <span class="stat-num">218</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -429,17 +429,16 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
 <input type="search" id="runner-filter" class="cluster-filter" placeholder="Filter projects / labels / clusters / models (space-separated)" aria-label="Filter runners">
 <select id="runner-model" class="cluster-npu-filter" aria-label="Filter by target model">
   <option value="">All target models</option>
-  <option value="910B1">910B1 · 47</option>
-  <option value="910B2">910B2 · 4</option>
-  <option value="910B3">910B3 · 63</option>
-  <option value="910B4">910B4 · 51</option>
-  <option value="910B4-1">910B4-1 · 20</option>
+  <option value="910B1">910B1 · 39</option>
+  <option value="910B3">910B3 · 47</option>
+  <option value="910B4">910B4 · 35</option>
+  <option value="910B4-1">910B4-1 · 8</option>
   <option value="910C 800I">910C 800I · 92</option>
   <option value="910C 800T">910C 800T · 40</option>
   <option value="910C 800T-A3">910C 800T-A3 · 34</option>
   <option value="950PR">950PR · 7</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="21 projects · 242 runners">21 projects · 242 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="18 projects · 218 runners">18 projects · 218 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -934,44 +933,113 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">vllm-project/vllm-ascend</span>
-        <span class="project-count">17 groups · 68 runners</span>
+        <span class="project-count">31 groups · 68 runners</span>
       </button>
       <a class="project-link" href="https://github.com/vllm-project/vllm-ascend" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
     <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-fed-1|linux-aarch64-a5-vllm-ascend-fed-2|linux-aarch64-a5-vllm-ascend-fed-4|linux-aarch64-a5-vllm-ascend-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-a5-{1,2,4,8} linux-aarch64-a5-vllm-ascend-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-a5-1 linux-a5-2 linux-a5-4 linux-a5-8 linux-aarch64-a5-vllm-ascend-fed-1 linux-aarch64-a5-vllm-ascend-fed-2 linux-aarch64-a5-vllm-ascend-fed-4 linux-aarch64-a5-vllm-ascend-fed-8 linux-a5-1 linux-a5-2 linux-a5-4 linux-a5-8 wlcb-002 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
+    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-fed-1|linux-aarch64-a5-vllm-ascend-fed-2" data-clusters="wlcb-002" data-models="?" data-search="linux-a5-{1,2} linux-aarch64-a5-vllm-ascend-fed-{1,2} 1/2 × npu fed · a5 arc-fedsched-a5-vllm linux-a5-1 linux-a5-2 linux-aarch64-a5-vllm-ascend-fed-1 linux-aarch64-a5-vllm-ascend-fed-2 linux-a5-1 linux-a5-2 wlcb-002 ?" title="cards: 1/2 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-a5-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-vllm-ascend-fed-{1,2,4,8}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-a5-{1,2}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-vllm-ascend-fed-{1,2}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b1b3-fed-1" data-labels="linux-aarch64-a2b1b3-fed-1|linux-aarch64-a2b1b3-fed-2|linux-aarch64-a2b1b3-fed-4|linux-aarch64-a2b1b3-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3" data-search="linux-aarch64-a2-{1,2,4,8} linux-aarch64-a2b1b3-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 linux-aarch64-a2b1b3-1-hk-001 linux-aarch64-a2b1b3-2-hk-001 linux-aarch64-a2b1b3-4-hk-001 linux-aarch64-a2b1b3-8-hk-001 linux-aarch64-a2b1b3-fed-1 linux-aarch64-a2b1b3-fed-2 linux-aarch64-a2b1b3-fed-4 linux-aarch64-a2b1b3-fed-8 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 Ascend 910B1 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+    <div class="runner-row" data-label="linux-aarch64-a2b3-fed-4" data-labels="linux-aarch64-a2b3-fed-4" data-clusters="ascend-hk-001 wlcb-001 karc" data-models="910B3" data-search="linux-aarch64-a2b3-4 linux-aarch64-a2b3-fed-4 4 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-4 linux-aarch64-a2b3-fed-4 linux-aarch64-a2b3-4 ascend-hk-001 wlcb-001 karc 910B3 Ascend 910B3" title="cards: 4 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b1b3-fed-{1,2,4,8}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-4</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b3-fed-4</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b1b3-fed-1" data-labels="linux-aarch64-a2b1b3-fed-1|linux-aarch64-a2b1b3-fed-4" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3" data-search="linux-aarch64-a2-{1,4} linux-aarch64-a2b1b3-fed-{1,4} 1/4 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-1 linux-aarch64-a2-4 linux-aarch64-a2b1b3-1-hk-001 linux-aarch64-a2b1b3-4-hk-001 linux-aarch64-a2b1b3-fed-1 linux-aarch64-a2b1b3-fed-4 linux-aarch64-a2-1 linux-aarch64-a2-4 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 Ascend 910B1 Ascend 910B3" title="cards: 1/4 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-{1,4}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b1b3-fed-{1,4}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-vllm-ascend-fed-2" data-labels="linux-aarch64-a3-vllm-ascend-fed-2|linux-aarch64-a3-vllm-ascend-fed-4|linux-aarch64-a3-vllm-ascend-fed-8|linux-aarch64-a3-vllm-ascend-fed-16" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-005" data-models="910C 800I|910C 800T" data-search="linux-aarch64-a3-{2,4,8,16} linux-aarch64-a3-vllm-ascend-fed-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-16 linux-aarch64-a3-2 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-vllm-ascend-fed-16 linux-aarch64-a3-vllm-ascend-fed-2 linux-aarch64-a3-vllm-ascend-fed-4 linux-aarch64-a3-vllm-ascend-fed-8 linux-aarch64-a3-2 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-16 aiframework cn12-001 mind-third-ci openmerlin-guiyang-005 910C 800I 910C 800T Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+    <div class="runner-row" data-label="linux-aarch64-a2b4-fed-4" data-labels="linux-aarch64-a2b4-fed-4" data-clusters="gy-001 karc" data-models="910B4|910B4-1" data-search="linux-aarch64-a2b4-fed-4 linux-aarch64-a2b4-fed-4 cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-fed-4 linux-aarch64-a2b4-fed-4 gy-001 karc 910B4 910B4-1 Ascend 910B4 Ascend 910B4-1" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-vllm-ascend-fed-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-fed-4</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B4</span></span><span class="runner-target" title="karc: Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B4, 910B4-1</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-vllm-ascend-fed-4" data-labels="linux-aarch64-a3-vllm-ascend-fed-4|linux-aarch64-a3-vllm-ascend-fed-8|linux-aarch64-a3-vllm-ascend-fed-16" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-005" data-models="910C 800I|910C 800T" data-search="linux-aarch64-a3-{4,8,16} linux-aarch64-a3-vllm-ascend-fed-{4,8,16} 4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-16 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-vllm-ascend-fed-16 linux-aarch64-a3-vllm-ascend-fed-4 linux-aarch64-a3-vllm-ascend-fed-8 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-16 aiframework cn12-001 mind-third-ci openmerlin-guiyang-005 910C 800I 910C 800T Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T)" title="cards: 4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-{4,8,16}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-vllm-ascend-fed-{4,8,16}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b3-fed-1" data-labels="linux-aarch64-a2b3-fed-1|linux-aarch64-a2b3-fed-2|linux-aarch64-a2b3-fed-4|linux-aarch64-a2b3-fed-8" data-clusters="ascend-hk-001 wlcb-001 karc" data-models="910B3" data-search="linux-aarch64-a2b3-{1,2,4,8} linux-aarch64-a2b3-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-1 linux-aarch64-a2b3-2 linux-aarch64-a2b3-4 linux-aarch64-a2b3-8 linux-aarch64-a2b3-fed-1 linux-aarch64-a2b3-fed-2 linux-aarch64-a2b3-fed-4 linux-aarch64-a2b3-fed-8 linux-aarch64-a2b3-1 linux-aarch64-a2b3-2 linux-aarch64-a2b3-4 linux-aarch64-a2b3-8 ascend-hk-001 wlcb-001 karc 910B3 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-950pr-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-950pr-fed-1|linux-aarch64-a5-vllm-ascend-950pr-fed-2" data-clusters="sh-001" data-models="?" data-search="linux-aarch64-a5-fed-{1,2} linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2} 1/2 × npu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-950pr-fed-1 linux-aarch64-a5-950pr-fed-2 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-vllm-ascend-950pr-fed-1 linux-aarch64-a5-vllm-ascend-950pr-fed-2 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 sh-001 ?" title="cards: 1/2 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b3-fed-{1,2,4,8}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-fed-{1,2}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2}</span>
       </div>
-      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3</span></span></div>
+      <div class="runner-targets"><span class="runner-target" title="sh-001: model not in inventory"><span class="target-cluster">sh-001</span><span class="target-models">?</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b1-fed-1" data-labels="linux-aarch64-a2b1-fed-1|linux-aarch64-a2b1-fed-2" data-clusters="gy-001" data-models="910B1" data-search="linux-aarch64-a2b1-fed-{1,2} linux-aarch64-a2b1-fed-{1,2} 1/2 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 gy-001 910B1 Ascend 910B1" title="cards: 1/2 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b1-fed-{1,2}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b1-fed-4" data-labels="linux-aarch64-a2b1-fed-4|linux-aarch64-a2b1-fed-8" data-clusters="gy-001" data-models="910B1" data-search="linux-aarch64-a2b1-fed-{4,8} linux-aarch64-a2b1-fed-{4,8} cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 gy-001 910B1 Ascend 910B1" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b1-fed-{4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-2" data-labels="linux-aarch64-a3-800i-feds-2" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-feds-2 linux-aarch64-a3-800i-feds-2 cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-feds-2 linux-aarch64-a3-800i-feds-2 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-feds-2</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b3-karc-fed-8" data-labels="linux-aarch64-a2b3-karc-fed-8" data-clusters="karc" data-models="910B3" data-search="linux-aarch64-a2b3-karc-fed-8 linux-aarch64-a2b3-karc-fed-8 8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-karc-fed-8 linux-aarch64-a2b3-karc-fed-8 karc 910B3 Ascend 910B3" title="cards: 8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-karc-fed-8</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-high-16" data-labels="linux-aarch64-a3-800i-feds-high-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-high-16 linux-aarch64-a3-800i-feds-high-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-fed-high-16 linux-aarch64-a3-800i-feds-high-16 linux-aarch64-a3-800i-high-16 linux-aarch64-a3-800i-high-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-high-16</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-feds-high-16</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
     <div class="runner-row" data-label="linux-aarch64-a2-fed-1" data-labels="linux-aarch64-a2-fed-1|linux-aarch64-a2-fed-2|linux-aarch64-a2-fed-4|linux-aarch64-a2-fed-8" data-clusters="ascend-hk-001 karc wlcb-001 gy-001" data-models="910B1|910B3|910B4|910B4-1" data-search="linux-aarch64-a2-fed-{1,2,4,8} linux-aarch64-a2-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-fed-1 linux-aarch64-a2-fed-2 linux-aarch64-a2-fed-4 linux-aarch64-a2-fed-8 linux-aarch64-a2-fed-1 linux-aarch64-a2-fed-2 linux-aarch64-a2-fed-4 linux-aarch64-a2-fed-8 ascend-hk-001 karc wlcb-001 gy-001 910B1 910B3 910B4 910B4-1 Ascend 910B1 Ascend 910B3 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-fed-{1,2,4,8}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards); Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3, 910B4, 910B4-1</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b1b3-fed-2" data-labels="linux-aarch64-a2b1b3-fed-2|linux-aarch64-a2b1b3-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3" data-search="linux-aarch64-a2b1b3-fed-{2,8} linux-aarch64-a2b1b3-fed-{2,8} cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b1b3-fed-2 linux-aarch64-a2b1b3-fed-8 linux-aarch64-a2b1b3-fed-2 linux-aarch64-a2b1b3-fed-8 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 Ascend 910B1 Ascend 910B3" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b1b3-fed-{2,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b3-fed-1" data-labels="linux-aarch64-a2b3-fed-1|linux-aarch64-a2b3-fed-2|linux-aarch64-a2b3-fed-8" data-clusters="ascend-hk-001 wlcb-001 karc" data-models="910B3" data-search="linux-aarch64-a2b3-fed-{1,2,8} linux-aarch64-a2b3-fed-{1,2,8} cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-fed-1 linux-aarch64-a2b3-fed-2 linux-aarch64-a2b3-fed-8 linux-aarch64-a2b3-fed-1 linux-aarch64-a2b3-fed-2 linux-aarch64-a2b3-fed-8 ascend-hk-001 wlcb-001 karc 910B3 Ascend 910B3" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-fed-{1,2,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b4-fed-1" data-labels="linux-aarch64-a2b4-fed-1|linux-aarch64-a2b4-fed-2|linux-aarch64-a2b4-fed-8" data-clusters="gy-001 karc" data-models="910B4|910B4-1" data-search="linux-aarch64-a2b4-fed-{1,2,8} linux-aarch64-a2b4-fed-{1,2,8} 1/2/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-fed-1 linux-aarch64-a2b4-fed-2 linux-aarch64-a2b4-fed-8 linux-aarch64-a2b4-fed-1 linux-aarch64-a2b4-fed-2 linux-aarch64-a2b4-fed-8 gy-001 karc 910B4 910B4-1 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-fed-{1,2,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B4</span></span><span class="runner-target" title="karc: Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B4, 910B4-1</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-4" data-labels="linux-aarch64-a3-800i-feds-4|linux-aarch64-a3-800i-feds-8|linux-aarch64-a3-800i-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-{4,8,16} linux-aarch64-a3-800i-feds-{4,8,16} 4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-fed-16 linux-aarch64-a3-800i-fed-4 linux-aarch64-a3-800i-fed-8 linux-aarch64-a3-800i-feds-16 linux-aarch64-a3-800i-feds-4 linux-aarch64-a3-800i-feds-8 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{4,8,16}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-feds-{4,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
     <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-950dt-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-950dt-fed-1|linux-aarch64-a5-vllm-ascend-950dt-fed-2|linux-aarch64-a5-vllm-ascend-950dt-fed-4|linux-aarch64-a5-vllm-ascend-950dt-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-aarch64-a5-fed-{1,2,4,8} linux-aarch64-a5-vllm-ascend-950dt-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-950dt-fed-1 linux-aarch64-a5-950dt-fed-2 linux-aarch64-a5-950dt-fed-4 linux-aarch64-a5-950dt-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-vllm-ascend-950dt-fed-1 linux-aarch64-a5-vllm-ascend-950dt-fed-2 linux-aarch64-a5-vllm-ascend-950dt-fed-4 linux-aarch64-a5-vllm-ascend-950dt-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 wlcb-002 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
       <div class="runner-head">
@@ -980,100 +1048,94 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-950pr-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-950pr-fed-1|linux-aarch64-a5-vllm-ascend-950pr-fed-2|linux-aarch64-a5-vllm-ascend-950pr-fed-4|linux-aarch64-a5-vllm-ascend-950pr-fed-8" data-clusters="sh-001" data-models="?" data-search="linux-aarch64-a5-fed-{1,2,4,8} linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-950pr-fed-1 linux-aarch64-a5-950pr-fed-2 linux-aarch64-a5-950pr-fed-4 linux-aarch64-a5-950pr-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-vllm-ascend-950pr-fed-1 linux-aarch64-a5-vllm-ascend-950pr-fed-2 linux-aarch64-a5-vllm-ascend-950pr-fed-4 linux-aarch64-a5-vllm-ascend-950pr-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 sh-001 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-nightly-4" data-labels="linux-aarch64-a3-800i-feds-nightly-4" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-nightly-4 linux-aarch64-a3-800i-feds-nightly-4 4 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-fed-nightly-4 linux-aarch64-a3-800i-feds-nightly-4 linux-aarch64-a3-800i-nightly-4 linux-aarch64-a3-800i-nightly-4 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 4 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-fed-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="sh-001: model not in inventory"><span class="target-cluster">sh-001</span><span class="target-models">?</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b1-fed-1" data-labels="linux-aarch64-a2b1-fed-1|linux-aarch64-a2b1-fed-2|linux-aarch64-a2b1-fed-4|linux-aarch64-a2b1-fed-8" data-clusters="gy-001" data-models="910B1" data-search="linux-aarch64-a2b1-fed-{1,2,4,8} linux-aarch64-a2b1-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 gy-001 910B1 Ascend 910B1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b1-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b4-fed-1" data-labels="linux-aarch64-a2b4-fed-1|linux-aarch64-a2b4-fed-2|linux-aarch64-a2b4-fed-4|linux-aarch64-a2b4-fed-8" data-clusters="gy-001 karc" data-models="910B4|910B4-1" data-search="linux-aarch64-a2b4-fed-{1,2,4,8} linux-aarch64-a2b4-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-fed-1 linux-aarch64-a2b4-fed-2 linux-aarch64-a2b4-fed-4 linux-aarch64-a2b4-fed-8 linux-aarch64-a2b4-fed-1 linux-aarch64-a2b4-fed-2 linux-aarch64-a2b4-fed-4 linux-aarch64-a2b4-fed-8 gy-001 karc 910B4 910B4-1 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B4</span></span><span class="runner-target" title="karc: Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B4, 910B4-1</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-2" data-labels="linux-aarch64-a3-800i-feds-2|linux-aarch64-a3-800i-feds-4|linux-aarch64-a3-800i-feds-8|linux-aarch64-a3-800i-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-{2,4,8,16} linux-aarch64-a3-800i-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-fed-16 linux-aarch64-a3-800i-fed-2 linux-aarch64-a3-800i-fed-4 linux-aarch64-a3-800i-fed-8 linux-aarch64-a3-800i-feds-16 linux-aarch64-a3-800i-feds-2 linux-aarch64-a3-800i-feds-4 linux-aarch64-a3-800i-feds-8 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-feds-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-nightly-4</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-feds-nightly-4</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b3-karc-fed-1" data-labels="linux-aarch64-a2b3-karc-fed-1|linux-aarch64-a2b3-karc-fed-2|linux-aarch64-a2b3-karc-fed-4|linux-aarch64-a2b3-karc-fed-8" data-clusters="karc" data-models="910B3" data-search="linux-aarch64-a2b3-karc-fed-{1,2,4,8} linux-aarch64-a2b3-karc-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-karc-fed-1 linux-aarch64-a2b3-karc-fed-2 linux-aarch64-a2b3-karc-fed-4 linux-aarch64-a2b3-karc-fed-8 linux-aarch64-a2b3-karc-fed-1 linux-aarch64-a2b3-karc-fed-2 linux-aarch64-a2b3-karc-fed-4 linux-aarch64-a2b3-karc-fed-8 karc 910B3 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+    <div class="runner-row" data-label="linux-aarch64-a3-800t-feds-nightly-16" data-labels="linux-aarch64-a3-800t-feds-nightly-16" data-clusters="openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-nightly-16 linux-aarch64-a3-800t-feds-nightly-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-fed-nightly-16 linux-aarch64-a3-800t-feds-nightly-16 linux-aarch64-a3-800t-nightly-16 linux-aarch64-a3-800t-nightly-16 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-karc-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-high-2" data-labels="linux-aarch64-a3-800i-feds-high-2|linux-aarch64-a3-800i-feds-high-4|linux-aarch64-a3-800i-feds-high-8|linux-aarch64-a3-800i-feds-high-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-high-{2,4,8,16} linux-aarch64-a3-800i-feds-high-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-fed-high-16 linux-aarch64-a3-800i-fed-high-2 linux-aarch64-a3-800i-fed-high-4 linux-aarch64-a3-800i-fed-high-8 linux-aarch64-a3-800i-feds-high-16 linux-aarch64-a3-800i-feds-high-2 linux-aarch64-a3-800i-feds-high-4 linux-aarch64-a3-800i-feds-high-8 linux-aarch64-a3-800i-high-16 linux-aarch64-a3-800i-high-2 linux-aarch64-a3-800i-high-4 linux-aarch64-a3-800i-high-8 linux-aarch64-a3-800i-high-2 linux-aarch64-a3-800i-high-4 linux-aarch64-a3-800i-high-8 linux-aarch64-a3-800i-high-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-high-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-feds-high-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b3-nightly-fed-1" data-labels="linux-aarch64-a2b3-nightly-fed-1|linux-aarch64-a2b3-nightly-fed-2|linux-aarch64-a2b3-nightly-fed-4|linux-aarch64-a2b3-nightly-fed-8" data-clusters="ascend-hk-001 wlcb-001" data-models="910B3" data-search="linux-aarch64-a2b3-nightly-fed-{1,2,4,8} linux-aarch64-a2b3-nightly-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-nightly-fed-1 linux-aarch64-a2b3-nightly-fed-2 linux-aarch64-a2b3-nightly-fed-4 linux-aarch64-a2b3-nightly-fed-8 linux-aarch64-a2b3-nightly-fed-1 linux-aarch64-a2b3-nightly-fed-2 linux-aarch64-a2b3-nightly-fed-4 linux-aarch64-a2b3-nightly-fed-8 ascend-hk-001 wlcb-001 910B3 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-nightly-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-nightly-2" data-labels="linux-aarch64-a3-800i-feds-nightly-2|linux-aarch64-a3-800i-feds-nightly-4|linux-aarch64-a3-800i-feds-nightly-8|linux-aarch64-a3-800i-feds-nightly-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-nightly-{2,4,8,16} linux-aarch64-a3-800i-feds-nightly-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-fed-nightly-16 linux-aarch64-a3-800i-fed-nightly-2 linux-aarch64-a3-800i-fed-nightly-4 linux-aarch64-a3-800i-fed-nightly-8 linux-aarch64-a3-800i-feds-nightly-16 linux-aarch64-a3-800i-feds-nightly-2 linux-aarch64-a3-800i-feds-nightly-4 linux-aarch64-a3-800i-feds-nightly-8 linux-aarch64-a3-800i-nightly-16 linux-aarch64-a3-800i-nightly-2 linux-aarch64-a3-800i-nightly-4 linux-aarch64-a3-800i-nightly-8 linux-aarch64-a3-800i-nightly-2 linux-aarch64-a3-800i-nightly-4 linux-aarch64-a3-800i-nightly-8 linux-aarch64-a3-800i-nightly-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-nightly-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-feds-nightly-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800t-feds-nightly-2" data-labels="linux-aarch64-a3-800t-feds-nightly-2|linux-aarch64-a3-800t-feds-nightly-4|linux-aarch64-a3-800t-feds-nightly-8|linux-aarch64-a3-800t-feds-nightly-16" data-clusters="openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-nightly-{2,4,8,16} linux-aarch64-a3-800t-feds-nightly-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-fed-nightly-16 linux-aarch64-a3-800t-fed-nightly-2 linux-aarch64-a3-800t-fed-nightly-4 linux-aarch64-a3-800t-fed-nightly-8 linux-aarch64-a3-800t-feds-nightly-16 linux-aarch64-a3-800t-feds-nightly-2 linux-aarch64-a3-800t-feds-nightly-4 linux-aarch64-a3-800t-feds-nightly-8 linux-aarch64-a3-800t-nightly-16 linux-aarch64-a3-800t-nightly-2 linux-aarch64-a3-800t-nightly-4 linux-aarch64-a3-800t-nightly-8 linux-aarch64-a3-800t-nightly-2 linux-aarch64-a3-800t-nightly-4 linux-aarch64-a3-800t-nightly-8 linux-aarch64-a3-800t-nightly-16 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-nightly-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800t-feds-nightly-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-nightly-16</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800t-feds-nightly-16</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-karc-feds-2" data-labels="linux-aarch64-a3-800i-karc-feds-2|linux-aarch64-a3-800i-karc-feds-4|linux-aarch64-a3-800i-karc-feds-8|linux-aarch64-a3-800i-karc-feds-16" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-karc-fed-{2,4,8,16} linux-aarch64-a3-800i-karc-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-karc-fed-16 linux-aarch64-a3-800i-karc-fed-2 linux-aarch64-a3-800i-karc-fed-4 linux-aarch64-a3-800i-karc-fed-8 linux-aarch64-a3-800i-karc-feds-16 linux-aarch64-a3-800i-karc-feds-2 linux-aarch64-a3-800i-karc-feds-4 linux-aarch64-a3-800i-karc-feds-8 linux-aarch64-a3-800i-karc-fed-2 linux-aarch64-a3-800i-karc-fed-4 linux-aarch64-a3-800i-karc-fed-8 linux-aarch64-a3-800i-karc-fed-16 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-karc-feds-16" data-labels="linux-aarch64-a3-800i-karc-feds-16" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-karc-fed-16 linux-aarch64-a3-800i-karc-feds-16 16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-karc-fed-16 linux-aarch64-a3-800i-karc-feds-16 linux-aarch64-a3-800i-karc-fed-16 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: 16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-karc-fed-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-karc-feds-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-karc-fed-16</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-karc-feds-16</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800t-vllm-ascend-feds-2" data-labels="linux-aarch64-a3-800t-vllm-ascend-feds-2|linux-aarch64-a3-800t-vllm-ascend-feds-4|linux-aarch64-a3-800t-vllm-ascend-feds-8|linux-aarch64-a3-800t-vllm-ascend-feds-16" data-clusters="openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-vllm-ascend-fed-{2,4,8,16} linux-aarch64-a3-800t-vllm-ascend-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-vllm-ascend-fed-16 linux-aarch64-a3-800t-vllm-ascend-fed-2 linux-aarch64-a3-800t-vllm-ascend-fed-4 linux-aarch64-a3-800t-vllm-ascend-fed-8 linux-aarch64-a3-800t-vllm-ascend-feds-16 linux-aarch64-a3-800t-vllm-ascend-feds-2 linux-aarch64-a3-800t-vllm-ascend-feds-4 linux-aarch64-a3-800t-vllm-ascend-feds-8 linux-aarch64-a3-800t-vllm-ascend-fed-2 linux-aarch64-a3-800t-vllm-ascend-fed-4 linux-aarch64-a3-800t-vllm-ascend-fed-8 linux-aarch64-a3-800t-vllm-ascend-fed-16 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+    <div class="runner-row" data-label="linux-aarch64-a3-vllm-ascend-fed-2" data-labels="linux-aarch64-a3-vllm-ascend-fed-2" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-005" data-models="910C 800I|910C 800T" data-search="linux-aarch64-a3-vllm-ascend-fed-2 linux-aarch64-a3-vllm-ascend-fed-2 cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-vllm-ascend-fed-2 linux-aarch64-a3-vllm-ascend-fed-2 aiframework cn12-001 mind-third-ci openmerlin-guiyang-005 910C 800I 910C 800T Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-vllm-ascend-fed-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800t-vllm-ascend-feds-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-vllm-ascend-fed-2</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b3-karc-fed-1" data-labels="linux-aarch64-a2b3-karc-fed-1|linux-aarch64-a2b3-karc-fed-2|linux-aarch64-a2b3-karc-fed-4" data-clusters="karc" data-models="910B3" data-search="linux-aarch64-a2b3-karc-fed-{1,2,4} linux-aarch64-a2b3-karc-fed-{1,2,4} cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-karc-fed-1 linux-aarch64-a2b3-karc-fed-2 linux-aarch64-a2b3-karc-fed-4 linux-aarch64-a2b3-karc-fed-1 linux-aarch64-a2b3-karc-fed-2 linux-aarch64-a2b3-karc-fed-4 karc 910B3 Ascend 910B3" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-karc-fed-{1,2,4}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="karc: Ascend 910B3 (4 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b3-nightly-fed-1" data-labels="linux-aarch64-a2b3-nightly-fed-1|linux-aarch64-a2b3-nightly-fed-8" data-clusters="ascend-hk-001 wlcb-001" data-models="910B3" data-search="linux-aarch64-a2b3-nightly-fed-{1,8} linux-aarch64-a2b3-nightly-fed-{1,8} cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-nightly-fed-1 linux-aarch64-a2b3-nightly-fed-8 linux-aarch64-a2b3-nightly-fed-1 linux-aarch64-a2b3-nightly-fed-8 ascend-hk-001 wlcb-001 910B3 Ascend 910B3" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-nightly-fed-{1,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b3-nightly-fed-2" data-labels="linux-aarch64-a2b3-nightly-fed-2|linux-aarch64-a2b3-nightly-fed-4" data-clusters="ascend-hk-001 wlcb-001" data-models="910B3" data-search="linux-aarch64-a2b3-nightly-fed-{2,4} linux-aarch64-a2b3-nightly-fed-{2,4} 2/4 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-nightly-fed-2 linux-aarch64-a2b3-nightly-fed-4 linux-aarch64-a2b3-nightly-fed-2 linux-aarch64-a2b3-nightly-fed-4 ascend-hk-001 wlcb-001 910B3 Ascend 910B3" title="cards: 2/4 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-nightly-fed-{2,4}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-fed-4" data-labels="linux-aarch64-a5-vllm-ascend-fed-4|linux-aarch64-a5-vllm-ascend-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-aarch64-a5-vllm-ascend-fed-{4,8} linux-aarch64-a5-vllm-ascend-fed-{4,8} cpu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-vllm-ascend-fed-4 linux-aarch64-a5-vllm-ascend-fed-8 linux-aarch64-a5-vllm-ascend-fed-4 linux-aarch64-a5-vllm-ascend-fed-8 wlcb-002 ?" title="cards: cpu; fed · a5; namespace: arc-fedsched-a5-vllm">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-vllm-ascend-fed-{4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-high-2" data-labels="linux-aarch64-a3-800i-feds-high-2|linux-aarch64-a3-800i-feds-high-4|linux-aarch64-a3-800i-feds-high-8" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-feds-high-{2,4,8} linux-aarch64-a3-800i-feds-high-{2,4,8} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-feds-high-2 linux-aarch64-a3-800i-feds-high-4 linux-aarch64-a3-800i-feds-high-8 linux-aarch64-a3-800i-feds-high-2 linux-aarch64-a3-800i-feds-high-4 linux-aarch64-a3-800i-feds-high-8 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-feds-high-{2,4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-karc-feds-2" data-labels="linux-aarch64-a3-800i-karc-feds-2|linux-aarch64-a3-800i-karc-feds-4|linux-aarch64-a3-800i-karc-feds-8" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-karc-feds-{2,4,8} linux-aarch64-a3-800i-karc-feds-{2,4,8} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-karc-feds-2 linux-aarch64-a3-800i-karc-feds-4 linux-aarch64-a3-800i-karc-feds-8 linux-aarch64-a3-800i-karc-feds-2 linux-aarch64-a3-800i-karc-feds-4 linux-aarch64-a3-800i-karc-feds-8 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-karc-feds-{2,4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800t-feds-nightly-2" data-labels="linux-aarch64-a3-800t-feds-nightly-2|linux-aarch64-a3-800t-feds-nightly-4|linux-aarch64-a3-800t-feds-nightly-8" data-clusters="openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-feds-nightly-{2,4,8} linux-aarch64-a3-800t-feds-nightly-{2,4,8} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-feds-nightly-2 linux-aarch64-a3-800t-feds-nightly-4 linux-aarch64-a3-800t-feds-nightly-8 linux-aarch64-a3-800t-feds-nightly-2 linux-aarch64-a3-800t-feds-nightly-4 linux-aarch64-a3-800t-feds-nightly-8 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-feds-nightly-{2,4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-feds-nightly-2" data-labels="linux-aarch64-a3-800i-feds-nightly-2|linux-aarch64-a3-800i-feds-nightly-8|linux-aarch64-a3-800i-feds-nightly-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-feds-nightly-{2,8,16} linux-aarch64-a3-800i-feds-nightly-{2,8,16} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-feds-nightly-16 linux-aarch64-a3-800i-feds-nightly-2 linux-aarch64-a3-800i-feds-nightly-8 linux-aarch64-a3-800i-feds-nightly-2 linux-aarch64-a3-800i-feds-nightly-8 linux-aarch64-a3-800i-feds-nightly-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-feds-nightly-{2,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-950pr-fed-4" data-labels="linux-aarch64-a5-vllm-ascend-950pr-fed-4|linux-aarch64-a5-vllm-ascend-950pr-fed-8" data-clusters="sh-001" data-models="?" data-search="linux-aarch64-a5-vllm-ascend-950pr-fed-{4,8} linux-aarch64-a5-vllm-ascend-950pr-fed-{4,8} cpu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-vllm-ascend-950pr-fed-4 linux-aarch64-a5-vllm-ascend-950pr-fed-8 linux-aarch64-a5-vllm-ascend-950pr-fed-4 linux-aarch64-a5-vllm-ascend-950pr-fed-8 sh-001 ?" title="cards: cpu; fed · a5; namespace: arc-fedsched-a5-vllm">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-vllm-ascend-950pr-fed-{4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="sh-001: model not in inventory"><span class="target-cluster">sh-001</span><span class="target-models">?</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800t-vllm-ascend-feds-2" data-labels="linux-aarch64-a3-800t-vllm-ascend-feds-2|linux-aarch64-a3-800t-vllm-ascend-feds-4|linux-aarch64-a3-800t-vllm-ascend-feds-8|linux-aarch64-a3-800t-vllm-ascend-feds-16" data-clusters="openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-vllm-ascend-feds-{2,4,8,16} linux-aarch64-a3-800t-vllm-ascend-feds-{2,4,8,16} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-vllm-ascend-feds-16 linux-aarch64-a3-800t-vllm-ascend-feds-2 linux-aarch64-a3-800t-vllm-ascend-feds-4 linux-aarch64-a3-800t-vllm-ascend-feds-8 linux-aarch64-a3-800t-vllm-ascend-feds-2 linux-aarch64-a3-800t-vllm-ascend-feds-4 linux-aarch64-a3-800t-vllm-ascend-feds-8 linux-aarch64-a3-800t-vllm-ascend-feds-16 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-vllm-ascend-feds-{2,4,8,16}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
     </div>
       <div class="project-ns">project namespace: <code>vllm-project</code></div>
-    </div>
-  </div>
-
-  <div class="project-row" data-name="verl-project/uni-agent">
-    <div class="project-line">
-      <button type="button" class="project-head" aria-expanded="false">
-        <span class="project-toggle"></span>
-        <span class="project-name-text">verl-project/uni-agent</span>
-        <span class="project-count">1 group · 4 runners</span>
-      </button>
-      <a class="project-link" href="https://github.com/verl-project/uni-agent" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-    </div>
-    <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a2-uni-agent-fed-1" data-labels="linux-aarch64-a2-uni-agent-fed-1|linux-aarch64-a2-uni-agent-fed-2|linux-aarch64-a2-uni-agent-fed-4|linux-aarch64-a2-uni-agent-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3|910B4" data-search="linux-aarch64-a2-{1,2,4,8} linux-aarch64-a2-uni-agent-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 linux-aarch64-a2-uni-agent-fed-1 linux-aarch64-a2-uni-agent-fed-2 linux-aarch64-a2-uni-agent-fed-4 linux-aarch64-a2-uni-agent-fed-8 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 910B4 Ascend 910B1 Ascend 910B3 Ascend 910B4" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2-uni-agent-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span></div>
-    </div>
     </div>
   </div>
 
@@ -1082,97 +1144,60 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">verl-project/verl</span>
-        <span class="project-count">4 groups · 16 runners</span>
+        <span class="project-count">8 groups · 16 runners</span>
       </button>
       <a class="project-link" href="https://github.com/verl-project/verl" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
     <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a3-verl-feds-2" data-labels="linux-aarch64-a3-verl-feds-2|linux-aarch64-a3-verl-feds-4|linux-aarch64-a3-verl-feds-8|linux-aarch64-a3-verl-feds-16" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 karc" data-models="910C 800I|910C 800T|910C 800T-A3" data-search="linux-aarch64-a3-{2,4,8,16} linux-aarch64-a3-verl-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-16 linux-aarch64-a3-2 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-verl-feds-16 linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-verl-feds-4 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-2 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-16 aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 karc 910C 800I 910C 800T 910C 800T-A3 Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T) Atlas 800T-A3 (910C)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+    <div class="runner-row" data-label="linux-aarch64-a3-verl-feds-4" data-labels="linux-aarch64-a3-verl-feds-4" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 karc" data-models="910C 800I|910C 800T|910C 800T-A3" data-search="linux-aarch64-a3-4 linux-aarch64-a3-verl-feds-4 4 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-4 linux-aarch64-a3-verl-feds-4 linux-aarch64-a3-4 aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 karc 910C 800I 910C 800T 910C 800T-A3 Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T) Atlas 800T-A3 (910C)" title="cards: 4 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-verl-feds-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-4</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-verl-feds-4</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-verl-feds-2" data-labels="linux-aarch64-a3-800i-verl-feds-2|linux-aarch64-a3-800i-verl-feds-4|linux-aarch64-a3-800i-verl-feds-8|linux-aarch64-a3-800i-verl-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-{2,4,8,16} linux-aarch64-a3-800i-verl-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-verl-fed-16 linux-aarch64-a3-800i-verl-fed-2 linux-aarch64-a3-800i-verl-fed-4 linux-aarch64-a3-800i-verl-fed-8 linux-aarch64-a3-800i-verl-feds-16 linux-aarch64-a3-800i-verl-feds-2 linux-aarch64-a3-800i-verl-feds-4 linux-aarch64-a3-800i-verl-feds-8 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-verl-feds-4" data-labels="linux-aarch64-a3-800i-verl-feds-4" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-verl-feds-4 4 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-verl-fed-4 linux-aarch64-a3-800i-verl-feds-4 linux-aarch64-a3-800i-4 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 4 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-verl-feds-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-4</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-verl-feds-4</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a2-verl-fed-1" data-labels="linux-aarch64-a2-verl-fed-1|linux-aarch64-a2-verl-fed-2|linux-aarch64-a2-verl-fed-4|linux-aarch64-a2-verl-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3|910B4" data-search="linux-aarch64-a2-verl-fed-{1,2,4,8} linux-aarch64-a2-verl-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-verl-fed-1 linux-aarch64-a2-verl-fed-2 linux-aarch64-a2-verl-fed-4 linux-aarch64-a2-verl-fed-8 linux-aarch64-a2-verl-fed-1 linux-aarch64-a2-verl-fed-2 linux-aarch64-a2-verl-fed-4 linux-aarch64-a2-verl-fed-8 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 910B4 Ascend 910B1 Ascend 910B3 Ascend 910B4" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+    <div class="runner-row" data-label="linux-aarch64-a2-verl-fed-8" data-labels="linux-aarch64-a2-verl-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3|910B4" data-search="linux-aarch64-a2-verl-fed-8 linux-aarch64-a2-verl-fed-8 cpu fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-verl-fed-8 linux-aarch64-a2-verl-fed-8 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 910B4 Ascend 910B1 Ascend 910B3 Ascend 910B4" title="cards: cpu; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-verl-fed-{1,2,4,8}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-verl-fed-8</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-verl-karc-feds-2" data-labels="linux-aarch64-a3-800i-verl-karc-feds-2|linux-aarch64-a3-800i-verl-karc-feds-4|linux-aarch64-a3-800i-verl-karc-feds-8|linux-aarch64-a3-800i-verl-karc-feds-16" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-verl-karc-feds-{2,4,8,16} linux-aarch64-a3-800i-verl-karc-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-verl-karc-feds-16 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-16 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+    <div class="runner-row" data-label="linux-aarch64-a2-verl-fed-1" data-labels="linux-aarch64-a2-verl-fed-1|linux-aarch64-a2-verl-fed-2|linux-aarch64-a2-verl-fed-4" data-clusters="ascend-hk-001 wlcb-001 gy-001" data-models="910B1|910B3|910B4" data-search="linux-aarch64-a2-verl-fed-{1,2,4} linux-aarch64-a2-verl-fed-{1,2,4} 1/2/4 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-verl-fed-1 linux-aarch64-a2-verl-fed-2 linux-aarch64-a2-verl-fed-4 linux-aarch64-a2-verl-fed-1 linux-aarch64-a2-verl-fed-2 linux-aarch64-a2-verl-fed-4 ascend-hk-001 wlcb-001 gy-001 910B1 910B3 910B4 Ascend 910B1 Ascend 910B3 Ascend 910B4" title="cards: 1/2/4 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-verl-karc-feds-{2,4,8,16}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-verl-fed-{1,2,4}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-verl-feds-2" data-labels="linux-aarch64-a3-verl-feds-2|linux-aarch64-a3-verl-feds-8|linux-aarch64-a3-verl-feds-16" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 karc" data-models="910C 800I|910C 800T|910C 800T-A3" data-search="linux-aarch64-a3-verl-feds-{2,8,16} linux-aarch64-a3-verl-feds-{2,8,16} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-verl-feds-16 linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-verl-feds-16 aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 karc 910C 800I 910C 800T 910C 800T-A3 Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T) Atlas 800T-A3 (910C)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-verl-feds-{2,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-verl-karc-feds-4" data-labels="linux-aarch64-a3-800i-verl-karc-feds-4" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-4 cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-4 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-verl-karc-feds-4</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
     </div>
-      <div class="project-ns">project namespace: <code>volcengine</code></div>
-    </div>
-  </div>
-
-  <div class="project-row" data-name="verl-project/verl-SpeCo">
-    <div class="project-line">
-      <button type="button" class="project-head" aria-expanded="false">
-        <span class="project-toggle"></span>
-        <span class="project-name-text">verl-project/verl-SpeCo</span>
-        <span class="project-count">2 groups · 8 runners</span>
-      </button>
-      <a class="project-link" href="https://github.com/verl-project/verl-SpeCo" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-    </div>
-    <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a2-verl-speco-fed-1" data-labels="linux-aarch64-a2-verl-speco-fed-1|linux-aarch64-a2-verl-speco-fed-2|linux-aarch64-a2-verl-speco-fed-4|linux-aarch64-a2-verl-speco-fed-8" data-clusters="ascend-hk-001 wlcb-001" data-models="910B3" data-search="linux-aarch64-a2-{1,2,4,8} linux-aarch64-a2-verl-speco-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 linux-aarch64-a2-verl-speco-fed-1 linux-aarch64-a2-verl-speco-fed-2 linux-aarch64-a2-verl-speco-fed-4 linux-aarch64-a2-verl-speco-fed-8 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 ascend-hk-001 wlcb-001 910B3 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-verl-feds-2" data-labels="linux-aarch64-a3-800i-verl-feds-2|linux-aarch64-a3-800i-verl-feds-8|linux-aarch64-a3-800i-verl-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-verl-feds-{2,8,16} linux-aarch64-a3-800i-verl-feds-{2,8,16} cpu fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-verl-feds-16 linux-aarch64-a3-800i-verl-feds-2 linux-aarch64-a3-800i-verl-feds-8 linux-aarch64-a3-800i-verl-feds-2 linux-aarch64-a3-800i-verl-feds-8 linux-aarch64-a3-800i-verl-feds-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: cpu; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2-verl-speco-fed-{1,2,4,8}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-verl-feds-{2,8,16}</span>
       </div>
-      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span></div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b3-verl-speco-fed-1" data-labels="linux-aarch64-a2b3-verl-speco-fed-1|linux-aarch64-a2b3-verl-speco-fed-2|linux-aarch64-a2b3-verl-speco-fed-4|linux-aarch64-a2b3-verl-speco-fed-8" data-clusters="ascend-hk-001 wlcb-001" data-models="910B3" data-search="linux-aarch64-a2b3-{1,2,4,8} linux-aarch64-a2b3-verl-speco-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-1 linux-aarch64-a2b3-2 linux-aarch64-a2b3-4 linux-aarch64-a2b3-8 linux-aarch64-a2b3-verl-speco-fed-1 linux-aarch64-a2b3-verl-speco-fed-2 linux-aarch64-a2b3-verl-speco-fed-4 linux-aarch64-a2b3-verl-speco-fed-8 linux-aarch64-a2b3-1 linux-aarch64-a2b3-2 linux-aarch64-a2b3-4 linux-aarch64-a2b3-8 ascend-hk-001 wlcb-001 910B3 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-verl-karc-feds-2" data-labels="linux-aarch64-a3-800i-verl-karc-feds-2|linux-aarch64-a3-800i-verl-karc-feds-8|linux-aarch64-a3-800i-verl-karc-feds-16" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-verl-karc-feds-{2,8,16} linux-aarch64-a3-800i-verl-karc-feds-{2,8,16} 2/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-verl-karc-feds-16 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-16 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: 2/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
       <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b3-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b3-verl-speco-fed-{1,2,4,8}</span>
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-verl-karc-feds-{2,8,16}</span>
       </div>
-      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span></div>
-    </div>
-    </div>
-  </div>
-
-  <div class="project-row" data-name="verl-project/verl-omni">
-    <div class="project-line">
-      <button type="button" class="project-head" aria-expanded="false">
-        <span class="project-toggle"></span>
-        <span class="project-name-text">verl-project/verl-omni</span>
-        <span class="project-count">3 groups · 12 runners</span>
-      </button>
-      <a class="project-link" href="https://github.com/verl-project/verl-omni" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-    </div>
-    <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a2-omni-fed-1" data-labels="linux-aarch64-a2-omni-fed-1|linux-aarch64-a2-omni-fed-2|linux-aarch64-a2-omni-fed-4|linux-aarch64-a2-omni-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001 karc" data-models="910B1|910B2|910B3|910B4|910B4-1" data-search="linux-aarch64-a2-{1,2,4,8} linux-aarch64-a2-omni-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 linux-aarch64-a2-omni-fed-1 linux-aarch64-a2-omni-fed-2 linux-aarch64-a2-omni-fed-4 linux-aarch64-a2-omni-fed-8 linux-aarch64-a2-1 linux-aarch64-a2-2 linux-aarch64-a2-4 linux-aarch64-a2-8 ascend-hk-001 wlcb-001 gy-001 karc 910B1 910B2 910B3 910B4 910B4-1 Ascend 910B1 Ascend 910B2 Ascend 910B3 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2-omni-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span><span class="runner-target" title="karc: Ascend 910B2 (4 nodes × 8 cards); Ascend 910B3 (4 nodes × 8 cards); Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B2, 910B3, 910B4, 910B4-1</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b4-omni-fed-1" data-labels="linux-aarch64-a2b4-omni-fed-1|linux-aarch64-a2b4-omni-fed-2|linux-aarch64-a2b4-omni-fed-4|linux-aarch64-a2b4-omni-fed-8" data-clusters="gy-001 karc" data-models="910B4|910B4-1" data-search="linux-aarch64-a2b4-{1,2,4,8} linux-aarch64-a2b4-omni-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-1 linux-aarch64-a2b4-2 linux-aarch64-a2b4-4 linux-aarch64-a2b4-8 linux-aarch64-a2b4-omni-fed-1 linux-aarch64-a2b4-omni-fed-2 linux-aarch64-a2b4-omni-fed-4 linux-aarch64-a2b4-omni-fed-8 linux-aarch64-a2b4-1 linux-aarch64-a2b4-2 linux-aarch64-a2b4-4 linux-aarch64-a2b4-8 gy-001 karc 910B4 910B4-1 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-{1,2,4,8}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b4-omni-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="gy-001: Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B4</span></span><span class="runner-target" title="karc: Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B4, 910B4-1</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a2b4-omni-karc-fed-1" data-labels="linux-aarch64-a2b4-omni-karc-fed-1|linux-aarch64-a2b4-omni-karc-fed-2|linux-aarch64-a2b4-omni-karc-fed-4|linux-aarch64-a2b4-omni-karc-fed-8" data-clusters="karc" data-models="910B4|910B4-1" data-search="linux-aarch64-a2b4-omni-karc-fed-{1,2,4,8} linux-aarch64-a2b4-omni-karc-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-omni-karc-fed-1 linux-aarch64-a2b4-omni-karc-fed-2 linux-aarch64-a2b4-omni-karc-fed-4 linux-aarch64-a2b4-omni-karc-fed-8 linux-aarch64-a2b4-omni-karc-fed-1 linux-aarch64-a2b4-omni-karc-fed-2 linux-aarch64-a2b4-omni-karc-fed-4 linux-aarch64-a2b4-omni-karc-fed-8 karc 910B4 910B4-1 Ascend 910B4 Ascend 910B4-1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-omni-karc-fed-{1,2,4,8}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="karc: Ascend 910B4 (4 nodes × 8 cards); Ascend 910B4-1 (2 nodes × 8 cards)"><span class="target-cluster">karc</span><span class="target-models">910B4, 910B4-1</span></span></div>
+      <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
     </div>
     </div>
   </div>
