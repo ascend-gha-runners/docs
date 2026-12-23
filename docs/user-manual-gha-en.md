@@ -8,7 +8,7 @@ Ascend clusters create runner pods to execute GitHub Action jobs. We offer the f
 
 | Type                  | Architecture     | Configuration    | Default name(x = chip count)           |
 |---------------------|--------|-------|-----------------------|
-| Atlas 300I DUO 280T | arm64  | 910C  | linux-aarch64-310p-x  |
+| Atlas 300I DUO 280T | arm64  | 310P3 | linux-aarch64-310p-x  |
 | Atlas A3  Mixed        | arm64 | NA    | linux-aarch64-a3-x    |
 | Atlas 800I A3 560T  | arm64 | 910C  | linux-aarch64-a3-800i-x |
 | Atlas 800T A3 752T  | arm64 | 910C  | linux-aarch64-a3-800t-x |

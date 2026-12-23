@@ -82,14 +82,16 @@
       '</p>';
     html +=
       '<div class="resource-result-wrap"><table class="resource-result-table"><thead><tr>' +
-      '<th>资源池</th><th>芯片</th><th>Karmada 联邦</th>' +
-      '<th>目标集群（台 / 卡）</th><th>runs-on 标签</th>' +
+      '<th>资源池</th><th>芯片</th><th>标签</th>' +
+      '<th>目标集群（台 / 卡）</th><th>联邦</th>' +
       '</tr></thead><tbody>';
 
     pools.forEach(function (pool) {
+      var poolShowDie = !!pool.show_die;
       var targets = (pool.targets || [])
         .map(function (target) {
-          var empty = target.machines === 0 && target.cards === 0;
+          var empty =
+            target.machines === 0 && target.physical_cards === 0 && target.dies === 0;
           return (
             '<span class="resource-target' +
             (empty ? ' resource-target--empty' : '') +
@@ -98,8 +100,12 @@
             '</strong> ' +
             target.machines +
             ' 台 / ' +
-            target.cards +
-            ' 卡</span>'
+            target.physical_cards +
+            ' 卡' +
+            (target.show_die
+              ? '<span class="resource-die">(' + target.dies + ' die)</span>'
+              : '') +
+            '</span>'
           );
         })
         .join('');
@@ -138,12 +144,16 @@
         '</span><div class="resource-pool-total">' +
         pool.total_machines +
         ' 台 / ' +
-        pool.total_cards +
-        ' 卡</div></td>';
+        pool.total_physical_cards +
+        ' 卡' +
+        (poolShowDie
+          ? '<span class="resource-die">(' + pool.total_dies + ' die)</span>'
+          : '') +
+        '</div></td>';
       html += '<td>' + chipsLabel(pool) + '</td>';
-      html += '<td><code>' + esc(pool.federation) + '</code></td>';
+      html += '<td>' + labelsHtml + '</td>';
       html += '<td class="resource-targets-cell">' + targets + '</td>';
-      html += '<td>' + labelsHtml + '</td></tr>';
+      html += '<td><code>' + esc(pool.federation) + '</code></td></tr>';
     });
 
     html += '</tbody></table></div></div>';

@@ -543,6 +543,14 @@ article table th[data-sort-dir="desc"]::after {
   color: var(--md-default-fg-color--lighter);
 }
 
+.resource-die {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.86em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
 .md-typeset details.resource-labels {
   margin: 0;
   border: 1px solid var(--md-default-fg-color--lightest);
