@@ -37,7 +37,7 @@
     <tr><td class="repo"><a href="https://github.com/Ascend/sglang"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">sglang</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/alibaba/ROLL"><span class="repo-org">alibaba/</span><wbr><span class="repo-name">ROLL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/areal-project/AReaL"><span class="repo-org">areal-project/</span><wbr><span class="repo-name">AReaL</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
-    <tr><td class="repo"><a href="https://github.com/fla-org/flash-linear-attention"><span class="repo-org">fla-org/</span><wbr><span class="repo-name">flash-linear-attention</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/fla-org/flash-linear-attention"><span class="repo-org">fla-org/</span><wbr><span class="repo-name">flash-linear-attention</span></a></td><td>❌</td><td>-</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang-mlir-ascend"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang-mlir-ascend</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-SpeCo"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-SpeCo</span></a></td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/Ascend/cann-container-image"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">cann-container-image</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
@@ -59,4 +59,4 @@
 >
 > Last checked: 2026-12-23
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51227982526](https://github.com/ascend-gha-runners/docs/actions/runs/51227982526)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51234672372](https://github.com/ascend-gha-runners/docs/actions/runs/51234672372)
