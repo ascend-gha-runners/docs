@@ -95,6 +95,28 @@ SHORT_CHIPS = {
     "310p3": "310P3",
 }
 
+# Allocatable scheduling units per physical card.
+UNITS_PER_CARD = {
+    "Ascend910": 2,
+    "310P3": 2,
+}
+
+# Chips with a confirmed multi-die mapping; None means die count is unknown.
+DIE_PER_CARD = {
+    "Ascend910": 2,
+    "310P3": None,
+}
+
+
+def chip_has_die_count(chip):
+    return DIE_PER_CARD.get(chip, 1) is not None
+
+
+def chip_shows_die(chip):
+    value = DIE_PER_CARD.get(chip, 1)
+    return value is not None and value > 1
+
+
 POOL_ORDER = [
     "a2b1",
     "a2b2",
@@ -325,19 +347,29 @@ def build_mapping(deployment_dir, inventory, feds, apps):
                 set(family_chips) if family_chips else set(cluster_inv)
             )
             machines = 0
-            cards = 0
+            physical_cards = 0
+            dies = 0
+            show_die = False
             for chip, rec in cluster_inv.items():
                 if chip in allowed:
-                    machines += int(rec.get("machines") or 0)
-                    cards += int(rec.get("cards") or 0)
-                    if int(rec.get("machines") or 0) > 0:
+                    rec_machines = int(rec.get("machines") or 0)
+                    machines += rec_machines
+                    units = int(rec.get("cards") or 0)
+                    physical_cards += units // UNITS_PER_CARD.get(chip, 1)
+                    if chip_has_die_count(chip):
+                        dies += units
+                    if rec_machines or units:
+                        show_die = show_die or chip_shows_die(chip)
+                    if rec_machines > 0:
                         present_chips.add(chip)
                         used_chips[cluster].add(chip)
             targets.append(
                 {
                     "cluster": cluster,
                     "machines": machines,
-                    "cards": cards,
+                    "physical_cards": physical_cards,
+                    "dies": dies,
+                    "show_die": show_die,
                 }
             )
         effective_chips = sorted(explicit_chips) if explicit_chips else sorted(present_chips)
@@ -384,17 +416,24 @@ def build_mapping(deployment_dir, inventory, feds, apps):
             for r in recs:
                 for t in r["targets"]:
                     prev = by_cluster.get(t["cluster"])
-                    if prev is None or (t["machines"], t["cards"]) > (
+                    if prev is None or (
+                        t["machines"],
+                        t["physical_cards"],
+                        t["dies"],
+                    ) > (
                         prev["machines"],
-                        prev["cards"],
+                        prev["physical_cards"],
+                        prev["dies"],
                     ):
                         by_cluster[t["cluster"]] = t
             targets = list(by_cluster.values())
         targets = sorted(targets, key=lambda t: t["cluster"].lower())
         total_machines = sum(t["machines"] for t in targets)
-        total_cards = sum(t["cards"] for t in targets)
+        total_physical_cards = sum(t["physical_cards"] for t in targets)
+        total_dies = sum(t["dies"] for t in targets)
         present_chips = sorted({c for r in recs for c in r["present_chips"]})
         missing_chips = sorted(set(chips) - set(present_chips))
+        show_die = any(chip_shows_die(c) for c in chips)
         pool = {
             "tag": tag,
             "chips": list(chips),
@@ -405,8 +444,10 @@ def build_mapping(deployment_dir, inventory, feds, apps):
             "family_label": recs[0]["family_label"],
             "members": list(members),
             "targets": targets,
+            "show_die": show_die,
             "total_machines": total_machines,
-            "total_cards": total_cards,
+            "total_physical_cards": total_physical_cards,
+            "total_dies": total_dies,
             "labels": labels,
             "aliases": aliases,
         }
@@ -446,38 +487,54 @@ def build_overview(inventory, used_chips):
     groups = []
     rows_out = []
     cluster_total_machines = defaultdict(int)
-    cluster_total_cards = defaultdict(int)
+    cluster_total_physical_cards = defaultdict(int)
+    cluster_total_dies = defaultdict(int)
+    cluster_total_show_die = defaultdict(bool)
     total_machines = 0
-    total_cards = 0
+    total_physical_cards = 0
+    total_dies = 0
     for group, key, chip_label, chips in rows_config:
         if not groups or groups[-1] != group:
             groups.append(group)
         per_cluster = {}
         row_machines = 0
-        row_cards = 0
+        row_physical_cards = 0
+        row_dies = 0
+        row_show_die = any(chip_shows_die(chip) for chip in chips)
         for cluster in clusters:
             machines = 0
-            cards = 0
+            physical_cards = 0
+            dies = 0
             active = False
             allowed = used_chips.get(cluster, set())
             for chip, rec in (clusters_inv.get(cluster) or {}).items():
                 if chip in chips:
-                    machines += int(rec.get("machines") or 0)
-                    cards += int(rec.get("cards") or 0)
+                    rec_machines = int(rec.get("machines") or 0)
+                    machines += rec_machines
+                    units = int(rec.get("cards") or 0)
+                    physical_cards += units // UNITS_PER_CARD.get(chip, 1)
+                    if chip_has_die_count(chip):
+                        dies += units
+                    if chip_shows_die(chip) and (rec_machines or units):
+                        cluster_total_show_die[cluster] = True
                     if chip in allowed:
                         active = True
-            if machines or cards:
+            if machines or physical_cards:
                 per_cluster[cluster] = {
                     "machines": machines,
-                    "cards": cards,
+                    "physical_cards": physical_cards,
+                    "dies": dies,
                     "active": active,
                 }
             row_machines += machines
-            row_cards += cards
+            row_physical_cards += physical_cards
+            row_dies += dies
             cluster_total_machines[cluster] += machines
-            cluster_total_cards[cluster] += cards
+            cluster_total_physical_cards[cluster] += physical_cards
+            cluster_total_dies[cluster] += dies
         total_machines += row_machines
-        total_cards += row_cards
+        total_physical_cards += row_physical_cards
+        total_dies += row_dies
         rows_out.append(
             {
                 "group": group,
@@ -485,13 +542,19 @@ def build_overview(inventory, used_chips):
                 "chip_label": chip_label,
                 "short": SHORT_CHIPS.get(key, chip_label),
                 "chips": chips,
+                "show_die": row_show_die,
                 "clusters": per_cluster,
                 "machines": row_machines,
-                "cards": row_cards,
+                "physical_cards": row_physical_cards,
+                "dies": row_dies,
                 "active": any(rec["active"] for rec in per_cluster.values()),
             }
         )
-    rows_out = [row for row in rows_out if row["machines"] or row["cards"]]
+    rows_out = [
+        row
+        for row in rows_out
+        if row["machines"] or row["physical_cards"] or row["dies"]
+    ]
     groups = []
     for row in rows_out:
         if not groups or groups[-1] != row["group"]:
@@ -506,17 +569,35 @@ def build_overview(inventory, used_chips):
         "cluster_totals": {
             c: {
                 "machines": cluster_total_machines[c],
-                "cards": cluster_total_cards[c],
+                "physical_cards": cluster_total_physical_cards[c],
+                "dies": cluster_total_dies[c],
+                "show_die": cluster_total_show_die[c],
             }
             for c in clusters
         },
         "total_machines": total_machines,
-        "total_cards": total_cards,
+        "total_physical_cards": total_physical_cards,
+        "total_dies": total_dies,
+        "total_show_die": any(row["show_die"] for row in rows_out),
     }
 
 
 def esc(value):
     return html.escape(str(value), quote=True)
+
+
+def count_display(machines, physical_cards, dies, show_die):
+    text = f"<strong>{machines}</strong> / {physical_cards}"
+    if show_die:
+        text += f'<span class="resource-die">({dies} die)</span>'
+    return text
+
+
+def count_title(machines, physical_cards, dies, show_die):
+    text = f"{machines} 台 / {physical_cards} 卡"
+    if show_die:
+        text += f" / {dies} die"
+    return text
 
 
 def render_block(data):
@@ -537,7 +618,8 @@ def render_block(data):
     stats = [
         (len(clusters), "物理集群"),
         (ov["total_machines"], "物理机器"),
-        (ov["total_cards"], "NPU 卡"),
+        (ov["total_physical_cards"], "NPU 物理卡"),
+        (ov["total_dies"], "NPU die"),
         (len(repos), "联邦仓库"),
     ]
     for num, label in stats:
@@ -550,7 +632,11 @@ def render_block(data):
         '<p class="cluster-legend">'
         f'生成时间：<code>{esc(data["generated_at"])}</code> · '
         f'物理盘点：<code>{esc(inv.get("generated_at", ""))}</code> · '
-        "单元格格式：<code>机器台数 / NPU 卡数</code>，"
+        "单元格格式：<code>机器台数 / 物理卡数</code>，"
+        "多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；"
+        "A3 每台 8 张物理卡 / 16 die，"
+        "A2、A5 每台 8 张物理卡，"
+        "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
         "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
         "仓库查询不会路由到这些资源。"
         "</p>"
@@ -611,29 +697,56 @@ def render_block(data):
             rec = row["clusters"].get(cluster)
             if rec:
                 cell_class = "" if rec["active"] else ' class="resource-cell-inactive"'
+                title = (
+                    f'{esc(cluster)} · {esc(row["key"])}: '
+                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"])}'
+                )
+                display = count_display(
+                    rec["machines"],
+                    rec["physical_cards"],
+                    rec["dies"],
+                    row["show_die"],
+                )
                 lines.append(
-                    f"      <td{cell_class}><span class=\"resource-cell\" "
-                    f'title="{esc(cluster)} · '
-                    f'{esc(row["key"])}: {rec["machines"]} 台 / {rec["cards"]} 卡">'
-                    f'<strong>{rec["machines"]}</strong> / {rec["cards"]}</span></td>'
+                    f'      <td{cell_class}><span class="resource-cell" '
+                    f'title="{title}">{display}</span></td>'
                 )
             else:
                 lines.append('      <td class="resource-cell-empty">–</td>')
-        total = ov["cluster_totals"].get(cluster) or {"machines": 0, "cards": 0}
+        total = ov["cluster_totals"].get(cluster) or {
+            "machines": 0,
+            "physical_cards": 0,
+            "dies": 0,
+            "show_die": False,
+        }
+        total_display = count_display(
+            total["machines"],
+            total["physical_cards"],
+            total["dies"],
+            total["show_die"],
+        )
         lines.append(
-            f'      <td class="resource-total-cell"><strong>{total["machines"]}</strong>'
-            f' / {total["cards"]}</td>'
+            f'      <td class="resource-total-cell">{total_display}</td>'
         )
         lines.append("    </tr>")
     lines.append('    <tr class="resource-total-row">')
     lines.append('      <td class="resource-cluster-cell">合计</td>')
     for row in rows:
-        lines.append(
-            f'      <td><strong>{row["machines"]}</strong> / {row["cards"]}</td>'
+        row_display = count_display(
+            row["machines"],
+            row["physical_cards"],
+            row["dies"],
+            row["show_die"],
         )
+        lines.append(f"      <td>{row_display}</td>")
+    all_display = count_display(
+        ov["total_machines"],
+        ov["total_physical_cards"],
+        ov["total_dies"],
+        ov["total_show_die"],
+    )
     lines.append(
-        f'      <td class="resource-total-cell"><strong>{ov["total_machines"]}</strong>'
-        f' / {ov["total_cards"]}</td>'
+        f'      <td class="resource-total-cell">{all_display}</td>'
     )
     lines.append("    </tr>")
     lines.append("  </tbody>")
@@ -719,7 +832,9 @@ def main():
     print(
         f"updated {page_path} and {asset_path}: "
         f"{len(repos)} repos, {total_labels} labels, "
-        f"{data['overview']['total_machines']} machines / {data['overview']['total_cards']} cards"
+        f"{data['overview']['total_machines']} machines / "
+        f"{data['overview']['total_physical_cards']} physical cards / "
+        f"{data['overview']['total_dies']} dies"
     )
 
 

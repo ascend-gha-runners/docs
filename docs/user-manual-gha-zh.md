@@ -9,7 +9,7 @@
 
 | 类型                  | 架构     | 配置    | 默认命名(x表示卡数)           |
 |---------------------|--------|-------|-----------------------|
-| Atlas 300I DUO 280T | arm64  | 910C  | linux-aarch64-310p-x  |
+| Atlas 300I DUO 280T | arm64  | 310P3 | linux-aarch64-310p-x  |
 | Atlas A3  混用        | arm64 | NA    | linux-aarch64-a3-x    |
 | Atlas 800I A3 560T  | arm64 | 910C  | linux-aarch64-a3-800i-x |
 | Atlas 800T A3 752T  | arm64 | 910C  | linux-aarch64-a3-800t-x |

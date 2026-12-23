@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16",
+  "generated_at": "2026-12-23",
   "clusters": {
     "ascend-hk-001": {
       "910B3": {
@@ -20,7 +20,7 @@
       },
       "910B1": {
         "machines": 4,
-        "cards": 32
+        "cards": 24
       },
       "910B4": {
         "machines": 6,
@@ -96,7 +96,7 @@
     "sh-001": {
       "Ascend950DT": {
         "machines": 2,
-        "cards": 16
+        "cards": 15
       },
       "Ascend950PR": {
         "machines": 1,

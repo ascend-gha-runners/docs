@@ -15,15 +15,19 @@
     <span class="stat-label">物理机器</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">1488</span>
-    <span class="stat-label">NPU 卡</span>
+    <span class="stat-num">1007</span>
+    <span class="stat-label">NPU 物理卡</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">1399</span>
+    <span class="stat-label">NPU die</span>
   </div>
   <div class="stat-card">
     <span class="stat-num">21</span>
     <span class="stat-label">联邦仓库</span>
   </div>
 </div>
-<p class="cluster-legend">生成时间：<code>2026-12-17 11:19 CST</code> · 物理盘点：<code>2026-12-16</code> · 单元格格式：<code>机器台数 / NPU 卡数</code>，灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
+<p class="cluster-legend">生成时间：<code>2026-12-23 14:43 CST</code> · 物理盘点：<code>2026-12-23</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；A3 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3 每台 4 张物理卡（die 数未确认，不展示）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
 <div class="resource-table-wrap">
 <table class="resource-table" data-resource-overview>
   <thead>
@@ -37,7 +41,7 @@
     </tr>
     <tr>
       <th class="resource-subcol"><span class="resource-subkey">a2b1</span><span class="resource-subhead">910B1</span></th>
-      <th class="resource-subcol resource-subcol-inactive"><span class="resource-subkey">a2b2</span><span class="resource-subhead">910B2</span></th>
+      <th class="resource-subcol"><span class="resource-subkey">a2b2</span><span class="resource-subhead">910B2</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a2b3</span><span class="resource-subhead">910B3</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a2b4</span><span class="resource-subhead">910B4 / B4-1</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a3</span><span class="resource-subhead">Ascend910</span></th>
@@ -53,11 +57,11 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td><span class="resource-cell" title="aiframework · a3: 7 台 / 112 卡"><strong>7</strong> / 112</span></td>
+      <td><span class="resource-cell" title="aiframework · a3: 7 台 / 56 卡 / 112 die"><strong>7</strong> / 56<span class="resource-die">(112 die)</span></span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>7</strong> / 112</td>
+      <td class="resource-total-cell"><strong>7</strong> / 56<span class="resource-die">(112 die)</span></td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">ascend-hk-001</span><span class="resource-cluster-region">香港</span></td>
@@ -77,35 +81,35 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td><span class="resource-cell" title="cn12-001 · a3: 12 台 / 192 卡"><strong>12</strong> / 192</span></td>
+      <td><span class="resource-cell" title="cn12-001 · a3: 12 台 / 96 卡 / 192 die"><strong>12</strong> / 96<span class="resource-die">(192 die)</span></span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>12</strong> / 192</td>
+      <td class="resource-total-cell"><strong>12</strong> / 96<span class="resource-die">(192 die)</span></td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">gy-001</span><span class="resource-cluster-region">贵阳</span></td>
-      <td><span class="resource-cell" title="gy-001 · a2b1: 4 台 / 32 卡"><strong>4</strong> / 32</span></td>
+      <td><span class="resource-cell" title="gy-001 · a2b1: 4 台 / 24 卡"><strong>4</strong> / 24</span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td><span class="resource-cell" title="gy-001 · a2b4: 6 台 / 48 卡"><strong>6</strong> / 48</span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-inactive"><span class="resource-cell" title="gy-001 · 310p3: 1 台 / 8 卡"><strong>1</strong> / 8</span></td>
-      <td class="resource-total-cell"><strong>11</strong> / 88</td>
+      <td class="resource-cell-inactive"><span class="resource-cell" title="gy-001 · 310p3: 1 台 / 4 卡"><strong>1</strong> / 4</span></td>
+      <td class="resource-total-cell"><strong>11</strong> / 76</td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">karc</span><span class="resource-cluster-region">苏州（线下）</span></td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a2b2: 4 台 / 32 卡"><strong>4</strong> / 32</span></td>
+      <td><span class="resource-cell" title="karc · a2b2: 4 台 / 32 卡"><strong>4</strong> / 32</span></td>
       <td><span class="resource-cell" title="karc · a2b3: 4 台 / 32 卡"><strong>4</strong> / 32</span></td>
       <td><span class="resource-cell" title="karc · a2b4: 6 台 / 48 卡"><strong>6</strong> / 48</span></td>
-      <td><span class="resource-cell" title="karc · a3: 3 台 / 48 卡"><strong>3</strong> / 48</span></td>
+      <td><span class="resource-cell" title="karc · a3: 3 台 / 24 卡 / 48 die"><strong>3</strong> / 24<span class="resource-die">(48 die)</span></span></td>
       <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a5-950pr: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
       <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a5-950dt: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>21</strong> / 192</td>
+      <td class="resource-total-cell"><strong>21</strong> / 168<span class="resource-die">(192 die)</span></td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">mind-third-ci</span><span class="resource-cluster-region">华北三</span></td>
@@ -113,11 +117,11 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td><span class="resource-cell" title="mind-third-ci · a3: 9 台 / 144 卡"><strong>9</strong> / 144</span></td>
+      <td><span class="resource-cell" title="mind-third-ci · a3: 9 台 / 72 卡 / 144 die"><strong>9</strong> / 72<span class="resource-die">(144 die)</span></span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>9</strong> / 144</td>
+      <td class="resource-total-cell"><strong>9</strong> / 72<span class="resource-die">(144 die)</span></td>
     </tr>
     <tr class="resource-row-inactive">
       <td class="resource-cluster-cell"><span class="resource-cluster-name">openmerlin-guiyang-003</span><span class="resource-cluster-region">贵阳</span></td>
@@ -128,8 +132,8 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-inactive"><span class="resource-cell" title="openmerlin-guiyang-003 · 310p3: 9 台 / 72 卡"><strong>9</strong> / 72</span></td>
-      <td class="resource-total-cell"><strong>9</strong> / 72</td>
+      <td class="resource-cell-inactive"><span class="resource-cell" title="openmerlin-guiyang-003 · 310p3: 9 台 / 36 卡"><strong>9</strong> / 36</span></td>
+      <td class="resource-total-cell"><strong>9</strong> / 36</td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">openmerlin-guiyang-004</span><span class="resource-cluster-region">贵阳</span></td>
@@ -137,11 +141,11 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td><span class="resource-cell" title="openmerlin-guiyang-004 · a3: 14 台 / 224 卡"><strong>14</strong> / 224</span></td>
+      <td><span class="resource-cell" title="openmerlin-guiyang-004 · a3: 14 台 / 112 卡 / 224 die"><strong>14</strong> / 112<span class="resource-die">(224 die)</span></span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>14</strong> / 224</td>
+      <td class="resource-total-cell"><strong>14</strong> / 112<span class="resource-die">(224 die)</span></td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">openmerlin-guiyang-005</span><span class="resource-cluster-region">贵阳</span></td>
@@ -149,11 +153,11 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td><span class="resource-cell" title="openmerlin-guiyang-005 · a3: 9 台 / 144 卡"><strong>9</strong> / 144</span></td>
+      <td><span class="resource-cell" title="openmerlin-guiyang-005 · a3: 9 台 / 72 卡 / 144 die"><strong>9</strong> / 72<span class="resource-die">(144 die)</span></span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>9</strong> / 144</td>
+      <td class="resource-total-cell"><strong>9</strong> / 72<span class="resource-die">(144 die)</span></td>
     </tr>
     <tr class="resource-row-inactive">
       <td class="resource-cluster-cell"><span class="resource-cluster-name">openmerlin-guiyang-006</span><span class="resource-cluster-region">贵阳</span></td>
@@ -175,9 +179,9 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td><span class="resource-cell" title="sh-001 · a5-950pr: 1 台 / 8 卡"><strong>1</strong> / 8</span></td>
-      <td><span class="resource-cell" title="sh-001 · a5-950dt: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
+      <td class="resource-cell-inactive"><span class="resource-cell" title="sh-001 · a5-950dt: 2 台 / 15 卡"><strong>2</strong> / 15</span></td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>3</strong> / 24</td>
+      <td class="resource-total-cell"><strong>3</strong> / 23</td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">sh-002</span><span class="resource-cluster-region">上海</span></td>
@@ -217,15 +221,15 @@
     </tr>
     <tr class="resource-total-row">
       <td class="resource-cluster-cell">合计</td>
-      <td><strong>4</strong> / 32</td>
+      <td><strong>4</strong> / 24</td>
       <td><strong>4</strong> / 32</td>
       <td><strong>25</strong> / 200</td>
       <td><strong>13</strong> / 104</td>
-      <td><strong>54</strong> / 864</td>
+      <td><strong>54</strong> / 432<span class="resource-die">(864 die)</span></td>
       <td><strong>10</strong> / 80</td>
-      <td><strong>12</strong> / 96</td>
-      <td><strong>10</strong> / 80</td>
-      <td class="resource-total-cell"><strong>132</strong> / 1488</td>
+      <td><strong>12</strong> / 95</td>
+      <td><strong>10</strong> / 40</td>
+      <td class="resource-total-cell"><strong>132</strong> / 1007<span class="resource-die">(1399 die)</span></td>
     </tr>
   </tbody>
 </table>
@@ -234,12 +238,13 @@
 
 说明：
 
-- 含全部物理资源（14 个集群、132 台、1488 卡）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中（如 `openmerlin-guiyang-003`、`openmerlin-guiyang-006`、310P、`karc` 的 910B2 与 950 卡），仓库查询不会路由到这些资源。
+- 统计口径：物理卡为板卡数量，die 为调度单元（如 `huawei.com/ascend-1980`、`huawei.com/ascend-310`）。A3 910C 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3（Atlas 300I DUO）每台 4 张物理卡（die 数未确认，不展示）。
+- 含全部物理资源（14 个集群、132 台、1007 张物理卡、1399 die）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中（如 `openmerlin-guiyang-003`、`openmerlin-guiyang-006`、310P、`karc` 的 910B2 与 950 卡），仓库查询不会路由到这些资源。
 - 集群名下方标注所在地域；Liqo 虚拟节点和控制面节点已排除。
 
 ## 仓库 → 集群 / 资源查询
 
-<p class="cluster-legend">输入 GitHub 仓库（支持部分匹配，如 <code>vllm</code>、<code>verl</code> 或完整 <code>org/repo</code>），查看该仓库的 Karmada 联邦 runner 标签对应的资源池、目标集群以及集群当前可用的机器台数 / NPU 卡数。</p>
+<p class="cluster-legend">输入 GitHub 仓库（支持部分匹配，如 <code>vllm</code>、<code>verl</code> 或完整 <code>org/repo</code>），查看该仓库的 Karmada 联邦 runner 标签对应的资源池、目标集群以及集群当前可用的机器台数 / 物理卡数（多 die 芯片另附 die 数）。</p>
 
 <div class="cluster-toolbar">
 <input type="search" id="resource-repo-input" class="cluster-filter" list="resource-repo-list" placeholder="输入仓库名，如 vllm 或 verl" aria-label="按仓库查询资源">
@@ -250,4 +255,4 @@
 <div class="resource-repo-chips" id="resource-repo-chips"></div>
 <div id="resource-repo-results"></div>
 
-> 查询结果按「资源池」聚合：同一仓库、同一芯片集合、同一联邦成员集合的 runner 合并为一行。`a2b1b3` 等混合标签表示同一资源池可接收多种 A2 芯片；目标集群显示的是该集群内满足芯片选择器的物理机器台数与卡数，不是独占配额。每个 runner 的 `scaleSetLabels` 只把首个名称记为主标签，其余兼容名称（如 `karc`、`cn12-001`）单独标为「别名」。灰色芯片表示选择器包含但当前成员集群没有该芯片节点（如 `verl` 的 `a2` 中 `910B4-1`），不会计入目标集群资源。
+> 查询结果按「资源池」聚合：同一仓库、同一芯片集合、同一联邦成员集合的 runner 合并为一行。`a2b1b3` 等混合标签表示同一资源池可接收多种 A2 芯片；目标集群显示的是该集群内满足芯片选择器的物理机器台数、物理卡数（多 die 芯片另附 die 数），不是独占配额。每个 runner 的 `scaleSetLabels` 只把首个名称记为主标签，其余兼容名称（如 `karc`、`cn12-001`）单独标为「别名」。灰色芯片表示选择器包含但当前成员集群没有该芯片节点（如 `verl` 的 `a2` 中 `910B4-1`），不会计入目标集群资源。
