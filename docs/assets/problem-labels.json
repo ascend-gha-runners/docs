@@ -528,21 +528,25 @@
     "linux-aarch64-a2b1b3-fed-1": [
       "ascend-hk-001",
       "gy-001",
+      "karc",
       "wlcb-001"
     ],
     "linux-aarch64-a2b1b3-fed-2": [
       "ascend-hk-001",
       "gy-001",
+      "karc",
       "wlcb-001"
     ],
     "linux-aarch64-a2b1b3-fed-4": [
       "ascend-hk-001",
       "gy-001",
+      "karc",
       "wlcb-001"
     ],
     "linux-aarch64-a2b1b3-fed-8": [
       "ascend-hk-001",
       "gy-001",
+      "karc",
       "wlcb-001"
     ],
     "linux-aarch64-a2b3-fed-1": [
