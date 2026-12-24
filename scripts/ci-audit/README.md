@@ -62,9 +62,9 @@ snippet that produced each mark. Consumed by `update_repo_md.py` to maintain
 ## Repo.md table formats
 
 `docs/Repo.md` may carry either a plain Markdown table or the HTML table used by
-the Repo page (grouped `Karmada Integration` header + `a2`/`a3` columns). All
+the Repo page (grouped `Karmada Integration` header + `a2`/`a3`/`a5` columns). All
 scripts read/write it through `repo_table.py`, which keeps the current format
-and preserves the manually maintained `a2`/`a3` cells; the workflow's repo list
+and preserves the manually maintained `a2`/`a3`/`a5` cells; the workflow's repo list
 comes from `list_repos.py`, so neither depends on the Markdown link syntax.
 
 ## Tests

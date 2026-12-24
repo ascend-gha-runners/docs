@@ -68,8 +68,8 @@ with open(REPO_MD) as f:
 # ---------- 解析现有表格值（保留旧值用） ----------
 # 支持两种表格形态（见 repo_table.py）：
 #   - Markdown 表：8 个缓存列（历史格式）
-#   - HTML 表：8 个缓存列 + a2/a3 两列（Repo 页的 Karmada Integration 分组表头）
-# a2/a3 由人工维护，这里只负责原样保留，审计脚本不覆盖。
+#   - HTML 表：8 个缓存列 + a2/a3/a5 三列（Repo 页的 Karmada Integration 分组表头）
+# a2/a3/a5 由人工维护，这里只负责原样保留，审计脚本不覆盖。
 existing = {}
 existing_full = {}
 repos_ordered = []
@@ -130,9 +130,9 @@ for repo in repos_ordered:
         val, _updated = resolve_cell(raw[i], old[i], defs[i])
         cells.append(fmt(val))
 
-    # a2/a3 两列（仅 HTML 表存在）：沿用 Repo.md 里的人工维护值，缺省为 "-"
+    # a2/a3/a5 三列（仅 HTML 表存在）：沿用 Repo.md 里的人工维护值，缺省为 "-"
     karmada = list(existing_full.get(repo, ()))[len(DIMS):]
-    karmada = (karmada + ["-", "-"])[:len(repo_table.KARMADA_DIMS)]
+    karmada = (karmada + ["-"] * len(repo_table.KARMADA_DIMS))[:len(repo_table.KARMADA_DIMS)]
     rows[repo] = cells + karmada
 
 new_table = repo_table.TABLE_START + "\n" + repo_table.render(content, repos_ordered, rows) \

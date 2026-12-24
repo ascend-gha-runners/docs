@@ -7,7 +7,7 @@ vllm-project/vllm-omni|||||||||
 sgl-project/sgl-kernel-npu||✅|✅||||||
 verl-project/verl|e2e_ascend.yml|✅|✅||||||
 hiyouga/LlamaFactory|tests_npu.yml||||||||
-modelscope/ms-swift|citest_npu.yaml||||||||
+modelscope/ms-swift|||||||||
 triton-lang/triton-ascend|||✅||||||
 vllm-ascend/vllm-ascend-recipes|||||||||
 verl-project/verl-omni|||||||||

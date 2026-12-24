@@ -6,11 +6,11 @@ docs/Repo.md 缓存审计表格的共享解析 / 渲染工具。
 因此日常 bot 不会改变页面展示方式：
 
   1. Markdown 表（历史格式，8 列缓存维度）
-  2. HTML 表（Repo 页带 Karmada Integration 分组表头，a2/a3 两列）
+  2. HTML 表（Repo 页带 Karmada Integration 分组表头，a2/a3/a5 三列）
 
-每行的数据模型统一为 10 个格子：
-  [pypi, apt, ccache, uv, buildkit, squid, gitcdn, runson, a2, a3]
-Markdown 表只有前 8 格；a2/a3 两个格子由人工维护，脚本原样保留。
+每行的数据模型统一为 11 个格子：
+  [pypi, apt, ccache, uv, buildkit, squid, gitcdn, runson, a2, a3, a5]
+Markdown 表只有前 8 格；a2/a3/a5 三个格子由人工维护，脚本原样保留。
 """
 
 import re
@@ -19,7 +19,7 @@ TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
 TABLE_END = "<!-- CACHE_AUDIT_TABLE_END -->"
 
 CACHE_DIMS = ("pypi", "apt", "ccache", "uv", "buildkit", "squid", "gitcdn", "runson")
-KARMADA_DIMS = ("a2", "a3")
+KARMADA_DIMS = ("a2", "a3", "a5")
 CELL_COUNT = len(CACHE_DIMS) + len(KARMADA_DIMS)
 
 CACHE_HEADERS = ("Repo", "PyPI", "APT", "CCache", "uv",
@@ -63,7 +63,7 @@ def _html_cells(line):
 
 
 def _md_cells(cols):
-    """把 Markdown 行的列转换为 10 格数据模型（兼容历史列数）。"""
+    """把 Markdown 行的列转换为 11 格数据模型（兼容历史列数）。"""
     # cols 已去掉首尾空元素：cols[0]=repo, cols[1:]=状态列
     vals = cols[1:]
     if len(vals) >= CELL_COUNT:
@@ -72,20 +72,20 @@ def _md_cells(cols):
         # 兼容：8 列缓存 + 1 个位置待定的旧列，按 a2 处理
         return vals + ["-"] * (CELL_COUNT - len(vals))
     if len(vals) == 8:
-        return vals + ["-", "-"]
+        return vals + ["-"] * len(KARMADA_DIMS)
     if len(vals) == 7:
         # 7 列旧格式（pypi..squid、runson，无 gitcdn）：在 squid 之后补 gitcdn
-        return vals[:6] + ["-"] + vals[6:] + ["-", "-"]
+        return vals[:6] + ["-"] + vals[6:] + ["-"] * len(KARMADA_DIMS)
     if len(vals) >= 4:
         # 更旧格式（4 个缓存列 + Last Checked），其余维度补 "-"
-        return vals[:4] + ["-"] * (len(CACHE_DIMS) - 4) + ["-", "-"]
+        return vals[:4] + ["-"] * (len(CACHE_DIMS) - 4) + ["-"] * len(KARMADA_DIMS)
     return ["-"] * CELL_COUNT
 
 
 def parse(content):
     """解析表格区域。
 
-    返回 (order, rows)：order 是仓库顺序，rows[repo] 是 10 格字符串列表。
+    返回 (order, rows)：order 是仓库顺序，rows[repo] 是 11 格字符串列表。
     无法识别的行会被忽略，保证坏行不会把整张表带崩。
     """
     region = table_region(content)
@@ -173,10 +173,10 @@ def replace_table(content, order, rows):
 
 
 def legend(content):
-    """表格下方图例：HTML 表额外解释 a2/a3 的四种标记。"""
+    """表格下方图例：HTML 表额外解释 a2/a3/a5 的四种标记。"""
     base = "\u2705 = confirmed in use \u00b7 \u274c = confirmed NOT in use \u00b7 - = unknown"
     if not is_html(content):
         return base
-    return (base + " (a2/a3 columns: \u2705 = switched to federation via alias \u00b7 "
+    return (base + " (a2/a3/a5 columns: \u2705 = switched to federation via alias \u00b7 "
             "\U0001f7e1 = fed registered, traffic not yet switched \u00b7 "
             "\u274c = in use but no federation tier \u00b7 - = not applicable / unused)")

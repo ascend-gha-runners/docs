@@ -3,8 +3,7 @@
 
 被测脚本在模块顶层直接读取 sys.argv，没有 __main__ 保护，不能 import，
 所以按文件头给出的用法通过命令行调用；输入文件全部写在 pytest 的 tmp_path。
-夹具使用历史的 Markdown 表格写法；Repo 页当前使用的 HTML 表格写法不在这些
-测试的覆盖范围内。
+夹具以历史的 Markdown 表格写法为主，另有 HTML 表格夹具覆盖 Karmada 人工列的保留与补齐。
 
 运行（仓库根目录）：python -m pytest -q scripts/ci-audit
 """
@@ -69,6 +68,41 @@ Runner pools are listed on the cluster map page.
 > Last checked: 2020-01-01
 >
 > Results sourced from [{OLD_RUN_URL}]({OLD_RUN_URL})
+"""
+
+# HTML 表格夹具：a2/a3/a5 人工列由 repo_table.py 保留；beta 行故意只有 a2/a3 两格，验证补齐。
+REPO_MD_HTML = f"""\
+# Integrated Repositories
+
+{TABLE_START}
+<table data-cache-audit>
+  <thead>
+    <tr>
+      <th rowspan="2">Repo</th>
+      <th rowspan="2">PyPI</th>
+      <th rowspan="2">APT</th>
+      <th rowspan="2">CCache</th>
+      <th rowspan="2">uv</th>
+      <th rowspan="2">BuildKit</th>
+      <th rowspan="2">Squid</th>
+      <th rowspan="2">git-cdn</th>
+      <th rowspan="2">runs&#8209;on</th>
+      <th colspan="3">Karmada Integration</th>
+    </tr>
+    <tr>
+      <th>a2</th>
+      <th>a3</th>
+      <th>a5</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td class="repo"><a href="https://github.com/org/alpha"><span class="repo-org">org/</span><wbr><span class="repo-name">alpha</span></a></td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>❌</td><td>✅</td><td>🟡</td><td>❌</td></tr>
+    <tr><td class="repo"><a href="https://github.com/org/beta"><span class="repo-org">org/</span><wbr><span class="repo-name">beta</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✅</td></tr>
+  </tbody>
+</table>
+{TABLE_END}
+
+> Cache audit runs daily (incremental).
 """
 
 # 与 scripts/ci-audit/repos.txt 相同的行格式：第 2 个字段是 workflow 槽位（可为空），
@@ -249,6 +283,29 @@ def test_old_footer_is_removed(tmp_path):
     out = run_update(tmp_path, audit_result())
     assert "Last checked: 2020-01-01" not in out
     assert OLD_RUN_URL not in out
+
+
+def test_html_table_keeps_karmada_columns_and_pads_a5(tmp_path):
+    audit = audit_result(
+        audit_row("org/alpha", ("-", "✅", "-", "-", "-", "-", "-", "-")),
+        audit_row("org/beta", DASHES),
+    )
+    out = run_update(tmp_path, audit, repo_md=REPO_MD_HTML)
+    assert '<th colspan="3">Karmada Integration</th>' in out
+    assert "<th>a2</th>" in out and "<th>a3</th>" in out and "<th>a5</th>" in out
+    assert "(a2/a3/a5 columns:" in out
+
+    def row_tds(repo):
+        line = next(l for l in out.splitlines() if f"github.com/{repo}\"" in l)
+        return re.findall(r"<td>(.*?)</td>", line)
+
+    alpha = row_tds("org/alpha")
+    assert len(alpha) == 11
+    assert alpha[1] == "✅"
+    assert alpha[-3:] == ["✅", "🟡", "❌"]
+    beta = row_tds("org/beta")
+    assert len(beta) == 11
+    assert beta[-3:] == ["-", "✅", "-"]
 
 
 # ---------- 仓库行与 repos.txt ----------
