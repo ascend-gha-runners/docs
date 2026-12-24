@@ -59,4 +59,4 @@
 >
 > Last checked: 2026-12-24
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51559120379](https://github.com/ascend-gha-runners/docs/actions/runs/51559120379)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51560439522](https://github.com/ascend-gha-runners/docs/actions/runs/51560439522)
