@@ -30,7 +30,7 @@
     <tr><td class="repo"><a href="https://github.com/verl-project/verl"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl</span></a></td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/hiyouga/LlamaFactory"><span class="repo-org">hiyouga/</span><wbr><span class="repo-name">LlamaFactory</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/modelscope/ms-swift"><span class="repo-org">modelscope/</span><wbr><span class="repo-name">ms-swift</span></a></td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
-    <tr><td class="repo"><a href="https://github.com/triton-lang/triton-ascend"><span class="repo-org">triton-lang/</span><wbr><span class="repo-name">triton-ascend</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/triton-lang/triton-ascend"><span class="repo-org">triton-lang/</span><wbr><span class="repo-name">triton-ascend</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/vllm-ascend/vllm-ascend-recipes"><span class="repo-org">vllm-ascend/</span><wbr><span class="repo-name">vllm-ascend-recipes</span></a></td><td>❌</td><td>-</td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-omni"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-omni</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/Ascend/pytorch"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">pytorch</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
@@ -59,4 +59,4 @@
 >
 > Last checked: 2026-12-24
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51526665285](https://github.com/ascend-gha-runners/docs/actions/runs/51526665285)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51533920411](https://github.com/ascend-gha-runners/docs/actions/runs/51533920411)
