@@ -5,12 +5,12 @@ docs/Repo.md 缓存审计表格的共享解析 / 渲染工具。
 表格有两种形态，脚本启动时按内容自动识别，并**按原格式写回**，
 因此日常 bot 不会改变页面展示方式：
 
-  1. Markdown 表（历史格式，8 列缓存维度）
+  1. Markdown 表（历史格式，6 列缓存维度）
   2. HTML 表（Repo 页带 Karmada Integration 分组表头，a2/a3/a5 三列）
 
-每行的数据模型统一为 11 个格子：
-  [pypi, apt, ccache, uv, buildkit, squid, gitcdn, runson, a2, a3, a5]
-Markdown 表只有前 8 格；a2/a3/a5 三个格子由人工维护，脚本原样保留。
+每行的数据模型统一为 9 个格子：
+  [ccache, uv, buildkit, squid, gitcdn, runson, a2, a3, a5]
+Markdown 表只有前 6 格；a2/a3/a5 三个格子由人工维护，脚本原样保留。
 """
 
 import re
@@ -18,12 +18,11 @@ import re
 TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
 TABLE_END = "<!-- CACHE_AUDIT_TABLE_END -->"
 
-CACHE_DIMS = ("pypi", "apt", "ccache", "uv", "buildkit", "squid", "gitcdn", "runson")
+CACHE_DIMS = ("ccache", "uv", "buildkit", "squid", "gitcdn", "runson")
 KARMADA_DIMS = ("a2", "a3", "a5")
 CELL_COUNT = len(CACHE_DIMS) + len(KARMADA_DIMS)
 
-CACHE_HEADERS = ("Repo", "PyPI", "APT", "CCache", "uv",
-                 "BuildKit", "Squid", "git-cdn", "runs&#8209;on")
+CACHE_HEADERS = ("Repo", "CCache", "uv", "BuildKit", "Squid", "git-cdn", "runs&#8209;on")
 
 REPO_PATTERN = r"[a-zA-Z0-9_.-]+/[a-zA-Z0-9_.-]+"
 
@@ -63,29 +62,18 @@ def _html_cells(line):
 
 
 def _md_cells(cols):
-    """把 Markdown 行的列转换为 11 格数据模型（兼容历史列数）。"""
+    """把 Markdown 行的列转换为 9 格数据模型（兼容历史列数）。"""
     # cols 已去掉首尾空元素：cols[0]=repo, cols[1:]=状态列
     vals = cols[1:]
     if len(vals) >= CELL_COUNT:
         return vals[:CELL_COUNT]
-    if len(vals) == 9:
-        # 兼容：8 列缓存 + 1 个位置待定的旧列，按 a2 处理
-        return vals + ["-"] * (CELL_COUNT - len(vals))
-    if len(vals) == 8:
-        return vals + ["-"] * len(KARMADA_DIMS)
-    if len(vals) == 7:
-        # 7 列旧格式（pypi..squid、runson，无 gitcdn）：在 squid 之后补 gitcdn
-        return vals[:6] + ["-"] + vals[6:] + ["-"] * len(KARMADA_DIMS)
-    if len(vals) >= 4:
-        # 更旧格式（4 个缓存列 + Last Checked），其余维度补 "-"
-        return vals[:4] + ["-"] * (len(CACHE_DIMS) - 4) + ["-"] * len(KARMADA_DIMS)
-    return ["-"] * CELL_COUNT
+    return vals + ["-"] * (CELL_COUNT - len(vals))
 
 
 def parse(content):
     """解析表格区域。
 
-    返回 (order, rows)：order 是仓库顺序，rows[repo] 是 11 格字符串列表。
+    返回 (order, rows)：order 是仓库顺序，rows[repo] 是 9 格字符串列表。
     无法识别的行会被忽略，保证坏行不会把整张表带崩。
     """
     region = table_region(content)

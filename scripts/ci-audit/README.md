@@ -1,14 +1,14 @@
 # CI Cache Audit Script
 
 Scan GitHub repositories integrated with our NPU runners and determine whether
-their CI actually benefits from the cluster's caches (PyPI / APT / CCache / uv /
+their CI actually benefits from the cluster's caches (CCache / uv /
 BuildKit / Squid / git-cdn / runs-on cache).
 
 Detection strategy is documented in
 [docs/cache-audit-strategy-zh.md](../../docs/cache-audit-strategy-zh.md).
 In short:
 
-- **Project-side caches** (PyPI / APT / CCache / uv / runs-on cache) are
+- **Project-side caches** (CCache / uv / runs-on cache) are
   detected from GitHub Actions job logs (runtime evidence) plus a workflow
   static scan for runs-on/cache.
 - **Infra-injected caches** (BuildKit / Squid / git-cdn) are wired by
@@ -26,9 +26,9 @@ In short:
    `org/repo`, but `discover_new_repos.py` matches entries by their
    `org/repo|` prefix, so a bare line is never renamed or removed and may get
    a duplicate appended. Columns:
-   `org/repo|workflow-file.yml|pypi|apt|ccache|uv|buildkit|squid|gitcdn|runson`.
+   `org/repo|workflow-file.yml|ccache|uv|buildkit|squid|gitcdn|runson`.
    Column 1 is the repo; column 2 is the workflow file for targeted mode (empty
-   in automatic mode); columns 3-10 are the optional default values. Defaults
+   in automatic mode); columns 3-8 are the optional default values. Defaults
    are read from column 3, so keep column 2 (it may be empty) when supplying
    them; see the comments at the top of `repos.txt` for when they apply.
 2. Run:
@@ -44,8 +44,6 @@ In short:
 | Variable | Description | Default |
 | :--- | :--- | :--- |
 | `DEPLOY_REPO_DIR` | Local clone of ascend-ci-deployment; authoritative source for BuildKit/Squid/git-cdn wiring. Unset = degrade to log-only detection | unset |
-| `PYPI_CACHE_HOST` | PyPI cache host to match in logs | `cache-service.nginx-pypi-cache.svc.cluster.local` |
-| `APT_CACHE_PORT` | APT cache port | `8081` |
 | `CCACHE_KEYWORD` | ccache detection keyword | `ccache` |
 | `RUNNER_FILTER` | Runner label filter (comma separated) | `linux-aarch64,linux-amd64` |
 | `MAX_NPU_SEARCH` / `MAX_CANDIDATES` / `MAX_LOGS_TO_CHECK` | Scan caps (0 = full scan mode with internal caps) | `50` / `15` / `10` |
@@ -54,7 +52,7 @@ In short:
 
 ## Output
 
-A Markdown table with one row per repo: run/runner metadata, 8 cache marks
+A Markdown table with one row per repo: run/runner metadata, 6 cache marks
 (✅ confirmed in use / ❌ confirmed NOT in use / `-` unknown) and the evidence
 snippet that produced each mark. Consumed by `update_repo_md.py` to maintain
 `docs/Repo.md`.

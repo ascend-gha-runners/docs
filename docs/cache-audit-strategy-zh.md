@@ -27,14 +27,12 @@
 
 | 维度 | 项目侧配置形态 | 日志侧可见痕迹 |
 | :--- | :--- | :--- |
-| PyPI | `pip config` / `PIP_INDEX_URL` / `UV_INDEX_URL` 指向 nginx-pypi-cache | `Looking in indexes: http://cache-service.nginx-pypi-cache...` |
-| APT | `sources.list` / `Acquire::http` 指向 apt 缓存端口 | `Get:/Hit:` 行出现缓存主机 |
 | CCache | 安装并启用 ccache | `cache hit/miss` 统计、`CC=ccache` 等 |
 | uv | 使用 uv 命令 | `uv pip/sync` 输出 |
 | runs-on/cache | workflow 中引用 `runs-on/cache@v5` | `Cache restored/saved from key` |
 
 **检测路径：扫 job 日志为主**（日志能证明"实际用了"而非"配置了"），workflow 静态扫描仅作 runs-on 的补充。
-反面证据（如 `Looking in indexes: https://pypi.org/simple`）用于判 ❌。
+反面证据（如编译活动但未启用 ccache）用于判 ❌。
 
 ### B 类：基建注入型
 
@@ -105,9 +103,7 @@
 
 ## 新增 git-cdn 列
 
-B 类第三个维度 git-cdn 此前没有列。v5 起表格为 8 列（PyPI / APT / CCache / uv /
-BuildKit / Squid / git-cdn / runs-on），`update_repo_md.py` 会把 7 列旧表自动迁移
-（在 Squid 后插入 git-cdn 列，旧值保留）。
+B 类第三个维度 git-cdn 此前没有列。表格现为 6 列（CCache / uv / BuildKit / Squid / git-cdn / runs-on）。
 
 ## 表格形态与 Karmada Integration 列
 
@@ -149,8 +145,8 @@ Markdown 链接正则。a2 / a3 / a5 三列人工维护，bot 只原样保留、
 | :--- | :--- |
 | `.github/workflows/check-cache-audit.yml` | 每日调度；克隆部署仓库；调审计脚本；回写 Repo.md |
 | `scripts/ci-audit/check_cache_from_logs.sh` | 主体：Phase 1 收集 NPU job 候选，Phase 2 聚合日志证据，部署侧接线判定（`scan_deployment_wiring`） |
-| `scripts/ci-audit/update_repo_md.py` | 把审计结果合并进 Repo.md 表格（8 维 + 旧表迁移 + 按原形态写回） |
+| `scripts/ci-audit/update_repo_md.py` | 把审计结果合并进 Repo.md 表格（6 维 + 按原形态写回） |
 | `scripts/ci-audit/repo_table.py` | Repo.md 表格的共享解析 / 渲染（Markdown 与 HTML 双形态，保留 a2/a3/a5 列） |
 | `scripts/ci-audit/list_repos.py` | 输出 Repo.md 中登记的仓库清单（workflow 审计输入） |
 | `scripts/ci-audit/discover_new_repos.py` | 从部署仓库 projects/ 发现新接入仓库 |
-| `scripts/ci-audit/repos.txt` | 仓库清单 + 各维度默认值（8 列） |
+| `scripts/ci-audit/repos.txt` | 仓库清单 + 各维度默认值（6 列） |
