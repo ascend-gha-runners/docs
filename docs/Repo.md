@@ -58,6 +58,6 @@
 >
 > ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown (a2/a3/a5 columns: ✅ = switched to federation via alias · 🟡 = fed registered, traffic not yet switched · ❌ = in use but no federation tier · - = not applicable / unused)
 >
-> Last checked: 2026-12-24
+> Last checked: 2026-12-25
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51574416303](https://github.com/ascend-gha-runners/docs/actions/runs/51574416303)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/51703040426](https://github.com/ascend-gha-runners/docs/actions/runs/51703040426)
