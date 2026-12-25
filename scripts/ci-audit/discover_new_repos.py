@@ -285,7 +285,7 @@ def main():
     existing = set(repos_txt.strip().splitlines())
     additions = []
     for r in new_repos:
-        line = f"{r}||||||||"
+        line = f"{r}|||||||"
         if line not in existing and not any(
             ln.startswith(f"{r}|") for ln in existing
         ):

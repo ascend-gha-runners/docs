@@ -22,21 +22,21 @@ SCRIPT = Path(__file__).with_name("update_repo_md.py")
 TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
 TABLE_END = "<!-- CACHE_AUDIT_TABLE_END -->"
 # 夹具输入用的表头：历史的 Markdown 表格写法（没有 Last Checked 列）
-TABLE_HEADER = "| Repo | PyPI | APT | CCache | uv | BuildKit | Squid | git-cdn | runs-on |"
-TABLE_ALIGN = "| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |"
+TABLE_HEADER = "| Repo | CCache | uv | BuildKit | Squid | git-cdn | runs-on |"
+TABLE_ALIGN = "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
 # 脚本写出的表头：最后一列由 repo_table.py 写成不换行连字符（runs&#8209;on）
-TABLE_HEADER_OUT = "| Repo | PyPI | APT | CCache | uv | BuildKit | Squid | git-cdn | runs&#8209;on |"
+TABLE_HEADER_OUT = "| Repo | CCache | uv | BuildKit | Squid | git-cdn | runs&#8209;on |"
 
 RUN_URL = "https://github.com/example-org/example-repo/actions/runs/12345678901"
 OLD_RUN_URL = "https://github.com/example-org/example-repo/actions/runs/98765432109"
 
-# 8 个缓存格的顺序：pypi / apt / ccache / uv / buildkit / squid / gitcdn / runson
-DASHES = ("-",) * 8
-ALPHA_OLD = ("✅", "❌", "-", "✅", "❌", "✅", "-", "❌")
-GAMMA_OLD = ("❌", "✅", "✅", "❌", "✅", "-", "✅", "✅")
-BETA_DEFAULTS = ("✅", "❌", "✅", "❌", "✅", "❌", "✅", "❌")
-# 在 ALPHA_OLD 有值的 6 格上取相反值（另 2 格旧值为 -），用于验证取值优先级
-ALPHA_DEFAULTS_OPPOSITE = ("❌", "✅", "❌", "❌", "✅", "❌", "✅", "✅")
+# 6 个缓存格的顺序：ccache / uv / buildkit / squid / gitcdn / runson
+DASHES = ("-",) * 6
+ALPHA_OLD = ("-", "✅", "❌", "✅", "-", "❌")
+GAMMA_OLD = ("✅", "❌", "✅", "-", "✅", "✅")
+BETA_DEFAULTS = ("✅", "❌", "✅", "❌", "✅", "❌")
+# 在 ALPHA_OLD 有值的 4 格上取相反值（另 2 格旧值为 -），用于验证取值优先级
+ALPHA_DEFAULTS_OPPOSITE = ("❌", "❌", "✅", "❌", "✅", "✅")
 
 # 缩小版 docs/Repo.md，使用历史的 Markdown 表格写法：标题、段落、另一个小节和
 # 另一张表都在缓存表格之前，表格之后只有上一轮生成的 footer。
@@ -56,9 +56,9 @@ Runner pools are listed on the cluster map page.
 {TABLE_START}
 {TABLE_HEADER}
 {TABLE_ALIGN}
-| [org/alpha](https://github.com/org/alpha) | ✅ | ❌ | - | ✅ | ❌ | ✅ | - | ❌ |
-| [org/beta](https://github.com/org/beta) | - | - | - | - | - | - | - | - |
-| [org/gamma](https://github.com/org/gamma) | ❌ | ✅ | ✅ | ❌ | ✅ | - | ✅ | ✅ |
+| [org/alpha](https://github.com/org/alpha) | - | ✅ | ❌ | ✅ | - | ❌ |
+| [org/beta](https://github.com/org/beta) | - | - | - | - | - | - |
+| [org/gamma](https://github.com/org/gamma) | ✅ | ❌ | ✅ | - | ✅ | ✅ |
 {TABLE_END}
 
 > Cache audit runs daily (incremental).
@@ -79,8 +79,6 @@ REPO_MD_HTML = f"""\
   <thead>
     <tr>
       <th rowspan="2">Repo</th>
-      <th rowspan="2">PyPI</th>
-      <th rowspan="2">APT</th>
       <th rowspan="2">CCache</th>
       <th rowspan="2">uv</th>
       <th rowspan="2">BuildKit</th>
@@ -96,8 +94,8 @@ REPO_MD_HTML = f"""\
     </tr>
   </thead>
   <tbody>
-    <tr><td class="repo"><a href="https://github.com/org/alpha"><span class="repo-org">org/</span><wbr><span class="repo-name">alpha</span></a></td><td>✅</td><td>❌</td><td>-</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>❌</td><td>✅</td><td>🟡</td><td>❌</td></tr>
-    <tr><td class="repo"><a href="https://github.com/org/beta"><span class="repo-org">org/</span><wbr><span class="repo-name">beta</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✅</td></tr>
+    <tr><td class="repo"><a href="https://github.com/org/alpha"><span class="repo-org">org/</span><wbr><span class="repo-name">alpha</span></a></td><td>-</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>❌</td><td>✅</td><td>🟡</td><td>❌</td></tr>
+    <tr><td class="repo"><a href="https://github.com/org/beta"><span class="repo-org">org/</span><wbr><span class="repo-name">beta</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✅</td></tr>
   </tbody>
 </table>
 {TABLE_END}
@@ -106,12 +104,12 @@ REPO_MD_HTML = f"""\
 """
 
 # 与 scripts/ci-audit/repos.txt 相同的行格式：第 2 个字段是 workflow 槽位（可为空），
-# 第 3～10 个字段是 8 个维度的默认值。
+# 第 3～8 个字段是 6 个维度的默认值。
 REPOS_TXT = "\n".join([
-    "# org/repo|workflow-file.yml|pypi|apt|ccache|uv|buildkit|squid|gitcdn|runson",
-    "org/alpha|pr_test.yaml||||||||",
+    "# org/repo|workflow-file.yml|ccache|uv|buildkit|squid|gitcdn|runson",
+    "org/alpha|pr_test.yaml||||||",
     "org/beta|ci-npu.yml|" + "|".join(BETA_DEFAULTS),
-    "org/gamma|||||||||",
+    "org/gamma|||||||",
 ]) + "\n"
 
 LEGEND_LINE = "> ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown"
@@ -128,10 +126,10 @@ FOOTER_WITH_RUN_URL = FOOTER_WITHOUT_RUN_URL + f"\n>\n> Results sourced from [{R
 # ---------- 夹具与工具 ----------
 
 def audit_row(repo, marks):
-    """check_cache_from_logs.sh 输出的一行：仓库、run、runner、8 个缓存格、证据。"""
+    """check_cache_from_logs.sh 输出的一行：仓库、run、runner、6 个缓存格、证据。"""
     return (
         f"| {repo} | main/CI | linux-aarch64 | " + " | ".join(marks)
-        + f" | PyPI: 未发现缓存 index; [日志](https://github.com/{repo}/actions/runs/1/job/2) |"
+        + f" | CCache: 未发现缓存; [日志](https://github.com/{repo}/actions/runs/1/job/2) |"
     )
 
 
@@ -140,9 +138,9 @@ def audit_result(*rows):
     lines = [
         f"Processing {len(rows)} repos with 4 parallel workers, 2 audit token(s).",
         "",
-        "| 仓库 (Repository) | Run | Runner | PyPI 缓存 | APT 缓存 | CCache | uv | BuildKit"
-        " | Squid | git-cdn | runs-on/cache | 证据 (Evidence) |",
-        "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+        "| 仓库 (Repository) | Run | Runner | CCache | uv | BuildKit | Squid | git-cdn"
+        " | runs-on/cache | 证据 (Evidence) |",
+        "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
         *rows,
         "",
         "## Summary",
@@ -170,7 +168,7 @@ def run_update(tmp_path, audit, repos=REPOS_TXT, repo_md=REPO_MD, extra_args=(RU
 
 
 def cells(content, repo):
-    """某个仓库行的 8 个缓存格（顺序同表头）。"""
+    """某个仓库行的 6 个缓存格（顺序同表头）。"""
     prefix = f"| [{repo}](https://github.com/{repo}) |"
     line = next(l for l in content.splitlines() if l.startswith(prefix))
     return tuple(c.strip() for c in line.split("|")[2:-1])
@@ -196,13 +194,13 @@ def cst_today():
 # ---------- 单元格取值 ----------
 
 def test_check_mark_evidence_updates_cell(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("-", "✅", "-", "-", "-", "-", "-", "-"))))
-    assert cells(out, "org/alpha")[1] == "✅"  # 旧值 ❌ 被 ✅ 覆盖
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("-", "-", "✅", "-", "-", "-"))))
+    assert cells(out, "org/alpha")[2] == "✅"  # 旧值 ❌ 被 ✅ 覆盖
 
 
 def test_cross_mark_evidence_updates_cell(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("❌", "-", "-", "-", "-", "-", "-", "-"))))
-    assert cells(out, "org/alpha")[0] == "❌"  # 旧值 ✅ 被 ❌ 覆盖
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("-", "❌", "-", "-", "-", "-"))))
+    assert cells(out, "org/alpha")[1] == "❌"  # 旧值 ✅ 被 ❌ 覆盖
 
 
 def test_no_evidence_keeps_old_value(tmp_path):
@@ -222,7 +220,7 @@ def test_no_evidence_without_default_stays_dash(tmp_path):
 
 def test_incremental_mode_updates_table_like_full_scan(tmp_path):
     audit = audit_result(
-        audit_row("org/alpha", ("-", "✅", "-", "-", "-", "-", "-", "-")),
+        audit_row("org/alpha", ("-", "-", "✅", "-", "-", "-")),
         audit_row("org/beta", DASHES),
     )
     full = run_update(tmp_path / "full", audit)
@@ -235,14 +233,14 @@ def test_no_evidence_old_value_wins_over_default(tmp_path):
     # 只有旧值为 - 的格子（CCache、git-cdn）才取默认值
     repos = "org/alpha|pr_test.yaml|" + "|".join(ALPHA_DEFAULTS_OPPOSITE) + "\n"
     out = run_update(tmp_path, audit_result(audit_row("org/alpha", DASHES)), repos=repos)
-    assert cells(out, "org/alpha") == ("✅", "❌", "❌", "✅", "❌", "✅", "✅", "❌")
+    assert cells(out, "org/alpha") == ("❌", "✅", "❌", "✅", "✅", "❌")
 
 
 def test_evidence_beats_old_value_and_default(tmp_path):
-    # 有旧值的 6 格上，旧值与默认值一致、审计证据相反：证据胜出
-    defaults = ("✅", "❌", "✅", "✅", "❌", "✅", "❌", "❌")
+    # 有旧值的 4 格上，旧值与默认值一致、审计证据相反：证据胜出
+    defaults = ("✅", "✅", "❌", "✅", "❌", "❌")
     repos = "org/alpha|pr_test.yaml|" + "|".join(defaults) + "\n"
-    marks = ("❌", "✅", "❌", "❌", "✅", "❌", "✅", "✅")
+    marks = ("❌", "❌", "✅", "❌", "✅", "✅")
     out = run_update(tmp_path, audit_result(audit_row("org/alpha", marks)), repos=repos)
     assert cells(out, "org/alpha") == marks
 
@@ -287,7 +285,7 @@ def test_old_footer_is_removed(tmp_path):
 
 def test_html_table_keeps_karmada_columns_and_pads_a5(tmp_path):
     audit = audit_result(
-        audit_row("org/alpha", ("-", "✅", "-", "-", "-", "-", "-", "-")),
+        audit_row("org/alpha", ("✅", "-", "-", "-", "-", "-")),
         audit_row("org/beta", DASHES),
     )
     out = run_update(tmp_path, audit, repo_md=REPO_MD_HTML)
@@ -300,28 +298,28 @@ def test_html_table_keeps_karmada_columns_and_pads_a5(tmp_path):
         return re.findall(r"<td>(.*?)</td>", line)
 
     alpha = row_tds("org/alpha")
-    assert len(alpha) == 11
-    assert alpha[1] == "✅"
+    assert len(alpha) == 9
+    assert alpha[0] == "✅"
     assert alpha[-3:] == ["✅", "🟡", "❌"]
     beta = row_tds("org/beta")
-    assert len(beta) == 11
+    assert len(beta) == 9
     assert beta[-3:] == ["-", "✅", "-"]
 
 
 # ---------- 仓库行与 repos.txt ----------
 
 def test_content_before_table_is_untouched(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * 8)))
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * 6)))
     assert out.startswith(REPO_MD[:REPO_MD.index(TABLE_START)])
 
 
 def test_repo_missing_from_audit_keeps_its_row(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * 8)))
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * 6)))
     assert cells(out, "org/gamma") == GAMMA_OLD
 
 
 def test_audit_rows_for_repos_not_in_repo_md_are_ignored(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/delta", ("✅",) * 8)))
+    out = run_update(tmp_path, audit_result(audit_row("org/delta", ("✅",) * 6)))
     assert "org/delta" not in out
     assert len([l for l in table(out).splitlines() if l.startswith("| [")]) == 3
 
@@ -333,9 +331,9 @@ def test_targeted_repos_txt_entry_applies_to_its_repo(tmp_path):
 
 
 def test_default_columns_without_workflow_slot_are_off_by_one(tmp_path):
-    # 回归保护：仓库名后直接跟 8 列默认值、漏掉第 2 列（workflow 槽位）的行不符合
+    # 回归保护：仓库名后直接跟 6 列默认值、漏掉第 2 列（workflow 槽位）的行不符合
     # README Usage 的格式（默认值固定从第 3 个字段起读）。这种行会整体错位一格：
-    # 第 1 个默认值（PyPI）落在 workflow 列里、不会被读取，其余默认值依次前移一格，
+    # 第 1 个默认值（CCache）落在 workflow 列里、不会被读取，其余默认值依次前移一格，
     # 最后一个维度（runs-on）取不到默认值。本测试固定脚本对这种错误写法的实际行为。
     out = run_update(tmp_path, audit_result(audit_row("org/beta", DASHES)), repos="|".join(("org/beta",) + BETA_DEFAULTS) + "\n")
-    assert cells(out, "org/beta") == ("❌", "✅", "❌", "✅", "❌", "✅", "❌", "-")
+    assert cells(out, "org/beta") == ("❌", "✅", "❌", "✅", "❌", "-")

@@ -7,7 +7,7 @@ set -euo pipefail
 # 缓存维度分两类（详见 docs/cache-audit-strategy-zh.md）：
 #
 #   A. 项目自配型（项目仓库可见，日志可验证）：
-#      PyPI / APT / CCache / uv / runs-on cache —— 只扫 job 日志
+#      CCache / uv / runs-on cache —— 只扫 job 日志
 #
 #   B. 基建注入型（由 ascend-ci-deployment 的 pod template 注入，项目仓库
 #      workflow 与日志中基本不可见，不能扫项目仓库来判定）：
@@ -35,8 +35,8 @@ set -euo pipefail
 #   ❌ = confirmed NOT in use（部署侧未接线 或 有反面证据且无正面证据）
 #   -  = unknown（无证据或无法确定）
 #
-# 检测维度（8 列）：
-#   PyPI / APT / CCache / uv —— 基于 job 日志
+# 检测维度（6 列）：
+#   CCache / uv —— 基于 job 日志
 #   BuildKit / Squid / git-cdn —— 部署仓库接线（权威）+ job 日志（运行时）
 #   runs-on/cache —— runs-on 的 S3 后端 Actions 缓存（runs-on/cache@v5），
 #                    项目侧可见，workflow 静态扫 + 日志
@@ -44,7 +44,7 @@ set -euo pipefail
 # repos.txt 格式：
 #   org/repo                           — 自动模式
 #   org/repo|workflow-file.yml         — 定向模式，REST 翻页搜指定 workflow
-#   可选默认值列（第 3 列起）：pypi|apt|ccache|uv|buildkit|squid|gitcdn|runson
+#   可选默认值列（第 3 列起）：ccache|uv|buildkit|squid|gitcdn|runson
 #
 # 环境变量（设 0 = 全量模式，内部使用 cap 防止 rate limit）：
 #   DEPLOY_REPO_DIR   — ascend-ci-deployment 本地克隆路径（基建注入型维度的
@@ -55,8 +55,6 @@ set -euo pipefail
 #   MAX_LOGS_TO_CHECK — Phase 2 最多下载多少个候选日志做聚合，默认 10；0 = 无上限（全量聚合）
 #   PARALLEL          — 并发 repo 数，默认 4
 #   AUDIT_TOKENS      — 逗号分隔的 token 列表，按 repo 轮询分散 API 限额（默认用 GH_TOKEN）
-#   PYPI_CACHE_HOST   — PyPI 缓存主机名
-#   APT_CACHE_PORT    — APT 缓存端口
 #   CCACHE_KEYWORD    — ccache 检测关键词（默认 "ccache"）
 # ==============================================================================
 
@@ -77,9 +75,6 @@ if [ -z "$INPUT_FILE" ] || [ ! -f "$INPUT_FILE" ]; then
 fi
 
 # ---------- Configuration ----------
-PYPI_CACHE_HOST="${PYPI_CACHE_HOST:-cache-service.nginx-pypi-cache.svc.cluster.local}"
-APT_CACHE_PORT="${APT_CACHE_PORT:-8081}"
-APT_CACHE_HOST="${APT_CACHE_HOST:-}"
 CCACHE_KEYWORD="${CCACHE_KEYWORD:-ccache}"
 # 部署仓库本地克隆（基建注入型维度的权威数据源；见头部注释 B 类说明）
 DEPLOY_REPO_DIR="${DEPLOY_REPO_DIR:-}"
@@ -143,15 +138,7 @@ if [ "$MAX_CANDIDATES" = "0" ]; then
 fi
 # MAX_LOGS_TO_CHECK=0 remains unlimited (log downloads don't use API rate limit)
 
-if [ -n "$APT_CACHE_HOST" ]; then
-    APT_PATTERN="${APT_CACHE_HOST}"
-else
-    APT_PATTERN=":${APT_CACHE_PORT}"
-fi
-
 echo "Log-based Cache Audit Configuration (v5 — logs + deployment wiring):"
-echo " - PyPI Cache Host:  $PYPI_CACHE_HOST"
-echo " - APT Pattern:      $APT_PATTERN"
 echo " - CCache Keyword:   $CCACHE_KEYWORD"
 echo " - Runner Filter:    $RUNNER_FILTER (regex: $RUNNER_REGEX)"
 if [ -n "$DEPLOY_REPO_DIR" ] && [ -d "$DEPLOY_REPO_DIR" ]; then
@@ -414,9 +401,8 @@ scan_workflows_static() {
 
 # ==============================================================================
 # Phase 2: search ONE log for cache evidence
-# Sets globals: repo_pypi repo_apt repo_ccache repo_uv repo_buildkit repo_squid repo_gitcdn repo_runson
-#               ev_pypi ev_apt ev_ccache ev_uv ev_buildkit ev_squid ev_gitcdn ev_runson
-#               counter_evidence_pypi counter_evidence_apt
+# Sets globals: repo_ccache repo_uv repo_buildkit repo_squid repo_gitcdn repo_runson
+#               ev_ccache ev_uv ev_buildkit ev_squid ev_gitcdn ev_runson
 #               counter_evidence_ccache counter_evidence_uv
 #               counter_evidence_buildkit counter_evidence_gitcdn counter_evidence_runson
 #               repo_buildkit_level ("remote" | "cache" | "progress" | "")
@@ -429,99 +415,6 @@ search_log_evidence() {
     # Pre-check: skip jobs with no package installation / cache activity
     if ! grep -qiE "pip install|apt-get install|apt install|uv install|uv pip|dnf install|yum install|rustup toolchain|cargo install|ccache|cmake|gcc|g\+\+|make|ninja|buildctl|build-push|cache-from|cache-to|import-cache|export-cache|buildcache|buildkit|docker build|docker buildx|CACHED|$SQUID_LOG_PATTERN|$GITCDN_LOG_PATTERN|runs-on/cache|Cache restored|Cache saved" "$log_file" 2>/dev/null; then
         return 1
-    fi
-
-    # ---------- PyPI cache evidence ----------
-    ev_pypi=""
-    counter_evidence_pypi=""
-    repo_pypi=false
-
-    actual_index_line=$(grep -m1 -i "Looking in indexes" "$log_file" 2>/dev/null || true)
-    if [ -n "$actual_index_line" ]; then
-        if echo "$actual_index_line" | grep -q "$PYPI_CACHE_HOST"; then
-            repo_pypi=true
-            ev_pypi="pip实际用缓存: ${actual_index_line:0:200}"
-        else
-            counter_evidence_pypi="实际用: ${actual_index_line:0:200}"
-        fi
-    else
-        grep_line=$(grep -m1 -iE "pip config set.*index-url" "$log_file" 2>/dev/null | grep "$PYPI_CACHE_HOST" || true)
-        if [ -n "$grep_line" ]; then
-            repo_pypi=true
-            ev_pypi="uv/pip-config(配置,无运行时证据): ${grep_line:0:200}"
-        fi
-        if [ "$repo_pypi" = false ]; then
-            grep_line=$(grep -m1 -E "PIP_INDEX_URL=.*$PYPI_CACHE_HOST|PIP_EXTRA_INDEX_URL=.*$PYPI_CACHE_HOST|UV_INDEX_URL=.*$PYPI_CACHE_HOST|UV_DEFAULT_INDEX=.*$PYPI_CACHE_HOST" "$log_file" 2>/dev/null || true)
-            if [ -n "$grep_line" ]; then
-                repo_pypi=true
-                ev_pypi="pip/uv-env(配置,无运行时证据): ${grep_line:0:200}"
-            fi
-        fi
-        if [ "$repo_pypi" = false ]; then
-            grep_line=$(grep -m1 -iE "index-url|extra-index-url" "$log_file" 2>/dev/null | grep "$PYPI_CACHE_HOST" || true)
-            if [ -n "$grep_line" ] && ! echo "$grep_line" | grep -qi "pip config set"; then
-                repo_pypi=true
-                ev_pypi="pip-config(配置,无运行时证据): ${grep_line:0:200}"
-            fi
-        fi
-        if [ "$repo_pypi" = false ]; then
-            grep_line=$(grep -m1 "$PYPI_CACHE_HOST" "$log_file" 2>/dev/null \
-                | grep -viE "apt|sed|sources\.list|Get:|Hit:|Ign:" || true)
-            if [ -n "$grep_line" ]; then
-                repo_pypi=true
-                ev_pypi="pip-broad(配置): ${grep_line:0:200}"
-            fi
-        fi
-        # Counter-evidence: pip install with non-cache index
-        if [ "$repo_pypi" = false ]; then
-            grep_line=$(grep -m1 -iE "pip[3]? install |pip[3]? download " "$log_file" 2>/dev/null || true)
-            if [ -n "$grep_line" ]; then
-                counter_evidence_pypi="用pip但非缓存: ${grep_line:0:200}"
-            fi
-        fi
-    fi
-
-    # ---------- APT cache evidence ----------
-    ev_apt=""
-    counter_evidence_apt=""
-    repo_apt=false
-
-    grep_line=$(grep -m1 -iE "^Get:|^Hit:|^Ign:" "$log_file" 2>/dev/null | grep -E "$APT_PATTERN" || true)
-    if [ -n "$grep_line" ]; then
-        repo_apt=true
-        ev_apt="apt-get: ${grep_line:0:200}"
-    fi
-    if [ "$repo_apt" = false ]; then
-        grep_line=$(grep -m1 -i "Acquire::http" "$log_file" 2>/dev/null | grep -E "$APT_PATTERN" || true)
-        if [ -n "$grep_line" ]; then
-            repo_apt=true
-            ev_apt="apt-proxy: ${grep_line:0:200}"
-        fi
-    fi
-    if [ "$repo_apt" = false ]; then
-        grep_line=$(grep -m1 -iE "sed.*${APT_PATTERN}" "$log_file" 2>/dev/null || true)
-        if [ -n "$grep_line" ]; then
-            repo_apt=true
-            ev_apt="apt-sed: ${grep_line:0:200}"
-        fi
-    fi
-    if [ "$repo_apt" = false ]; then
-        grep_line=$(grep -m1 -E "$APT_PATTERN" "$log_file" 2>/dev/null | grep -iE "apt|sources|mirror|repo" || true)
-        if [ -n "$grep_line" ]; then
-            repo_apt=true
-            ev_apt="apt-broad: ${grep_line:0:200}"
-        fi
-    fi
-    if [ "$repo_apt" = false ]; then
-        grep_line=$(grep -m1 -iE "^Get:|^Hit:" "$log_file" 2>/dev/null | grep -vE "$APT_PATTERN|$PYPI_CACHE_HOST" || true)
-        if [ -n "$grep_line" ]; then
-            counter_evidence_apt="实际用: ${grep_line:0:200}"
-        else
-            grep_line=$(grep -m1 -iE "apt-get install|apt-get update" "$log_file" 2>/dev/null || true)
-            if [ -n "$grep_line" ]; then
-                counter_evidence_apt="apt cmd: ${grep_line:0:200}"
-            fi
-        fi
     fi
 
     # ---------- CCache evidence ----------
@@ -715,7 +608,7 @@ process_repo() {
     mkdir -p "$log_dir"
 
     # Stats for this repo
-    local s_pypi=0 s_apt=0 s_ccache=0 s_uv=0 s_buildkit=0 s_squid=0 s_gitcdn=0 s_runson=0
+    local s_ccache=0 s_uv=0 s_buildkit=0 s_squid=0 s_gitcdn=0 s_runson=0
     local s_no_cache=0 s_no_npu=0 s_error=0
 
     # Static scan of workflow files (project-side config-visible evidence: runs-on/cache)
@@ -776,14 +669,14 @@ process_repo() {
         elif [ "$infra_found" = "found" ]; then ng_mark="❌"; s_no_cache=1; fi
         local row=""
         if [ "$runs_scanned" -gt 0 ]; then
-            row="| $REPO | (scanned $runs_scanned runs) | - | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No NPU runner jobs found in last $runs_scanned runs |"
+            row="| $REPO | (scanned $runs_scanned runs) | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No NPU runner jobs found in last $runs_scanned runs |"
             s_no_npu=1
         else
-            row="| $REPO | - | - | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No completed runs / no access |"
+            row="| $REPO | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No completed runs / no access |"
             s_error=1
         fi
         echo "$row" > "$row_file"
-        echo "$s_pypi|$s_apt|$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+        echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
         rm -rf "$log_dir"
         return 0
     fi
@@ -794,11 +687,11 @@ process_repo() {
     #   ❌ = NO log has positive evidence AND ANY log has counter-evidence
     #   -  = otherwise (no evidence in any direction)
     # B 类维度（buildkit/squid/git-cdn）另有部署侧接线状态兜底（见输出判定）。
-    local agg_pypi=false agg_apt=false agg_ccache=false agg_uv=false
+    local agg_ccache=false agg_uv=false
     local agg_buildkit=false agg_squid=false agg_gitcdn=false agg_runson=false
-    local agg_ev_pypi="" agg_ev_apt="" agg_ev_ccache="" agg_ev_uv=""
+    local agg_ev_ccache="" agg_ev_uv=""
     local agg_ev_buildkit="" agg_ev_squid="" agg_ev_gitcdn="" agg_ev_runson=""
-    local agg_counter_pypi="" agg_counter_apt="" agg_counter_ccache="" agg_counter_uv=""
+    local agg_counter_ccache="" agg_counter_uv=""
     local agg_counter_buildkit="" agg_counter_squid="" agg_counter_gitcdn="" agg_counter_runson=""
     local agg_buildkit_level=""
     local logs_checked=0
@@ -864,14 +757,6 @@ process_repo() {
         fi
 
         # Aggregate positive evidence (take first found for each type)
-        if [ "$repo_pypi" = true ] && [ "$agg_pypi" = false ]; then
-            agg_pypi=true
-            agg_ev_pypi="$ev_pypi"
-        fi
-        if [ "$repo_apt" = true ] && [ "$agg_apt" = false ]; then
-            agg_apt=true
-            agg_ev_apt="$ev_apt"
-        fi
         if [ "$repo_ccache" = true ] && [ "$agg_ccache" = false ]; then
             agg_ccache=true
             agg_ev_ccache="$ev_ccache"
@@ -906,12 +791,6 @@ process_repo() {
         fi
 
         # Aggregate counter-evidence (take first found, only if no positive yet)
-        if [ "$repo_pypi" = false ] && [ -n "$counter_evidence_pypi" ] && [ -z "$agg_counter_pypi" ]; then
-            agg_counter_pypi="$counter_evidence_pypi"
-        fi
-        if [ "$repo_apt" = false ] && [ -n "$counter_evidence_apt" ] && [ -z "$agg_counter_apt" ]; then
-            agg_counter_apt="$counter_evidence_apt"
-        fi
         if [ "$repo_ccache" = false ] && [ -n "$counter_evidence_ccache" ] && [ -z "$agg_counter_ccache" ]; then
             agg_counter_ccache="$counter_evidence_ccache"
         fi
@@ -931,8 +810,8 @@ process_repo() {
             agg_counter_runson="$counter_evidence_runson"
         fi
 
-        # Early exit: all 8 cache types have positive evidence, no need to check more logs
-        if [ "$agg_pypi" = true ] && [ "$agg_apt" = true ] && [ "$agg_ccache" = true ] && [ "$agg_uv" = true ] \
+        # Early exit: all 6 cache types have positive evidence, no need to check more logs
+        if [ "$agg_ccache" = true ] && [ "$agg_uv" = true ] \
            && [ "$agg_buildkit" = true ] && [ "$agg_squid" = true ] && [ "$agg_gitcdn" = true ] && [ "$agg_runson" = true ]; then
             break
         fi
@@ -967,13 +846,13 @@ process_repo() {
         else ng_ev="部署仓库不可用"; fi
         if [ "$static_runson" = true ]; then nr_mark="✅"; nr_ev="$static_ev_runson"; s_runson=1; fi
         if [ "$log_no_pkg_activity" = 1 ]; then
-            row="| $REPO | (NPU jobs found, no pkg activity) | $first_runner | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
+            row="| $REPO | (NPU jobs found, no pkg activity) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
         else
-            row="| $REPO | (NPU jobs found, log download failed) | $first_runner | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
+            row="| $REPO | (NPU jobs found, log download failed) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
         fi
         s_error=1
         echo "$row" > "$row_file"
-        echo "$s_pypi|$s_apt|$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+        echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
         rm -rf "$log_dir"
         return 0
     fi
@@ -981,24 +860,8 @@ process_repo() {
     local job_link="[日志](${repo_job_url})"
 
     # Determine marks based on aggregated evidence
-    local pypi_mark pypi_detail apt_mark apt_detail ccache_mark ccache_detail uv_mark uv_detail
+    local ccache_mark ccache_detail uv_mark uv_detail
     local buildkit_mark buildkit_detail squid_mark squid_detail gitcdn_mark gitcdn_detail runson_mark runson_detail
-
-    if [ "$agg_pypi" = true ]; then
-        pypi_mark="✅"; pypi_detail="$agg_ev_pypi"; s_pypi=1
-    elif [ -n "$agg_counter_pypi" ]; then
-        pypi_mark="❌"; pypi_detail="反面证据: ${agg_counter_pypi}"; s_no_cache=1
-    else
-        pypi_mark="-"; pypi_detail="无证据(日志中未出现 pip index 相关输出)"
-    fi
-
-    if [ "$agg_apt" = true ]; then
-        apt_mark="✅"; apt_detail="$agg_ev_apt"; s_apt=1
-    elif [ -n "$agg_counter_apt" ]; then
-        apt_mark="❌"; apt_detail="反面证据: ${agg_counter_apt}"; s_no_cache=1
-    else
-        apt_mark="-"; apt_detail="无证据(日志中未出现 apt Get/Hit 相关输出)"
-    fi
 
     if [ "$agg_ccache" = true ]; then
         ccache_mark="✅"; ccache_detail="$agg_ev_ccache"; s_ccache=1
@@ -1080,15 +943,15 @@ process_repo() {
         runson_mark="-"; runson_detail="无证据(日志/workflow 中未出现 runs-on/cache)"
     fi
 
-    local evidence="${pypi_detail}; ${apt_detail}; ${ccache_detail}; ${uv_detail}; ${buildkit_detail}; ${squid_detail}; ${gitcdn_detail}; ${runson_detail}"
+    local evidence="${ccache_detail}; ${uv_detail}; ${buildkit_detail}; ${squid_detail}; ${gitcdn_detail}; ${runson_detail}"
     evidence="${evidence# ; }"
     evidence="${evidence% ; }"
     # Sanitize: replace pipe chars to prevent markdown table column corruption
     evidence="${evidence//|/¦}"
 
-    row="| $REPO | $repo_run | $repo_runner | $pypi_mark | $apt_mark | $ccache_mark | $uv_mark | $buildkit_mark | $squid_mark | $gitcdn_mark | $runson_mark | ${evidence:0:400} $job_link |"
+    row="| $REPO | $repo_run | $repo_runner | $ccache_mark | $uv_mark | $buildkit_mark | $squid_mark | $gitcdn_mark | $runson_mark | ${evidence:0:400} $job_link |"
     echo "$row" > "$row_file"
-    echo "$s_pypi|$s_apt|$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+    echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
 
     rm -rf "$log_dir"
 }
@@ -1114,8 +977,8 @@ echo "Processing $TOTAL repos with $PARALLEL parallel workers, ${#AUDIT_TOKEN_LI
 echo ""
 
 # Output table header
-echo "| 仓库 (Repository) | Run | Runner | PyPI 缓存 | APT 缓存 | CCache | uv | BuildKit | Squid | git-cdn | runs-on/cache | 证据 (Evidence) |"
-echo "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :--- |"
+echo "| 仓库 (Repository) | Run | Runner | CCache | uv | BuildKit | Squid | git-cdn | runs-on/cache | 证据 (Evidence) |"
+echo "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |"
 
 # Process repos in parallel
 # Use background processes with a concurrency limit
@@ -1141,8 +1004,6 @@ for pid in "${PIDS[@]}"; do
 done
 
 # Combine results in original order
-STAT_PYPI=0
-STAT_APT=0
 STAT_CCACHE=0
 STAT_UV=0
 STAT_BUILDKIT=0
@@ -1162,14 +1023,12 @@ for line in "${REPO_LINES[@]}"; do
     if [ -f "$row_file" ]; then
         cat "$row_file"
     else
-        echo "| $REPO | - | - | - | - | - | - | - | - | - | - | Processing error — no output |"
-        echo "0|0|0|0|0|0|0|0|0|0|1" > "$stat_file"
+        echo "| $REPO | - | - | - | - | - | - | - | - | Processing error — no output |"
+        echo "0|0|0|0|0|0|0|0|1" > "$stat_file"
     fi
 
     if [ -f "$stat_file" ]; then
-        IFS='|' read -r sp sa sc su sbk ssq sgc srs sn snn se < "$stat_file"
-        STAT_PYPI=$((STAT_PYPI + sp))
-        STAT_APT=$((STAT_APT + sa))
+        IFS='|' read -r sc su sbk ssq sgc srs sn snn se < "$stat_file"
         STAT_CCACHE=$((STAT_CCACHE + sc))
         STAT_UV=$((STAT_UV + su))
         STAT_BUILDKIT=$((STAT_BUILDKIT + sbk))
@@ -1187,8 +1046,6 @@ echo ""
 echo "## Summary"
 echo ""
 echo "- Total repos checked: **$TOTAL**"
-echo "- PyPI cache confirmed (✅): **$STAT_PYPI** / $TOTAL"
-echo "- APT cache confirmed (✅): **$STAT_APT** / $TOTAL"
 echo "- CCache confirmed (✅): **$STAT_CCACHE** / $TOTAL"
 echo "- uv confirmed (✅): **$STAT_UV** / $TOTAL"
 echo "- BuildKit cache confirmed (✅): **$STAT_BUILDKIT** / $TOTAL"

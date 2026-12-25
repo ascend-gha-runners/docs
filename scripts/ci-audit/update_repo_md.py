@@ -43,8 +43,8 @@ def empty_marks():
 
 
 # ---------- 读取 repos.txt 默认值 ----------
-# 格式: org/repo|workflow.yml|pypi|apt|ccache|uv|buildkit|squid|gitcdn|runson
-# 默认值从 parts[2] 开始，依次对应 DIMS（旧 7 列行缺 gitcdn 列时按 None 处理）
+# 格式: org/repo|workflow.yml|ccache|uv|buildkit|squid|gitcdn|runson
+# 默认值从 parts[2] 开始，依次对应 DIMS
 defaults = {}  # repo -> tuple(str|None, ...)
 
 with open(REPOS_FILE) as f:
@@ -67,8 +67,8 @@ with open(REPO_MD) as f:
 
 # ---------- 解析现有表格值（保留旧值用） ----------
 # 支持两种表格形态（见 repo_table.py）：
-#   - Markdown 表：8 个缓存列（历史格式）
-#   - HTML 表：8 个缓存列 + a2/a3/a5 三列（Repo 页的 Karmada Integration 分组表头）
+#   - Markdown 表：6 个缓存列（历史格式）
+#   - HTML 表：6 个缓存列 + a2/a3/a5 三列（Repo 页的 Karmada Integration 分组表头）
 # a2/a3/a5 由人工维护，这里只负责原样保留，审计脚本不覆盖。
 existing = {}
 existing_full = {}
@@ -81,7 +81,7 @@ if TABLE_START in content and TABLE_END in content:
         existing[repo] = tuple(cells[:len(DIMS)])
 
 # ---------- 解析审计结果（原始脚本输出） ----------
-# 审计行: | repo | run | runner | pypi | apt | ccache | uv | buildkit | squid | runson | evidence |
+# 审计行: | repo | run | runner | ccache | uv | buildkit | squid | gitcdn | runson | evidence |
 raw_results = {}
 
 # newline='\n'：不把行内残留的 \r（来自日志/run 名）当作换行，避免整行被截断
