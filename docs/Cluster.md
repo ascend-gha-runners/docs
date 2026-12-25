@@ -25,7 +25,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">242</span>
+    <span class="stat-num">245</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -439,7 +439,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
   <option value="910C 800T-A3">910C 800T-A3 · 34</option>
   <option value="950PR">950PR · 7</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="21 projects · 242 runners">21 projects · 242 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="21 projects · 245 runners">21 projects · 245 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -620,12 +620,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards); Ascend 910B4 (6 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1, 910B4</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a5-fed-1" data-labels="linux-aarch64-a5-fed-1|linux-aarch64-a5-fed-2|linux-aarch64-a5-fed-4|linux-aarch64-a5-fed-8" data-clusters="sh-001" data-models="?" data-search="linux-aarch64-a5-{1,2,4,8} linux-aarch64-a5-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5 linux-aarch64-a5-1 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-1 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 sh-001 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5">
+    <div class="runner-row" data-label="linux-aarch64-a5-fed-1" data-labels="linux-aarch64-a5-fed-1|linux-aarch64-a5-fed-2|linux-aarch64-a5-fed-4|linux-aarch64-a5-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-aarch64-a5-{1,2,4,8} linux-aarch64-a5-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5 linux-aarch64-a5-1 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-1 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 wlcb-002 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5">
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-{1,2,4,8}</span>
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-fed-{1,2,4,8}</span>
       </div>
-      <div class="runner-targets"><span class="runner-target" title="sh-001: model not in inventory"><span class="target-cluster">sh-001</span><span class="target-models">?</span></span></div>
+      <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
     </div>
     </div>
   </div>
@@ -907,11 +907,18 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">vllm-ascend/vllm-ascend-recipes</span>
-        <span class="project-count">2 groups · 8 runners</span>
+        <span class="project-count">3 groups · 11 runners</span>
       </button>
       <a class="project-link" href="https://github.com/vllm-ascend/vllm-ascend-recipes" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
     <div class="machine-list" hidden>
+    <div class="runner-row" data-label="linux-aarch64-a5-recipes-fed-2" data-labels="linux-aarch64-a5-recipes-fed-2|linux-aarch64-a5-recipes-fed-4|linux-aarch64-a5-recipes-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-aarch64-a5-{2,4,8} linux-aarch64-a5-recipes-fed-{2,4,8} 2/4/8 × npu fed · a5 arc-fedsched-a5 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 linux-aarch64-a5-recipes-fed-2 linux-aarch64-a5-recipes-fed-4 linux-aarch64-a5-recipes-fed-8 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 wlcb-002 ?" title="cards: 2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-{2,4,8}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-recipes-fed-{2,4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
+    </div>
     <div class="runner-row" data-label="linux-aarch64-a2b4-recipes-fed-1" data-labels="linux-aarch64-a2b4-recipes-fed-1|linux-aarch64-a2b4-recipes-fed-2|linux-aarch64-a2b4-recipes-fed-4|linux-aarch64-a2b4-recipes-fed-8" data-clusters="gy-001" data-models="910B4" data-search="linux-aarch64-a2b4-{1,2,4,8} linux-aarch64-a2b4-recipes-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b4-1 linux-aarch64-a2b4-2 linux-aarch64-a2b4-4 linux-aarch64-a2b4-8 linux-aarch64-a2b4-recipes-fed-1 linux-aarch64-a2b4-recipes-fed-2 linux-aarch64-a2b4-recipes-fed-4 linux-aarch64-a2b4-recipes-fed-8 linux-aarch64-a2b4-1 linux-aarch64-a2b4-2 linux-aarch64-a2b4-4 linux-aarch64-a2b4-8 gy-001 910B4 Ascend 910B4" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b4-{1,2,4,8}</span>
@@ -939,7 +946,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <a class="project-link" href="https://github.com/vllm-project/vllm-ascend" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
     <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-fed-1|linux-aarch64-a5-vllm-ascend-fed-2|linux-aarch64-a5-vllm-ascend-fed-4|linux-aarch64-a5-vllm-ascend-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-a5-{1,2,4,8} linux-aarch64-a5-vllm-ascend-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-a5-1 linux-a5-2 linux-a5-4 linux-a5-8 linux-aarch64-a5-vllm-ascend-fed-1 linux-aarch64-a5-vllm-ascend-fed-2 linux-aarch64-a5-vllm-ascend-fed-4 linux-aarch64-a5-vllm-ascend-fed-8 linux-a5-1 linux-a5-2 linux-a5-4 linux-a5-8 wlcb-002 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
+    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-fed-1|linux-aarch64-a5-vllm-ascend-fed-2|linux-aarch64-a5-vllm-ascend-fed-4|linux-aarch64-a5-vllm-ascend-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-a5-{1,2,4,8} linux-aarch64-a5-vllm-ascend-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-a5-1 linux-a5-2 linux-a5-4 linux-a5-8 linux-aarch64-a5-1 linux-aarch64-a5-2 linux-aarch64-a5-4 linux-aarch64-a5-8 linux-aarch64-a5-vllm-ascend-fed-1 linux-aarch64-a5-vllm-ascend-fed-2 linux-aarch64-a5-vllm-ascend-fed-4 linux-aarch64-a5-vllm-ascend-fed-8 linux-a5-1 linux-a5-2 linux-a5-4 linux-a5-8 wlcb-002 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-a5-{1,2,4,8}</span>
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-vllm-ascend-fed-{1,2,4,8}</span>
@@ -980,12 +987,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
     </div>
-    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-950pr-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-950pr-fed-1|linux-aarch64-a5-vllm-ascend-950pr-fed-2|linux-aarch64-a5-vllm-ascend-950pr-fed-4|linux-aarch64-a5-vllm-ascend-950pr-fed-8" data-clusters="sh-001" data-models="?" data-search="linux-aarch64-a5-fed-{1,2,4,8} linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-950pr-fed-1 linux-aarch64-a5-950pr-fed-2 linux-aarch64-a5-950pr-fed-4 linux-aarch64-a5-950pr-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-vllm-ascend-950pr-fed-1 linux-aarch64-a5-vllm-ascend-950pr-fed-2 linux-aarch64-a5-vllm-ascend-950pr-fed-4 linux-aarch64-a5-vllm-ascend-950pr-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 sh-001 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
+    <div class="runner-row" data-label="linux-aarch64-a5-vllm-ascend-950pr-fed-1" data-labels="linux-aarch64-a5-vllm-ascend-950pr-fed-1|linux-aarch64-a5-vllm-ascend-950pr-fed-2|linux-aarch64-a5-vllm-ascend-950pr-fed-4|linux-aarch64-a5-vllm-ascend-950pr-fed-8" data-clusters="wlcb-002" data-models="?" data-search="linux-aarch64-a5-fed-{1,2,4,8} linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2,4,8} 1/2/4/8 × npu fed · a5 arc-fedsched-a5-vllm linux-aarch64-a5-950pr-fed-1 linux-aarch64-a5-950pr-fed-2 linux-aarch64-a5-950pr-fed-4 linux-aarch64-a5-950pr-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 linux-aarch64-a5-vllm-ascend-950pr-fed-1 linux-aarch64-a5-vllm-ascend-950pr-fed-2 linux-aarch64-a5-vllm-ascend-950pr-fed-4 linux-aarch64-a5-vllm-ascend-950pr-fed-8 linux-aarch64-a5-fed-1 linux-aarch64-a5-fed-2 linux-aarch64-a5-fed-4 linux-aarch64-a5-fed-8 wlcb-002 ?" title="cards: 1/2/4/8 × npu; fed · a5; namespace: arc-fedsched-a5-vllm">
       <div class="runner-head">
         <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a5-fed-{1,2,4,8}</span>
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a5-vllm-ascend-950pr-fed-{1,2,4,8}</span>
       </div>
-      <div class="runner-targets"><span class="runner-target" title="sh-001: model not in inventory"><span class="target-cluster">sh-001</span><span class="target-models">?</span></span></div>
+      <div class="runner-targets"><span class="runner-target" title="wlcb-002: model not in inventory"><span class="target-cluster">wlcb-002</span><span class="target-models">?</span></span></div>
     </div>
     <div class="runner-row" data-label="linux-aarch64-a2b1-fed-1" data-labels="linux-aarch64-a2b1-fed-1|linux-aarch64-a2b1-fed-2|linux-aarch64-a2b1-fed-4|linux-aarch64-a2b1-fed-8" data-clusters="gy-001" data-models="910B1" data-search="linux-aarch64-a2b1-fed-{1,2,4,8} linux-aarch64-a2b1-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 linux-aarch64-a2b1-fed-1 linux-aarch64-a2b1-fed-2 linux-aarch64-a2b1-fed-4 linux-aarch64-a2b1-fed-8 gy-001 910B1 Ascend 910B1" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">

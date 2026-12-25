@@ -212,7 +212,10 @@
       "linux-aarch64-a3-800i-recipes-feds-16",
       "linux-aarch64-a3-800i-recipes-feds-2",
       "linux-aarch64-a3-800i-recipes-feds-4",
-      "linux-aarch64-a3-800i-recipes-feds-8"
+      "linux-aarch64-a3-800i-recipes-feds-8",
+      "linux-aarch64-a5-recipes-fed-2",
+      "linux-aarch64-a5-recipes-fed-4",
+      "linux-aarch64-a5-recipes-fed-8"
     ],
     "vllm-project/vllm-ascend": [
       "linux-aarch64-a2-fed-1",
@@ -1312,16 +1315,25 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a5-fed-1": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-fed-2": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-fed-4": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-fed-8": [
-      "sh-001"
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-recipes-fed-2": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-recipes-fed-4": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-recipes-fed-8": [
+      "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950dt-fed-1": [
       "wlcb-002"
@@ -1336,16 +1348,16 @@
       "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950pr-fed-1": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950pr-fed-2": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950pr-fed-4": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-950pr-fed-8": [
-      "sh-001"
+      "wlcb-002"
     ],
     "linux-aarch64-a5-vllm-ascend-fed-1": [
       "wlcb-002"
