@@ -947,9 +947,8 @@
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-sgl-kernel-test-feds-16": [
-      "aiframework",
-      "cn12-001",
-      "mind-third-ci"
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-800i-sglang-feds-16": [
       "aiframework",
