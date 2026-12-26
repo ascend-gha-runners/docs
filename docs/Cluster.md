@@ -21,11 +21,11 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Models</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">21</span>
+    <span class="stat-num">19</span>
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">245</span>
+    <span class="stat-num">217</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -434,12 +434,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
   <option value="910B3">910B3 · 63</option>
   <option value="910B4">910B4 · 51</option>
   <option value="910B4-1">910B4-1 · 20</option>
-  <option value="910C 800I">910C 800I · 91</option>
-  <option value="910C 800T">910C 800T · 41</option>
-  <option value="910C 800T-A3">910C 800T-A3 · 34</option>
+  <option value="910C 800I">910C 800I · 75</option>
+  <option value="910C 800T">910C 800T · 25</option>
+  <option value="910C 800T-A3">910C 800T-A3 · 30</option>
   <option value="950PR">950PR · 7</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="21 projects · 245 runners">21 projects · 245 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="19 projects · 217 runners">19 projects · 217 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -473,41 +473,6 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       </div>
       <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
     </div>
-    </div>
-  </div>
-
-  <div class="project-row" data-name="Ascend/sglang">
-    <div class="project-line">
-      <button type="button" class="project-head" aria-expanded="false">
-        <span class="project-toggle"></span>
-        <span class="project-name-text">Ascend/sglang</span>
-        <span class="project-count">3 groups · 12 runners</span>
-      </button>
-      <a class="project-link" href="https://github.com/Ascend/sglang" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-    </div>
-    <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a3-ascend-sglang-fed-2" data-labels="linux-aarch64-a3-ascend-sglang-fed-2|linux-aarch64-a3-ascend-sglang-fed-4|linux-aarch64-a3-ascend-sglang-fed-8|linux-aarch64-a3-ascend-sglang-fed-16" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005" data-models="910C 800I|910C 800T" data-search="linux-aarch64-a3-{2,4,8,16} linux-aarch64-a3-ascend-sglang-fed-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-16 linux-aarch64-a3-16- linux-aarch64-a3-2 linux-aarch64-a3-2- linux-aarch64-a3-4 linux-aarch64-a3-4- linux-aarch64-a3-8 linux-aarch64-a3-8- linux-aarch64-a3-ascend-sglang-fed-16 linux-aarch64-a3-ascend-sglang-fed-2 linux-aarch64-a3-ascend-sglang-fed-4 linux-aarch64-a3-ascend-sglang-fed-8 linux-aarch64-a3-2 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-16 aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 910C 800I 910C 800T Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-ascend-sglang-fed-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-ascend-sglang-feds-2" data-labels="linux-aarch64-a3-800i-ascend-sglang-feds-2|linux-aarch64-a3-800i-ascend-sglang-feds-4|linux-aarch64-a3-800i-ascend-sglang-feds-8|linux-aarch64-a3-800i-ascend-sglang-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-{2,4,8,16} linux-aarch64-a3-800i-ascend-sglang-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-ascend-sglang-fed-16 linux-aarch64-a3-800i-ascend-sglang-fed-2 linux-aarch64-a3-800i-ascend-sglang-fed-4 linux-aarch64-a3-800i-ascend-sglang-fed-8 linux-aarch64-a3-800i-ascend-sglang-feds-16 linux-aarch64-a3-800i-ascend-sglang-feds-2 linux-aarch64-a3-800i-ascend-sglang-feds-4 linux-aarch64-a3-800i-ascend-sglang-feds-8 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-ascend-sglang-feds-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800t-ascend-sglang-feds-2" data-labels="linux-aarch64-a3-800t-ascend-sglang-feds-2|linux-aarch64-a3-800t-ascend-sglang-feds-4|linux-aarch64-a3-800t-ascend-sglang-feds-8|linux-aarch64-a3-800t-ascend-sglang-feds-16" data-clusters="openmerlin-guiyang-004 openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-{2,4,8,16} linux-aarch64-a3-800t-ascend-sglang-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-16 linux-aarch64-a3-800t-2 linux-aarch64-a3-800t-4 linux-aarch64-a3-800t-8 linux-aarch64-a3-800t-ascend-sglang-fed-16 linux-aarch64-a3-800t-ascend-sglang-fed-2 linux-aarch64-a3-800t-ascend-sglang-fed-4 linux-aarch64-a3-800t-ascend-sglang-fed-8 linux-aarch64-a3-800t-ascend-sglang-feds-16 linux-aarch64-a3-800t-ascend-sglang-feds-2 linux-aarch64-a3-800t-ascend-sglang-feds-4 linux-aarch64-a3-800t-ascend-sglang-feds-8 linux-aarch64-a3-800t-2 linux-aarch64-a3-800t-4 linux-aarch64-a3-800t-8 linux-aarch64-a3-800t-16 openmerlin-guiyang-004 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800t-ascend-sglang-feds-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
-    </div>
-      <div class="project-ns">project namespace: <code>ascend</code></div>
     </div>
   </div>
 
@@ -750,48 +715,6 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
     </div>
       <div class="project-ns">project namespace: <code>sgl-kernel-npu</code></div>
-    </div>
-  </div>
-
-  <div class="project-row" data-name="sgl-project/sglang">
-    <div class="project-line">
-      <button type="button" class="project-head" aria-expanded="false">
-        <span class="project-toggle"></span>
-        <span class="project-name-text">sgl-project/sglang</span>
-        <span class="project-count">4 groups · 16 runners</span>
-      </button>
-      <a class="project-link" href="https://github.com/sgl-project/sglang" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
-    </div>
-    <div class="machine-list" hidden>
-    <div class="runner-row" data-label="linux-aarch64-a3-sglang-fed-2" data-labels="linux-aarch64-a3-sglang-fed-2|linux-aarch64-a3-sglang-fed-4|linux-aarch64-a3-sglang-fed-8|linux-aarch64-a3-sglang-fed-16" data-clusters="aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005" data-models="910C 800I|910C 800T" data-search="linux-aarch64-a3-{2,4,8,16} linux-aarch64-a3-sglang-fed-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-16- linux-aarch64-a3-2- linux-aarch64-a3-4- linux-aarch64-a3-8- linux-aarch64-a3-sglang-fed-16 linux-aarch64-a3-sglang-fed-2 linux-aarch64-a3-sglang-fed-4 linux-aarch64-a3-sglang-fed-8 linux-aarch64-a3-2 linux-aarch64-a3-4 linux-aarch64-a3-8 linux-aarch64-a3-16 aiframework cn12-001 mind-third-ci openmerlin-guiyang-004 openmerlin-guiyang-005 910C 800I 910C 800T Atlas 800I A3 (910C, 560T) Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-sglang-fed-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-sglang-feds-2" data-labels="linux-aarch64-a3-800i-sglang-feds-2|linux-aarch64-a3-800i-sglang-feds-4|linux-aarch64-a3-800i-sglang-feds-8|linux-aarch64-a3-800i-sglang-feds-16" data-clusters="aiframework cn12-001 mind-third-ci" data-models="910C 800I" data-search="linux-aarch64-a3-800i-{2,4,8,16} linux-aarch64-a3-800i-sglang-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-sglang-fed-16 linux-aarch64-a3-800i-sglang-fed-2 linux-aarch64-a3-800i-sglang-fed-4 linux-aarch64-a3-800i-sglang-fed-8 linux-aarch64-a3-800i-sglang-feds-16 linux-aarch64-a3-800i-sglang-feds-2 linux-aarch64-a3-800i-sglang-feds-4 linux-aarch64-a3-800i-sglang-feds-8 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-16 aiframework cn12-001 mind-third-ci 910C 800I Atlas 800I A3 (910C, 560T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-sglang-feds-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="aiframework: Atlas 800I A3 (910C, 560T) (7 nodes × 16 cards)"><span class="target-cluster">aiframework</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="cn12-001: Atlas 800I A3 (910C, 560T) (12 nodes × 16 cards)"><span class="target-cluster">cn12-001</span><span class="target-models">910C 800I</span></span><span class="runner-target" title="mind-third-ci: Atlas 800I A3 (910C, 560T) (9 nodes × 16 cards)"><span class="target-cluster">mind-third-ci</span><span class="target-models">910C 800I</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800t-sglang-feds-2" data-labels="linux-aarch64-a3-800t-sglang-feds-2|linux-aarch64-a3-800t-sglang-feds-4|linux-aarch64-a3-800t-sglang-feds-8|linux-aarch64-a3-800t-sglang-feds-16" data-clusters="openmerlin-guiyang-004 openmerlin-guiyang-005" data-models="910C 800T" data-search="linux-aarch64-a3-800t-{2,4,8,16} linux-aarch64-a3-800t-sglang-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800t-16 linux-aarch64-a3-800t-2 linux-aarch64-a3-800t-4 linux-aarch64-a3-800t-8 linux-aarch64-a3-800t-sglang-fed-16 linux-aarch64-a3-800t-sglang-fed-2 linux-aarch64-a3-800t-sglang-fed-4 linux-aarch64-a3-800t-sglang-fed-8 linux-aarch64-a3-800t-sglang-feds-16 linux-aarch64-a3-800t-sglang-feds-2 linux-aarch64-a3-800t-sglang-feds-4 linux-aarch64-a3-800t-sglang-feds-8 linux-aarch64-a3-800t-2 linux-aarch64-a3-800t-4 linux-aarch64-a3-800t-8 linux-aarch64-a3-800t-16 openmerlin-guiyang-004 openmerlin-guiyang-005 910C 800T Atlas 800T A3 (910C, 752T)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800t-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800t-sglang-feds-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="openmerlin-guiyang-004: Atlas 800T A3 (910C, 752T) (14 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-004</span><span class="target-models">910C 800T</span></span><span class="runner-target" title="openmerlin-guiyang-005: Atlas 800T A3 (910C, 752T) (9 nodes × 16 cards)"><span class="target-cluster">openmerlin-guiyang-005</span><span class="target-models">910C 800T</span></span></div>
-    </div>
-    <div class="runner-row" data-label="linux-aarch64-a3-800i-sglang-karc-feds-2" data-labels="linux-aarch64-a3-800i-sglang-karc-feds-2|linux-aarch64-a3-800i-sglang-karc-feds-4|linux-aarch64-a3-800i-sglang-karc-feds-8|linux-aarch64-a3-800i-sglang-karc-feds-16" data-clusters="karc" data-models="910C 800T-A3" data-search="linux-aarch64-a3-800i-sglang-karc-fed-{2,4,8,16} linux-aarch64-a3-800i-sglang-karc-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-sglang-karc-fed-16 linux-aarch64-a3-800i-sglang-karc-fed-2 linux-aarch64-a3-800i-sglang-karc-fed-4 linux-aarch64-a3-800i-sglang-karc-fed-8 linux-aarch64-a3-800i-sglang-karc-feds-16 linux-aarch64-a3-800i-sglang-karc-feds-2 linux-aarch64-a3-800i-sglang-karc-feds-4 linux-aarch64-a3-800i-sglang-karc-feds-8 linux-aarch64-a3-800i-sglang-karc-fed-2 linux-aarch64-a3-800i-sglang-karc-fed-4 linux-aarch64-a3-800i-sglang-karc-fed-8 linux-aarch64-a3-800i-sglang-karc-fed-16 karc 910C 800T-A3 Atlas 800T-A3 (910C)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
-      <div class="runner-head">
-        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-sglang-karc-fed-{2,4,8,16}</span>
-        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-sglang-karc-feds-{2,4,8,16}</span>
-      </div>
-      <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800T-A3 (910C) (3 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800T-A3</span></span></div>
-    </div>
-      <div class="project-ns">project namespace: <code>sgl-project</code></div>
     </div>
   </div>
 
