@@ -1,0 +1,1223 @@
+{
+  "repos": {
+    "Ascend/pytorch": [
+      "linux-aarch64-a3-800i-pytorch-feds-16",
+      "linux-aarch64-a3-800i-pytorch-feds-2",
+      "linux-aarch64-a3-800i-pytorch-feds-4",
+      "linux-aarch64-a3-800i-pytorch-feds-8",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-16",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-2",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-4",
+      "linux-aarch64-a3-800i-pytorch-karc-feds-8",
+      "linux-aarch64-a3-800i-pytorch-test-feds-16"
+    ],
+    "XPU-Forces/mojo_opset": [
+      "linux-aarch64-a2-mojo-fed-1",
+      "linux-aarch64-a2-mojo-fed-2",
+      "linux-aarch64-a2-mojo-fed-4",
+      "linux-aarch64-a2-mojo-fed-8",
+      "linux-aarch64-a3-800i-mojo-feds-16",
+      "linux-aarch64-a3-800i-mojo-feds-2",
+      "linux-aarch64-a3-800i-mojo-feds-4",
+      "linux-aarch64-a3-800i-mojo-feds-8",
+      "linux-aarch64-a3-800i-mojo-test-feds-16"
+    ],
+    "alibaba/ROLL": [
+      "linux-aarch64-a3-800i-roll-feds-16",
+      "linux-aarch64-a3-800i-roll-feds-2",
+      "linux-aarch64-a3-800i-roll-feds-4",
+      "linux-aarch64-a3-800i-roll-feds-8",
+      "linux-aarch64-a3-800i-roll-test-feds-16"
+    ],
+    "areal-project/AReaL": [
+      "linux-aarch64-a3-800i-areal-feds-16",
+      "linux-aarch64-a3-800i-areal-feds-2",
+      "linux-aarch64-a3-800i-areal-feds-4",
+      "linux-aarch64-a3-800i-areal-feds-8",
+      "linux-aarch64-a3-800i-areal-test-feds-16"
+    ],
+    "fla-org/flash-linear-attention": [
+      "linux-aarch64-a2-fla-fed-1",
+      "linux-aarch64-a2-fla-fed-2",
+      "linux-aarch64-a2-fla-fed-4",
+      "linux-aarch64-a2-fla-fed-8",
+      "linux-aarch64-a5-fed-1",
+      "linux-aarch64-a5-fed-2",
+      "linux-aarch64-a5-fed-4",
+      "linux-aarch64-a5-fed-8",
+      "linux-amd64-a5-fla-fed-1",
+      "linux-amd64-a5-fla-fed-2",
+      "linux-amd64-a5-fla-fed-4",
+      "linux-amd64-a5-fla-fed-8"
+    ],
+    "hiyouga/LlamaFactory": [
+      "linux-aarch64-a2-llamafactory-fed-1",
+      "linux-aarch64-a2-llamafactory-fed-2",
+      "linux-aarch64-a2-llamafactory-fed-4",
+      "linux-aarch64-a2-llamafactory-fed-8"
+    ],
+    "modelscope/ms-swift": [
+      "linux-aarch64-a2-swift-fed-1",
+      "linux-aarch64-a2-swift-fed-2",
+      "linux-aarch64-a2-swift-fed-4",
+      "linux-aarch64-a2-swift-fed-8"
+    ],
+    "mooncake-ai-test/mooncake": [
+      "linux-aarch64-a2-mooncake-fed-2",
+      "linux-aarch64-a2-mooncake-fed-4",
+      "linux-aarch64-a2-mooncake-fed-8",
+      "linux-aarch64-a3-800i-mooncake-feds-16",
+      "linux-aarch64-a3-800i-mooncake-feds-2",
+      "linux-aarch64-a3-800i-mooncake-feds-4",
+      "linux-aarch64-a3-800i-mooncake-feds-8",
+      "linux-aarch64-a3-800i-mooncake-test-feds-16",
+      "linux-amd64-a5-mooncake-fed-2",
+      "linux-amd64-a5-mooncake-fed-4",
+      "linux-amd64-a5-mooncake-fed-8"
+    ],
+    "sgl-project/sgl-kernel-npu": [
+      "linux-aarch64-a3-800i-sgl-kernel-feds-16",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-2",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-4",
+      "linux-aarch64-a3-800i-sgl-kernel-feds-8",
+      "linux-aarch64-a3-800i-sgl-kernel-test-feds-16",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-16",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-2",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-4",
+      "linux-aarch64-a3-800t-sgl-kernel-feds-8",
+      "linux-aarch64-a3-sgl-kernel-fed-16",
+      "linux-aarch64-a3-sgl-kernel-fed-2",
+      "linux-aarch64-a3-sgl-kernel-fed-4",
+      "linux-aarch64-a3-sgl-kernel-fed-8"
+    ],
+    "sgl-project/sglang-omni": [
+      "linux-aarch64-a2-sglang-omni-fed-1",
+      "linux-aarch64-a2-sglang-omni-fed-2",
+      "linux-aarch64-a2-sglang-omni-fed-4",
+      "linux-aarch64-a2-sglang-omni-fed-8"
+    ],
+    "tile-ai/tilelang-mlir-ascend": [
+      "linux-aarch64-a3-800i-tilelang-feds-16",
+      "linux-aarch64-a3-800i-tilelang-feds-2",
+      "linux-aarch64-a3-800i-tilelang-feds-4",
+      "linux-aarch64-a3-800i-tilelang-feds-8",
+      "linux-aarch64-a3-800i-tilelang-test-feds-16"
+    ],
+    "triton-lang/triton-ascend": [
+      "linux-aarch64-a2-triton-fed-1",
+      "linux-aarch64-a2-triton-fed-2",
+      "linux-aarch64-a2-triton-fed-4",
+      "linux-aarch64-a2-triton-fed-8",
+      "linux-aarch64-a3-800i-triton-feds-16",
+      "linux-aarch64-a3-800i-triton-feds-2",
+      "linux-aarch64-a3-800i-triton-feds-4",
+      "linux-aarch64-a3-800i-triton-feds-8",
+      "linux-aarch64-a3-800i-triton-karc-feds-16",
+      "linux-aarch64-a3-800i-triton-karc-feds-2",
+      "linux-aarch64-a3-800i-triton-karc-feds-4",
+      "linux-aarch64-a3-800i-triton-karc-feds-8",
+      "linux-aarch64-a3-800i-triton-test-feds-16"
+    ],
+    "verl-project/uni-agent": [
+      "linux-aarch64-a2-uni-agent-fed-1",
+      "linux-aarch64-a2-uni-agent-fed-2",
+      "linux-aarch64-a2-uni-agent-fed-4",
+      "linux-aarch64-a2-uni-agent-fed-8"
+    ],
+    "verl-project/verl": [
+      "linux-aarch64-a2-verl-fed-1",
+      "linux-aarch64-a2-verl-fed-2",
+      "linux-aarch64-a2-verl-fed-4",
+      "linux-aarch64-a2-verl-fed-8",
+      "linux-aarch64-a3-800i-verl-feds-16",
+      "linux-aarch64-a3-800i-verl-feds-2",
+      "linux-aarch64-a3-800i-verl-feds-4",
+      "linux-aarch64-a3-800i-verl-feds-8",
+      "linux-aarch64-a3-800i-verl-karc-feds-16",
+      "linux-aarch64-a3-800i-verl-karc-feds-2",
+      "linux-aarch64-a3-800i-verl-karc-feds-4",
+      "linux-aarch64-a3-800i-verl-karc-feds-8",
+      "linux-aarch64-a3-verl-feds-16",
+      "linux-aarch64-a3-verl-feds-2",
+      "linux-aarch64-a3-verl-feds-4",
+      "linux-aarch64-a3-verl-feds-8"
+    ],
+    "verl-project/verl-SpeCo": [
+      "linux-aarch64-a2-verl-speco-fed-1",
+      "linux-aarch64-a2-verl-speco-fed-2",
+      "linux-aarch64-a2-verl-speco-fed-4",
+      "linux-aarch64-a2-verl-speco-fed-8",
+      "linux-aarch64-a2b3-verl-speco-fed-1",
+      "linux-aarch64-a2b3-verl-speco-fed-2",
+      "linux-aarch64-a2b3-verl-speco-fed-4",
+      "linux-aarch64-a2b3-verl-speco-fed-8"
+    ],
+    "verl-project/verl-ascend-recipe": [
+      "linux-aarch64-a3-verl-recipe-fed-16",
+      "linux-aarch64-a3-verl-recipe-fed-2",
+      "linux-aarch64-a3-verl-recipe-fed-4",
+      "linux-aarch64-a3-verl-recipe-fed-8"
+    ],
+    "verl-project/verl-omni": [
+      "linux-aarch64-a2-omni-fed-1",
+      "linux-aarch64-a2-omni-fed-2",
+      "linux-aarch64-a2-omni-fed-4",
+      "linux-aarch64-a2-omni-fed-8",
+      "linux-aarch64-a2b4-omni-fed-1",
+      "linux-aarch64-a2b4-omni-fed-2",
+      "linux-aarch64-a2b4-omni-fed-4",
+      "linux-aarch64-a2b4-omni-fed-8",
+      "linux-aarch64-a2b4-omni-karc-fed-1",
+      "linux-aarch64-a2b4-omni-karc-fed-2",
+      "linux-aarch64-a2b4-omni-karc-fed-4",
+      "linux-aarch64-a2b4-omni-karc-fed-8"
+    ],
+    "vllm-ascend/vllm-ascend-recipes": [
+      "linux-aarch64-a2b4-recipes-fed-1",
+      "linux-aarch64-a2b4-recipes-fed-2",
+      "linux-aarch64-a2b4-recipes-fed-4",
+      "linux-aarch64-a2b4-recipes-fed-8",
+      "linux-aarch64-a3-800i-recipes-feds-16",
+      "linux-aarch64-a3-800i-recipes-feds-2",
+      "linux-aarch64-a3-800i-recipes-feds-4",
+      "linux-aarch64-a3-800i-recipes-feds-8",
+      "linux-aarch64-a5-recipes-fed-2",
+      "linux-aarch64-a5-recipes-fed-4",
+      "linux-aarch64-a5-recipes-fed-8"
+    ],
+    "vllm-project/vllm-ascend": [
+      "linux-aarch64-a2-fed-1",
+      "linux-aarch64-a2-fed-2",
+      "linux-aarch64-a2-fed-4",
+      "linux-aarch64-a2-fed-8",
+      "linux-aarch64-a2b1-fed-1",
+      "linux-aarch64-a2b1-fed-2",
+      "linux-aarch64-a2b1-fed-4",
+      "linux-aarch64-a2b1-fed-8",
+      "linux-aarch64-a2b1b3-fed-1",
+      "linux-aarch64-a2b1b3-fed-2",
+      "linux-aarch64-a2b1b3-fed-4",
+      "linux-aarch64-a2b1b3-fed-8",
+      "linux-aarch64-a2b3-fed-1",
+      "linux-aarch64-a2b3-fed-2",
+      "linux-aarch64-a2b3-fed-4",
+      "linux-aarch64-a2b3-fed-8",
+      "linux-aarch64-a2b3-karc-fed-1",
+      "linux-aarch64-a2b3-karc-fed-2",
+      "linux-aarch64-a2b3-karc-fed-4",
+      "linux-aarch64-a2b3-karc-fed-8",
+      "linux-aarch64-a2b3-nightly-fed-1",
+      "linux-aarch64-a2b3-nightly-fed-2",
+      "linux-aarch64-a2b3-nightly-fed-4",
+      "linux-aarch64-a2b3-nightly-fed-8",
+      "linux-aarch64-a2b4-fed-1",
+      "linux-aarch64-a2b4-fed-2",
+      "linux-aarch64-a2b4-fed-4",
+      "linux-aarch64-a2b4-fed-8",
+      "linux-aarch64-a3-800i-feds-16",
+      "linux-aarch64-a3-800i-feds-2",
+      "linux-aarch64-a3-800i-feds-4",
+      "linux-aarch64-a3-800i-feds-8",
+      "linux-aarch64-a3-800i-feds-high-16",
+      "linux-aarch64-a3-800i-feds-high-2",
+      "linux-aarch64-a3-800i-feds-high-4",
+      "linux-aarch64-a3-800i-feds-high-8",
+      "linux-aarch64-a3-800i-feds-nightly-16",
+      "linux-aarch64-a3-800i-feds-nightly-2",
+      "linux-aarch64-a3-800i-feds-nightly-4",
+      "linux-aarch64-a3-800i-feds-nightly-8",
+      "linux-aarch64-a3-800i-karc-feds-16",
+      "linux-aarch64-a3-800i-karc-feds-2",
+      "linux-aarch64-a3-800i-karc-feds-4",
+      "linux-aarch64-a3-800i-karc-feds-8",
+      "linux-aarch64-a3-800t-feds-nightly-16",
+      "linux-aarch64-a3-800t-feds-nightly-2",
+      "linux-aarch64-a3-800t-feds-nightly-4",
+      "linux-aarch64-a3-800t-feds-nightly-8",
+      "linux-aarch64-a3-800t-vllm-ascend-feds-16",
+      "linux-aarch64-a3-800t-vllm-ascend-feds-2",
+      "linux-aarch64-a3-800t-vllm-ascend-feds-4",
+      "linux-aarch64-a3-800t-vllm-ascend-feds-8",
+      "linux-aarch64-a3-vllm-ascend-fed-16",
+      "linux-aarch64-a3-vllm-ascend-fed-2",
+      "linux-aarch64-a3-vllm-ascend-fed-4",
+      "linux-aarch64-a3-vllm-ascend-fed-8",
+      "linux-aarch64-a5-vllm-ascend-950dt-fed-1",
+      "linux-aarch64-a5-vllm-ascend-950dt-fed-2",
+      "linux-aarch64-a5-vllm-ascend-950dt-fed-4",
+      "linux-aarch64-a5-vllm-ascend-950dt-fed-8",
+      "linux-aarch64-a5-vllm-ascend-950pr-fed-1",
+      "linux-aarch64-a5-vllm-ascend-950pr-fed-2",
+      "linux-aarch64-a5-vllm-ascend-950pr-fed-4",
+      "linux-aarch64-a5-vllm-ascend-950pr-fed-8",
+      "linux-aarch64-a5-vllm-ascend-fed-1",
+      "linux-aarch64-a5-vllm-ascend-fed-2",
+      "linux-aarch64-a5-vllm-ascend-fed-4",
+      "linux-aarch64-a5-vllm-ascend-fed-8"
+    ]
+  },
+  "labelClusters": {
+    "linux-aarch64-a2-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fla-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fla-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fla-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-fla-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-llamafactory-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-llamafactory-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-llamafactory-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-llamafactory-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mojo-fed-1": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mojo-fed-2": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mojo-fed-4": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mojo-fed-8": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mooncake-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mooncake-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-mooncake-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-omni-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-omni-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-omni-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-omni-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-sglang-omni-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-sglang-omni-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-sglang-omni-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-sglang-omni-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-swift-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-swift-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-swift-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-swift-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-triton-fed-1": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2-triton-fed-2": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2-triton-fed-4": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2-triton-fed-8": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2-uni-agent-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-uni-agent-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-uni-agent-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-uni-agent-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-speco-fed-1": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-speco-fed-2": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-speco-fed-4": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2-verl-speco-fed-8": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1-fed-1": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b1-fed-2": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b1-fed-4": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b1-fed-8": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b1b3-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b3-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b3-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b3-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-fed-1": [
+      "ascend-hk-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-fed-2": [
+      "ascend-hk-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-fed-4": [
+      "ascend-hk-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-fed-8": [
+      "ascend-hk-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-karc-fed-1": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-karc-fed-2": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-karc-fed-4": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-karc-fed-8": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-nightly-fed-1": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-nightly-fed-2": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-nightly-fed-4": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-nightly-fed-8": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-verl-speco-fed-1": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-verl-speco-fed-2": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-verl-speco-fed-4": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b3-verl-speco-fed-8": [
+      "ascend-hk-001",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b4-fed-1": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-fed-2": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-fed-4": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-fed-8": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-fed-1": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-fed-2": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-fed-4": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-fed-8": [
+      "gy-001",
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-karc-fed-1": [
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-karc-fed-2": [
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-karc-fed-4": [
+      "karc"
+    ],
+    "linux-aarch64-a2b4-omni-karc-fed-8": [
+      "karc"
+    ],
+    "linux-aarch64-a2b4-recipes-fed-1": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b4-recipes-fed-2": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b4-recipes-fed-4": [
+      "gy-001"
+    ],
+    "linux-aarch64-a2b4-recipes-fed-8": [
+      "gy-001"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-areal-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-areal-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-high-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-high-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-high-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-high-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-nightly-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-nightly-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-nightly-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-feds-nightly-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-karc-feds-16": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-karc-feds-2": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-karc-feds-4": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-karc-feds-8": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mojo-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mojo-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mooncake-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-mooncake-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-pytorch-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-16": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-2": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-4": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-pytorch-karc-feds-8": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-pytorch-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-recipes-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-recipes-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-recipes-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-recipes-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-roll-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-roll-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-sgl-kernel-test-feds-16": [
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-tilelang-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-tilelang-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-triton-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-triton-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-triton-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-triton-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-feds-16": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-feds-2": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-feds-4": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-triton-karc-feds-8": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-triton-test-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-verl-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-verl-karc-feds-16": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-verl-karc-feds-2": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-verl-karc-feds-4": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800i-verl-karc-feds-8": [
+      "karc"
+    ],
+    "linux-aarch64-a3-800t-feds-nightly-16": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-feds-nightly-2": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-feds-nightly-4": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-feds-nightly-8": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-16": [
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-2": [
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-4": [
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-sgl-kernel-feds-8": [
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-vllm-ascend-feds-16": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-vllm-ascend-feds-2": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-vllm-ascend-feds-4": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800t-vllm-ascend-feds-8": [
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-sgl-kernel-fed-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-sgl-kernel-fed-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-sgl-kernel-fed-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-sgl-kernel-fed-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-verl-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-verl-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-verl-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-verl-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci",
+      "openmerlin-guiyang-004",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-verl-recipe-fed-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-vllm-ascend-fed-16": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-vllm-ascend-fed-2": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-vllm-ascend-fed-4": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-vllm-ascend-fed-8": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci",
+      "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a5-fed-1": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-fed-2": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-fed-4": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-fed-8": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-recipes-fed-2": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-recipes-fed-4": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-recipes-fed-8": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950dt-fed-1": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950dt-fed-2": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950dt-fed-4": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950dt-fed-8": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950pr-fed-1": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950pr-fed-2": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950pr-fed-4": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-950pr-fed-8": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-fed-1": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-fed-2": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-fed-4": [
+      "wlcb-002"
+    ],
+    "linux-aarch64-a5-vllm-ascend-fed-8": [
+      "wlcb-002"
+    ],
+    "linux-amd64-a5-fla-fed-1": [
+      "sh-002"
+    ],
+    "linux-amd64-a5-fla-fed-2": [
+      "sh-002"
+    ],
+    "linux-amd64-a5-fla-fed-4": [
+      "sh-002"
+    ],
+    "linux-amd64-a5-fla-fed-8": [
+      "sh-002"
+    ],
+    "linux-amd64-a5-mooncake-fed-2": [
+      "sh-002"
+    ],
+    "linux-amd64-a5-mooncake-fed-4": [
+      "sh-002"
+    ],
+    "linux-amd64-a5-mooncake-fed-8": [
+      "sh-002"
+    ]
+  }
+}

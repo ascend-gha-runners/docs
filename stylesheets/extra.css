@@ -1,0 +1,818 @@
+/* ------------------------------------------------------------------ */
+/* Cluster Map — card grid                                             */
+/* ------------------------------------------------------------------ */
+
+.cluster-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 0.75rem;
+  margin: 0.25rem 0 1.25rem;
+}
+.stat-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.15rem;
+  padding: 0.9rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-default-bg-color--light);
+}
+.stat-num {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--md-primary-fg-color);
+}
+.stat-label {
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  letter-spacing: 0.04em;
+}
+
+.cluster-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin: 0.25rem 0 1rem;
+}
+
+.cluster-npu-filter {
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cluster-npu-filter:focus {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 3px var(--md-primary-fg-color--transparent, rgba(0, 0, 0, 0.12));
+}
+
+.cluster-empty {
+  display: block;
+  text-align: center;
+  padding: 2rem 1rem;
+  color: var(--md-default-fg-color--light);
+}
+.cluster-empty[hidden] {
+  display: none;
+}
+.cluster-empty p {
+  margin: 0;
+}
+
+.cluster-filter {
+  flex: 1 1 18rem;
+  max-width: 26rem;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.85rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+.cluster-filter::placeholder {
+  color: var(--md-default-fg-color--light);
+}
+.cluster-filter:focus {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 3px var(--md-primary-fg-color--transparent, rgba(0, 0, 0, 0.12));
+}
+
+.cluster-hint {
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+
+.cluster-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.cluster-divider {
+  grid-column: 1 / -1;
+  margin: 0.75rem 0 0.25rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--md-default-fg-color--lightest);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.cluster-card {
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-default-bg-color--light);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.cluster-card:hover {
+  border-color: var(--md-primary-fg-color--light, var(--md-primary-fg-color));
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  transform: translateY(-2px);
+}
+
+.cluster-card-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.25rem 0.5rem;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  background: var(--md-default-bg-color--lighter);
+}
+.cluster-name {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-weight: 600;
+  font-size: 0.9rem;
+  color: var(--md-typeset-color);
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.cluster-meta {
+  flex-shrink: 0;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.08rem 0.6rem;
+  white-space: nowrap;
+}
+
+.cluster-body {
+  padding: 0.5rem 1rem 0.9rem;
+}
+.project-row {
+  border-bottom: 1px dashed var(--md-default-fg-color--lightest);
+}
+.project-row:last-child {
+  border-bottom: none;
+}
+.project-line {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.project-head {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0.45rem 0;
+  cursor: pointer;
+  font: inherit;
+  text-align: left;
+}
+.project-head:hover .project-name-text {
+  text-decoration: underline;
+}
+.project-toggle {
+  flex-shrink: 0;
+  width: 0.9rem;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  transition: transform 0.15s;
+}
+.project-head[aria-expanded="true"] .project-toggle {
+  transform: rotate(90deg);
+}
+.project-toggle::before {
+  content: "▶";
+}
+.project-name-text {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--md-primary-fg-color);
+}
+.project-ns {
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--lighter);
+  margin-top: 0.25rem;
+  /* align text with machine pill inner text (chip horizontal padding) */
+  padding-left: 0.55rem;
+}
+.project-ns code {
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--lighter);
+  background: none;
+  padding: 0;
+}
+.project-count {
+  flex-shrink: 0;
+  margin-left: auto;
+  font-size: 0.72rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+.project-link {
+  flex-shrink: 0;
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+  text-decoration: none;
+}
+.project-link:hover {
+  color: var(--md-primary-fg-color);
+}
+
+.machine-list {
+  padding: 0.15rem 0 0.4rem 1.3rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+.machine-list[hidden] {
+  display: none;
+}
+.machine {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.15rem;
+  font-family: var(--md-code-font-family);
+  font-size: 0.74rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color--lighter);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+  white-space: nowrap;
+  width: fit-content;
+}
+.machine-label {
+  color: var(--md-typeset-color);
+}
+.machine.is-match {
+  border-color: var(--md-primary-fg-color);
+  box-shadow: 0 0 0 1.5px var(--md-primary-fg-color);
+}
+.machine-npu {
+  color: var(--md-default-fg-color--light);
+}
+
+.cluster-legend {
+  font-size: 0.78rem;
+  color: var(--md-default-fg-color--light);
+  margin: 0 0 0.75rem;
+}
+
+.cluster-card.is-hidden,
+.project-row.is-hidden {
+  display: none;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cache audit table (Repo.md) — compact so it fits without scrolling  */
+/* ------------------------------------------------------------------ */
+
+.md-typeset table[data-cache-audit] {
+  width: 100%;
+  font-size: 0.7rem;
+}
+.md-typeset table[data-cache-audit] th,
+.md-typeset table[data-cache-audit] td {
+  /* Override Material's `table:not([class]) th { min-width: 5rem }`
+     (8 columns × 5rem = wider than the page → forced horizontal scroll) */
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+}
+/* Allow header text to wrap (default .sortable forces nowrap) */
+.md-typeset table[data-cache-audit] th.sortable {
+  white-space: normal;
+}
+/* Repo column: the only legal break point is the explicit <wbr> after
+   "org/". Keeping each half nowrap stops the browser from also breaking at
+   hyphens, which used to leave one-letter orphans like "image". */
+.md-typeset table[data-cache-audit] td.repo {
+  min-width: 9rem;
+  line-height: 1.35;
+  white-space: normal;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: none;
+}
+.md-typeset table[data-cache-audit] td.repo .repo-org,
+.md-typeset table[data-cache-audit] td.repo .repo-name {
+  white-space: nowrap;
+}
+/* Center status cells (the HTML table no longer uses Markdown `:---:`).
+   `!important` is needed: Material's `.md-typeset table:not([class]) th:not([align])`
+   has higher specificity because this table carries `data-cache-audit`
+   instead of a class. */
+.md-typeset table[data-cache-audit] th,
+.md-typeset table[data-cache-audit] td {
+  text-align: center !important;
+}
+/* Only the Repo column is left-aligned. Scope to the *first* header row so
+   the grouped header's first leaf cell (a2) is not caught by :first-child. */
+.md-typeset table[data-cache-audit] thead tr:first-child > th:first-child,
+.md-typeset table[data-cache-audit] tbody > tr > td:first-child {
+  text-align: left !important;
+}
+/* Status cells are single glyphs — keep them on one line so the icons line
+   up vertically down each column */
+.md-typeset table[data-cache-audit] td:not(.repo) {
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------ */
+/* Table sort indicators                                               */
+/* ------------------------------------------------------------------ */
+
+article table th.sortable {
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+}
+article table th.sortable::after {
+  content: "↕";
+  display: inline-block;
+  margin-left: 0.3rem;
+  font-size: 0.75em;
+  color: var(--md-default-fg-color--lightest);
+  transition: color 0.2s;
+}
+article table th.sortable:hover::after {
+  color: var(--md-default-fg-color--light);
+}
+article table th[data-sort-dir="asc"],
+article table th[data-sort-dir="desc"] {
+  color: var(--md-primary-fg-color);
+}
+article table th[data-sort-dir="asc"]::after {
+  content: "↑";
+  color: var(--md-primary-fg-color);
+}
+article table th[data-sort-dir="desc"]::after {
+  content: "↓";
+  color: var(--md-primary-fg-color);
+}
+
+/* ------------------------------------------------------------------ */
+/* Cluster resources (cluster-resources.md)                            */
+/* ------------------------------------------------------------------ */
+
+.resource-table-wrap,
+.resource-result-wrap {
+  overflow-x: auto;
+  margin: 0.5rem 0 1rem;
+}
+
+.md-typeset table.resource-table {
+  width: max-content;
+  min-width: 100%;
+  font-size: 0.68rem;
+  border-collapse: collapse;
+}
+
+.md-typeset table.resource-result-table {
+  width: 100%;
+  font-size: 0.72rem;
+  border-collapse: collapse;
+}
+
+.md-typeset table.resource-table th,
+.md-typeset table.resource-table td,
+.md-typeset table.resource-result-table th,
+.md-typeset table.resource-result-table td {
+  min-width: 0;
+  padding: 0.3rem 0.4rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.md-typeset table.resource-table th,
+.md-typeset table.resource-table td {
+  padding: 0.2rem 0.2rem;
+  font-size: 0.61rem;
+}
+
+.md-typeset table.resource-table tr.resource-table-head th {
+  text-align: center;
+}
+
+.md-typeset table.resource-table th.resource-cluster-col {
+  text-align: left;
+}
+
+.md-typeset table.resource-table th.resource-group-col {
+  color: var(--md-primary-fg-color);
+  font-weight: 700;
+}
+
+.md-typeset table.resource-table th.resource-subcol {
+  white-space: normal;
+  min-width: 2.7rem;
+}
+
+.resource-subkey {
+  display: block;
+  font-weight: 700;
+}
+
+.resource-subhead {
+  display: block;
+  margin-top: 0.1rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.52rem;
+  font-weight: 400;
+}
+
+.md-typeset table.resource-table td.resource-cluster-cell {
+  text-align: left;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.md-typeset table.resource-table .resource-cluster-name,
+.md-typeset table.resource-table .resource-cluster-region {
+  display: block;
+}
+.md-typeset table.resource-table .resource-cluster-region {
+  color: var(--md-default-fg-color--light);
+  font-size: 0.52rem;
+  font-weight: 400;
+}
+.md-typeset table.resource-table th.resource-group-inactive,
+.md-typeset table.resource-table th.resource-subcol-inactive,
+.md-typeset table.resource-table td.resource-cell-inactive,
+.md-typeset table.resource-table td.resource-cell-inactive .resource-cell,
+.md-typeset table.resource-table tr.resource-row-inactive .resource-cluster-name {
+  color: var(--md-default-fg-color--lighter);
+}
+.md-typeset table.resource-table td.resource-cell-inactive {
+  background: var(--md-default-bg-color--light);
+}
+
+.md-typeset table.resource-table td.resource-cell-empty {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.md-typeset table.resource-table td.resource-total-cell,
+.md-typeset table.resource-table th.resource-total-col {
+  background: var(--md-default-bg-color--light);
+  font-weight: 700;
+}
+
+.md-typeset table.resource-table tr.resource-total-row td {
+  border-top: 2px solid var(--md-default-fg-color--lighter);
+  font-weight: 700;
+}
+
+.md-typeset table.resource-result-table td {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+}
+
+.md-typeset table.resource-result-table th {
+  background: var(--md-default-bg-color--light);
+  text-align: left;
+}
+
+.resource-targets-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+
+.resource-chip {
+  display: inline-block;
+  padding: 0.04rem 0.35rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  font-size: 0.66rem;
+}
+.resource-chip--missing {
+  border-style: dashed;
+  background: var(--md-default-bg-color--light);
+  color: var(--md-default-fg-color--lighter);
+}
+.resource-chip-sep {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.resource-tag {
+  display: inline-block;
+  padding: 0.08rem 0.45rem;
+  border: 1px solid var(--md-primary-fg-color);
+  border-radius: 999px;
+  color: var(--md-primary-fg-color);
+  font-weight: 700;
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.resource-pool-total {
+  margin-top: 0.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.65rem;
+  white-space: nowrap;
+}
+
+.resource-target {
+  display: inline-block;
+  padding: 0.12rem 0.45rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  background: var(--md-default-bg-color--light);
+  font-size: 0.68rem;
+  white-space: nowrap;
+}
+
+.resource-target--empty {
+  color: var(--md-default-fg-color--lighter);
+}
+
+.resource-die {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.86em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.md-typeset details.resource-labels {
+  margin: 0;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 6px;
+  box-shadow: none;
+  font-size: 0.68rem;
+}
+
+.md-typeset details.resource-labels > summary {
+  padding: 0.25rem 0.5rem 0.25rem 1.6rem;
+  white-space: nowrap;
+}
+
+.md-typeset details.resource-labels > .resource-label-list {
+  padding: 0.25rem 0.5rem 0.45rem;
+}
+
+.resource-label-list code {
+  display: inline-block;
+  margin: 0.12rem 0.2rem 0 0;
+  font-size: 0.62rem;
+}
+
+.resource-alias-list {
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+}
+
+.resource-alias-tag {
+  display: inline-block;
+  margin-right: 0.25rem;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.62rem;
+}
+
+.resource-alias-list code {
+  color: var(--md-default-fg-color--light);
+}
+
+.resource-repo-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.1rem 0 1rem;
+}
+
+.resource-repo-chips[hidden] {
+  display: none;
+}
+
+.resource-repo-chip,
+.resource-clear {
+  padding: 0.25rem 0.6rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  background: var(--md-default-bg-color);
+  color: var(--md-typeset-color);
+  font-size: 0.72rem;
+  cursor: pointer;
+}
+
+.resource-repo-chip:hover,
+.resource-clear:hover {
+  border-color: var(--md-primary-fg-color);
+  color: var(--md-primary-fg-color);
+}
+
+.resource-repo-result {
+  margin: 0 0 1.25rem;
+}
+
+.resource-repo-result h3 {
+  margin: 0.5rem 0 0.15rem;
+  font-size: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Cluster & Runner Map — inventory + runner targets                   */
+/* ------------------------------------------------------------------ */
+
+.inventory-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  gap: 1rem;
+  margin: 1rem 0;
+}
+
+.md-typeset .inventory-table,
+.md-typeset .inventory-table th,
+.md-typeset .inventory-table td {
+  box-sizing: border-box;
+}
+.md-typeset .inventory-table {
+  width: 100%;
+  margin: 0;
+  border-collapse: collapse;
+  table-layout: fixed;
+  font-size: 0.74rem;
+}
+.md-typeset .inventory-table th,
+.md-typeset .inventory-table td {
+  min-width: 0;
+  padding: 0.28rem 0.35rem;
+  border-bottom: 1px solid var(--md-default-fg-color--lightest);
+  text-align: left;
+}
+.md-typeset .inventory-table th {
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color--lighter);
+  white-space: normal;
+  line-height: 1.15;
+}
+.md-typeset .inventory-table td {
+  white-space: nowrap;
+}
+.md-typeset .inventory-table th:first-child,
+.md-typeset .inventory-table td:first-child {
+  width: 42%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  line-height: 1.25;
+}
+.md-typeset .inventory-table th:nth-child(2),
+.md-typeset .inventory-table td:nth-child(2) {
+  width: 16%;
+}
+.md-typeset .inventory-table th:nth-child(3),
+.md-typeset .inventory-table td:nth-child(3) {
+  width: 13%;
+}
+.md-typeset .inventory-table th:nth-child(4),
+.md-typeset .inventory-table td:nth-child(4) {
+  width: 14%;
+}
+.md-typeset .inventory-table th:nth-child(5),
+.md-typeset .inventory-table td:nth-child(5) {
+  width: 15%;
+  padding-right: 0.15rem;
+}
+.md-typeset .inventory-table td:nth-child(n + 3),
+.md-typeset .inventory-table th:nth-child(n + 3) {
+  text-align: right;
+}
+.md-typeset .inventory-table tbody tr:last-child td {
+  border-bottom: none;
+}
+.model-name {
+  font-weight: 500;
+}
+.cluster-aliases {
+  margin-top: 0.45rem;
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--lighter);
+}
+
+.runner-map {
+  display: flex;
+  flex-direction: column;
+  margin: 1rem 0;
+  padding: 0.25rem 1rem 0.5rem;
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 12px;
+  background: var(--md-default-bg-color--light);
+}
+.runner-map .project-row {
+  border-bottom: 1px dashed var(--md-default-fg-color--lightest);
+}
+.runner-map .project-row:last-child {
+  border-bottom: none;
+}
+.runner-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  padding: 0.45rem 0 0.5rem;
+}
+.runner-row + .runner-row {
+  border-top: 1px dashed var(--md-default-fg-color--lightest);
+}
+.runner-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+}
+.runner-label {
+  font-family: var(--md-code-font-family);
+  font-size: 0.72rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color--lighter);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.08rem 0.55rem;
+}
+.runner-dir {
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+  color: var(--md-default-fg-color--lighter);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.runner-npu {
+  font-size: 0.68rem;
+  color: var(--md-default-fg-color--light);
+  white-space: nowrap;
+}
+.runner-kind {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--light);
+  background: var(--md-default-bg-color--lighter);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.04rem 0.45rem;
+  white-space: nowrap;
+}
+.runner-kind--fed {
+  color: var(--md-primary-fg-color);
+  border-color: var(--md-primary-fg-color--light, var(--md-primary-fg-color));
+}
+.runner-ns {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--lighter);
+  white-space: nowrap;
+}
+.runner-ns code {
+  font-size: 0.64rem;
+  color: var(--md-default-fg-color--lighter);
+  background: none;
+  padding: 0;
+}
+.runner-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+}
+.runner-target {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.3rem;
+  font-size: 0.68rem;
+  color: var(--md-typeset-color);
+  background: var(--md-default-bg-color);
+  border: 1px solid var(--md-default-fg-color--lightest);
+  border-radius: 999px;
+  padding: 0.06rem 0.5rem;
+  white-space: nowrap;
+}
+.target-cluster {
+  font-weight: 600;
+}
+.target-models {
+  color: var(--md-default-fg-color--light);
+  font-family: var(--md-code-font-family);
+  font-size: 0.66rem;
+}
+.runner-target--unknown {
+  color: var(--md-default-fg-color--light);
+}
+.model-row.is-hidden,
+.runner-row.is-hidden {
+  display: none;
+}
