@@ -38,7 +38,7 @@
     <tr><td class="repo"><a href="https://github.com/areal-project/AReaL"><span class="repo-org">areal-project/</span><wbr><span class="repo-name">AReaL</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/fla-org/flash-linear-attention"><span class="repo-org">fla-org/</span><wbr><span class="repo-name">flash-linear-attention</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang-mlir-ascend"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang-mlir-ascend</span></a></td><td>❌</td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td></tr>
-    <tr><td class="repo"><a href="https://github.com/verl-project/verl-SpeCo"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-SpeCo</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td></tr>
+    <tr><td class="repo"><a href="https://github.com/verl-project/verl-SpeCo"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-SpeCo</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/Ascend/cann-container-image"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">cann-container-image</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/XPU-Forces/mojo_opset"><span class="repo-org">XPU-Forces/</span><wbr><span class="repo-name">mojo_opset</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/sgl-project/sglang-omni"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang-omni</span></a></td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td><td>-</td></tr>
@@ -58,4 +58,4 @@
 >
 > Last checked: 2026-12-29
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52440359794](https://github.com/ascend-gha-runners/docs/actions/runs/52440359794)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52463763096](https://github.com/ascend-gha-runners/docs/actions/runs/52463763096)
