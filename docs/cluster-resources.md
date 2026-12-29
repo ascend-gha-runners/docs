@@ -27,7 +27,7 @@
     <span class="stat-label">联邦仓库</span>
   </div>
 </div>
-<p class="cluster-legend">生成时间：<code>2026-12-29 20:27 CST</code> · 物理盘点：<code>2026-12-29</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；A3 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3 每台 4 张物理卡（die 数未确认，不展示）；A3 按 800I(560T) / 800T(752T) 分列；单元格内 [amd64] / [arm64] 表示集群节点架构；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
+<p class="cluster-legend">生成时间：<code>2026-12-29 20:58 CST</code> · 物理盘点：<code>2026-12-29</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；A3 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3 每台 4 张物理卡（die 数未确认，不展示）；A3 按 a3-800i（560T）/ a3-800t（752T）分列；单元格内 [amd64] / [arm64] 表示集群节点架构；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
 <div class="resource-table-wrap">
 <table class="resource-table" data-resource-overview>
   <thead>
@@ -44,8 +44,8 @@
       <th class="resource-subcol"><span class="resource-subkey">a2b2</span><span class="resource-subhead">910B2</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a2b3</span><span class="resource-subhead">910B3</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a2b4</span><span class="resource-subhead">910B4 / B4-1</span></th>
-      <th class="resource-subcol"><span class="resource-subkey">a3-800i</span><span class="resource-subhead">800I(560T)</span></th>
-      <th class="resource-subcol"><span class="resource-subkey">a3-800t</span><span class="resource-subhead">800T(752T)</span></th>
+      <th class="resource-subcol"><span class="resource-subkey">a3-800i</span><span class="resource-subhead">560T</span></th>
+      <th class="resource-subcol"><span class="resource-subkey">a3-800t</span><span class="resource-subhead">752T</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a5-950pr</span><span class="resource-subhead">950PR</span></th>
       <th class="resource-subcol"><span class="resource-subkey">a5-950dt</span><span class="resource-subhead">950DT</span></th>
       <th class="resource-subcol resource-subcol-inactive"><span class="resource-subkey">310p3</span><span class="resource-subhead">310P3</span></th>
@@ -221,7 +221,7 @@
       <td class="resource-cell-empty">–</td>
       <td class="resource-total-cell"><strong>8</strong> / 64</td>
     </tr>
-    <tr class="resource-total-row">
+    <tr class="resource-total-row" data-sort-pin="last">
       <td class="resource-cluster-cell">合计</td>
       <td><strong>4</strong> / 24</td>
       <td><strong>4</strong> / 32</td>
@@ -243,7 +243,7 @@
 
 - 统计口径：物理卡为板卡数量，die 为调度单元（如 `huawei.com/ascend-1980`、`huawei.com/ascend-310`）。A3 910C 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3（Atlas 300I DUO）每台 4 张物理卡（die 数未确认，不展示）。
 - 含全部物理资源（13 个集群、129 台、984 张物理卡、1376 die）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中（如 `openmerlin-guiyang-003`、`openmerlin-guiyang-006`、310P、`karc` 的 910B2 与 950 卡），仓库查询不会路由到这些资源。
-- 集群名下方标注所在地域；资源单元格内标注集群架构（`[amd64]`、`[arm64]`，如 `sh-002`、`wlcb-002`）；A3 按 `800I(560T)` 与 `800T(752T)` 分列，karc 的 A3 为 1 台 800I + 2 台 800T（共 3 台 / 24 张物理卡 / 48 die）。Liqo 虚拟节点和控制面节点已排除。
+- 集群名下方标注所在地域；资源单元格内标注集群架构（`[amd64]`、`[arm64]`，如 `sh-002`、`wlcb-002`）；A3 按 `a3-800i`（560T）与 `a3-800t`（752T）分列，karc 的 A3 为 1 台 800I + 2 台 800T（共 3 台 / 24 张物理卡 / 48 die）。Liqo 虚拟节点和控制面节点已排除。
 
 ## 仓库 → 集群 / 资源查询
 

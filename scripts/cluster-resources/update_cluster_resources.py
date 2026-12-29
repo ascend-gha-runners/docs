@@ -92,8 +92,8 @@ SHORT_CHIPS = {
     "a2b2": "910B2",
     "a2b3": "910B3",
     "a2b4": "910B4 / B4-1",
-    "a3-800i": "800I(560T)",
-    "a3-800t": "800T(752T)",
+    "a3-800i": "560T",
+    "a3-800t": "752T",
     "a5-950pr": "950PR",
     "a5-950dt": "950DT",
     "310p3": "310P3",
@@ -679,7 +679,7 @@ def render_block(data):
         "A3 每台 8 张物理卡 / 16 die，"
         "A2、A5 每台 8 张物理卡，"
         "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
-        "A3 按 800I(560T) / 800T(752T) 分列；"
+        "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
         "单元格内 [amd64] / [arm64] 表示集群节点架构；"
         "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
         "仓库查询不会路由到这些资源。"
@@ -776,7 +776,7 @@ def render_block(data):
             f'      <td class="resource-total-cell">{total_display}</td>'
         )
         lines.append("    </tr>")
-    lines.append('    <tr class="resource-total-row">')
+    lines.append('    <tr class="resource-total-row" data-sort-pin="last">')
     lines.append('      <td class="resource-cluster-cell">合计</td>')
     for row in rows:
         row_display = count_display(

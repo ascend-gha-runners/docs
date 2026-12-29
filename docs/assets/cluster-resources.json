@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 20:27 CST",
+  "generated_at": "2026-12-29 20:58 CST",
   "inventory_updated_at": "2026-12-29",
   "inventory": {
     "generated_at": "2026-12-29",
@@ -349,7 +349,7 @@
         "key": "a3-800i",
         "variant": "800I",
         "chip_label": "800I(560T)",
-        "short": "800I(560T)",
+        "short": "560T",
         "chips": [
           "Ascend910"
         ],
@@ -390,7 +390,7 @@
         "key": "a3-800t",
         "variant": "800T",
         "chip_label": "800T(752T)",
-        "short": "800T(752T)",
+        "short": "752T",
         "chips": [
           "Ascend910"
         ],

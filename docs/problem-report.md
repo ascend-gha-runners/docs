@@ -184,6 +184,10 @@ title: 问题登记
   background: var(--md-code-bg-color); border-radius: 6px;
 }
 .pr-hook-paste { margin-top: 0.45rem; font-size: 0.78rem; }
+.pr-hook-token-box { margin: 0.45rem 0 0; font-size: 0.78rem; }
+.pr-hook-token-box summary { cursor: pointer; color: var(--md-primary-fg-color); }
+.pr-token-row { display: flex; flex-wrap: wrap; gap: 0.4rem; align-items: center; margin-top: 0.4rem; }
+.pr-token-row input { flex: 1 1 16rem; max-width: 100%; margin: 0; padding: 0.4rem 0.6rem; min-height: 2rem; font-size: 0.78rem; }
 .pr-hook-paste summary { cursor: pointer; color: var(--md-primary-fg-color); }
 .pr-hook-paste textarea { margin-top: 0.35rem; font-family: var(--md-code-font-family); font-size: 0.72rem; }
 .pr-hook-paste-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
@@ -212,7 +216,6 @@ title: 问题登记
 .pr-leaf-related { margin: 0 0 0.4rem; }
 .pr-leaf-related-title { font-size: 0.76rem; color: var(--md-default-fg-color--light); margin: 0 0 0.35rem; }
 .pr-related { font-size: 0.78rem; }
-.pr-leaf-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.6rem; }
 
 /* 补充信息复选框 */
 .pr-field .pr-chk-inline { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 1.2rem; font-size: 0.82rem; cursor: pointer; font-weight: 400; }
@@ -292,7 +295,17 @@ title: 问题登记
                    placeholder="粘贴 .../actions/runs/123456/job/789012 或 .../actions/runs/123456">
             <button type="button" id="pr-job-btn" class="pr-btn pr-btn-sm">识别任务</button>
           </div>
-          <p class="pr-job-note">支持单个 Job 链接或整条 run 链接（会列出该次运行的 job 让你选）；只读 GitHub 公开接口，不需要登录。</p>
+          <p class="pr-job-note">支持单个 Job 链接或整条 run 链接（会列出该次运行的 job 让你选）；识别任务信息只读 GitHub 公开接口，不需要登录。</p>
+          <details class="pr-hook-token-box" id="pr-token-box">
+            <summary>用 GitHub Token 自动读取任务日志（可选）</summary>
+            <p class="pr-job-note">不填也能继续用下面的粘贴解析。Token 只保存在当前页面内存，只直接请求 <code>api.github.com</code>，不写入浏览器存储、不经过本站服务器。建议使用 Fine-grained PAT：仅授权需要的仓库、权限选 <code>Actions: Read-only</code> 并设置最短有效期；公共电脑用完请点“清除”。</p>
+            <div class="pr-token-row">
+              <input type="password" id="pr-gh-token" autocomplete="off" spellcheck="false" placeholder="github_pat_...">
+              <button type="button" id="pr-token-load" class="pr-btn pr-btn-sm">读取当前任务日志</button>
+              <button type="button" id="pr-token-clear" class="pr-btn pr-btn-sm pr-btn-ghost">清除</button>
+            </div>
+            <p class="pr-job-note" id="pr-token-msg"></p>
+          </details>
           <div id="pr-job-result" class="pr-job-result" hidden></div>
         </div>
         <div class="pr-entry" id="pr-entry-tree" hidden>
