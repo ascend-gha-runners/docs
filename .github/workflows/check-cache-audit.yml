@@ -80,6 +80,21 @@ jobs:
         continue-on-error: true
         run: python3 scripts/problem-labels/update_problem_labels.py
 
+      - name: Guard cluster and label maps are non-empty
+        run: |
+          python3 - <<'PY'
+          import json, re, sys
+          cluster = open("docs/Cluster.md", encoding="utf-8").read()
+          labels = json.load(open("docs/assets/problem-labels.json", encoding="utf-8"))
+          cluster_repos = set(re.findall(r'<span class="project-name-text">([^<]+)</span>', cluster))
+          if "runner-row" not in cluster or not cluster_repos or not labels.get("repos"):
+              sys.exit("ERROR: Cluster.md or problem-labels.json has no projects; refusing to continue")
+          if cluster_repos != set(labels["repos"]):
+              sys.exit(f"ERROR: label map projects ({len(labels['repos'])}) do not match Cluster.md ({len(cluster_repos)})")
+          print(f"cluster map ok: {cluster.count('class=\"runner-row\"')} rows, {len(cluster_repos)} projects; "
+                f"labels ok: {len(labels['repos'])} repos")
+          PY
+
       # ================================================================
       # Phase 3: Existing daily cache audit
       # ================================================================
@@ -178,8 +193,8 @@ jobs:
                 "https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}" \
                 "$IS_INCREMENTAL"
               # Re-generate cluster map and problem labels from restored state
-              python3 scripts/cluster-map/generate_cluster_map.py || true
-              python3 scripts/problem-labels/update_problem_labels.py || true
+              python3 scripts/cluster-map/generate_cluster_map.py || echo "::warning::cluster map regeneration failed; keeping existing Cluster.md"
+              python3 scripts/problem-labels/update_problem_labels.py || echo "::warning::problem label regeneration failed; keeping existing problem-labels.json"
             else
               echo "::error::All push attempts failed"
               exit 1

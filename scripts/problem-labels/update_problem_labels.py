@@ -84,6 +84,10 @@ def load_label_map(cluster_md):
 def update_label_map(cluster_md, out_path):
     """根据 Cluster.md 重新生成 仓库→标签 与 标签→集群 映射 JSON。"""
     repos, label_clusters = load_label_map(cluster_md)
+    if not repos or not label_clusters:
+        raise SystemExit(
+            f"ERROR: parsed no projects/labels from {cluster_md}; refuse to overwrite {out_path}"
+        )
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(

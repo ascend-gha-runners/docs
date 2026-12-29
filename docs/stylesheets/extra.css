@@ -444,13 +444,22 @@ article table th[data-sort-dir="desc"]::after {
   line-height: 1.35;
 }
 .md-typeset table.resource-table .resource-cluster-name,
-.md-typeset table.resource-table .resource-cluster-region {
+.md-typeset table.resource-table .resource-cluster-region,
+.md-typeset table.resource-table .resource-cluster-arch {
   display: block;
 }
-.md-typeset table.resource-table .resource-cluster-region {
+.md-typeset table.resource-table .resource-cluster-region,
+.md-typeset table.resource-table .resource-cluster-arch {
   color: var(--md-default-fg-color--light);
   font-size: 0.52rem;
   font-weight: 400;
+}
+.resource-model-breakdown {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1.2;
 }
 .md-typeset table.resource-table th.resource-group-inactive,
 .md-typeset table.resource-table th.resource-subcol-inactive,

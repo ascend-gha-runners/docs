@@ -178,6 +178,18 @@ title: 问题登记
 }
 .pr-job-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
 .pr-job-pick { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0 0.2rem; max-height: 260px; overflow: auto; }
+.pr-hook { margin: 0.55rem 0; padding: 0.5rem 0.65rem; border: 1px dashed var(--md-default-fg-color--lightest); border-radius: 8px; }
+.pr-hook-title { font-size: 0.82rem; font-weight: 600; margin: 0 0 0.25rem; }
+.pr-hook-ann {
+  margin: 0.25rem 0 0; padding: 0.45rem 0.6rem; max-height: 180px; overflow: auto;
+  font-family: var(--md-code-font-family); font-size: 0.72rem;
+  white-space: pre-wrap; word-break: break-word;
+  background: var(--md-code-bg-color); border-radius: 6px;
+}
+.pr-hook-paste { margin-top: 0.45rem; font-size: 0.78rem; }
+.pr-hook-paste summary { cursor: pointer; color: var(--md-primary-fg-color); }
+.pr-hook-paste textarea { margin-top: 0.35rem; font-family: var(--md-code-font-family); font-size: 0.72rem; }
+.pr-hook-paste-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-top: 0.35rem; }
 
 /* 叶子：案例卡 */
 .pr-leaf { border: 1px solid var(--md-default-fg-color--lightest); border-left: 3px solid var(--md-primary-fg-color); border-radius: 10px; padding: 0.6rem 0.9rem; }
@@ -272,21 +284,12 @@ title: 问题登记
 
       <section class="pr-panel" data-step="1">
         <h2>1 · 定位问题</h2>
-        <p class="pr-hint">先按报错关键词或现象找案例；没找到再贴失败的 Job 链接，自动识别状态、标签、集群并匹配案例；都不行再提单。</p>
+        <p class="pr-hint">先贴失败的 Job 链接，自动识别状态、标签、集群并匹配案例；也可以按报错关键词或现象找案例；都没找到再登记。</p>
         <div class="pr-tabs" role="tablist">
-          <button type="button" class="pr-tab is-active" data-entry="tree" role="tab">根据报错信息和现象</button>
-          <button type="button" class="pr-tab" data-entry="job" role="tab">根据失败 Job 链接</button>
+          <button type="button" class="pr-tab is-active" data-entry="job" role="tab">根据失败 Job 链接</button>
+          <button type="button" class="pr-tab" data-entry="tree" role="tab">根据报错信息和现象</button>
         </div>
-        <div class="pr-entry" id="pr-entry-tree">
-          <input type="search" id="pr-tree-search" class="pr-tree-search"
-                 placeholder="输入报错关键词搜索案例，如 ErrImagePull / exit 137 / Disk quota…" autocomplete="off" aria-label="搜索错误信息">
-          <div id="pr-tree-results" class="pr-tree-results" hidden></div>
-          <div class="pr-tree" id="pr-tree">
-            <div class="pr-tree-path" id="pr-tree-path" aria-label="已选择路径"></div>
-            <div class="pr-tree-node" id="pr-tree-node"></div>
-          </div>
-        </div>
-        <div class="pr-entry" id="pr-entry-job" hidden>
+        <div class="pr-entry" id="pr-entry-job">
           <div class="pr-job-row">
             <input type="url" id="pr-job-url" autocomplete="off"
                    placeholder="粘贴 .../actions/runs/123456/job/789012 或 .../actions/runs/123456">
@@ -294,6 +297,15 @@ title: 问题登记
           </div>
           <p class="pr-job-note">支持单个 Job 链接或整条 run 链接（会列出该次运行的 job 让你选）；只读 GitHub 公开接口，不需要登录。</p>
           <div id="pr-job-result" class="pr-job-result" hidden></div>
+        </div>
+        <div class="pr-entry" id="pr-entry-tree" hidden>
+          <input type="search" id="pr-tree-search" class="pr-tree-search"
+                 placeholder="输入报错关键词搜索案例，如 ErrImagePull / exit 137 / Disk quota…" autocomplete="off" aria-label="搜索错误信息">
+          <div id="pr-tree-results" class="pr-tree-results" hidden></div>
+          <div class="pr-tree" id="pr-tree">
+            <div class="pr-tree-path" id="pr-tree-path" aria-label="已选择路径"></div>
+            <div class="pr-tree-node" id="pr-tree-node"></div>
+          </div>
         </div>
       </section>
 

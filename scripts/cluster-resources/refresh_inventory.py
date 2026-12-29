@@ -36,11 +36,15 @@ CLUSTER_ORDER = [
     "mind-third-ci",
     "openmerlin-guiyang-004",
     "openmerlin-guiyang-005",
-    "sh-001",
     "sh-002",
     "wlcb-002",
     "openmerlin-guiyang-003",
 ]
+RETIRED_CLUSTERS = {"sh-001"}
+CLUSTER_ARCH = {
+    "sh-002": "amd64",
+    "wlcb-002": "arm64",
+}
 
 
 def run_kubectl(kubectl, kubeconfig, args, timeout=45):
@@ -152,7 +156,7 @@ def main():
             sys.exit("failed to list Karmada clusters: " + (msg[-1] if msg else str(proc.returncode)))
         for item in json.loads(proc.stdout).get("items", []):
             name = (item.get("metadata") or {}).get("name")
-            if name:
+            if name and name not in RETIRED_CLUSTERS:
                 members[name] = item
 
         clusters = {}
@@ -178,8 +182,26 @@ def main():
     if not clusters:
         sys.exit("no cluster inventory collected; refusing to overwrite snapshot")
 
+    existing = {}
+    if os.path.exists(args.output):
+        try:
+            with open(args.output, encoding="utf-8") as fh:
+                existing = json.load(fh)
+        except Exception:
+            existing = {}
+    for cluster, chips in clusters.items():
+        old_chips = (existing.get("clusters") or {}).get(cluster) or {}
+        for chip, rec in chips.items():
+            bd = (old_chips.get(chip) or {}).get("breakdown")
+            if not bd:
+                continue
+            if sum(int(p.get("machines") or 0) for p in bd) == rec["machines"] and \
+                    sum(int(p.get("cards") or 0) for p in bd) == rec["cards"]:
+                rec["breakdown"] = bd
+
     out = {
         "generated_at": datetime.now(CST).strftime("%Y-%m-%d"),
+        "cluster_arch": {c: a for c, a in CLUSTER_ARCH.items() if c in clusters},
         "clusters": clusters,
     }
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)

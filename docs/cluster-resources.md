@@ -7,27 +7,27 @@
 <!-- CLUSTER_RESOURCES_START -->
 <div class="cluster-stats resource-stats">
   <div class="stat-card">
-    <span class="stat-num">14</span>
+    <span class="stat-num">13</span>
     <span class="stat-label">物理集群</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">132</span>
+    <span class="stat-num">129</span>
     <span class="stat-label">物理机器</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">1007</span>
+    <span class="stat-num">984</span>
     <span class="stat-label">NPU 物理卡</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">1399</span>
+    <span class="stat-num">1376</span>
     <span class="stat-label">NPU die</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">21</span>
+    <span class="stat-num">28</span>
     <span class="stat-label">联邦仓库</span>
   </div>
 </div>
-<p class="cluster-legend">生成时间：<code>2026-12-23 14:43 CST</code> · 物理盘点：<code>2026-12-23</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；A3 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3 每台 4 张物理卡（die 数未确认，不展示）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
+<p class="cluster-legend">生成时间：<code>2026-12-29 17:11 CST</code> · 物理盘点：<code>2026-12-29</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；A3 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3 每台 4 张物理卡（die 数未确认，不展示）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
 <div class="resource-table-wrap">
 <table class="resource-table" data-resource-overview>
   <thead>
@@ -105,7 +105,7 @@
       <td><span class="resource-cell" title="karc · a2b2: 4 台 / 32 卡"><strong>4</strong> / 32</span></td>
       <td><span class="resource-cell" title="karc · a2b3: 4 台 / 32 卡"><strong>4</strong> / 32</span></td>
       <td><span class="resource-cell" title="karc · a2b4: 6 台 / 48 卡"><strong>6</strong> / 48</span></td>
-      <td><span class="resource-cell" title="karc · a3: 3 台 / 24 卡 / 48 die"><strong>3</strong> / 24<span class="resource-die">(48 die)</span></span></td>
+      <td><span class="resource-cell" title="karc · a3: 3 台 / 24 卡 / 48 die（1 × 800I · 2 × 800T-A3）"><strong>3</strong> / 24<span class="resource-die">(48 die)</span><span class="resource-model-breakdown">1 × 800I · 2 × 800T-A3</span></span></td>
       <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a5-950pr: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
       <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a5-950dt: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
       <td class="resource-cell-empty">–</td>
@@ -172,19 +172,7 @@
       <td class="resource-total-cell"><strong>1</strong> / 8</td>
     </tr>
     <tr>
-      <td class="resource-cluster-cell"><span class="resource-cluster-name">sh-001</span><span class="resource-cluster-region">上海</span></td>
-      <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-empty">–</td>
-      <td class="resource-cell-empty">–</td>
-      <td><span class="resource-cell" title="sh-001 · a5-950pr: 1 台 / 8 卡"><strong>1</strong> / 8</span></td>
-      <td class="resource-cell-inactive"><span class="resource-cell" title="sh-001 · a5-950dt: 2 台 / 15 卡"><strong>2</strong> / 15</span></td>
-      <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>3</strong> / 23</td>
-    </tr>
-    <tr>
-      <td class="resource-cluster-cell"><span class="resource-cluster-name">sh-002</span><span class="resource-cluster-region">上海</span></td>
+      <td class="resource-cluster-cell"><span class="resource-cluster-name">sh-002</span><span class="resource-cluster-region">上海</span><span class="resource-cluster-arch">amd64</span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
@@ -208,7 +196,7 @@
       <td class="resource-total-cell"><strong>8</strong> / 64</td>
     </tr>
     <tr>
-      <td class="resource-cluster-cell"><span class="resource-cluster-name">wlcb-002</span><span class="resource-cluster-region">乌兰察布</span></td>
+      <td class="resource-cluster-cell"><span class="resource-cluster-name">wlcb-002</span><span class="resource-cluster-region">乌兰察布</span><span class="resource-cluster-arch">arm64</span></td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
       <td class="resource-cell-empty">–</td>
@@ -226,10 +214,10 @@
       <td><strong>25</strong> / 200</td>
       <td><strong>13</strong> / 104</td>
       <td><strong>54</strong> / 432<span class="resource-die">(864 die)</span></td>
+      <td><strong>9</strong> / 72</td>
       <td><strong>10</strong> / 80</td>
-      <td><strong>12</strong> / 95</td>
       <td><strong>10</strong> / 40</td>
-      <td class="resource-total-cell"><strong>132</strong> / 1007<span class="resource-die">(1399 die)</span></td>
+      <td class="resource-total-cell"><strong>129</strong> / 984<span class="resource-die">(1376 die)</span></td>
     </tr>
   </tbody>
 </table>
@@ -239,8 +227,8 @@
 说明：
 
 - 统计口径：物理卡为板卡数量，die 为调度单元（如 `huawei.com/ascend-1980`、`huawei.com/ascend-310`）。A3 910C 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3（Atlas 300I DUO）每台 4 张物理卡（die 数未确认，不展示）。
-- 含全部物理资源（14 个集群、132 台、1007 张物理卡、1399 die）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中（如 `openmerlin-guiyang-003`、`openmerlin-guiyang-006`、310P、`karc` 的 910B2 与 950 卡），仓库查询不会路由到这些资源。
-- 集群名下方标注所在地域；Liqo 虚拟节点和控制面节点已排除。
+- 含全部物理资源（13 个集群、129 台、984 张物理卡、1376 die）；灰色表示未参与 Karmada 联邦或未被联邦选择器命中（如 `openmerlin-guiyang-003`、`openmerlin-guiyang-006`、310P、`karc` 的 910B2 与 950 卡），仓库查询不会路由到这些资源。
+- 集群名下方标注所在地域与架构（`sh-002` 为 amd64，`wlcb-002` 为 arm64）；karc 的 A3 为 1 台 800I + 2 台 800T-A3（共 3 台 / 24 张物理卡 / 48 die）。Liqo 虚拟节点和控制面节点已排除。
 
 ## 仓库 → 集群 / 资源查询
 
