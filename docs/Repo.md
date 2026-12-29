@@ -47,7 +47,7 @@
     <tr><td class="repo"><a href="https://github.com/mooncake-ai-test/mooncake"><span class="repo-org">mooncake-ai-test/</span><wbr><span class="repo-name">mooncake</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-ascend-recipe"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-ascend-recipe</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/mock-vllm/ai-review-service"><span class="repo-org">mock-vllm/</span><wbr><span class="repo-name">ai-review-service</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
-    <tr><td class="repo"><a href="https://github.com/Ascend/DeepEP"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">DeepEP</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>❌</td></tr>
+    <tr><td class="repo"><a href="https://github.com/Ascend/DeepEP"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">DeepEP</span></a></td><td>✅</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>❌</td></tr>
   </tbody>
 </table>
 <!-- CACHE_AUDIT_TABLE_END -->
@@ -58,4 +58,4 @@
 >
 > Last checked: 2026-12-29
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52530789987](https://github.com/ascend-gha-runners/docs/actions/runs/52530789987)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52550170815](https://github.com/ascend-gha-runners/docs/actions/runs/52550170815)
