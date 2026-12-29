@@ -76,14 +76,15 @@ GROUP_LABELS = {
 }
 
 RESOURCE_ROWS = [
-    ("A2", "a2b1", "910B1", ["910B1"]),
-    ("A2", "a2b2", "910B2（线下 karc）", ["910B2"]),
-    ("A2", "a2b3", "910B3", ["910B3"]),
-    ("A2", "a2b4", "910B4 / 910B4-1", ["910B4", "910B4-1"]),
-    ("A3", "a3", "Ascend910（910C）", ["Ascend910"]),
-    ("A5", "a5-950pr", "Ascend950PR", ["Ascend950PR"]),
-    ("A5", "a5-950dt", "Ascend950DT", ["Ascend950DT"]),
-    ("310P", "310p3", "310P3", ["310P3"]),
+    ("A2", "a2b1", "910B1", ["910B1"], None),
+    ("A2", "a2b2", "910B2（线下 karc）", ["910B2"], None),
+    ("A2", "a2b3", "910B3", ["910B3"], None),
+    ("A2", "a2b4", "910B4 / 910B4-1", ["910B4", "910B4-1"], None),
+    ("A3", "a3-800i", "800I(560T)", ["Ascend910"], "800I"),
+    ("A3", "a3-800t", "800T(752T)", ["Ascend910"], "800T"),
+    ("A5", "a5-950pr", "Ascend950PR", ["Ascend950PR"], None),
+    ("A5", "a5-950dt", "Ascend950DT", ["Ascend950DT"], None),
+    ("310P", "310p3", "310P3", ["310P3"], None),
 ]
 
 SHORT_CHIPS = {
@@ -91,7 +92,8 @@ SHORT_CHIPS = {
     "a2b2": "910B2",
     "a2b3": "910B3",
     "a2b4": "910B4 / B4-1",
-    "a3": "Ascend910",
+    "a3-800i": "800I(560T)",
+    "a3-800t": "800T(752T)",
     "a5-950pr": "950PR",
     "a5-950dt": "950DT",
     "310p3": "310P3",
@@ -466,13 +468,13 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
 def build_overview(inventory, used_chips):
     clusters_inv = inventory.get("clusters") or {}
     clusters = sorted(clusters_inv, key=str.lower)
-    mapped_chips = {chip for _, _, _, chips in RESOURCE_ROWS for chip in chips}
+    mapped_chips = {chip for _, _, _, chips, _ in RESOURCE_ROWS for chip in chips}
     extra_chips = sorted(
         {chip for c in clusters for chip in (clusters_inv.get(c) or {})} - mapped_chips
     )
     rows_config = list(RESOURCE_ROWS)
     for chip in extra_chips:
-        rows_config.append(("其他", chip, chip, [chip]))
+        rows_config.append(("其他", chip, chip, [chip], None))
 
     groups = []
     rows_out = []
@@ -483,7 +485,7 @@ def build_overview(inventory, used_chips):
     total_machines = 0
     total_physical_cards = 0
     total_dies = 0
-    for group, key, chip_label, chips in rows_config:
+    for group, key, chip_label, chips, variant in rows_config:
         if not groups or groups[-1] != group:
             groups.append(group)
         per_cluster = {}
@@ -499,26 +501,42 @@ def build_overview(inventory, used_chips):
             breakdown = []
             allowed = used_chips.get(cluster, set())
             for chip, rec in (clusters_inv.get(cluster) or {}).items():
-                if chip in chips:
-                    rec_machines = int(rec.get("machines") or 0)
-                    machines += rec_machines
-                    units = int(rec.get("cards") or 0)
-                    physical_cards += units // UNITS_PER_CARD.get(chip, 1)
-                    if chip_has_die_count(chip):
-                        dies += units
-                    if chip_shows_die(chip) and (rec_machines or units):
-                        cluster_total_show_die[cluster] = True
-                    if chip in allowed:
-                        active = True
+                if chip not in chips:
+                    continue
+                if variant:
                     for part in rec.get("breakdown") or []:
-                        breakdown.append(
-                            {
-                                "label": str(part.get("label") or ""),
-                                "machines": int(part.get("machines") or 0),
-                                "physical_cards": int(part.get("cards") or 0)
-                                // UNITS_PER_CARD.get(chip, 1),
-                            }
-                        )
+                        if part.get("variant") != variant:
+                            continue
+                        part_machines = int(part.get("machines") or 0)
+                        part_units = int(part.get("cards") or 0)
+                        machines += part_machines
+                        physical_cards += part_units // UNITS_PER_CARD.get(chip, 1)
+                        if chip_has_die_count(chip):
+                            dies += part_units
+                        if part_machines and chip_shows_die(chip):
+                            cluster_total_show_die[cluster] = True
+                        if part_machines and chip in allowed:
+                            active = True
+                    continue
+                rec_machines = int(rec.get("machines") or 0)
+                machines += rec_machines
+                units = int(rec.get("cards") or 0)
+                physical_cards += units // UNITS_PER_CARD.get(chip, 1)
+                if chip_has_die_count(chip):
+                    dies += units
+                if chip_shows_die(chip) and (rec_machines or units):
+                    cluster_total_show_die[cluster] = True
+                if chip in allowed:
+                    active = True
+                for part in rec.get("breakdown") or []:
+                    breakdown.append(
+                        {
+                            "label": str(part.get("label") or ""),
+                            "machines": int(part.get("machines") or 0),
+                            "physical_cards": int(part.get("cards") or 0)
+                            // UNITS_PER_CARD.get(chip, 1),
+                        }
+                    )
             if machines or physical_cards:
                 cell = {
                     "machines": machines,
@@ -542,6 +560,7 @@ def build_overview(inventory, used_chips):
             {
                 "group": group,
                 "key": key,
+                "variant": variant,
                 "chip_label": chip_label,
                 "short": SHORT_CHIPS.get(key, chip_label),
                 "chips": chips,
@@ -601,13 +620,15 @@ def breakdown_text(breakdown):
     )
 
 
-def count_display(machines, physical_cards, dies, show_die, breakdown=None):
+def count_display(machines, physical_cards, dies, show_die, breakdown=None, arch=""):
     text = f"<strong>{machines}</strong> / {physical_cards}"
     if show_die:
         text += f'<span class="resource-die">({dies} die)</span>'
     bd = breakdown_text(breakdown)
     if bd:
         text += f'<span class="resource-model-breakdown">{esc(bd)}</span>'
+    if arch:
+        text += f'<span class="resource-cell-arch">[{esc(arch)}]</span>'
     return text
 
 
@@ -658,6 +679,8 @@ def render_block(data):
         "A3 每台 8 张物理卡 / 16 die，"
         "A2、A5 每台 8 张物理卡，"
         "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
+        "A3 按 800I(560T) / 800T(752T) 分列；"
+        "单元格内 [amd64] / [arm64] 表示集群节点架构；"
         "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
         "仓库查询不会路由到这些资源。"
         "</p>"
@@ -710,15 +733,10 @@ def render_block(data):
             else ""
         )
         arch = ov.get("cluster_arch", {}).get(cluster, "")
-        arch_html = (
-            f'<span class="resource-cluster-arch">{esc(arch)}</span>'
-            if arch
-            else ""
-        )
         lines.append(
             '      <td class="resource-cluster-cell">'
             f'<span class="resource-cluster-name">{esc(cluster)}</span>'
-            f"{region_html}{arch_html}</td>"
+            f"{region_html}</td>"
         )
         for row in rows:
             rec = row["clusters"].get(cluster)
@@ -734,6 +752,7 @@ def render_block(data):
                     rec["dies"],
                     row["show_die"],
                     rec.get("breakdown"),
+                    arch,
                 )
                 lines.append(
                     f'      <td{cell_class}><span class="resource-cell" '

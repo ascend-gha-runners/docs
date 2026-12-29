@@ -36,6 +36,8 @@
   var errorBox = $('pr-error');
   var prevBtn = $('pr-prev');
   var nextBtn = $('pr-next');
+  var jobSolvedBtn = $('pr-job-solved');
+  var jobFillBtn = $('pr-job-fill');
 
   var map = { repos: {} };
   var state = { repo: '', label: '' };
@@ -117,6 +119,18 @@
     errorBox.hidden = !msg;
   }
 
+  function syncStepButtons() {
+    var onStep1 = currentStep === 1;
+    var showJobActions = onStep1 && !!(jobState && jobState.job);
+    if (prevBtn) prevBtn.hidden = currentStep === 1;
+    if (nextBtn) {
+      nextBtn.hidden = currentStep === MAX_STEP || showJobActions;
+      nextBtn.textContent = onStep1 ? '登记问题' : '下一步';
+    }
+    if (jobSolvedBtn) jobSolvedBtn.hidden = !showJobActions;
+    if (jobFillBtn) jobFillBtn.hidden = !showJobActions;
+  }
+
   function setStep(n) {
     currentStep = n;
     showError('');
@@ -128,9 +142,7 @@
       s.classList.toggle('is-active', sn === n);
       s.classList.toggle('is-done', sn < n);
     });
-    prevBtn.hidden = n === 1;
-    nextBtn.hidden = n === MAX_STEP; // 最后一步不再显示“下一步”
-    nextBtn.textContent = n === 1 ? '登记问题' : '下一步';
+    syncStepButtons();
     if (n === MAX_STEP) renderSummary();
   }
 
@@ -350,6 +362,18 @@
     setStep(currentStep + 1);
   });
 
+  if (jobSolvedBtn) {
+    jobSolvedBtn.addEventListener('click', function () {
+      track('job_solved_click', { repo: jobState ? jobState.repo : '' });
+      window.open(buildJobSolvedLink(), '_blank');
+    });
+  }
+  if (jobFillBtn) {
+    jobFillBtn.addEventListener('click', function () {
+      fillFromJob();
+    });
+  }
+
   // ---------- Step 4: 摘要 + 生成链接 ----------
   // 决策树路径文本：写入 Issue 正文「自查路径」字段（自助解决登记与转人工提单都带）
   function treePathText() {
@@ -414,6 +438,7 @@
     if (jobState) {
       var job = jobState.job;
       var badge = jobBadge(job);
+      var ci = clusterInfoOf(job);
       var jobLines = [
         '### Job 执行信息（页面自动识别）', '',
         '```text',
@@ -422,7 +447,7 @@
         'workflow：' + (job.workflow_name || '-'),
         'job：' + (job.name || '-'),
         'runs-on 标签：' + ((job.labels || []).join(', ') || '-'),
-        '推断集群：' + (jobClusters(job).join('、') || '未知（待 pod-history 补全）'),
+        ci.label + '：' + (ci.values.join('、') || '未知（待 pod-history 补全）'),
         'runner：' + (job.runner_name || '(未分配)')
       ];
       var initStep = initStepOf(job);
@@ -1053,7 +1078,7 @@
 
   // ---------- runner-container-hooks（Initialize containers 步骤） ----------
   // GitHub 日志需登录且跨域不可读；这里展示公开注释，并支持粘贴该步骤日志解析 placement 区块。
-  var HOOK_KEYS = ['scale set', 'runner pod', 'runner node', 'job pod', 'job node', 'npu', 'resources', 'karmada'];
+  var HOOK_KEYS = ['scale set', 'runner pod', 'runner node', 'job pod', 'job node', 'npu', 'resources', 'cluster', 'karmada'];
 
   function stripAnsi(s) {
     return String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
@@ -1156,6 +1181,59 @@
     return derivedHooksEntries(job);
   }
 
+  function hookValue(job, label) {
+    var entries = hooksEntries(job);
+    for (var i = 0; i < entries.length; i++) {
+      if (String(entries[i].label || '').toLowerCase() === label) return entries[i].value || '';
+    }
+    return '';
+  }
+
+  function realClusterOf(job) {
+    var direct = hookValue(job, 'cluster');
+    if (direct) return direct.split(/\s+/)[0];
+    var karmada = hookValue(job, 'karmada');
+    var m = karmada.match(/(?:^|\s)cluster=([^\s]+)/);
+    return m ? m[1] : '';
+  }
+
+  function clusterInfoOf(job) {
+    var real = realClusterOf(job);
+    if (real) return { label: '集群', values: [real], real: true };
+    return { label: '推断集群', values: jobClusters(job), real: false };
+  }
+
+  var HOOK_LABELS = {
+    'scale set': 'scale set',
+    'runner pod': 'runner pod',
+    'runner node': 'runner 节点',
+    'job pod': 'job pod',
+    'job node': 'job 节点',
+    'npu': 'NPU',
+    'resources': '资源',
+    'cluster': '集群',
+    'karmada': 'karmada'
+  };
+
+  function parsedHooks(job) {
+    return (jobState && jobState.hooks && jobState.hooks.length) ? jobState.hooks : [];
+  }
+
+  function hookRows(job) {
+    var out = [];
+    parsedHooks(job).forEach(function (e) {
+      var key = String(e.label || '').toLowerCase();
+      if (key === 'cluster') return;
+      var value = e.value || '-';
+      if (key === 'karmada') {
+        value = String(e.value || '').replace(/(?:^|\s)cluster=\S+/, ' ').replace(/\s+/g, ' ').trim();
+        if (!value) return;
+      }
+      out.push([HOOK_LABELS[key] || e.label, value]);
+    });
+    return out;
+  }
+
   function hooksSummaryText(job) {
     var init = initStepOf(job);
     if (!init) return '';
@@ -1175,19 +1253,9 @@
     return out;
   }
 
-  function hooksKvHtml(entries) {
-    if (!entries || !entries.length) return '';
-    return '<div class="pr-job-kv-grid">' + entries.map(function (e) {
-      return '<span class="pr-job-k">' + escapeHtml(e.label) + '</span>' +
-        '<span class="pr-job-v">' + escapeHtml(e.value) + '</span>';
-    }).join('') + '</div>';
-  }
-
-  function hooksSectionHtml(job) {
+  function hooksExtraHtml(job) {
     var init = initStepOf(job);
     if (!init) return '';
-    var badge = stepBadge(init);
-    var entries = hooksEntries(job);
     var annHtml = '';
     if (init.conclusion === 'failure') {
       if (jobState && jobState.annotationsLoading) {
@@ -1201,15 +1269,11 @@
         annHtml = '<p class="pr-job-note">读取失败注释失败（可能被 GitHub 匿名限流），可打开步骤日志查看。</p>';
       }
     }
-    var logLink = (job.html_url && init.number)
-      ? '<a class="pr-link" href="' + escapeHtml(job.html_url + '#step:' + init.number + ':1') +
-        '" target="_blank" rel="noopener">打开 Initialize containers 步骤日志</a>'
-      : '';
     var openAttr = (jobState && (jobState.hooks || jobState.hooksLog)) ? ' open' : '';
     var pasteHtml =
       '<details class="pr-hook-paste"' + openAttr + '>' +
         '<summary>粘贴 Initialize containers 步骤日志，解析完整 runner-container-hooks 信息（节点 / NPU / karmada）</summary>' +
-        '<p class="pr-job-note">GitHub 日志需登录且不允许跨域读取；在步骤日志开头复制 runner-container-hooks 那段粘贴到这里，页面会解析展示并写入 Issue 正文。</p>' +
+        '<p class="pr-job-note">GitHub 日志需登录且不允许跨域读取；在步骤日志开头复制 runner-container-hooks 那段粘贴到这里，页面会把真实集群、job node 等信息补充到上方并写入 Issue 正文。</p>' +
         '<textarea id="pr-hook-log" rows="5" placeholder="┌─ runner-container-hooks …">' +
           escapeHtml((jobState && jobState.hooksLog) || '') +
         '</textarea>' +
@@ -1218,16 +1282,7 @@
           '<span id="pr-hook-parse-msg" class="pr-job-note"></span>' +
         '</div>' +
       '</details>';
-    return '<div class="pr-hook">' +
-      '<p class="pr-hook-title">runner-container-hooks（Initialize containers 步骤 #' +
-        escapeHtml(String(init.number || '2')) + '） ' +
-        '<span class="pr-job-badge ' + badge.cls + '">' + escapeHtml(badge.text) + '</span></p>' +
-      '<p class="pr-job-note">步骤时间：' + escapeHtml(stepTimeText(init) || '-') +
-        (logLink ? ' · ' + logLink : '') + '</p>' +
-      hooksKvHtml(entries) +
-      annHtml +
-      pasteHtml +
-    '</div>';
+    return annHtml + pasteHtml;
   }
 
   function loadJobAnnotations() {
@@ -1263,7 +1318,7 @@
     if (!jobState || !jobResultEl) return;
     var job = jobState.job;
     var badge = jobBadge(job);
-    var clusters = jobClusters(job);
+    var ci = clusterInfoOf(job);
     var labels = (job.labels || []).join(', ');
     var hits = treeRankedHits(jobSearchQuery(job), 3);
     var failedSteps = (job.steps || [])
@@ -1275,11 +1330,12 @@
       ['workflow', job.workflow_name || '-'],
       ['job', job.name || '-'],
       ['runs-on 标签', labels || '-'],
-      ['推断集群', clusters.join('、') || '未知'],
+      [ci.label, ci.values.join('、') || (ci.real ? '-' : '未知')],
       ['runner', job.runner_name || '(未分配)'],
       ['时间', jobTimeText(job) || '-']
     ];
     if (failedSteps.length) kvRows.push(['失败步骤', failedSteps.join('、')]);
+    kvRows = kvRows.concat(hookRows(job));
     // 两列对齐（标签列宽自适应，值列左对齐），比「标签：值」的参差排版更好读
     var kv = '<div class="pr-job-kv-grid">' + kvRows.map(function (r) {
       return '<span class="pr-job-k">' + escapeHtml(r[0]) + '</span>' +
@@ -1306,31 +1362,32 @@
 
     var leafNode = (jobState.leafId && treeData && treeData.nodes[jobState.leafId])
       ? treeData.nodes[jobState.leafId] : null;
+    var sourceUrl = job.html_url || jobState.url || '';
+    var sourceLink = sourceUrl
+      ? '<a class="pr-link" href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener">查看原任务</a>'
+      : '打开原任务';
 
     jobResultEl.innerHTML =
       '<p class="pr-job-kv"><span class="pr-job-badge ' + badge.cls + '">' + escapeHtml(badge.text) + '</span>　' +
         escapeHtml(job.name || '') + '</p>' +
       '<div class="pr-job-kv">' + kv + '</div>' +
       (note ? '<p class="pr-job-note">' + escapeHtml(note) + '</p>' : '') +
-      hooksSectionHtml(job) +
+      hooksExtraHtml(job) +
       '<div class="pr-tree-results pr-job-hits">' + hitsHtml + '</div>' +
       (leafNode ? jobLeafHtml(leafNode) : '') +
-      '<div class="pr-job-actions">' +
-        '<button type="button" class="pr-btn pr-btn-sm" id="pr-job-solved">已解决，生成查看解决记录</button>' +
-        '<a class="pr-btn pr-btn-sm pr-btn-ghost" href="' + escapeHtml(job.html_url || jobState.url) +
-          '" target="_blank" rel="noopener">查看原任务</a>' +
-        '<button type="button" class="pr-btn pr-btn-sm pr-btn-ghost" id="pr-job-fill">根据任务信息提单</button>' +
-      '</div>' +
-      '<p class="pr-job-note">日志正文 GitHub 接口拿不到（需登录且跨域受限）：点「查看原任务」看失败步骤日志；' +
-        'Initialize containers 的 runner-container-hooks 信息可在上方查看/粘贴解析，' +
+      '<p class="pr-job-note">日志正文 GitHub 接口拿不到（需登录且跨域受限）：点' + sourceLink +
+        '看失败步骤日志；Initialize containers 的 runner-container-hooks 信息可在下方粘贴解析，' +
         '把报错粘到「根据报错信息和现象」里搜索会更准。</p>';
     jobResultEl.hidden = false;
+    syncStepButtons();
   }
 
   function queryJob() {
     if (!jobUrlInput || !jobResultEl) return;
     var url = jobUrlInput.value.trim();
     var parsed = parseJobUrl(url);
+    jobState = null;
+    syncStepButtons();
     if (!parsed) {
       jobResultEl.innerHTML = '<p class="pr-job-note">无法识别链接，请粘贴 Actions 页面的地址，' +
         '形如 .../actions/runs/123456/job/789012 或 .../actions/runs/123456。</p>';
@@ -1366,6 +1423,7 @@
       .catch(function (err) {
         jobState = null;
         jobResultEl.innerHTML = '<p class="pr-job-note">' + escapeHtml(err.message) + '</p>';
+        syncStepButtons();
       });
   }
 
@@ -1393,6 +1451,7 @@
       })
       .catch(function (err) {
         jobResultEl.innerHTML = '<p class="pr-job-note">' + escapeHtml(err.message) + '</p>';
+        syncStepButtons();
       });
   }
 
@@ -1449,11 +1508,6 @@
         }
         return;
       }
-      if (e.target.closest('#pr-job-solved')) {
-        track('job_solved_click', { repo: jobState ? jobState.repo : '' });
-        window.open(buildJobSolvedLink(), '_blank');
-        return;
-      }
       if (e.target.closest('#pr-hook-parse')) {
         if (!jobState) return;
         var ta = $('pr-hook-log');
@@ -1470,7 +1524,6 @@
         renderJob();
         return;
       }
-      if (e.target.closest('#pr-job-fill')) fillFromJob();
     });
     jobResultEl.addEventListener('input', function (e) {
       if (e.target && e.target.id === 'pr-hook-log' && jobState) {
@@ -1493,7 +1546,7 @@
       '<p class="pr-leaf-summary">' + escapeHtml(node.summary || '') + '</p>' +
       (steps ? '<ol class="pr-leaf-steps">' + steps + '</ol>' : '') +
       (links ? '<div class="pr-leaf-links">' + links + '</div>' : '') +
-      '<p class="pr-job-note">按这个案例解决了，就点「已解决，生成查看解决记录」；没解决就点「根据任务信息提单」。</p>' +
+      '<p class="pr-job-note">按这个案例解决了，就点「已解决，生成记录」；没解决就点「未解决，根据信息登记」。</p>' +
     '</div>';
   }
 
@@ -1515,20 +1568,29 @@
       })).join('\n');
     }
 
+    var ci = clusterInfoOf(job);
+    var rows = [
+      ['仓库', jobState.repo],
+      ['workflow', job.workflow_name || '-'],
+      ['job', job.name || '-'],
+      ['状态', jobBadge(job).text + '（status=' + (job.status || '-') + '，conclusion=' + (job.conclusion || '-') + '）'],
+      ['失败步骤', failedSteps.join('、') || '无'],
+      ['runs-on 标签', (job.labels || []).join(', ') || '-'],
+      [ci.label, ci.values.join('、') || (ci.real ? '-' : '未知')],
+      ['runner', job.runner_name || '(未分配)']
+    ].concat(hookRows(job));
+    if (!parsedHooks(job).length) {
+      var init = initStepOf(job);
+      if (init) {
+        rows.push(['Initialize containers', stepBadge(init).text +
+          '（步骤 #' + (init.number || '-') + '）']);
+      }
+    }
+    rows.push(['Job 链接', job.html_url || jobState.url]);
+
     var body = [
       '### 任务执行信息', '',
-      table([
-        ['仓库', jobState.repo],
-        ['workflow', job.workflow_name || '-'],
-        ['job', job.name || '-'],
-        ['状态', jobBadge(job).text + '（status=' + (job.status || '-') + '，conclusion=' + (job.conclusion || '-') + '）'],
-        ['失败步骤', failedSteps.join('、') || '无'],
-        ['runs-on 标签', (job.labels || []).join(', ') || '-'],
-        ['推断集群', jobClusters(job).join('、') || '未知'],
-        ['runner', job.runner_name || '(未分配)'],
-        ['runner-container-hooks', hooksSummaryText(job) || '-'],
-        ['Job 链接', job.html_url || jobState.url]
-      ]),
+      table(rows),
       '',
       '### 命中案例', '',
       table([

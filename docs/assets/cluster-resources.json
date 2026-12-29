@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 17:11 CST",
+  "generated_at": "2026-12-29 20:27 CST",
   "inventory_updated_at": "2026-12-29",
   "inventory": {
     "generated_at": "2026-12-29",
@@ -62,12 +62,14 @@
           "cards": 48,
           "breakdown": [
             {
+              "variant": "800I",
               "label": "800I",
               "machines": 1,
               "cards": 16
             },
             {
-              "label": "800T-A3",
+              "variant": "800T",
+              "label": "800T",
               "machines": 2,
               "cards": 32
             }
@@ -85,31 +87,71 @@
       "cn12-001": {
         "Ascend910": {
           "machines": 12,
-          "cards": 192
+          "cards": 192,
+          "breakdown": [
+            {
+              "variant": "800I",
+              "label": "800I",
+              "machines": 12,
+              "cards": 192
+            }
+          ]
         }
       },
       "aiframework": {
         "Ascend910": {
           "machines": 7,
-          "cards": 112
+          "cards": 112,
+          "breakdown": [
+            {
+              "variant": "800I",
+              "label": "800I",
+              "machines": 7,
+              "cards": 112
+            }
+          ]
         }
       },
       "mind-third-ci": {
         "Ascend910": {
           "machines": 9,
-          "cards": 144
+          "cards": 144,
+          "breakdown": [
+            {
+              "variant": "800I",
+              "label": "800I",
+              "machines": 9,
+              "cards": 144
+            }
+          ]
         }
       },
       "openmerlin-guiyang-004": {
         "Ascend910": {
           "machines": 14,
-          "cards": 224
+          "cards": 224,
+          "breakdown": [
+            {
+              "variant": "800T",
+              "label": "800T",
+              "machines": 14,
+              "cards": 224
+            }
+          ]
         }
       },
       "openmerlin-guiyang-005": {
         "Ascend910": {
           "machines": 9,
-          "cards": 144
+          "cards": 144,
+          "breakdown": [
+            {
+              "variant": "800T",
+              "label": "800T",
+              "machines": 9,
+              "cards": 144
+            }
+          ]
         }
       },
       "sh-002": {
@@ -188,6 +230,7 @@
       {
         "group": "A2",
         "key": "a2b1",
+        "variant": null,
         "chip_label": "910B1",
         "short": "910B1",
         "chips": [
@@ -210,6 +253,7 @@
       {
         "group": "A2",
         "key": "a2b2",
+        "variant": null,
         "chip_label": "910B2（线下 karc）",
         "short": "910B2",
         "chips": [
@@ -232,6 +276,7 @@
       {
         "group": "A2",
         "key": "a2b3",
+        "variant": null,
         "chip_label": "910B3",
         "short": "910B3",
         "chips": [
@@ -266,6 +311,7 @@
       {
         "group": "A2",
         "key": "a2b4",
+        "variant": null,
         "chip_label": "910B4 / 910B4-1",
         "short": "910B4 / B4-1",
         "chips": [
@@ -300,9 +346,10 @@
       },
       {
         "group": "A3",
-        "key": "a3",
-        "chip_label": "Ascend910（910C）",
-        "short": "Ascend910",
+        "key": "a3-800i",
+        "variant": "800I",
+        "chip_label": "800I(560T)",
+        "short": "800I(560T)",
         "chips": [
           "Ascend910"
         ],
@@ -321,27 +368,38 @@
             "active": true
           },
           "karc": {
-            "machines": 3,
-            "physical_cards": 24,
-            "dies": 48,
-            "active": true,
-            "breakdown": [
-              {
-                "label": "800I",
-                "machines": 1,
-                "physical_cards": 8
-              },
-              {
-                "label": "800T-A3",
-                "machines": 2,
-                "physical_cards": 16
-              }
-            ]
+            "machines": 1,
+            "physical_cards": 8,
+            "dies": 16,
+            "active": true
           },
           "mind-third-ci": {
             "machines": 9,
             "physical_cards": 72,
             "dies": 144,
+            "active": true
+          }
+        },
+        "machines": 29,
+        "physical_cards": 232,
+        "dies": 464,
+        "active": true
+      },
+      {
+        "group": "A3",
+        "key": "a3-800t",
+        "variant": "800T",
+        "chip_label": "800T(752T)",
+        "short": "800T(752T)",
+        "chips": [
+          "Ascend910"
+        ],
+        "show_die": true,
+        "clusters": {
+          "karc": {
+            "machines": 2,
+            "physical_cards": 16,
+            "dies": 32,
             "active": true
           },
           "openmerlin-guiyang-004": {
@@ -357,14 +415,15 @@
             "active": true
           }
         },
-        "machines": 54,
-        "physical_cards": 432,
-        "dies": 864,
+        "machines": 25,
+        "physical_cards": 200,
+        "dies": 400,
         "active": true
       },
       {
         "group": "A5",
         "key": "a5-950pr",
+        "variant": null,
         "chip_label": "Ascend950PR",
         "short": "950PR",
         "chips": [
@@ -393,6 +452,7 @@
       {
         "group": "A5",
         "key": "a5-950dt",
+        "variant": null,
         "chip_label": "Ascend950DT",
         "short": "950DT",
         "chips": [
@@ -421,6 +481,7 @@
       {
         "group": "310P",
         "key": "310p3",
+        "variant": null,
         "chip_label": "310P3",
         "short": "310P3",
         "chips": [

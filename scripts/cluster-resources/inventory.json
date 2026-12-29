@@ -59,12 +59,14 @@
         "cards": 48,
         "breakdown": [
           {
+            "variant": "800I",
             "label": "800I",
             "machines": 1,
             "cards": 16
           },
           {
-            "label": "800T-A3",
+            "variant": "800T",
+            "label": "800T",
             "machines": 2,
             "cards": 32
           }
@@ -82,31 +84,71 @@
     "cn12-001": {
       "Ascend910": {
         "machines": 12,
-        "cards": 192
+        "cards": 192,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 12,
+            "cards": 192
+          }
+        ]
       }
     },
     "aiframework": {
       "Ascend910": {
         "machines": 7,
-        "cards": 112
+        "cards": 112,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 7,
+            "cards": 112
+          }
+        ]
       }
     },
     "mind-third-ci": {
       "Ascend910": {
         "machines": 9,
-        "cards": 144
+        "cards": 144,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 9,
+            "cards": 144
+          }
+        ]
       }
     },
     "openmerlin-guiyang-004": {
       "Ascend910": {
         "machines": 14,
-        "cards": 224
+        "cards": 224,
+        "breakdown": [
+          {
+            "variant": "800T",
+            "label": "800T",
+            "machines": 14,
+            "cards": 224
+          }
+        ]
       }
     },
     "openmerlin-guiyang-005": {
       "Ascend910": {
         "machines": 9,
-        "cards": 144
+        "cards": 144,
+        "breakdown": [
+          {
+            "variant": "800T",
+            "label": "800T",
+            "machines": 9,
+            "cards": 144
+          }
+        ]
       }
     },
     "sh-002": {

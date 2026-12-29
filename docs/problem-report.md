@@ -176,10 +176,7 @@ title: 问题登记
   background: none; border: none; padding: 0; cursor: pointer; font-size: 0.8rem;
   color: var(--md-primary-fg-color); text-decoration: underline;
 }
-.pr-job-actions { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.5rem; }
 .pr-job-pick { display: flex; flex-direction: column; gap: 0.35rem; margin: 0.4rem 0 0.2rem; max-height: 260px; overflow: auto; }
-.pr-hook { margin: 0.55rem 0; padding: 0.5rem 0.65rem; border: 1px dashed var(--md-default-fg-color--lightest); border-radius: 8px; }
-.pr-hook-title { font-size: 0.82rem; font-weight: 600; margin: 0 0 0.25rem; }
 .pr-hook-ann {
   margin: 0.25rem 0 0; padding: 0.45rem 0.6rem; max-height: 180px; overflow: auto;
   font-family: var(--md-code-font-family); font-size: 0.72rem;
@@ -403,7 +400,9 @@ title: 问题登记
 
       <div class="pr-nav">
         <button type="button" id="pr-prev" class="pr-btn pr-btn-ghost" hidden>上一步</button>
-        <button type="button" id="pr-next" class="pr-btn">下一步</button>
+        <button type="button" id="pr-next" class="pr-btn">登记问题</button>
+        <button type="button" id="pr-job-solved" class="pr-btn" hidden>已解决，生成记录</button>
+        <button type="button" id="pr-job-fill" class="pr-btn" hidden>未解决，根据信息登记</button>
       </div>
 
     </form>
