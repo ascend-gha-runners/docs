@@ -45,7 +45,7 @@ jobs:
           pattern="$pattern|opensourceways/ascend-ci-deployment/(pull|issues)/[0-9]+"
           pattern="$pattern|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
           pattern="$pattern|-----BEGIN [A-Z ]*PRIVATE KEY-----"
-          hits=$(grep -rnE "$pattern" docs/cluster-resources.md docs/cluster-resources-new.md docs/assets/cluster-resources.json || true)
+          hits=$(grep -rnE "$pattern" docs/cluster-resources.md docs/cluster-resources-split.md docs/assets/cluster-resources.json || true)
           if [ -n "$hits" ]; then
             echo "::error::sensitive pattern detected in generated cluster resources"
             echo "$hits"
@@ -58,7 +58,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
 
-          git add docs/cluster-resources.md docs/cluster-resources-new.md docs/assets/cluster-resources.json
+          git add docs/cluster-resources.md docs/cluster-resources-split.md docs/assets/cluster-resources.json
           if git diff --cached --quiet; then
             echo "No changes to cluster resources"
             exit 0

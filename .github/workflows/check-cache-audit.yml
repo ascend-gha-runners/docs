@@ -87,11 +87,12 @@ jobs:
           cluster = open("docs/Cluster.md", encoding="utf-8").read()
           labels = json.load(open("docs/assets/problem-labels.json", encoding="utf-8"))
           cluster_repos = set(re.findall(r'<span class="project-name-text">([^<]+)</span>', cluster))
-          if "runner-row" not in cluster or not cluster_repos or not labels.get("repos"):
+          rows = len(re.findall(r'<div class="runner-row"', cluster)) or len(re.findall(r'<div class="machine[ "]', cluster))
+          if "cluster-card" not in cluster or not cluster_repos or not labels.get("repos"):
               sys.exit("ERROR: Cluster.md or problem-labels.json has no projects; refusing to continue")
           if cluster_repos != set(labels["repos"]):
               sys.exit(f"ERROR: label map projects ({len(labels['repos'])}) do not match Cluster.md ({len(cluster_repos)})")
-          print(f"cluster map ok: {cluster.count('class=\"runner-row\"')} rows, {len(cluster_repos)} projects; "
+          print(f"cluster map ok: {rows} rows, {len(cluster_repos)} projects; "
                 f"labels ok: {len(labels['repos'])} repos")
           PY
 
@@ -159,7 +160,7 @@ jobs:
           # Push with retry: if another run pushed between our fetch and push,
           # re-fetch latest, re-run update_repo_md.py, re-commit
           for attempt in 1 2 3; do
-            git add docs/Repo.md docs/Cluster.md docs/assets/problem-labels.json scripts/ci-audit/repos.txt
+            git add docs/Repo.md docs/Cluster.md docs/Cluster-runner-map.md docs/assets/problem-labels.json scripts/ci-audit/repos.txt
             if git diff --cached --quiet; then
               echo "No changes to Repo.md"
               break

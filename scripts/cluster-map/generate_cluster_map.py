@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """
-Generate docs/Cluster.md with two sections:
+Generate two Cluster pages:
 
-1. Clusters & hardware — from scripts/cluster-map/cluster-inventory.yaml:
-   every cluster's machine models, node count, cards per node and total cards.
-2. Runners — from the CI deployment repo:
-   every project/runner scale set, the clusters it can be scheduled on and the
-   hardware models available there.
+- docs/Cluster.md: legacy cluster-card grid (Cluster & Project Map), grouping
+  federated runners by the clusters they can target.
+- docs/Cluster-runner-map.md: two sections — cluster hardware inventory from
+  scripts/cluster-map/cluster-inventory.yaml, and per-project Karmada runner
+  targets resolved from federation configs.
 
 Data sources in the deployment repo:
   - argocd/runner-values/*.yaml for Karmada federated runners (namespace
@@ -35,6 +35,7 @@ RUNNER_VALUES_DIR = "argocd/runner-values"
 PROJECTS_DIR = "projects"
 FEDSCHED_DIR = "manifests/arc-fedsched/prod-host"
 OUT_FILE = "docs/Cluster.md"
+RUNNER_MAP_OUT_FILE = "docs/Cluster-runner-map.md"
 INVENTORY_FILE = os.path.join(
     os.path.dirname(os.path.abspath(__file__)), "cluster-inventory.yaml"
 )
@@ -973,6 +974,188 @@ def _model_sort_key(short):
     return (aliases.get(short, 50), short)
 
 
+LEGACY_MAIN_CLUSTERS = {
+    "cn12-001",
+    "gy-001",
+    "ascend-hk-001",
+    "openmerlin-guiyang-003",
+    "openmerlin-guiyang-004",
+    "openmerlin-guiyang-005",
+}
+
+
+def _legacy_machine(runner):
+    label = _shortest_runner_alias(runner)
+    bucket = _machine_bucket(runner)
+    if bucket == "on-demand":
+        suffix = " · on-demand"
+        cls = " machine--ondemand"
+    elif bucket == "cpu":
+        suffix = " · cpu"
+        cls = " machine--cpu"
+    else:
+        suffix = f" · {_runner_bucket_text(runner)}"
+        cls = ""
+    full_labels = " + ".join(runner.get("labels") or [runner["runner_dir"]])
+    title = f"runs-on: {full_labels}; scale set: {runner['runner_dir']}"
+    return (
+        f'<div class="machine{cls}" data-label="{_esc(runner["runner_dir"])}" '
+        f'data-npu="{_esc(bucket)}" title="{_esc(title)}">'
+        f'<span class="machine-label">{_esc(label)}</span>'
+        f'<span class="machine-npu">{_esc(suffix)}</span></div>'
+    )
+
+
+def render_legacy_cluster_md(projects, inventory_clusters):
+    by_cluster = {}
+    all_projects = set()
+    total_entries = 0
+    bucket_counts = {}
+    for project in sorted(projects.keys()):
+        runners = sorted(
+            projects[project],
+            key=lambda r: (len(r["runner_dir"]), r["runner_dir"]),
+        )
+        for runner in runners:
+            for cluster in (_runner_target_clusters(runner) or ["unresolved"]):
+                by_cluster.setdefault(cluster, {}).setdefault(project, []).append(runner)
+                all_projects.add(project)
+                total_entries += 1
+                bucket = _machine_bucket(runner)
+                bucket_counts[bucket] = bucket_counts.get(bucket, 0) + 1
+
+    lines = [
+        "# Cluster & Project Map",
+        "",
+        "Auto-generated from CI deployment configuration: each card lists the projects "
+        "whose federated runner labels can be scheduled on that cluster.",
+        "",
+        "See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory "
+        "and per-project runner-target view.",
+        "",
+        "<!-- CLUSTER_MAP_START -->",
+    ]
+
+    if not by_cluster:
+        lines.append("<p><em>No active runner deployments found.</em></p>")
+        lines.append("")
+        lines.append("<!-- CLUSTER_MAP_END -->")
+        return "\n".join(lines) + "\n"
+
+    lines.append(
+        '<p class="cluster-legend">Each card is one target cluster: click a project '
+        "to show the runner labels whose jobs can be scheduled there "
+        "(<code>runner label</code> · <code>N × NPU model</code>). "
+        "<code>· cpu</code> = CPU-only · <code>· on-demand</code> = elastic pool.</p>"
+    )
+
+    lines.append('<div class="cluster-stats">')
+    for num, label in (
+        (len(by_cluster), "Clusters"),
+        (len(all_projects), "Projects"),
+        (total_entries, "Labels"),
+    ):
+        lines.append('  <div class="stat-card">')
+        lines.append(f'    <span class="stat-num">{num}</span>')
+        lines.append(f'    <span class="stat-label">{label}</span>')
+        lines.append("  </div>")
+    lines.append("</div>")
+
+    lines.append('<div class="cluster-toolbar">')
+    lines.append(
+        '<input type="search" id="cluster-filter" class="cluster-filter" '
+        'placeholder="Filter by keywords (space-separated)" aria-label="Filter clusters">'
+    )
+    lines.append('<select id="cluster-npu" class="cluster-npu-filter" aria-label="Filter by hardware">')
+    lines.append('<option value="">All hardware</option>')
+    for bucket in sorted(bucket_counts, key=lambda b: (-bucket_counts[b], b)):
+        if bucket == "cpu":
+            opt_label = f"CPU (no NPU) · {bucket_counts[bucket]}"
+        else:
+            opt_label = f"{bucket} · {bucket_counts[bucket]}"
+        lines.append(f'  <option value="{_esc(bucket)}">{_esc(opt_label)}</option>')
+    lines.append("</select>")
+    lines.append(
+        f'<span class="cluster-hint">{len(by_cluster)} clusters · {total_entries} labels</span>'
+    )
+    lines.append("</div>")
+
+    lines.append('<div class="cluster-grid" id="cluster-grid">')
+    lines.append("")
+    inventory_order = {
+        c["name"]: i for i, c in enumerate(inventory_clusters)
+    }
+    main_dests = sorted(
+        (d for d in by_cluster if d in LEGACY_MAIN_CLUSTERS),
+        key=lambda d: (inventory_order.get(d, 999), d),
+    )
+    other_dests = sorted(d for d in by_cluster if d not in LEGACY_MAIN_CLUSTERS)
+    divider_emitted = False
+    for dest in main_dests + other_dests:
+        if dest in other_dests and not divider_emitted:
+            lines.append('<div class="cluster-divider">Other clusters</div>')
+            divider_emitted = True
+        projects_map = by_cluster[dest]
+        n_proj = len(projects_map)
+        n_run = sum(len(rs) for rs in projects_map.values())
+        lines.append(f'<div class="cluster-card" data-name="{_esc(dest)}">')
+        lines.append('  <div class="cluster-card-header">')
+        lines.append(f'    <span class="cluster-name">{_esc(dest)}</span>')
+        lines.append(
+            f'    <span class="cluster-meta">{n_proj} project{"s" if n_proj != 1 else ""} · '
+            f'{n_run} label{"s" if n_run != 1 else ""}</span>'
+        )
+        lines.append("  </div>")
+        lines.append('  <div class="cluster-body">')
+        for project in sorted(projects_map.keys()):
+            runners = sorted(
+                projects_map[project],
+                key=lambda r: (len(r["runner_dir"]), r["runner_dir"]),
+            )
+            display = _project_display(project, runners)
+            label_text = " ".join(
+                [display, project]
+                + [
+                    token
+                    for runner in runners
+                    for token in ([runner["runner_dir"]] + (runner.get("labels") or []))
+                ]
+            )
+            lines.append(
+                f'    <div class="project-row" data-search="{_esc(label_text)}">'
+            )
+            lines.append('      <div class="project-line">')
+            lines.append('        <button type="button" class="project-head" aria-expanded="false">')
+            lines.append('          <span class="project-toggle"></span>')
+            lines.append(f'          <span class="project-name-text">{_esc(display)}</span>')
+            lines.append(
+                f'          <span class="project-count">{len(runners)} label{"s" if len(runners) != 1 else ""}</span>'
+            )
+            lines.append("        </button>")
+            lines.append(
+                f'        <a class="project-link" href="https://github.com/{_esc(display)}" '
+                'target="_blank" rel="noopener" title="Open on GitHub">↗</a>'
+            )
+            lines.append("      </div>")
+            lines.append('      <div class="machine-list" hidden>')
+            for runner in runners:
+                lines.append(f"        {_legacy_machine(runner)}")
+            lines.append("      </div>")
+            lines.append("    </div>")
+        lines.append("  </div>")
+        lines.append("</div>")
+        lines.append("")
+
+    lines.append("</div>")
+    lines.append(
+        '<div class="cluster-empty" id="cluster-empty" hidden>'
+        "<p>No matching clusters.</p>"
+        "</div>"
+    )
+    lines.append("<!-- CLUSTER_MAP_END -->")
+    return "\n".join(lines) + "\n"
+
+
 def render_cluster_md(projects, inventory_clusters):
     projects = {
         project: [r for r in runners if r.get("federated")]
@@ -999,6 +1182,8 @@ def render_cluster_md(projects, inventory_clusters):
         "",
         "Auto-generated from CI deployment configuration and "
         "`scripts/cluster-map/cluster-inventory.yaml`.",
+        "",
+        "Cluster-card overview: [Cluster Map](Cluster.md).",
         "",
         "<!-- CLUSTER_MAP_START -->",
     ]
@@ -1290,10 +1475,13 @@ def main():
         flush=True,
     )
 
+    legacy_md = render_legacy_cluster_md(projects, inventory_clusters)
     md = render_cluster_md(projects, inventory_clusters)
     with open(OUT_FILE, "w", encoding="utf-8") as fh:
+        fh.write(legacy_md)
+    with open(RUNNER_MAP_OUT_FILE, "w", encoding="utf-8") as fh:
         fh.write(md)
-    print(f"Written: {OUT_FILE}", flush=True)
+    print(f"Written: {OUT_FILE}, {RUNNER_MAP_OUT_FILE}", flush=True)
 
 
 if __name__ == "__main__":

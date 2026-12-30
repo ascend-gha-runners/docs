@@ -72,8 +72,9 @@ nav:
     - 中文: cache-audit-strategy-zh.md
   - Cluster:
     - Cluster Resources: cluster-resources.md
-    - Cluster Resources（新版）: cluster-resources-new.md
+    - Cluster Resources（按机型分列）: cluster-resources-split.md
     - Cluster Map: Cluster.md
+    - Cluster & Runner Map: Cluster-runner-map.md
   - Features: feature.md
   - Job Failure Reference:
     - English: error-types.md

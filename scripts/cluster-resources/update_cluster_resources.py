@@ -9,7 +9,7 @@ Inputs:
 Outputs:
   - docs/assets/cluster-resources.json
   - CLUSTER_RESOURCES_START/END block in docs/cluster-resources.md
-  - CLUSTER_RESOURCES_START/END block in docs/cluster-resources-new.md
+  - CLUSTER_RESOURCES_START/END block in docs/cluster-resources-split.md
 
 Requires PyYAML (pip install pyyaml).
 """
@@ -856,7 +856,7 @@ def main():
     inventory = json.loads(inv_path.read_text(encoding="utf-8"))
     docs_dir = Path(args.docs_dir)
     page_path = docs_dir / "cluster-resources.md"
-    new_page_path = docs_dir / "cluster-resources-new.md"
+    split_page_path = docs_dir / "cluster-resources-split.md"
     asset_path = docs_dir / "assets" / "cluster-resources.json"
 
     deployment_dir, cleanup = resolve_deployment_dir(args.deployment_dir)
@@ -907,7 +907,7 @@ def main():
 
     for path, block in (
         (page_path, render_block(data, legacy_overview, legacy=True)),
-        (new_page_path, render_block(data)),
+        (split_page_path, render_block(data)),
     ):
         if not path.exists():
             raise SystemExit(f"missing docs page: {path}")
@@ -918,7 +918,7 @@ def main():
 
     total_labels = sum(v["label_count"] for v in repos.values())
     print(
-        f"updated {page_path}, {new_page_path} and {asset_path}: "
+        f"updated {page_path}, {split_page_path} and {asset_path}: "
         f"{len(repos)} repos, {total_labels} labels, "
         f"{data['overview']['total_machines']} machines / "
         f"{data['overview']['total_physical_cards']} physical cards / "

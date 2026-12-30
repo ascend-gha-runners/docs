@@ -1,6 +1,6 @@
-# Cluster Resources（新版）
+# Cluster Resources（按机型分列）
 
-本页为分列视图：A3 按 560T（800I）/ 752T（800T）拆分，并在资源单元格标注节点架构。原版资源总览见 [Cluster Resources](cluster-resources.md)。
+本页为分列视图：A3 按 560T（800I）/ 752T（800T）拆分，并在资源单元格标注节点架构；资源总览见 [Cluster Resources](cluster-resources.md)。
 
 本页汇总各集群当前的昇腾 NPU 物理资源，以及仓库的 Karmada 联邦 runner 标签会路由到哪些集群和芯片。物理盘点时间见资源总览。
 
