@@ -1,5 +1,7 @@
 # issue-router：按故障域自动打标 + 分配负责人
 
+> 脚本总索引见 [../README.md](../README.md)。
+
 新 issue 进来后，按标题/正文关键词判断故障域，打 `domain:*` 标签并 assign 对应负责人；
 没有固定负责人的故障域按 issue 创建时间（UTC+8）星期几轮转。
 

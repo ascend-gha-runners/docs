@@ -1,5 +1,7 @@
 # CI Cache Audit Script
 
+> 脚本总索引见 [../README.md](../README.md)。
+
 Scan GitHub repositories integrated with our NPU runners and determine whether
 their CI actually benefits from the cluster's caches (dimensions:
 `repo_table.CACHE_DIMS`).

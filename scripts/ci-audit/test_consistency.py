@@ -242,6 +242,59 @@ def _normalize_tree_view(text):
     return out
 
 
+def test_root_maps_cover_top_level_entries():
+    """README.md 与 AGENTS.md 的仓库地图必须覆盖仓库顶层所有目录 / 入口。"""
+    if os.path.isdir(os.path.join(REPO_ROOT, ".git")):
+        tracked = subprocess.run(
+            ["git", "ls-files", "-z"], cwd=REPO_ROOT,
+            capture_output=True, check=True).stdout.decode()
+        entries = sorted({p.split("/", 1)[0] for p in tracked.split("\0") if p})
+    else:
+        entries = sorted(os.listdir(REPO_ROOT))
+    entries = [e for e in entries if e not in (".gitignore", ".git", "site", ".pytest_cache")]
+    readme = _read("README.md")
+    agents = _read("AGENTS.md")
+    missing_readme = [e for e in entries if e not in readme]
+    missing_agents = [e for e in entries if e not in agents]
+    assert not missing_readme, f"README.md 仓库地图缺少顶层条目：{missing_readme}"
+    assert not missing_agents, f"AGENTS.md 仓库地图缺少顶层条目：{missing_agents}"
+    if "scripts" in entries:
+        assert "scripts/README.md" in readme, "README.md 未指向 scripts/README.md"
+        assert "scripts/README.md" in agents, "AGENTS.md 未指向 scripts/README.md"
+
+
+def _section_lines(text, heading):
+    start = text.index(heading)
+    rest = text[start + len(heading):]
+    nxt = rest.find("\n## ")
+    body = rest if nxt == -1 else rest[:nxt]
+    return [ln for ln in body.splitlines() if ln.strip()]
+
+
+def test_root_maps_stay_compact_and_grouped():
+    """顶层地图保持精简：只给分组 + 指针，不把细节平铺进顶层地图。"""
+    agents_map = _section_lines(_read("AGENTS.md"), "## 仓库地图")
+    readme_map = _section_lines(_read("README.md"), "## Repository map")
+    assert len(agents_map) <= 16, f"AGENTS.md 仓库地图过长（{len(agents_map)} 行），请下钻到 skill/索引"
+    assert len(readme_map) <= 16, f"README.md Repository map 过长（{len(readme_map)} 行），请下钻到 scripts/README.md"
+
+
+def test_scripts_index_covers_all_files():
+    """scripts/README.md 必须登记 scripts/ 下每一个文件（除它自己）。"""
+    index = _read("scripts", "README.md")
+    scripts_root = os.path.join(REPO_ROOT, "scripts")
+    missing = []
+    for root, dirs, files in os.walk(scripts_root):
+        dirs[:] = [d for d in dirs if d != "__pycache__"]
+        for name in files:
+            rel = os.path.relpath(os.path.join(root, name), scripts_root)
+            if rel == "README.md":
+                continue
+            if rel not in index:
+                missing.append(rel)
+    assert not missing, f"scripts/README.md 未登记以下文件：{sorted(missing)}"
+
+
 def test_tree_view_is_in_sync_with_problem_tree():
     with tempfile.TemporaryDirectory() as tmp:
         out_path = os.path.join(tmp, "tree-view.md")
