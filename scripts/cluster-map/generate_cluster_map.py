@@ -9,9 +9,8 @@ Generate docs/Cluster.md with two sections:
    hardware models available there.
 
 Data sources in the deployment repo:
-  - projects/{org}/{repo}/{runner}/values.yaml (scaleSetLabels, npu count/model,
-    githubConfigUrl)
-  - ArgoCD Applications in argocd/clusters/** mapping source.path to destination
+  - argocd/runner-values/*.yaml for Karmada federated runners (namespace
+    arc-fedsched*): tiers, scaleSetLabels, npu count/model, githubConfigUrl
   - manifests/arc-fedsched/prod-host/federation-*.yaml for Karmada federated
     scale sets (members, member/scaleSet nodeSelector, fair-share pool assignment)
 
@@ -32,6 +31,7 @@ from collections import Counter
 
 DEPLOYMENT_REPO = "opensourceways/ascend-ci-deployment"
 CLUSTERS_DIR = "argocd/clusters"
+RUNNER_VALUES_DIR = "argocd/runner-values"
 PROJECTS_DIR = "projects"
 FEDSCHED_DIR = "manifests/arc-fedsched/prod-host"
 OUT_FILE = "docs/Cluster.md"
@@ -50,7 +50,7 @@ MAX_PROJECT_DROP = 3
 # scaleSetLabels cluster labels (short names), excluded from runner capability labels
 CLUSTER_SHORTNAMES = {
     "gy-001", "gy-002", "gy-003", "gy-004", "gy-005", "gy-006", "gy-007",
-    "hk-001", "hk-ci", "cn12-001", "sh-001",
+    "hk-001", "hk-ci", "cn12-001", "sh-002", "wlcb-001", "wlcb-002",
     "guiyang-001", "guiyang-003", "guiyang-004", "guiyang-005", "guiyang-006",
     "hb-003", "huabei-003", "verl-suzhou", "suzhou", "in-cluster",
 }
@@ -619,94 +619,92 @@ def _machine_bucket(runner):
     return runner["npu_model"]
 
 
+def _runner_values_model(tier):
+    """NPU resource model from the job-npu annotation resource prefix."""
+    ssv = tier.get("scaleSetValues") or {}
+    meta = (ssv.get("resourceMeta") or {}).get("ephemeralRunnerSet") or {}
+    ann = meta.get("annotations") or {}
+    job_npu = ann.get("actions.github.com/job-npu")
+    if not job_npu:
+        return "-"
+    resource = str(job_npu).rsplit(":", 1)[0]
+    return resource.split("/", 1)[-1] if resource else "-"
+
+
 def scan_projects(by_name, alias_to_name, fed_by_key, fed_by_name):
-    """Iterate projects/{org}/{repo}/{runner}/ and resolve each runner's targets."""
-    index = build_app_index()
+    """Scan argocd/runner-values/*.yaml (arc-fedsched*) and resolve targets."""
     projects = {}
 
-    for org in list_dir(PROJECTS_DIR):
-        if org.get("type") != "dir":
+    for entry in list_dir(RUNNER_VALUES_DIR):
+        if entry.get("type") != "file" or not entry["name"].endswith((".yaml", ".yml")):
             continue
-        org_name = org["name"]
-        for repo in list_dir(f"{PROJECTS_DIR}/{org_name}"):
-            if repo.get("type") != "dir":
+        rel = f"{RUNNER_VALUES_DIR}/{entry['name']}"
+        content = get_file_content(rel)
+        if not content:
+            continue
+        data = mini_yaml_load(content)
+        if not isinstance(data, dict):
+            continue
+        ns = str(data.get("namespace") or "")
+        if not ns.startswith(FEDSCHED_NAMESPACE_PREFIX):
+            continue
+        org = str(data.get("org") or "")
+        repo = str(data.get("repo") or "")
+        if not org or not repo:
+            continue
+        project = f"{org}/{repo}"
+        repo_full = ""
+        m = re.search(
+            r"github\.com/([^/\s]+)/([^/\s]+)",
+            str(data.get("githubConfigUrl") or ""),
+        )
+        if m:
+            repo_full = f"{m.group(1)}/{m.group(2).rstrip('/')}"
+
+        tiers = data.get("tiers")
+        if not isinstance(tiers, dict):
+            continue
+        for tier_name, tier in tiers.items():
+            if not isinstance(tier, dict):
                 continue
-            repo_name = repo["name"]
-            project = f"{org_name}/{repo_name}"
-            project_ns = _namespace_from_config(org_name, repo_name)
+            runner_dir = str(tier.get("releaseName") or tier_name)
+            raw_labels = [str(x) for x in _values(tier.get("scaleSetLabels"))]
+            cap_labels = [
+                lbl for lbl in raw_labels
+                if lbl not in CLUSTER_SHORTNAMES and lbl not in alias_to_name
+            ]
+            if not cap_labels and raw_labels:
+                cap_labels = [runner_dir]
+            npu_count = tier.get("npu")
+            npu_count = str(npu_count) if npu_count is not None else "-"
+            npu_model = _runner_values_model(tier)
+            if npu_count == "0":
+                npu_model = "-"
 
-            for sub in list_dir(f"{PROJECTS_DIR}/{org_name}/{repo_name}"):
-                if sub.get("type") != "dir":
-                    continue
-                runner_dir = sub["name"]
-                if not runner_dir.startswith("linux-"):
-                    continue
-                rel = f"{PROJECTS_DIR}/{org_name}/{repo_name}/{runner_dir}"
-                app_info = index.get(rel)
-                if not app_info:
-                    continue
-
-                values_text = get_file_content(f"{rel}/values.yaml")
-                labels, npu_count, npu_model = parse_values_yaml(values_text)
-
-                repo_full = ""
-                if values_text:
-                    m = re.search(
-                        r"githubConfigUrl:\s*https?://github\.com/([^/\s]+)/([^/\s]+)",
-                        values_text,
-                    )
-                    if m:
-                        repo_full = f"{m.group(1)}/{m.group(2).rstrip('/')}"
-
-                cap_labels = [
-                    lbl for lbl in labels
-                    if lbl not in CLUSTER_SHORTNAMES and lbl not in alias_to_name
-                ]
-                if not cap_labels and labels:
-                    cap_labels = [runner_dir]
-
-                runner = {
-                    "runner_dir": runner_dir,
-                    "labels": cap_labels,
-                    "npu_count": npu_count or "-",
-                    "npu_model": npu_model or "-",
-                    "repo_full": repo_full,
-                    "project_ns": project_ns,
-                    "namespace": app_info.get("namespace") or project_ns,
-                    "federated": bool(app_info.get("federated")),
-                    "federation": "",
-                    "targets": [],
-                }
-                bucket = _machine_bucket(runner)
-
-                if app_info.get("federated"):
-                    hit = _find_runner_fed(app_info, runner_dir, fed_by_key, fed_by_name)
-                    if hit:
-                        fed, ss = hit
-                        runner["federation"] = str(fed.get("name") or "")
-                        runner["targets"] = resolve_federated_targets(
-                            fed, ss, by_name, alias_to_name
-                        )
-                else:
-                    cname = alias_to_name.get(
-                        app_info.get("destination_name", ""),
-                        app_info.get("destination_name", ""),
-                    )
-                    cluster = by_name.get(cname)
-                    if bucket == "cpu":
-                        runner["targets"] = [{"cluster": cname, "models": [], "cpu": True}]
-                    elif cluster:
-                        models = cluster["models"]
-                        matcher = _direct_model_filter(runner)
-                        if matcher:
-                            filtered = [m for m in models if matcher(m)]
-                            if filtered:
-                                models = filtered
-                        runner["targets"] = [{"cluster": cname, "models": models}]
-                    else:
-                        runner["targets"] = [{"cluster": cname, "models": []}]
-
-                projects.setdefault(project, []).append(runner)
+            runner = {
+                "runner_dir": runner_dir,
+                "labels": cap_labels,
+                "npu_count": npu_count,
+                "npu_model": npu_model,
+                "repo_full": repo_full,
+                "project_ns": "",
+                "namespace": ns,
+                "federated": True,
+                "federation": "",
+                "targets": [],
+            }
+            hit = fed_by_key.get((ns, runner_dir))
+            if not hit:
+                hit = _find_runner_fed(
+                    {"namespace": ns}, runner_dir, fed_by_key, fed_by_name
+                )
+            if hit:
+                fed, ss = hit
+                runner["federation"] = str(fed.get("name") or "")
+                runner["targets"] = resolve_federated_targets(
+                    fed, ss, by_name, alias_to_name
+                )
+            projects.setdefault(project, []).append(runner)
 
     return projects
 
@@ -1251,18 +1249,32 @@ def main():
 
     print("Scanning deployment repo projects...", flush=True)
     projects = scan_projects(by_name, alias_to_name, fed_by_key, fed_by_name)
-    if not projects:
+    rendered_projects = {
+        project: [r for r in runners if r.get("federated")]
+        for project, runners in projects.items()
+    }
+    rendered_projects = {
+        project: runners for project, runners in rendered_projects.items() if runners
+    }
+    if not projects or not rendered_projects:
         print(
-            "ERROR: no project runner data fetched from deployment repo; "
+            "ERROR: no federated runner data fetched from deployment repo; "
             "keeping existing docs/Cluster.md unchanged.",
             flush=True,
         )
         sys.exit(1)
 
-    total_runners = sum(len(rs) for rs in projects.values())
-    n_projects = len(projects)
+    total_runners = sum(len(rs) for rs in rendered_projects.values())
+    n_projects = len(rendered_projects)
 
     prev_projects = _previous_project_count()
+    if prev_projects is not None and n_projects == 0:
+        print(
+            "ERROR: rendered federated project count is 0; "
+            f"keeping existing {OUT_FILE} unchanged.",
+            flush=True,
+        )
+        sys.exit(1)
     if prev_projects is not None and prev_projects - n_projects > MAX_PROJECT_DROP:
         print(
             f"ERROR: project count dropped abnormally ({prev_projects} -> {n_projects}, "

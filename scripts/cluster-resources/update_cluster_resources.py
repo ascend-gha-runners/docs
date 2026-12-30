@@ -35,6 +35,9 @@ DEPLOYMENT_REPO = "opensourceways/ascend-ci-deployment"
 CST = timezone(timedelta(hours=8))
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
+RUNNER_VALUES_DIR = "argocd/runner-values"
+FEDSCHED_NAMESPACE_PREFIX = "arc-fedsched"
+RETIRED_CLUSTERS = {"sh-001"}
 
 CLUSTER_REGIONS = {
     "ascend-hk-001": "香港",
@@ -49,7 +52,6 @@ CLUSTER_REGIONS = {
     "cn12-001": "华北三",
     "aiframework": "华北三",
     "mind-third-ci": "华北三",
-    "sh-001": "上海",
     "sh-002": "上海",
 }
 
@@ -74,14 +76,15 @@ GROUP_LABELS = {
 }
 
 RESOURCE_ROWS = [
-    ("A2", "a2b1", "910B1", ["910B1"]),
-    ("A2", "a2b2", "910B2（线下 karc）", ["910B2"]),
-    ("A2", "a2b3", "910B3", ["910B3"]),
-    ("A2", "a2b4", "910B4 / 910B4-1", ["910B4", "910B4-1"]),
-    ("A3", "a3", "Ascend910（910C）", ["Ascend910"]),
-    ("A5", "a5-950pr", "Ascend950PR", ["Ascend950PR"]),
-    ("A5", "a5-950dt", "Ascend950DT", ["Ascend950DT"]),
-    ("310P", "310p3", "310P3", ["310P3"]),
+    ("A2", "a2b1", "910B1", ["910B1"], None),
+    ("A2", "a2b2", "910B2（线下 karc）", ["910B2"], None),
+    ("A2", "a2b3", "910B3", ["910B3"], None),
+    ("A2", "a2b4", "910B4 / 910B4-1", ["910B4", "910B4-1"], None),
+    ("A3", "a3-800i", "800I(560T)", ["Ascend910"], "800I"),
+    ("A3", "a3-800t", "800T(752T)", ["Ascend910"], "800T"),
+    ("A5", "a5-950pr", "Ascend950PR", ["Ascend950PR"], None),
+    ("A5", "a5-950dt", "Ascend950DT", ["Ascend950DT"], None),
+    ("310P", "310p3", "310P3", ["310P3"], None),
 ]
 
 SHORT_CHIPS = {
@@ -89,7 +92,8 @@ SHORT_CHIPS = {
     "a2b2": "910B2",
     "a2b3": "910B3",
     "a2b4": "910B4 / B4-1",
-    "a3": "Ascend910",
+    "a3-800i": "560T",
+    "a3-800t": "752T",
     "a5-950pr": "950PR",
     "a5-950dt": "950DT",
     "310p3": "310P3",
@@ -191,40 +195,31 @@ def load_federations(root):
     return feds
 
 
-def load_fedsched_apps(root):
-    apps = {}
-    clusters_dir = root / "argocd" / "clusters"
-    if not clusters_dir.is_dir():
-        return apps
-    for path in sorted(clusters_dir.rglob("*.y*ml")):
+def load_runner_values(root):
+    """Federated runner definitions live in argocd/runner-values/*.yaml."""
+    files = []
+    rv_dir = root / RUNNER_VALUES_DIR
+    if not rv_dir.is_dir():
+        return files
+    for path in sorted(rv_dir.glob("*.y*ml")):
         try:
-            text = path.read_text(encoding="utf-8")
-        except OSError:
+            data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        except Exception as exc:
+            print(f"WARN {path.name}: yaml parse failed: {exc}", file=sys.stderr)
             continue
-        if "kind: Application" not in text:
+        if not isinstance(data, dict):
             continue
-        for doc in re.split(r"(?m)^---\s*$", text):
-            if "kind: Application" not in doc:
-                continue
-            try:
-                data = yaml.safe_load(doc)
-            except Exception:
-                continue
-            if not isinstance(data, dict) or data.get("kind") != "Application":
-                continue
-            spec = data.get("spec") or {}
-            dest = spec.get("destination") or {}
-            ns = str(dest.get("namespace") or "")
-            src = spec.get("source") or {}
-            rel = str(src.get("path") or "").rstrip("/")
-            if not ns.startswith("arc-fedsched") or not rel.startswith("projects/"):
-                continue
-            apps[rel] = ns
-    return apps
+        ns = str(data.get("namespace") or "")
+        if not ns.startswith(FEDSCHED_NAMESPACE_PREFIX):
+            continue
+        files.append((path, data))
+    return files
 
 
 def values_affinity_chips(values):
-    g = values.get("gha-runner-scale-set") or {}
+    g = values.get("gha-runner-scale-set")
+    if g is None:
+        g = values  # runner-values tier scaleSetValues has template at top level
     if not isinstance(g, dict):
         return []
     spec = (g.get("template") or {}).get("spec") or {}
@@ -279,7 +274,7 @@ def derive_tag(fed_name, name, effective_chips):
     return fed_name
 
 
-def build_mapping(deployment_dir, inventory, feds, apps):
+def build_mapping(deployment_dir, inventory, feds, runner_values):
     clusters_inv = inventory.get("clusters") or {}
     scale_sets = {}
     for fed_name, fed in feds.items():
@@ -290,106 +285,103 @@ def build_mapping(deployment_dir, inventory, feds, apps):
                 raise SystemExit(f"duplicate federation scaleSet name: {ss['name']}")
             scale_sets[str(ss["name"])] = (fed_name, fed, ss)
 
-    projects_dir = deployment_dir / "projects"
     records = []
     warnings = []
     used_chips = defaultdict(set)
-    for values_path in sorted(projects_dir.glob("*/*/*/values.yaml")):
-        rel = values_path.parent.relative_to(deployment_dir).as_posix()
-        if rel not in apps:
-            continue
-        parts = rel.split("/")
-        if len(parts) < 4:
-            continue
-        org, repo_name = parts[1], parts[2]
-        runner_dir = parts[3]
-        try:
-            values = yaml.safe_load(values_path.read_text(encoding="utf-8")) or {}
-        except Exception as exc:
-            warnings.append(f"{rel}: yaml parse failed: {exc}")
-            continue
-        if not isinstance(values, dict):
-            continue
-        g = values.get("gha-runner-scale-set") or {}
-        if not isinstance(g, dict):
-            continue
+    for path, data in runner_values:
+        ns = str(data.get("namespace") or "")
+        org = str(data.get("org") or "")
+        repo_name = str(data.get("repo") or "")
         match = re.search(
             r"github\.com/([^/\s#]+)/([^/\s#]+)",
-            str(g.get("githubConfigUrl") or ""),
+            str(data.get("githubConfigUrl") or ""),
         )
         repo = f"{match.group(1)}/{match.group(2).rstrip('/')}" if match else f"{org}/{repo_name}"
-        rsn = str(g.get("runnerScaleSetName") or runner_dir)
-        labels = [str(x) for x in string_list(g.get("scaleSetLabels"))]
-        if not labels:
-            labels = [rsn]
-        if rsn not in scale_sets:
-            warnings.append(f"{rel}: runnerScaleSetName {rsn} not found in federation configs")
+        tiers = data.get("tiers")
+        if not isinstance(tiers, dict):
             continue
-        fed_name, fed, ss = scale_sets[rsn]
-        members = [str(x) for x in string_list(ss.get("members"))]
-        if not members:
-            members = [
-                str(m.get("name"))
-                for m in fed.get("members") or []
-                if isinstance(m, dict) and m.get("name")
-            ]
-        ss_selector = ss.get("nodeSelector") or {}
-        explicit_chips = string_list(ss_selector.get("node.kubernetes.io/npu.chip.name"))
-        if not explicit_chips:
-            explicit_chips = values_affinity_chips(values)
+        for tier_name, tier in tiers.items():
+            if not isinstance(tier, dict):
+                continue
+            rsn = str(tier.get("releaseName") or tier_name)
+            labels = [str(x) for x in string_list(tier.get("scaleSetLabels"))]
+            if not labels:
+                labels = [rsn]
+            if rsn not in scale_sets:
+                warnings.append(f"{path.name}/{tier_name}: releaseName {rsn} not found in federation configs")
+                continue
+            fed_name, fed, ss = scale_sets[rsn]
+            ss_ns = str(ss.get("namespace") or "")
+            if ss_ns and ss_ns != ns:
+                warnings.append(f"{path.name}/{tier_name}: namespace {ns} != federation scaleSet namespace {ss_ns}")
+                continue
+            members = [str(x) for x in string_list(ss.get("members"))]
+            if not members:
+                members = [
+                    str(m.get("name"))
+                    for m in fed.get("members") or []
+                    if isinstance(m, dict) and m.get("name")
+                ]
+            members = [m for m in members if m not in RETIRED_CLUSTERS]
+            if not members:
+                continue
+            ss_selector = ss.get("nodeSelector") or {}
+            explicit_chips = string_list(ss_selector.get("node.kubernetes.io/npu.chip.name"))
+            if not explicit_chips:
+                explicit_chips = values_affinity_chips(tier.get("scaleSetValues") or {})
 
-        family_chips = FAMILY_CHIPS.get(fed_name)
-        targets = []
-        present_chips = set()
-        for cluster in members:
-            cluster_inv = clusters_inv.get(cluster) or {}
-            allowed = set(explicit_chips) if explicit_chips else (
-                set(family_chips) if family_chips else set(cluster_inv)
-            )
-            machines = 0
-            physical_cards = 0
-            dies = 0
-            show_die = False
-            for chip, rec in cluster_inv.items():
-                if chip in allowed:
-                    rec_machines = int(rec.get("machines") or 0)
-                    machines += rec_machines
-                    units = int(rec.get("cards") or 0)
-                    physical_cards += units // UNITS_PER_CARD.get(chip, 1)
-                    if chip_has_die_count(chip):
-                        dies += units
-                    if rec_machines or units:
-                        show_die = show_die or chip_shows_die(chip)
-                    if rec_machines > 0:
-                        present_chips.add(chip)
-                        used_chips[cluster].add(chip)
-            targets.append(
+            family_chips = FAMILY_CHIPS.get(fed_name)
+            targets = []
+            present_chips = set()
+            for cluster in members:
+                cluster_inv = clusters_inv.get(cluster) or {}
+                allowed = set(explicit_chips) if explicit_chips else (
+                    set(family_chips) if family_chips else set(cluster_inv)
+                )
+                machines = 0
+                physical_cards = 0
+                dies = 0
+                show_die = False
+                for chip, rec in cluster_inv.items():
+                    if chip in allowed:
+                        rec_machines = int(rec.get("machines") or 0)
+                        machines += rec_machines
+                        units = int(rec.get("cards") or 0)
+                        physical_cards += units // UNITS_PER_CARD.get(chip, 1)
+                        if chip_has_die_count(chip):
+                            dies += units
+                        if rec_machines or units:
+                            show_die = show_die or chip_shows_die(chip)
+                        if rec_machines > 0:
+                            present_chips.add(chip)
+                            used_chips[cluster].add(chip)
+                targets.append(
+                    {
+                        "cluster": cluster,
+                        "machines": machines,
+                        "physical_cards": physical_cards,
+                        "dies": dies,
+                        "show_die": show_die,
+                    }
+                )
+            effective_chips = sorted(explicit_chips) if explicit_chips else sorted(present_chips)
+            tag = derive_tag(fed_name, rsn, effective_chips)
+            records.append(
                 {
-                    "cluster": cluster,
-                    "machines": machines,
-                    "physical_cards": physical_cards,
-                    "dies": dies,
-                    "show_die": show_die,
+                    "repo": repo,
+                    "name": rsn,
+                    "label": labels[0],
+                    "aliases": labels[1:],
+                    "federation": fed_name,
+                    "family_label": FAMILY_LABELS.get(fed_name, fed_name),
+                    "tag": tag,
+                    "chips": effective_chips,
+                    "present_chips": sorted(present_chips),
+                    "chip_explicit": bool(explicit_chips),
+                    "members": members,
+                    "targets": targets,
                 }
             )
-        effective_chips = sorted(explicit_chips) if explicit_chips else sorted(present_chips)
-        tag = derive_tag(fed_name, rsn, effective_chips)
-        records.append(
-            {
-                "repo": repo,
-                "name": rsn,
-                "label": labels[0],
-                "aliases": labels[1:],
-                "federation": fed_name,
-                "family_label": FAMILY_LABELS.get(fed_name, fed_name),
-                "tag": tag,
-                "chips": effective_chips,
-                "present_chips": sorted(present_chips),
-                "chip_explicit": bool(explicit_chips),
-                "members": members,
-                "targets": targets,
-            }
-        )
 
     # Group scale sets of one repo into display pools.
     grouped = defaultdict(list)
@@ -476,13 +468,13 @@ def build_mapping(deployment_dir, inventory, feds, apps):
 def build_overview(inventory, used_chips):
     clusters_inv = inventory.get("clusters") or {}
     clusters = sorted(clusters_inv, key=str.lower)
-    mapped_chips = {chip for _, _, _, chips in RESOURCE_ROWS for chip in chips}
+    mapped_chips = {chip for _, _, _, chips, _ in RESOURCE_ROWS for chip in chips}
     extra_chips = sorted(
         {chip for c in clusters for chip in (clusters_inv.get(c) or {})} - mapped_chips
     )
     rows_config = list(RESOURCE_ROWS)
     for chip in extra_chips:
-        rows_config.append(("其他", chip, chip, [chip]))
+        rows_config.append(("其他", chip, chip, [chip], None))
 
     groups = []
     rows_out = []
@@ -493,7 +485,7 @@ def build_overview(inventory, used_chips):
     total_machines = 0
     total_physical_cards = 0
     total_dies = 0
-    for group, key, chip_label, chips in rows_config:
+    for group, key, chip_label, chips, variant in rows_config:
         if not groups or groups[-1] != group:
             groups.append(group)
         per_cluster = {}
@@ -506,26 +498,55 @@ def build_overview(inventory, used_chips):
             physical_cards = 0
             dies = 0
             active = False
+            breakdown = []
             allowed = used_chips.get(cluster, set())
             for chip, rec in (clusters_inv.get(cluster) or {}).items():
-                if chip in chips:
-                    rec_machines = int(rec.get("machines") or 0)
-                    machines += rec_machines
-                    units = int(rec.get("cards") or 0)
-                    physical_cards += units // UNITS_PER_CARD.get(chip, 1)
-                    if chip_has_die_count(chip):
-                        dies += units
-                    if chip_shows_die(chip) and (rec_machines or units):
-                        cluster_total_show_die[cluster] = True
-                    if chip in allowed:
-                        active = True
+                if chip not in chips:
+                    continue
+                if variant:
+                    for part in rec.get("breakdown") or []:
+                        if part.get("variant") != variant:
+                            continue
+                        part_machines = int(part.get("machines") or 0)
+                        part_units = int(part.get("cards") or 0)
+                        machines += part_machines
+                        physical_cards += part_units // UNITS_PER_CARD.get(chip, 1)
+                        if chip_has_die_count(chip):
+                            dies += part_units
+                        if part_machines and chip_shows_die(chip):
+                            cluster_total_show_die[cluster] = True
+                        if part_machines and chip in allowed:
+                            active = True
+                    continue
+                rec_machines = int(rec.get("machines") or 0)
+                machines += rec_machines
+                units = int(rec.get("cards") or 0)
+                physical_cards += units // UNITS_PER_CARD.get(chip, 1)
+                if chip_has_die_count(chip):
+                    dies += units
+                if chip_shows_die(chip) and (rec_machines or units):
+                    cluster_total_show_die[cluster] = True
+                if chip in allowed:
+                    active = True
+                for part in rec.get("breakdown") or []:
+                    breakdown.append(
+                        {
+                            "label": str(part.get("label") or ""),
+                            "machines": int(part.get("machines") or 0),
+                            "physical_cards": int(part.get("cards") or 0)
+                            // UNITS_PER_CARD.get(chip, 1),
+                        }
+                    )
             if machines or physical_cards:
-                per_cluster[cluster] = {
+                cell = {
                     "machines": machines,
                     "physical_cards": physical_cards,
                     "dies": dies,
                     "active": active,
                 }
+                if breakdown:
+                    cell["breakdown"] = breakdown
+                per_cluster[cluster] = cell
             row_machines += machines
             row_physical_cards += physical_cards
             row_dies += dies
@@ -539,6 +560,7 @@ def build_overview(inventory, used_chips):
             {
                 "group": group,
                 "key": key,
+                "variant": variant,
                 "chip_label": chip_label,
                 "short": SHORT_CHIPS.get(key, chip_label),
                 "chips": chips,
@@ -559,11 +581,15 @@ def build_overview(inventory, used_chips):
     for row in rows_out:
         if not groups or groups[-1] != row["group"]:
             groups.append(row["group"])
+    cluster_arch = inventory.get("cluster_arch") or {}
     return {
         "groups": groups,
         "clusters": clusters,
         "cluster_regions": {
             c: CLUSTER_REGIONS.get(c, "") for c in clusters
+        },
+        "cluster_arch": {
+            c: cluster_arch.get(c, "") for c in clusters
         },
         "rows": rows_out,
         "cluster_totals": {
@@ -586,17 +612,33 @@ def esc(value):
     return html.escape(str(value), quote=True)
 
 
-def count_display(machines, physical_cards, dies, show_die):
+def breakdown_text(breakdown):
+    return " · ".join(
+        f'{part["machines"]} × {part["label"]}'
+        for part in (breakdown or [])
+        if part.get("machines")
+    )
+
+
+def count_display(machines, physical_cards, dies, show_die, breakdown=None, arch=""):
     text = f"<strong>{machines}</strong> / {physical_cards}"
     if show_die:
         text += f'<span class="resource-die">({dies} die)</span>'
+    bd = breakdown_text(breakdown)
+    if bd:
+        text += f'<span class="resource-model-breakdown">{esc(bd)}</span>'
+    if arch:
+        text += f'<span class="resource-cell-arch">[{esc(arch)}]</span>'
     return text
 
 
-def count_title(machines, physical_cards, dies, show_die):
+def count_title(machines, physical_cards, dies, show_die, breakdown=None):
     text = f"{machines} 台 / {physical_cards} 卡"
     if show_die:
         text += f" / {dies} die"
+    bd = breakdown_text(breakdown)
+    if bd:
+        text += f"（{bd}）"
     return text
 
 
@@ -637,6 +679,8 @@ def render_block(data):
         "A3 每台 8 张物理卡 / 16 die，"
         "A2、A5 每台 8 张物理卡，"
         "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
+        "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
+        "单元格内 [amd64] / [arm64] 表示集群节点架构；"
         "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
         "仓库查询不会路由到这些资源。"
         "</p>"
@@ -688,6 +732,7 @@ def render_block(data):
             if region
             else ""
         )
+        arch = ov.get("cluster_arch", {}).get(cluster, "")
         lines.append(
             '      <td class="resource-cluster-cell">'
             f'<span class="resource-cluster-name">{esc(cluster)}</span>'
@@ -699,13 +744,15 @@ def render_block(data):
                 cell_class = "" if rec["active"] else ' class="resource-cell-inactive"'
                 title = (
                     f'{esc(cluster)} · {esc(row["key"])}: '
-                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"])}'
+                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"], rec.get("breakdown"))}'
                 )
                 display = count_display(
                     rec["machines"],
                     rec["physical_cards"],
                     rec["dies"],
                     row["show_die"],
+                    rec.get("breakdown"),
+                    arch,
                 )
                 lines.append(
                     f'      <td{cell_class}><span class="resource-cell" '
@@ -729,7 +776,7 @@ def render_block(data):
             f'      <td class="resource-total-cell">{total_display}</td>'
         )
         lines.append("    </tr>")
-    lines.append('    <tr class="resource-total-row">')
+    lines.append('    <tr class="resource-total-row" data-sort-pin="last">')
     lines.append('      <td class="resource-cluster-cell">合计</td>')
     for row in rows:
         row_display = count_display(
@@ -786,8 +833,10 @@ def main():
         feds = load_federations(deployment_dir)
         if not feds:
             raise SystemExit("no federation configs found in deployment repo")
-        apps = load_fedsched_apps(deployment_dir)
-        repos, used_chips = build_mapping(deployment_dir, inventory, feds, apps)
+        runner_values = load_runner_values(deployment_dir)
+        repos, used_chips = build_mapping(
+            deployment_dir, inventory, feds, runner_values
+        )
     finally:
         if cleanup:
             shutil.rmtree(cleanup, ignore_errors=True)

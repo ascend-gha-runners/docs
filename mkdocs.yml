@@ -71,8 +71,8 @@ nav:
   - Cache Audit Strategy:
     - 中文: cache-audit-strategy-zh.md
   - Cluster:
-    - Cluster Map: Cluster.md
     - Cluster Resources: cluster-resources.md
+    - Cluster Map: Cluster.md
   - Features: feature.md
   - Job Failure Reference:
     - English: error-types.md

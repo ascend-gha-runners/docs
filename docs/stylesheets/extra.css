@@ -452,6 +452,17 @@ article table th[data-sort-dir="desc"]::after {
   font-size: 0.52rem;
   font-weight: 400;
 }
+.resource-model-breakdown,
+.resource-cell-arch {
+  display: block;
+  color: var(--md-default-fg-color--light);
+  font-size: 0.78em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+.resource-cell-arch {
+  margin-top: 0.05rem;
+}
 .md-typeset table.resource-table th.resource-group-inactive,
 .md-typeset table.resource-table th.resource-subcol-inactive,
 .md-typeset table.resource-table td.resource-cell-inactive,

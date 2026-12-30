@@ -1,5 +1,9 @@
 {
-  "generated_at": "2026-12-23",
+  "generated_at": "2026-12-29",
+  "cluster_arch": {
+    "sh-002": "amd64",
+    "wlcb-002": "arm64"
+  },
   "clusters": {
     "ascend-hk-001": {
       "910B3": {
@@ -52,7 +56,21 @@
       },
       "Ascend910": {
         "machines": 3,
-        "cards": 48
+        "cards": 48,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 1,
+            "cards": 16
+          },
+          {
+            "variant": "800T",
+            "label": "800T",
+            "machines": 2,
+            "cards": 32
+          }
+        ]
       },
       "Ascend950DT": {
         "machines": 2,
@@ -66,41 +84,71 @@
     "cn12-001": {
       "Ascend910": {
         "machines": 12,
-        "cards": 192
+        "cards": 192,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 12,
+            "cards": 192
+          }
+        ]
       }
     },
     "aiframework": {
       "Ascend910": {
         "machines": 7,
-        "cards": 112
+        "cards": 112,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 7,
+            "cards": 112
+          }
+        ]
       }
     },
     "mind-third-ci": {
       "Ascend910": {
         "machines": 9,
-        "cards": 144
+        "cards": 144,
+        "breakdown": [
+          {
+            "variant": "800I",
+            "label": "800I",
+            "machines": 9,
+            "cards": 144
+          }
+        ]
       }
     },
     "openmerlin-guiyang-004": {
       "Ascend910": {
         "machines": 14,
-        "cards": 224
+        "cards": 224,
+        "breakdown": [
+          {
+            "variant": "800T",
+            "label": "800T",
+            "machines": 14,
+            "cards": 224
+          }
+        ]
       }
     },
     "openmerlin-guiyang-005": {
       "Ascend910": {
         "machines": 9,
-        "cards": 144
-      }
-    },
-    "sh-001": {
-      "Ascend950DT": {
-        "machines": 2,
-        "cards": 15
-      },
-      "Ascend950PR": {
-        "machines": 1,
-        "cards": 8
+        "cards": 144,
+        "breakdown": [
+          {
+            "variant": "800T",
+            "label": "800T",
+            "machines": 9,
+            "cards": 144
+          }
+        ]
       }
     },
     "sh-002": {

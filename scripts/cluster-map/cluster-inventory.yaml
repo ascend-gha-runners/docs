@@ -187,26 +187,6 @@ clusters:
       node.kubernetes.io/npu.chip.name: Ascend910
       accelerator-type: module-a3-16
       accelerator/huawei-npu: ascend-snt9c
-- name: sh-001
-  aliases:
-  - openmerlin-sh-001-cluster
-  models:
-  - name: Ascend 950DT
-    short: 950DT
-    arch: arm64
-    nodes: 2
-    cards_per_node: 8
-    total_cards: 16
-    labels:
-      node.kubernetes.io/npu.chip.name: Ascend950DT
-  - name: Ascend 950PR
-    short: 950PR
-    arch: arm64
-    nodes: 1
-    cards_per_node: 8
-    total_cards: 8
-    labels:
-      node.kubernetes.io/npu.chip.name: Ascend950PR
 - name: sh-002
   aliases:
   - openmerlin-sh-002-cluster
@@ -264,16 +244,28 @@ clusters:
       node.kubernetes.io/npu.chip.name: 910B4-1
       device-model: Atlas-800T-A2
       accelerator-type: module-910b-8
-  - name: Atlas 800T-A3 (910C)
-    short: 910C 800T-A3
+  - name: Atlas 800I A3 (910C)
+    short: 910C 800I
     arch: arm64
-    nodes: 3
+    nodes: 1
     cards_per_node: 16
-    total_cards: 48
+    total_cards: 16
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       device-model: Atlas-800T-A3
       accelerator-type: module-a3-16
+      servertype: Ascend910A3-20
+  - name: Atlas 800T-A3 (910C)
+    short: 910C 800T-A3
+    arch: arm64
+    nodes: 2
+    cards_per_node: 16
+    total_cards: 32
+    labels:
+      node.kubernetes.io/npu.chip.name: Ascend910
+      device-model: Atlas-800T-A3
+      accelerator-type: module-a3-16
+      servertype: Ascend910A3-24
   - name: Ascend 950DT
     short: 950DT
     arch: arm64

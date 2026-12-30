@@ -36,6 +36,13 @@
   var errorBox = $('pr-error');
   var prevBtn = $('pr-prev');
   var nextBtn = $('pr-next');
+  var jobSolvedBtn = $('pr-job-solved');
+  var jobFillBtn = $('pr-job-fill');
+  var tokenInput = $('pr-gh-token');
+  var tokenLoadBtn = $('pr-token-load');
+  var tokenClearBtn = $('pr-token-clear');
+  var tokenMsgEl = $('pr-token-msg');
+  var ghToken = '';
 
   var map = { repos: {} };
   var state = { repo: '', label: '' };
@@ -117,6 +124,38 @@
     errorBox.hidden = !msg;
   }
 
+  function isJobEntryActive() {
+    return !!(entryPanels && entryPanels.job && !entryPanels.job.hidden);
+  }
+
+  function isTreeEntryActive() {
+    return !!(entryPanels && entryPanels.tree && !entryPanels.tree.hidden);
+  }
+
+  function currentTreeLeaf() {
+    if (!treeData || !treeCurrent) return null;
+    var node = treeData.nodes[treeCurrent];
+    return node && node.type === 'leaf' ? node : null;
+  }
+
+  function isTreeLeafContext() {
+    return isTreeEntryActive() && !!currentTreeLeaf();
+  }
+
+  function syncStepButtons() {
+    var onStep1 = currentStep === 1;
+    var showJobActions = onStep1 && isJobEntryActive() && !!(jobState && jobState.job);
+    var showTreeActions = onStep1 && isTreeLeafContext();
+    var showActions = showJobActions || showTreeActions;
+    if (prevBtn) prevBtn.hidden = currentStep === 1;
+    if (nextBtn) {
+      nextBtn.hidden = currentStep === MAX_STEP || showActions;
+      nextBtn.textContent = onStep1 ? '登记问题' : '下一步';
+    }
+    if (jobSolvedBtn) jobSolvedBtn.hidden = !showActions;
+    if (jobFillBtn) jobFillBtn.hidden = !showActions;
+  }
+
   function setStep(n) {
     currentStep = n;
     showError('');
@@ -128,9 +167,7 @@
       s.classList.toggle('is-active', sn === n);
       s.classList.toggle('is-done', sn < n);
     });
-    prevBtn.hidden = n === 1;
-    nextBtn.hidden = n === MAX_STEP; // 最后一步不再显示“下一步”
-    nextBtn.textContent = n === 1 ? '跳过自助，直接提单' : '下一步';
+    syncStepButtons();
     if (n === MAX_STEP) renderSummary();
   }
 
@@ -350,6 +387,28 @@
     setStep(currentStep + 1);
   });
 
+  if (jobSolvedBtn) {
+    jobSolvedBtn.addEventListener('click', function () {
+      if (isTreeLeafContext()) {
+        var link = buildSolvedLink();
+        track('solved_click', { leaf: treeCurrent, q: treeSearchTerm, ms: Date.now() - leafEnteredAt });
+        window.open(link, '_blank');
+        leaveLeaf();
+        treeReset();
+        treeRenderNode();
+        return;
+      }
+      track('job_solved_click', { repo: jobState ? jobState.repo : '' });
+      window.open(buildJobSolvedLink(), '_blank');
+    });
+  }
+  if (jobFillBtn) {
+    jobFillBtn.addEventListener('click', function () {
+      if (isTreeLeafContext()) { fillFromTreeLeaf(); return; }
+      fillFromJob();
+    });
+  }
+
   // ---------- Step 4: 摘要 + 生成链接 ----------
   // 决策树路径文本：写入 Issue 正文「自查路径」字段（自助解决登记与转人工提单都带）
   function treePathText() {
@@ -411,10 +470,11 @@
       ' | ' + (reporterInput.value.trim() || '未填写') + ' | ' + urgencyText() +
       ' | ' + runningText + ' | ' + knownText + ' |';
     var jobSection = '';
-    if (jobState) {
+    if (jobState && !isTreeLeafContext()) {
       var job = jobState.job;
       var badge = jobBadge(job);
-      jobSection = [
+      var ci = clusterInfoOf(job);
+      var jobLines = [
         '### Job 执行信息（页面自动识别）', '',
         '```text',
         '状态：' + badge.text + '（status=' + (job.status || '-') +
@@ -422,10 +482,23 @@
         'workflow：' + (job.workflow_name || '-'),
         'job：' + (job.name || '-'),
         'runs-on 标签：' + ((job.labels || []).join(', ') || '-'),
-        '推断集群：' + (jobClusters(job).join('、') || '未知（待 pod-history 补全）'),
-        'runner：' + (job.runner_name || '(未分配)'),
-        '```', ''
-      ].join('\n');
+        ci.label + '：' + (ci.values.join('、') || '未知（待 pod-history 补全）'),
+        'runner：' + (job.runner_name || '(未分配)')
+      ];
+      var initStep = initStepOf(job);
+      if (initStep) {
+        jobLines.push('Initialize containers：' + stepBadge(initStep).text +
+          '（步骤 #' + (initStep.number || '-') + '）');
+        hooksEntries(job).forEach(function (e) {
+          jobLines.push(e.label + '：' + e.value);
+        });
+        (jobState.annotations || []).slice(0, 3).forEach(function (m) {
+          jobLines.push('hook 失败注释：');
+          jobLines.push(trimText(m, 1200));
+        });
+      }
+      jobLines.push('```', '');
+      jobSection = jobLines.join('\n');
     }
     var body = [
       '### 概览', '', overview, '',
@@ -487,9 +560,12 @@
     jobState = null;
     jobRunJobs = [];
     jobRunUrl = '';
+    ghToken = '';
+    if (tokenInput) tokenInput.value = '';
+    setTokenMsg('');
     if (jobUrlInput) jobUrlInput.value = '';
     if (jobResultEl) { jobResultEl.innerHTML = ''; jobResultEl.hidden = true; }
-    showEntry('tree');
+    showEntry('job');
     treeReset();
     treeRenderNode();
     setStep(1);
@@ -552,6 +628,7 @@
         '<p class="pr-tree-qtitle">' + escapeHtml(node.title || '') + '</p>' +
         (node.text ? '<p class="pr-tree-qtext">' + escapeHtml(node.text) + '</p>' : '') +
         '<div class="pr-tree-branches">' + branches + '</div>';
+      syncStepButtons();
       return;
     }
 
@@ -592,10 +669,6 @@
           (steps ? '<ol class="pr-leaf-steps">' + steps + '</ol>' : '') +
           (links ? '<div class="pr-leaf-links">' + links + '</div>' : '') +
           (relatedHtml ? '<div class="pr-leaf-related">' + relatedHtml + '</div>' : '') +
-          '<div class="pr-leaf-actions">' +
-            '<button type="button" class="pr-btn pr-btn-sm pr-leaf-solved">已解决（顺手登记，可选）</button>' +
-            '<button type="button" class="pr-link-btn pr-leaf-joblink">仍未解决？用失败的 Job 链接再查一次 →</button>' +
-          '</div>' +
         '</div>';
       leafEnteredId = treeCurrent;
       leafEnteredAt = Date.now();
@@ -605,6 +678,7 @@
         q: treeSearchTerm,
         depth: treePath.length
       });
+      syncStepButtons();
     }
   }
 
@@ -836,6 +910,10 @@
   // 自查路径：来自搜索命中时前缀标注关键词，便于周统计区分「逐级点选」与「搜索命中」来源
   // 提单里的「自查路径」：走 Job 路径时没有决策树路径，用 Job 链接 + 命中案例兜底
   function selfCheckPathText() {
+    if (isTreeLeafContext()) {
+      var treeText = treePathText();
+      return treeText || '（未使用决策树）';
+    }
     if (jobState) {
       var node = (jobState.leafId && treeData) ? treeData.nodes[jobState.leafId] : null;
       return 'Job 匹配：' + jobState.url + (node ? ' → ' + (node.title || '') : '（未匹配到案例）');
@@ -897,20 +975,6 @@
         treeRenderNode();
         return;
       }
-      if (e.target.closest('.pr-leaf-joblink')) {
-        track('goto_job', { leaf: treeCurrent, q: treeSearchTerm });
-        leaveLeaf();
-        showEntry('job');
-        if (jobUrlInput) jobUrlInput.focus();
-        return;
-      }
-      if (e.target.closest('.pr-leaf-solved')) {
-        track('solved_click', { leaf: treeCurrent, q: treeSearchTerm, ms: Date.now() - leafEnteredAt });
-        leaveLeaf();
-        window.open(buildSolvedLink(), '_blank');
-        treeReset();
-        treeRenderNode();
-      }
     });
   }
 
@@ -950,6 +1014,7 @@
     Object.keys(entryPanels).forEach(function (k) {
       if (entryPanels[k]) entryPanels[k].hidden = (k !== name);
     });
+    syncStepButtons();
   }
 
   entryTabs.forEach(function (b) {
@@ -1038,11 +1103,314 @@
     return a ? a + ' → ' + b : '';
   }
 
+  // ---------- runner-container-hooks（Initialize containers 步骤） ----------
+  // 匿名访问读不到 Actions 日志：展示公开 annotations，并支持 Token 读取或粘贴日志解析 placement 区块。
+  var HOOK_KEYS = ['scale set', 'runner pod', 'runner node', 'job pod', 'job node', 'npu', 'resources', 'cluster', 'karmada'];
+
+  function stripAnsi(s) {
+    return String(s || '').replace(/\u001b\[[0-9;]*m/g, '');
+  }
+
+  function trimText(s, max) {
+    s = String(s || '');
+    return s.length > max ? s.slice(0, max) + '…（截断）' : s;
+  }
+
+  function initStepOf(job) {
+    var steps = (job && job.steps) || [];
+    for (var i = 0; i < steps.length; i++) {
+      if (steps[i].name === 'Initialize containers') return steps[i];
+    }
+    return null;
+  }
+
+  function stepBadge(step) {
+    if (step.status && step.status !== 'completed') {
+      return JOB_STATUS[step.status] || { text: step.status, cls: 'pr-job-badge--wait' };
+    }
+    return JOB_CONCLUSION[step.conclusion] || { text: step.conclusion || step.status || '未知', cls: 'pr-job-badge--wait' };
+  }
+
+  function stepTimeText(step) {
+    function fmt(s) {
+      if (!s) return '';
+      try { return new Date(s).toLocaleTimeString('zh-CN', { hour12: false }); } catch (e) { return s; }
+    }
+    var a = fmt(step.started_at);
+    var b = fmt(step.completed_at);
+    return a ? a + (b ? ' → ' + b : ' → 进行中') : '';
+  }
+
+  function parseHooksLog(text) {
+    var clean = stripAnsi(text).replace(/\r\n?/g, '\n');
+    var lines = clean.split('\n').map(function (l) {
+      return l.replace(/^\s*\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?Z\s?/, '');
+    });
+    var start = -1;
+    var end = lines.length;
+    for (var i = 0; i < lines.length; i++) {
+      if (lines[i].indexOf('runner-container-hooks') !== -1) { start = i + 1; break; }
+    }
+    if (start === -1) return null;
+    for (var k = start; k < lines.length; k++) {
+      if (/[└┘]/.test(lines[k])) { end = k; break; }
+    }
+    var entries = [];
+    var seen = {};
+    for (var n = start; n < end; n++) {
+      var line = lines[n].trim();
+      if (!line) continue;
+      var low = line.toLowerCase();
+      var matched = false;
+      for (var f = 0; f < HOOK_KEYS.length; f++) {
+        var label = HOOK_KEYS[f];
+        if (low.indexOf(label) === 0) {
+          var rest = line.slice(label.length).replace(/^[\s:]+/, '').trim();
+          if (rest && !seen[label]) {
+            seen[label] = true;
+            entries.push({ label: label, value: rest.replace(/\s{2,}/g, ' ') });
+          }
+          matched = true;
+          break;
+        }
+      }
+      if (!matched) {
+        var m = line.match(/^([A-Za-z][A-Za-z0-9 _-]*?)\s{2,}(.+)$/);
+        if (m) {
+          var lab = m[1].trim().toLowerCase();
+          if (lab !== 'runner-container-hooks' && !seen[lab]) {
+            seen[lab] = true;
+            entries.push({ label: lab, value: m[2].trim().replace(/\s{2,}/g, ' ') });
+          }
+        }
+      }
+    }
+    return entries.length ? entries : null;
+  }
+
+  function derivedHooksEntries(job) {
+    var entries = [];
+    var rn = job.runner_name || '';
+    if (rn) {
+      var scale = rn.replace(/-runner-[A-Za-z0-9]+$/, '');
+      if (scale && scale !== rn) entries.push({ label: 'scale set', value: scale + '（按 runner 名推断）' });
+      entries.push({ label: 'runner pod', value: rn });
+      entries.push({ label: 'job pod', value: rn + '-workflow' });
+    }
+    if (!entries.length && (job.labels || []).length) {
+      entries.push({ label: 'scale set', value: (job.labels || []).join(', ') });
+    }
+    return entries;
+  }
+
+  function hooksEntries(job) {
+    if (jobState && jobState.hooks && jobState.hooks.length) return jobState.hooks;
+    return derivedHooksEntries(job);
+  }
+
+  function hookValue(job, label) {
+    var entries = hooksEntries(job);
+    for (var i = 0; i < entries.length; i++) {
+      if (String(entries[i].label || '').toLowerCase() === label) return entries[i].value || '';
+    }
+    return '';
+  }
+
+  function realClusterOf(job) {
+    var direct = hookValue(job, 'cluster');
+    if (direct) return direct.split(/\s+/)[0];
+    var karmada = hookValue(job, 'karmada');
+    var m = karmada.match(/(?:^|\s)cluster=([^\s]+)/);
+    return m ? m[1] : '';
+  }
+
+  function clusterInfoOf(job) {
+    var real = realClusterOf(job);
+    if (real) return { label: '集群', values: [real], real: true };
+    return { label: '推断集群', values: jobClusters(job), real: false };
+  }
+
+  var HOOK_LABELS = {
+    'scale set': 'scale set',
+    'runner pod': 'runner pod',
+    'runner node': 'runner 节点',
+    'job pod': 'job pod',
+    'job node': 'job 节点',
+    'npu': 'NPU',
+    'resources': '资源',
+    'cluster': '集群',
+    'karmada': 'karmada'
+  };
+
+  function parsedHooks(job) {
+    return (jobState && jobState.hooks && jobState.hooks.length) ? jobState.hooks : [];
+  }
+
+  function hookRows(job) {
+    var out = [];
+    parsedHooks(job).forEach(function (e) {
+      var key = String(e.label || '').toLowerCase();
+      if (key === 'cluster') return;
+      var value = e.value || '-';
+      if (key === 'karmada') {
+        value = String(e.value || '').replace(/(?:^|\s)cluster=\S+/, ' ').replace(/\s+/g, ' ').trim();
+        if (!value) return;
+      }
+      out.push([HOOK_LABELS[key] || e.label, value]);
+    });
+    return out;
+  }
+
+  function hooksSummaryText(job) {
+    var init = initStepOf(job);
+    if (!init) return '';
+    var parts = ['Initialize containers ' + stepBadge(init).text];
+    hooksEntries(job).forEach(function (e) { parts.push(e.label + '=' + e.value); });
+    return trimText(parts.join('；'), 500);
+  }
+
+  function hookErrorAnnotations(list) {
+    var out = [];
+    (list || []).forEach(function (a) {
+      var m = (a && a.message) || '';
+      if (!m || a.annotation_level !== 'failure') return;
+      if (m.trim() === 'Process completed with exit code 1.') return;
+      if (out.indexOf(m) === -1) out.push(m);
+    });
+    return out;
+  }
+
+  function hooksExtraHtml(job) {
+    var init = initStepOf(job);
+    var statusHtml = '';
+    if (jobState && jobState.logsLoading) {
+      statusHtml += '<p class="pr-job-note">正在用 Token 读取任务日志并解析 runner-container-hooks…</p>';
+    } else if (jobState && jobState.logsError) {
+      statusHtml += '<p class="pr-job-note">读取任务日志失败：' + escapeHtml(jobState.logsError) + '</p>';
+    } else if (jobState && jobState.logsFetched && parsedHooks(job).length) {
+      statusHtml += '<p class="pr-job-note">已通过 Token 自动读取任务日志并解析 runner-container-hooks 信息。</p>';
+    }
+    if (!init) return statusHtml;
+    var annHtml = '';
+    if (init.conclusion === 'failure') {
+      if (jobState && jobState.annotationsLoading) {
+        annHtml = '<p class="pr-job-note">正在读取 Initialize containers 的失败注释…</p>';
+      } else if (jobState && jobState.annotations && jobState.annotations.length) {
+        annHtml = '<p class="pr-job-note">Initialize containers 失败注释（runner-container-hooks 返回）：</p>' +
+          jobState.annotations.slice(0, 4).map(function (m) {
+            return '<pre class="pr-hook-ann">' + escapeHtml(m) + '</pre>';
+          }).join('');
+      } else if (jobState && jobState.annotationsError) {
+        annHtml = '<p class="pr-job-note">读取失败注释失败（可能被 GitHub 匿名限流），可打开步骤日志查看。</p>';
+      }
+    }
+    var openAttr = (jobState && (jobState.hooks || jobState.hooksLog)) ? ' open' : '';
+    var pasteHtml =
+      '<details class="pr-hook-paste"' + openAttr + '>' +
+        '<summary>粘贴 Initialize containers 步骤日志，解析完整 runner-container-hooks 信息（节点 / NPU / karmada）</summary>' +
+        '<p class="pr-job-note">GitHub 日志匿名访问读不到；可在上方填写 Token 自动读取，或在步骤日志开头复制 runner-container-hooks 那段粘贴到这里，页面会把真实集群、job node 等信息补充到上方并写入 Issue 正文。</p>' +
+        '<textarea id="pr-hook-log" rows="5" placeholder="┌─ runner-container-hooks …">' +
+          escapeHtml((jobState && jobState.hooksLog) || '') +
+        '</textarea>' +
+        '<div class="pr-hook-paste-actions">' +
+          '<button type="button" class="pr-btn pr-btn-sm pr-btn-ghost" id="pr-hook-parse">解析 hooks 信息</button>' +
+          '<span id="pr-hook-parse-msg" class="pr-job-note"></span>' +
+        '</div>' +
+      '</details>';
+    return statusHtml + annHtml + pasteHtml;
+  }
+
+  function setTokenMsg(text) {
+    if (tokenMsgEl) tokenMsgEl.textContent = text || '';
+  }
+
+  function loadJobLogs() {
+    if (!jobState || !jobState.job) {
+      setTokenMsg('请先粘贴并识别一个 Job 链接');
+      return;
+    }
+    if (tokenInput) ghToken = tokenInput.value.trim();
+    if (!ghToken) {
+      setTokenMsg('请先填写 GitHub Token');
+      return;
+    }
+    var stateRef = jobState;
+    if (stateRef.logsLoading) return;
+    stateRef.logsLoading = true;
+    stateRef.logsError = '';
+    setTokenMsg('正在读取任务日志…');
+    renderJob();
+    fetch('https://api.github.com/repos/' + stateRef.repo + '/actions/jobs/' + stateRef.job.id + '/logs', {
+      credentials: 'omit',
+      headers: {
+        Authorization: 'Bearer ' + ghToken,
+        Accept: 'application/vnd.github+json'
+      }
+    }).then(function (r) {
+      if (!r.ok) {
+        var reason = 'HTTP ' + r.status;
+        if (r.status === 401 || r.status === 403) reason = 'Token 无效或缺少该仓库的 Actions 读取权限';
+        else if (r.status === 404) reason = '日志不存在或 Token 无权访问该仓库';
+        throw new Error(reason);
+      }
+      return r.text();
+    }).then(function (text) {
+      if (jobState !== stateRef) return;
+      stateRef.logsLoading = false;
+      stateRef.logsFetched = true;
+      var parsed = parseHooksLog(text);
+      if (!parsed) {
+        stateRef.logsError = '日志中未找到 runner-container-hooks 区块';
+        setTokenMsg('未找到 hooks 区块，可手动粘贴 Initialize containers 日志片段');
+        renderJob();
+        return;
+      }
+      stateRef.hooks = parsed;
+      setTokenMsg('已读取日志并解析 hooks 信息');
+      renderJob();
+    }).catch(function (err) {
+      if (jobState !== stateRef) return;
+      stateRef.logsLoading = false;
+      stateRef.logsError = err && err.message ? err.message : '读取失败';
+      setTokenMsg(stateRef.logsError);
+      renderJob();
+    });
+  }
+
+  function loadJobAnnotations() {
+    if (!jobState) return;
+    var job = jobState.job;
+    var init = initStepOf(job);
+    if (!init || init.conclusion !== 'failure' || jobState.annotationsLoaded || jobState.annotationsLoading) return;
+    var stateRef = jobState;
+    stateRef.annotationsLoading = true;
+    fetch('https://api.github.com/repos/' + stateRef.repo + '/check-runs/' + job.id + '/annotations?per_page=100',
+      { headers: { Accept: 'application/vnd.github+json' } })
+      .then(function (r) {
+        if (!r.ok) throw new Error('annotations ' + r.status);
+        return r.json();
+      })
+      .then(function (list) {
+        if (jobState !== stateRef) return;
+        stateRef.annotations = hookErrorAnnotations(list);
+        stateRef.annotationsLoaded = true;
+        stateRef.annotationsLoading = false;
+        renderJob();
+      })
+      .catch(function () {
+        if (jobState !== stateRef) return;
+        stateRef.annotationsLoaded = true;
+        stateRef.annotationsLoading = false;
+        stateRef.annotationsError = true;
+        renderJob();
+      });
+  }
+
   function renderJob() {
     if (!jobState || !jobResultEl) return;
     var job = jobState.job;
     var badge = jobBadge(job);
-    var clusters = jobClusters(job);
+    var ci = clusterInfoOf(job);
     var labels = (job.labels || []).join(', ');
     var hits = treeRankedHits(jobSearchQuery(job), 3);
     var failedSteps = (job.steps || [])
@@ -1054,11 +1422,12 @@
       ['workflow', job.workflow_name || '-'],
       ['job', job.name || '-'],
       ['runs-on 标签', labels || '-'],
-      ['推断集群', clusters.join('、') || '未知'],
+      [ci.label, ci.values.join('、') || (ci.real ? '-' : '未知')],
       ['runner', job.runner_name || '(未分配)'],
       ['时间', jobTimeText(job) || '-']
     ];
     if (failedSteps.length) kvRows.push(['失败步骤', failedSteps.join('、')]);
+    kvRows = kvRows.concat(hookRows(job));
     // 两列对齐（标签列宽自适应，值列左对齐），比「标签：值」的参差排版更好读
     var kv = '<div class="pr-job-kv-grid">' + kvRows.map(function (r) {
       return '<span class="pr-job-k">' + escapeHtml(r[0]) + '</span>' +
@@ -1085,29 +1454,32 @@
 
     var leafNode = (jobState.leafId && treeData && treeData.nodes[jobState.leafId])
       ? treeData.nodes[jobState.leafId] : null;
+    var sourceUrl = job.html_url || jobState.url || '';
+    var sourceLink = sourceUrl
+      ? '<a class="pr-link" href="' + escapeHtml(sourceUrl) + '" target="_blank" rel="noopener">查看原任务</a>'
+      : '打开原任务';
 
     jobResultEl.innerHTML =
       '<p class="pr-job-kv"><span class="pr-job-badge ' + badge.cls + '">' + escapeHtml(badge.text) + '</span>　' +
         escapeHtml(job.name || '') + '</p>' +
       '<div class="pr-job-kv">' + kv + '</div>' +
       (note ? '<p class="pr-job-note">' + escapeHtml(note) + '</p>' : '') +
+      hooksExtraHtml(job) +
       '<div class="pr-tree-results pr-job-hits">' + hitsHtml + '</div>' +
       (leafNode ? jobLeafHtml(leafNode) : '') +
-      '<div class="pr-job-actions">' +
-        '<button type="button" class="pr-btn pr-btn-sm" id="pr-job-solved">已解决，生成查看解决记录</button>' +
-        '<a class="pr-btn pr-btn-sm pr-btn-ghost" href="' + escapeHtml(job.html_url || jobState.url) +
-          '" target="_blank" rel="noopener">查看原任务</a>' +
-        '<button type="button" class="pr-btn pr-btn-sm pr-btn-ghost" id="pr-job-fill">根据任务信息提单</button>' +
-      '</div>' +
-      '<p class="pr-job-note">日志正文 GitHub 接口拿不到（需登录且跨域受限）：点「查看原任务」看失败步骤日志，' +
+      '<p class="pr-job-note">日志正文匿名接口拿不到：点' + sourceLink +
+        '看失败步骤日志；也可在上方填写 Token 自动读取，或粘贴 Initialize containers 的 runner-container-hooks 信息，' +
         '把报错粘到「根据报错信息和现象」里搜索会更准。</p>';
     jobResultEl.hidden = false;
+    syncStepButtons();
   }
 
   function queryJob() {
     if (!jobUrlInput || !jobResultEl) return;
     var url = jobUrlInput.value.trim();
     var parsed = parseJobUrl(url);
+    jobState = null;
+    syncStepButtons();
     if (!parsed) {
       jobResultEl.innerHTML = '<p class="pr-job-note">无法识别链接，请粘贴 Actions 页面的地址，' +
         '形如 .../actions/runs/123456/job/789012 或 .../actions/runs/123456。</p>';
@@ -1137,11 +1509,14 @@
       .then(function (job) {
         jobState = { url: job.html_url || url, repo: repo, job: job };
         renderJob();
+        loadJobAnnotations();
+        if (ghToken) loadJobLogs();
         track('job_query', { status: job.status, conclusion: job.conclusion, repo: repo });
       })
       .catch(function (err) {
         jobState = null;
         jobResultEl.innerHTML = '<p class="pr-job-note">' + escapeHtml(err.message) + '</p>';
+        syncStepButtons();
       });
   }
 
@@ -1169,6 +1544,7 @@
       })
       .catch(function (err) {
         jobResultEl.innerHTML = '<p class="pr-job-note">' + escapeHtml(err.message) + '</p>';
+        syncStepButtons();
       });
   }
 
@@ -1192,6 +1568,25 @@
       if (e.key === 'Enter') { e.preventDefault(); queryJob(); }
     });
   }
+  if (tokenInput) {
+    tokenInput.addEventListener('input', function () {
+      ghToken = tokenInput.value.trim();
+      if (!ghToken) setTokenMsg('');
+    });
+    tokenInput.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') { e.preventDefault(); loadJobLogs(); }
+    });
+  }
+  if (tokenLoadBtn) {
+    tokenLoadBtn.addEventListener('click', function () { loadJobLogs(); });
+  }
+  if (tokenClearBtn) {
+    tokenClearBtn.addEventListener('click', function () {
+      ghToken = '';
+      if (tokenInput) tokenInput.value = '';
+      setTokenMsg('已清除 Token');
+    });
+  }
 
   if (jobResultEl) {
     jobResultEl.addEventListener('click', function (e) {
@@ -1208,6 +1603,8 @@
             job: picked
           };
           renderJob();
+          loadJobAnnotations();
+          if (ghToken) loadJobLogs();
         }
         return;
       }
@@ -1224,12 +1621,28 @@
         }
         return;
       }
-      if (e.target.closest('#pr-job-solved')) {
-        track('job_solved_click', { repo: jobState ? jobState.repo : '' });
-        window.open(buildJobSolvedLink(), '_blank');
+      if (e.target.closest('#pr-hook-parse')) {
+        if (!jobState) return;
+        var ta = $('pr-hook-log');
+        var text = ta ? ta.value : '';
+        jobState.hooksLog = text;
+        var parsed = parseHooksLog(text);
+        if (!parsed) {
+          var msgEl = $('pr-hook-parse-msg');
+          if (msgEl) msgEl.textContent = '没找到 runner-container-hooks 区块，请确认复制的是 Initialize containers 步骤开头的那段日志。';
+          return;
+        }
+        jobState.hooks = parsed;
+        jobState.logsError = '';
+        track('job_hooks_parse', { entries: parsed.length });
+        renderJob();
         return;
       }
-      if (e.target.closest('#pr-job-fill')) fillFromJob();
+    });
+    jobResultEl.addEventListener('input', function (e) {
+      if (e.target && e.target.id === 'pr-hook-log' && jobState) {
+        jobState.hooksLog = e.target.value;
+      }
     });
   }
 
@@ -1247,7 +1660,7 @@
       '<p class="pr-leaf-summary">' + escapeHtml(node.summary || '') + '</p>' +
       (steps ? '<ol class="pr-leaf-steps">' + steps + '</ol>' : '') +
       (links ? '<div class="pr-leaf-links">' + links + '</div>' : '') +
-      '<p class="pr-job-note">按这个案例解决了，就点「已解决，生成查看解决记录」；没解决就点「根据任务信息提单」。</p>' +
+      '<p class="pr-job-note">按这个案例解决了，就点「已解决，生成记录」；没解决就点「未解决，根据信息登记」。</p>' +
     '</div>';
   }
 
@@ -1269,19 +1682,29 @@
       })).join('\n');
     }
 
+    var ci = clusterInfoOf(job);
+    var rows = [
+      ['仓库', jobState.repo],
+      ['workflow', job.workflow_name || '-'],
+      ['job', job.name || '-'],
+      ['状态', jobBadge(job).text + '（status=' + (job.status || '-') + '，conclusion=' + (job.conclusion || '-') + '）'],
+      ['失败步骤', failedSteps.join('、') || '无'],
+      ['runs-on 标签', (job.labels || []).join(', ') || '-'],
+      [ci.label, ci.values.join('、') || (ci.real ? '-' : '未知')],
+      ['runner', job.runner_name || '(未分配)']
+    ].concat(hookRows(job));
+    if (!parsedHooks(job).length) {
+      var init = initStepOf(job);
+      if (init) {
+        rows.push(['Initialize containers', stepBadge(init).text +
+          '（步骤 #' + (init.number || '-') + '）']);
+      }
+    }
+    rows.push(['Job 链接', job.html_url || jobState.url]);
+
     var body = [
       '### 任务执行信息', '',
-      table([
-        ['仓库', jobState.repo],
-        ['workflow', job.workflow_name || '-'],
-        ['job', job.name || '-'],
-        ['状态', jobBadge(job).text + '（status=' + (job.status || '-') + '，conclusion=' + (job.conclusion || '-') + '）'],
-        ['失败步骤', failedSteps.join('、') || '无'],
-        ['runs-on 标签', (job.labels || []).join(', ') || '-'],
-        ['推断集群', jobClusters(job).join('、') || '未知'],
-        ['runner', job.runner_name || '(未分配)'],
-        ['Job 链接', job.html_url || jobState.url]
-      ]),
+      table(rows),
       '',
       '### 命中案例', '',
       table([
@@ -1303,6 +1726,17 @@
     }).toString();
   }
 
+  function fillFromTreeLeaf() {
+    var node = currentTreeLeaf();
+    if (!node) return;
+    if (!descProblem.value.trim()) descProblem.value = node.title || '';
+    if (!errInput.value.trim() && treeSearchTerm) errInput.value = treeSearchTerm;
+    treeJobRef = '';
+    leaveLeaf();
+    track('tree_fill', { leaf: treeCurrent, q: treeSearchTerm });
+    setStep(2);
+  }
+
   // 用 job 预填：项目、标签、Job 链接、任务类型、执行过程、是否运行中
   function fillFromJob() {
     if (!jobState) return;
@@ -1321,6 +1755,11 @@
     descTask.value = pickTaskType(job) || (job.name || '');
     descProc.value = pickProc(job);
     descProblem.value = jobProblemText(job);
+    var initStep = initStepOf(job);
+    if (initStep && initStep.conclusion === 'failure' && !errInput.value.trim() &&
+        jobState.annotations && jobState.annotations.length) {
+      errInput.value = trimText(jobState.annotations.slice(0, 3).join('\n---\n'), 1500);
+    }
     runningChk.checked = job.status !== 'completed';
     treeJobRef = jobState.url;
     track('job_fill', { status: job.status, repo: repo });
