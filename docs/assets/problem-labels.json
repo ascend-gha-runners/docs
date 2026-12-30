@@ -259,6 +259,7 @@
       "linux-aarch64-a3-4-vllm-bench-p7",
       "linux-aarch64-a3-4-vllm-bench-p8",
       "linux-aarch64-a3-4-vllm-bench-p9",
+      "linux-aarch64-a3-800i-1",
       "linux-aarch64-a3-800i-16-vllm-bench-p1",
       "linux-aarch64-a3-800i-16-vllm-bench-p10",
       "linux-aarch64-a3-800i-16-vllm-bench-p2",
@@ -439,7 +440,11 @@
       "linux-aarch64-a2b3-verl-speco-fed-1",
       "linux-aarch64-a2b3-verl-speco-fed-2",
       "linux-aarch64-a2b3-verl-speco-fed-4",
-      "linux-aarch64-a2b3-verl-speco-fed-8"
+      "linux-aarch64-a2b3-verl-speco-fed-8",
+      "linux-aarch64-a2b3-verl-speco-karc-fed-1",
+      "linux-aarch64-a2b3-verl-speco-karc-fed-2",
+      "linux-aarch64-a2b3-verl-speco-karc-fed-4",
+      "linux-aarch64-a2b3-verl-speco-karc-fed-8"
     ],
     "verl-project/verl-ascend-recipe": [
       "linux-aarch64-a3-verl-recipe-fed-16",
@@ -1426,6 +1431,18 @@
       "ascend-hk-001",
       "wlcb-001"
     ],
+    "linux-aarch64-a2b3-verl-speco-karc-fed-1": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-verl-speco-karc-fed-2": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-verl-speco-karc-fed-4": [
+      "karc"
+    ],
+    "linux-aarch64-a2b3-verl-speco-karc-fed-8": [
+      "karc"
+    ],
     "linux-aarch64-a2b4-fed-1": [
       "gy-001",
       "karc"
@@ -1601,6 +1618,11 @@
       "cn12-001",
       "mind-third-ci",
       "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-800i-1": [
+      "aiframework",
+      "cn12-001",
+      "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-16-vllm-bench-p1": [
       "aiframework",
@@ -2420,20 +2442,16 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-800t-sgl-kernel-feds-16": [
-      "openmerlin-guiyang-004",
-      "openmerlin-guiyang-005"
+      "openmerlin-guiyang-004"
     ],
     "linux-aarch64-a3-800t-sgl-kernel-feds-2": [
-      "openmerlin-guiyang-004",
-      "openmerlin-guiyang-005"
+      "openmerlin-guiyang-004"
     ],
     "linux-aarch64-a3-800t-sgl-kernel-feds-4": [
-      "openmerlin-guiyang-004",
-      "openmerlin-guiyang-005"
+      "openmerlin-guiyang-004"
     ],
     "linux-aarch64-a3-800t-sgl-kernel-feds-8": [
-      "openmerlin-guiyang-004",
-      "openmerlin-guiyang-005"
+      "openmerlin-guiyang-004"
     ],
     "linux-aarch64-a3-800t-sglang-feds-16": [
       "openmerlin-guiyang-004",
