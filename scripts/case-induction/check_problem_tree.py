@@ -10,7 +10,7 @@
     1  存在问题：逐条打印（节点 id / href / 原因），最后一行是汇总。
 
 检查项（把 .claude/skills/case-induction/SKILL.md 硬性规则 4「叶子锚点必须指向
-案例库中真实存在的标题」的人工检查变成机器校验）:
+案例库中真实存在的标题」、规则 5「新增叶子必须带 badge 归属」的人工检查变成机器校验）:
     a. 结构：JSON 可解析；start 指向的节点存在；每个 branches[].to 都指向存在的节点。
     b. 每个叶子的 links[].href：
        - 站内链接（以 /docs/ 开头）：去掉该前缀与末尾斜杠、加 .md 后缀，文件必须存在于
@@ -18,6 +18,8 @@
        - 站外链接（以 http:// 或 https:// 开头）：不校验、不联网，只在汇总里计数。
        - 其他格式（空字符串、相对路径、裸锚点等）：判为失败。
     c. 被链接的页面里出现重复的显式锚点 id：判为失败（目标不唯一）。
+    d. badge 归属：每个叶子必须带 badge，取值在白名单内（枚举唯一权威：
+       scripts/case-induction/export_tree_view.py 的 BADGE_TEXT）。
 
 说明:
     - 依赖仅 Python 3.7+ 标准库；默认路径按本脚本位置推出仓库根目录。
@@ -31,6 +33,9 @@ import os
 import re
 import sys
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from export_tree_view import BADGE_TEXT  # noqa: E402  (badge 枚举的唯一权威)
+
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 DEFAULT_TREE = os.path.join(REPO_ROOT, "docs", "assets", "problem-tree.json")
 DEFAULT_DOCS_DIR = os.path.join(REPO_ROOT, "docs")
@@ -42,7 +47,7 @@ ATTR_BLOCK_RE = re.compile(r"\{[^{}]*\}")
 ANCHOR_ID_RE = re.compile(r"#([\w.-]+)")
 FENCE_RE = re.compile(r"^\s*(`{3,}|~{3,})")  # 围栏代码块：其中的 { #id } 不是锚点
 
-KIND_TEXT = {"a": "结构", "b": "链接", "c": "锚点"}
+KIND_TEXT = {"a": "结构", "b": "链接", "c": "锚点", "d": "归属"}
 LINK_KINDS = ("links_internal_anchor", "links_internal_page", "links_external", "links_other")
 
 
@@ -119,6 +124,19 @@ def reachable_nodes(nodes, start):
             if isinstance(to, str) and to in nodes:
                 stack.append(to)
     return seen
+
+
+def check_badges(leaves, problems, stats):
+    """检查项 d：每个叶子必须带 badge，且在 BADGE_TEXT 白名单内。"""
+    allowed = ", ".join(BADGE_TEXT)
+    for leaf_id, leaf in leaves:
+        badge = leaf.get("badge")
+        if not isinstance(badge, str) or not badge:
+            problems.append(("d", f"节点 {leaf_id}：叶子缺少 badge 归属（可选值：{allowed}）"))
+        elif badge not in BADGE_TEXT:
+            problems.append(("d", f"节点 {leaf_id}：badge={badge!r} 不在白名单（可选值：{allowed}）"))
+        else:
+            stats["badge_ok"] += 1
 
 
 def check_links(leaves, docs_dir, problems, stats):
@@ -203,6 +221,7 @@ def main():
         problems.append(("a", f"无法读取或解析决策树 {args.tree}：{e}"))
 
     nodes, start, leaves = check_structure(tree, problems, stats)
+    check_badges(leaves, problems, stats)
     pages = check_links(leaves, args.docs_dir, problems, stats)
 
     # CI 上同时输出 GitHub 注解（::error::），PR 页面可直接看到失败原因
@@ -213,7 +232,7 @@ def main():
     orphans = sorted(set(nodes) - reachable_nodes(nodes, start))
     summary = (
         f"节点 {len(nodes)} 个（不可达 {len(orphans)} 个），"
-        f"叶子 {len(leaves)} 个（无 links {stats['leaves_no_links']} 个），"
+        f"叶子 {len(leaves)} 个（无 links {stats['leaves_no_links']} 个，badge 合法 {stats['badge_ok']} 个），"
         f"分支引用 {stats['branches']} 个（悬空 {stats['dangling']} 个），"
         f"链接 {sum(stats[k] for k in LINK_KINDS)} 个"
         f"（站内带锚点 {stats['links_internal_anchor']} / 站内不带锚点 {stats['links_internal_page']}"
@@ -224,7 +243,7 @@ def main():
 
     if problems:
         by_kind = collections.Counter(kind for kind, _ in problems)
-        detail = " / ".join(f"{KIND_TEXT[kind]} {by_kind[kind]}" for kind in "abc" if by_kind[kind])
+        detail = " / ".join(f"{KIND_TEXT[kind]} {by_kind[kind]}" for kind in "abcd" if by_kind[kind])
         print(f"{fail_prefix}决策树校验未通过：共 {len(problems)} 个问题（{detail}）；{summary}")
         return 1
     print(f"[通过] 决策树校验通过：{summary}")

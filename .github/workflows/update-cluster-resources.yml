@@ -36,22 +36,7 @@ jobs:
         run: python3 scripts/cluster-resources/update_cluster_resources.py
 
       - name: Sensitive check on generated docs
-        run: |
-          fail=0
-          pattern='(10\.[0-9]{1,3}|172\.(1[6-9]|2[0-9]|3[01])|192\.168)\.[0-9]{1,3}\.[0-9]{1,3}'
-          pattern="$pattern|[A-Za-z0-9][A-Za-z0-9.-]*\.internal"
-          pattern="$pattern|base_image/ascend-ci"
-          pattern="$pattern|liqo\.io/managed-by-namespace-map[[:space:]]*[=:][[:space:]]*[^[:space:]<>]+"
-          pattern="$pattern|opensourceways/ascend-ci-deployment/(pull|issues)/[0-9]+"
-          pattern="$pattern|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
-          pattern="$pattern|-----BEGIN [A-Z ]*PRIVATE KEY-----"
-          hits=$(grep -rnE "$pattern" docs/cluster-resources.md docs/assets/cluster-resources.json || true)
-          if [ -n "$hits" ]; then
-            echo "::error::sensitive pattern detected in generated cluster resources"
-            echo "$hits"
-            fail=1
-          fi
-          exit $fail
+        run: bash scripts/case-induction/sensitive_check.sh docs/cluster-resources.md docs/assets/cluster-resources.json
 
       - name: Commit updated cluster resources
         run: |

@@ -1,25 +1,15 @@
 # issue-router：按故障域自动打标 + 分配负责人
 
+> 脚本总索引见 [../README.md](../README.md)。
+
 新 issue 进来后，按标题/正文关键词判断故障域，打 `domain:*` 标签并 assign 对应负责人；
 没有固定负责人的故障域按 issue 创建时间（UTC+8）星期几轮转。
 
 ## 故障域与负责人
 
-| 故障域 | 标签 | 负责人 |
-|---|---|---|
-| 依赖/缓存/代码获取 | `domain:deps-cache-code` | `ccijunk` |
-| 镜像与构建 | `domain:image-build` | `JavaPythonAIForBAT` |
-| 调度/资源供给 | `domain:scheduling` | `Goalina` |
-| NPU/驱动/通信 | `domain:npu-driver` | 周一至周三 `KadenZhang3321`，周四至周五 `Longwt123`，周末按周一 |
-| 平台控制面 | `domain:control-plane` | 同上 |
-| 容器初始化/启动 | `domain:container-init` | 同上 |
-| 存储/共享盘 | `domain:storage` | 同上 |
-| 网络/出口 | `domain:network` | 同上 |
-| 周期汇总 | `domain:summary` | 同上 |
-| 未分类/其他（低置信） | `domain:unknown` | 同上，留给人工复核 |
-
-配置在 [owners.json](owners.json)，改人只需改这个文件（`weekday_owners` 的键是
-Python `weekday()`：0=周一 … 6=周日）。
+故障域、标签、固定负责人与星期轮转全部配置在 [owners.json](owners.json)
+（唯一事实源，改人只需改它）：`domains[].owner` 为 null 的域按创建时间取
+`weekday_owners`，键是 Python `weekday()`：0=周一 … 6=周日。本文件不再手抄名单。
 
 ## 文件
 
@@ -32,13 +22,10 @@ Python `weekday()`：0=周一 … 6=周日）。
 
 ## 分类逻辑
 
-1. 标题命中 `skip_title_regex`（`[周报指标`、`[自助解决]`、兜底打标验证）→ 不分配。
-2. 标题含「问题汇总」→ `domain:summary`。
-3. 其余对「标题 + 正文」做加权关键词打分（规则见 `classify_issue.py` 的 `RULES`）：
-   - 最高分 ≥ `min_score` 且领先第二名 ≥ `min_margin` → 对应故障域；
-   - 否则 → `domain:unknown`，负责人仍按星期轮转，等人工复核改标签。
-4. 负责人 = 该故障域的固定负责人；没有固定负责人则按创建时间星期几取
-   `weekday_owners`（周六/周日按周一算）。
+阈值与跳过规则（`owners.json` 的 `min_score` / `min_margin` / `min_score_title` /
+`min_margin_title` / `skip_title_regex`）以 `owners.json` 为准；打分流程、关键词表
+`RULES` 与标题「问题汇总」等特判以 `classify_issue.py`（含顶部 docstring）为准。
+本文件不重复这些数值与规则。
 
 关键词是启发式，**只用于分流，不用于定责**：标签可以随时人工改，负责人跟着标签走。
 

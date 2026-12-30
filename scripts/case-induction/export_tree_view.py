@@ -30,6 +30,7 @@ BADGE_TEXT = {
     "check-resource": "检查资源申请",
     "check-github": "检查 GitHub 配置",
     "ci-infra": "基础设施处理",
+    "other": "自行判断",
 }
 
 

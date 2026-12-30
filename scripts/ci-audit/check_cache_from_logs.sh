@@ -4,58 +4,21 @@ set -euo pipefail
 # ==============================================================================
 # CI 缓存审计脚本 — 基于 GitHub Actions 运行日志 + 部署仓库接线状态分析
 #
-# 缓存维度分两类（详见 docs/cache-audit-strategy-zh.md）：
+# 检测策略（A/B 两类维度、证据模式、判定优先级）以
+# docs/cache-audit-strategy-zh.md 为准；缓存维度与列顺序以 repo_table.py
+# 的 CACHE_DIMS 为准；repos.txt 行格式与默认值语义见 repos.txt 开头注释。
 #
-#   A. 项目自配型（项目仓库可见，日志可验证）：
-#      CCache / uv / runs-on cache —— 只扫 job 日志
+# 流程：REST 取 runs → 收集最多 MAX_CANDIDATES 个 NPU job 候选 → 扫描
+# MAX_LOGS_TO_CHECK 个日志聚合证据 → 部署仓库接线 grep（0 API 调用）→
+# repo 级 PARALLEL 并发输出审计表。
 #
-#   B. 基建注入型（由 ascend-ci-deployment 的 pod template 注入，项目仓库
-#      workflow 与日志中基本不可见，不能扫项目仓库来判定）：
-#      BuildKit —— postStart: buildkit-acquire + docker buildx create
-#                  --driver remote --use，共享 buildkitd 的 PVC 层缓存
-#                  服务端自动生效，项目无需 cache-from/cache-to
-#      Squid    —— runner/job pod env 注入 HTTP_PROXY（透明代理）
-#      git-cdn  —— postStart git config url.insteadOf（透明改写）
-#      B 类以部署仓库接线状态为权威判定（DEPLOY_REPO_DIR 本地克隆 +
-#      grep），job 日志运行时证据为补充。
-#
-# 优化策略（v5）：
-#   1. REST 获取 runs（success+failure）
-#   2. 候选收集：从 runs 中收集最多 MAX_CANDIDATES 个 NPU job 候选
-#   3. 聚合证据：Phase 2 扫描多个候选日志，对每种缓存类型取"任一日志有正面证据→✅"
-#   4. 并发：repo 级 PARALLEL 并发处理
-#   5. 全量扫描：设 MAX_NPU_SEARCH=0 触发全量模式（内部 cap 200 runs + 30 candidates
-#      + unlimited log aggregation），避免 API rate limit (5000/hr) 耗尽导致静默失败
-#   6. 基建注入型维度：部署仓库本地克隆 grep（0 API 调用，权威），
-#      日志仅提供运行时补充证据（buildkitd remote driver / CACHED /
-#      Runner is running behind proxy 等）
-#
-# 标记图例：
-#   ✅ = confirmed in use（部署侧已接线 或 日志/工作流中找到使用证据）
-#   ❌ = confirmed NOT in use（部署侧未接线 或 有反面证据且无正面证据）
-#   -  = unknown（无证据或无法确定）
-#
-# 检测维度（6 列）：
-#   CCache / uv —— 基于 job 日志
-#   BuildKit / Squid / git-cdn —— 部署仓库接线（权威）+ job 日志（运行时）
-#   runs-on/cache —— runs-on 的 S3 后端 Actions 缓存（runs-on/cache@v5），
-#                    项目侧可见，workflow 静态扫 + 日志
-#
-# repos.txt 格式：
-#   org/repo                           — 自动模式
-#   org/repo|workflow-file.yml         — 定向模式，REST 翻页搜指定 workflow
-#   可选默认值列（第 3 列起）：ccache|uv|buildkit|squid|gitcdn|runson
-#
-# 环境变量（设 0 = 全量模式，内部使用 cap 防止 rate limit）：
-#   DEPLOY_REPO_DIR   — ascend-ci-deployment 本地克隆路径（基建注入型维度的
-#                       权威数据源；未设置/不存在时 B 类维度降级为仅日志判定）
-#   RUNNER_FILTER     — runner label 过滤词（逗号分隔），默认 "linux-aarch64,linux-amd64"
-#   MAX_NPU_SEARCH    — 最多搜多少个 run，默认 50；0 = 全量模式（cap 200）
-#   MAX_CANDIDATES    — Phase 1 最多收集多少个候选 job，默认 15；0 = 全量模式（cap 30）
-#   MAX_LOGS_TO_CHECK — Phase 2 最多下载多少个候选日志做聚合，默认 10；0 = 无上限（全量聚合）
-#   PARALLEL          — 并发 repo 数，默认 4
-#   AUDIT_TOKENS      — 逗号分隔的 token 列表，按 repo 轮询分散 API 限额（默认用 GH_TOKEN）
-#   CCACHE_KEYWORD    — ccache 检测关键词（默认 "ccache"）
+# 环境变量（默认值以下方 `VAR=${VAR:-default}` 赋值为准，设 0 = 全量模式）：
+#   DEPLOY_REPO_DIR   — ascend-ci-deployment 本地克隆（B 类维度权威数据源；未设时降级为仅日志）
+#   RUNNER_FILTER     — runner label 过滤词（逗号分隔）
+#   MAX_NPU_SEARCH / MAX_CANDIDATES / MAX_LOGS_TO_CHECK — 扫 run / 候选 job / 下载日志的上限
+#   PARALLEL          — 并发 repo 数
+#   AUDIT_TOKENS      — 逗号分隔的 token 列表，按 repo 轮询（默认用 GH_TOKEN）
+#   CCACHE_KEYWORD    — ccache 检测关键词
 # ==============================================================================
 
 if ! command -v jq &>/dev/null; then
@@ -100,6 +63,10 @@ BUILDKIT_PROGRESS_PATTERN='#[0-9]+ \[internal\] load (build definition|metadata)
 BUILDKIT_COUNTER_PATTERN='Step [0-9]+/[0-9]+ :|Cannot connect to the Docker daemon|docker: command not found'
 # git-cdn 运行时证据：透明改写只在 git 报错/verbose 时露出真实 URL
 GITCDN_LOG_PATTERN='git-cdn-service\.git-cdn'
+# 部署侧接线特征（策略文档按这些常量名引用，改这里即可）
+WIRING_BUILDKIT_PATTERN='buildkit-acquire|docker buildx create|BUILDKITD_ADDR'
+WIRING_SQUID_PATTERN='squid-cache\.squid\.svc\.cluster\.local|squid-ca-cert'
+WIRING_GITCDN_PATTERN='git-cdn-service'
 RUNNER_FILTER="${RUNNER_FILTER:-linux-aarch64,linux-amd64}"
 MAX_NPU_SEARCH="${MAX_NPU_SEARCH:-50}"
 MAX_CANDIDATES="${MAX_CANDIDATES:-15}"
@@ -138,7 +105,7 @@ if [ "$MAX_CANDIDATES" = "0" ]; then
 fi
 # MAX_LOGS_TO_CHECK=0 remains unlimited (log downloads don't use API rate limit)
 
-echo "Log-based Cache Audit Configuration (v5 — logs + deployment wiring):"
+echo "Log-based Cache Audit Configuration (logs + deployment wiring):"
 echo " - CCache Keyword:   $CCACHE_KEYWORD"
 echo " - Runner Filter:    $RUNNER_FILTER (regex: $RUNNER_REGEX)"
 if [ -n "$DEPLOY_REPO_DIR" ] && [ -d "$DEPLOY_REPO_DIR" ]; then
@@ -333,7 +300,7 @@ scan_deployment_wiring() {
 
     if [ "$infra_wired_buildkit" = false ]; then
         line=$(grep -rm1 -E --include='*.yaml' --include='*.yml' --exclude-dir=.git \
-            'buildkit-acquire|docker buildx create|BUILDKITD_ADDR' $roots 2>/dev/null) || true
+            "$WIRING_BUILDKIT_PATTERN" $roots 2>/dev/null) || true
         if [ -n "$line" ]; then
             infra_wired_buildkit=true
             line="${line#$DEPLOY_REPO_DIR/}"
@@ -342,7 +309,7 @@ scan_deployment_wiring() {
     fi
     if [ "$infra_wired_squid" = false ]; then
         line=$(grep -rm1 -E --include='*.yaml' --include='*.yml' --exclude-dir=.git \
-            'squid-cache\.squid\.svc\.cluster\.local|squid-ca-cert' $roots 2>/dev/null) || true
+            "$WIRING_SQUID_PATTERN" $roots 2>/dev/null) || true
         if [ -n "$line" ]; then
             infra_wired_squid=true
             line="${line#$DEPLOY_REPO_DIR/}"
@@ -351,7 +318,7 @@ scan_deployment_wiring() {
     fi
     if [ "$infra_wired_gitcdn" = false ]; then
         line=$(grep -rm1 -E --include='*.yaml' --include='*.yml' --exclude-dir=.git \
-            'git-cdn-service' $roots 2>/dev/null) || true
+            "$WIRING_GITCDN_PATTERN" $roots 2>/dev/null) || true
         if [ -n "$line" ]; then
             infra_wired_gitcdn=true
             line="${line#$DEPLOY_REPO_DIR/}"
@@ -389,7 +356,7 @@ scan_workflows_static() {
         fi
 
         if [ "$static_runson" = false ]; then
-            line=$(printf '%s' "$content" | grep -m1 -E "runs-on/cache" 2>/dev/null) || true
+            line=$(grep -m1 -E "runs-on/cache" <<< "$content" 2>/dev/null) || true
             if [ -n "$line" ]; then
                 static_runson=true
                 static_ev_runson="workflow静态: ${line:0:200}"
@@ -589,6 +556,33 @@ search_log_evidence() {
 # Process one repo (Phase 1 + Phase 2)
 # Output: writes markdown row to $OUTDIR/${safe}.row, stats to $OUTDIR/${safe}.stat
 # ==============================================================================
+# 写单个 repo 的统计行：<输出文件> <各缓存维度计数，顺序同 repo_table.CACHE_DIMS> <no_cache> <no_npu> <error>
+# 维度顺序以 repo_table.CACHE_DIMS 为准（跨文件一致性由 test_consistency.py 校验）。
+write_stat() {
+    local out="$1"
+    shift
+    local IFS='|'
+    echo "$*" > "$out"
+}
+
+# 组装一行审计输出：<repo> <run> <runner> <各缓存维度标记，顺序同 repo_table.CACHE_DIMS> <evidence>
+# 所有输出分支（正常 / 无 NPU job / 无日志 / 处理失败）都走这里，列数只维护这一处；
+# 与 CACHE_DIMS 的对齐由 test_consistency.py 校验。
+format_row() {
+    local repo="$1" run="$2" runner="$3"
+    shift 3
+    # 最后一个参数是 evidence，其余是各维度标记（顺序同 repo_table.CACHE_DIMS）；
+    # 列数由调用参数决定，本函数不写死维度数。
+    local count=$#
+    local evidence="${!count}"
+    local -a cells=("$repo" "$run" "$runner" "${@:1:count-1}" "$evidence")
+    local row="" cell
+    for cell in "${cells[@]}"; do
+        row+="| ${cell} "
+    done
+    printf '%s|\n' "$row"
+}
+
 process_repo() {
     local LINE="$1"
     local OUTDIR="$2"
@@ -622,7 +616,6 @@ process_repo() {
     local candidates=""
     local candidate_count=0
     local runs_scanned=0
-    local npu_found=false
 
     # Get runs: GraphQL (common) or REST (workflow filter fallback)
     # NOTE: || true needed because set -e would kill the background process
@@ -645,7 +638,6 @@ process_repo() {
         npu_jobs=$(get_npu_jobs "$REPO" "$run_id") || npu_jobs=""
 
         if [ -n "$npu_jobs" ]; then
-            npu_found=true
             while IFS='|' read -r job_id job_name job_labels; do
                 [ -z "$job_id" ] && continue
                 candidates="$candidates"$'\n'"$run_id|$run_branch|$run_name|$job_id|$job_name|$job_labels"
@@ -659,24 +651,23 @@ process_repo() {
     # ===== No NPU jobs found =====
     if [ "$candidate_count" -eq 0 ]; then
         # B 类维度不依赖项目日志，无 NPU job 时仍按部署侧接线判定
-        local nb_mark ns_mark ng_mark nr_mark
-        nb_mark="-"; ns_mark="-"; ng_mark="-"
-        if [ "$infra_wired_buildkit" = true ]; then nb_mark="✅"; s_buildkit=1
-        elif [ "$infra_found" = "found" ]; then nb_mark="❌"; s_no_cache=1; fi
-        if [ "$infra_wired_squid" = true ]; then ns_mark="✅"; s_squid=1
-        elif [ "$infra_found" = "found" ]; then ns_mark="❌"; s_no_cache=1; fi
-        if [ "$infra_wired_gitcdn" = true ]; then ng_mark="✅"; s_gitcdn=1
-        elif [ "$infra_found" = "found" ]; then ng_mark="❌"; s_no_cache=1; fi
+        local ccache_mark="-" uv_mark="-" buildkit_mark="-" squid_mark="-" gitcdn_mark="-" runson_mark="-"
+        if [ "$infra_wired_buildkit" = true ]; then buildkit_mark="✅"; s_buildkit=1
+        elif [ "$infra_found" = "found" ]; then buildkit_mark="❌"; s_no_cache=1; fi
+        if [ "$infra_wired_squid" = true ]; then squid_mark="✅"; s_squid=1
+        elif [ "$infra_found" = "found" ]; then squid_mark="❌"; s_no_cache=1; fi
+        if [ "$infra_wired_gitcdn" = true ]; then gitcdn_mark="✅"; s_gitcdn=1
+        elif [ "$infra_found" = "found" ]; then gitcdn_mark="❌"; s_no_cache=1; fi
         local row=""
         if [ "$runs_scanned" -gt 0 ]; then
-            row="| $REPO | (scanned $runs_scanned runs) | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No NPU runner jobs found in last $runs_scanned runs |"
+            row=$(format_row "$REPO" "(scanned $runs_scanned runs)" "-" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "No NPU runner jobs found in last $runs_scanned runs")
             s_no_npu=1
         else
-            row="| $REPO | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No completed runs / no access |"
+            row=$(format_row "$REPO" "-" "-" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "No completed runs / no access")
             s_error=1
         fi
         echo "$row" > "$row_file"
-        echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+        write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
         rm -rf "$log_dir"
         return 0
     fi
@@ -702,7 +693,7 @@ process_repo() {
     local sorted_candidates
     sorted_candidates=$(echo "$candidates" | grep -v '^$' | sort -t'|' -k1 -rn | uniq) || sorted_candidates=""
 
-    while IFS='|' read -r c_run_id c_run_branch c_run_name c_job_id c_job_name c_job_labels; do
+    while IFS='|' read -r c_run_id c_run_branch c_run_name c_job_id _ c_job_labels; do
         [ -z "$c_job_id" ] && continue
 
         # Limit how many logs we download for aggregation (0 = unlimited)
@@ -810,7 +801,7 @@ process_repo() {
             agg_counter_runson="$counter_evidence_runson"
         fi
 
-        # Early exit: all 6 cache types have positive evidence, no need to check more logs
+        # Early exit: all cache types have positive evidence, no need to check more logs
         if [ "$agg_ccache" = true ] && [ "$agg_uv" = true ] \
            && [ "$agg_buildkit" = true ] && [ "$agg_squid" = true ] && [ "$agg_gitcdn" = true ] && [ "$agg_runson" = true ]; then
             break
@@ -830,29 +821,30 @@ process_repo() {
         first_job_id=$(echo "$first_candidate" | cut -d'|' -f4)
         first_runner=$(echo "$first_candidate" | cut -d'|' -f6)
         first_url="https://github.com/${REPO}/actions/runs/${first_run_id}/job/${first_job_id}"
-        local nb_mark ns_mark ng_mark nr_mark nb_ev="" ns_ev="" ng_ev="" nr_ev=""
-        nb_mark="-"; ns_mark="-"; ng_mark="-"; nr_mark="-"
-        if [ "$infra_wired_buildkit" = true ]; then nb_mark="✅"; nb_ev="$infra_ev_buildkit"; s_buildkit=1
-        elif [ "$infra_found" = "found" ]; then nb_mark="❌"; nb_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then nb_ev="未在部署仓库找到该项目"
-        else nb_ev="部署仓库不可用"; fi
-        if [ "$infra_wired_squid" = true ]; then ns_mark="✅"; ns_ev="$infra_ev_squid"; s_squid=1
-        elif [ "$infra_found" = "found" ]; then ns_mark="❌"; ns_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then ns_ev="未在部署仓库找到该项目"
-        else ns_ev="部署仓库不可用"; fi
-        if [ "$infra_wired_gitcdn" = true ]; then ng_mark="✅"; ng_ev="$infra_ev_gitcdn"; s_gitcdn=1
-        elif [ "$infra_found" = "found" ]; then ng_mark="❌"; ng_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then ng_ev="未在部署仓库找到该项目"
-        else ng_ev="部署仓库不可用"; fi
-        if [ "$static_runson" = true ]; then nr_mark="✅"; nr_ev="$static_ev_runson"; s_runson=1; fi
+        local buildkit_mark="-" squid_mark="-" gitcdn_mark="-" runson_mark="-"
+        local buildkit_ev="" squid_ev="" gitcdn_ev=""
+        local ccache_mark="-" uv_mark="-"
+        if [ "$infra_wired_buildkit" = true ]; then buildkit_mark="✅"; buildkit_ev="$infra_ev_buildkit"; s_buildkit=1
+        elif [ "$infra_found" = "found" ]; then buildkit_mark="❌"; buildkit_ev="部署侧未接线"; s_no_cache=1
+        elif [ "$infra_found" = "notfound" ]; then buildkit_ev="未在部署仓库找到该项目"
+        else buildkit_ev="部署仓库不可用"; fi
+        if [ "$infra_wired_squid" = true ]; then squid_mark="✅"; squid_ev="$infra_ev_squid"; s_squid=1
+        elif [ "$infra_found" = "found" ]; then squid_mark="❌"; squid_ev="部署侧未接线"; s_no_cache=1
+        elif [ "$infra_found" = "notfound" ]; then squid_ev="未在部署仓库找到该项目"
+        else squid_ev="部署仓库不可用"; fi
+        if [ "$infra_wired_gitcdn" = true ]; then gitcdn_mark="✅"; gitcdn_ev="$infra_ev_gitcdn"; s_gitcdn=1
+        elif [ "$infra_found" = "found" ]; then gitcdn_mark="❌"; gitcdn_ev="部署侧未接线"; s_no_cache=1
+        elif [ "$infra_found" = "notfound" ]; then gitcdn_ev="未在部署仓库找到该项目"
+        else gitcdn_ev="部署仓库不可用"; fi
+        if [ "$static_runson" = true ]; then runson_mark="✅"; s_runson=1; fi
         if [ "$log_no_pkg_activity" = 1 ]; then
-            row="| $REPO | (NPU jobs found, no pkg activity) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
+            row=$(format_row "$REPO" "(NPU jobs found, no pkg activity)" "$first_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "NPU runner jobs found but no package installation in recent logs; ${buildkit_ev}; ${squid_ev}; ${gitcdn_ev} — [查看]($first_url)")
         else
-            row="| $REPO | (NPU jobs found, log download failed) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
+            row=$(format_row "$REPO" "(NPU jobs found, log download failed)" "$first_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${buildkit_ev}; ${squid_ev}; ${gitcdn_ev} — [查看]($first_url)")
         fi
         s_error=1
         echo "$row" > "$row_file"
-        echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+        write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
         rm -rf "$log_dir"
         return 0
     fi
@@ -949,9 +941,9 @@ process_repo() {
     # Sanitize: replace pipe chars to prevent markdown table column corruption
     evidence="${evidence//|/¦}"
 
-    row="| $REPO | $repo_run | $repo_runner | $ccache_mark | $uv_mark | $buildkit_mark | $squid_mark | $gitcdn_mark | $runson_mark | ${evidence:0:400} $job_link |"
+    row=$(format_row "$REPO" "$repo_run" "$repo_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "${evidence:0:400} $job_link")
     echo "$row" > "$row_file"
-    echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+    write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
 
     rm -rf "$log_dir"
 }
@@ -1023,8 +1015,8 @@ for line in "${REPO_LINES[@]}"; do
     if [ -f "$row_file" ]; then
         cat "$row_file"
     else
-        echo "| $REPO | - | - | - | - | - | - | - | - | Processing error — no output |"
-        echo "0|0|0|0|0|0|0|0|1" > "$stat_file"
+        format_row "$REPO" "-" "-" "-" "-" "-" "-" "-" "-" "Processing error — no output" | tee "$row_file"
+        write_stat "$stat_file" 0 0 0 0 0 0 0 0 1
     fi
 
     if [ -f "$stat_file" ]; then

@@ -28,9 +28,6 @@ INCREMENTAL  = len(sys.argv) > 5 and sys.argv[5].lower() in ('true', '1', 'yes')
 CST = timezone(timedelta(hours=8))
 TODAY = datetime.now(CST).strftime("%Y-%m-%d")
 
-TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
-TABLE_END   = "<!-- CACHE_AUDIT_TABLE_END -->"
-
 CHECK_MARK = "\u2705"  # ✅
 CROSS_MARK = "\u274c"  # ❌
 
@@ -43,7 +40,7 @@ def empty_marks():
 
 
 # ---------- 读取 repos.txt 默认值 ----------
-# 格式: org/repo|workflow.yml|ccache|uv|buildkit|squid|gitcdn|runson
+# 行格式见 repos.txt 开头注释；默认值列从 parts[2] 起按 repo_table.CACHE_DIMS 顺序取值
 # 默认值从 parts[2] 开始，依次对应 DIMS
 defaults = {}  # repo -> tuple(str|None, ...)
 
@@ -67,13 +64,13 @@ with open(REPO_MD) as f:
 
 # ---------- 解析现有表格值（保留旧值用） ----------
 # 支持两种表格形态（见 repo_table.py）：
-#   - Markdown 表：6 个缓存列（历史格式）
-#   - HTML 表：6 个缓存列 + a2/a3/a5 三列（Repo 页的 Karmada Integration 分组表头）
+#   - Markdown 表：缓存列 = CACHE_DIMS（历史格式）
+#   - HTML 表：缓存列 = CACHE_DIMS + a2/a3/a5 三列（Repo 页的 Karmada Integration 分组表头）
 # a2/a3/a5 由人工维护，这里只负责原样保留，审计脚本不覆盖。
 existing = {}
 existing_full = {}
 repos_ordered = []
-if TABLE_START in content and TABLE_END in content:
+if repo_table.TABLE_START in content and repo_table.TABLE_END in content:
     order, parsed_rows = repo_table.parse(content)
     repos_ordered = order
     for repo, cells in parsed_rows.items():
@@ -81,7 +78,7 @@ if TABLE_START in content and TABLE_END in content:
         existing[repo] = tuple(cells[:len(DIMS)])
 
 # ---------- 解析审计结果（原始脚本输出） ----------
-# 审计行: | repo | run | runner | ccache | uv | buildkit | squid | gitcdn | runson | evidence |
+# 审计行: | repo | run | runner | <CACHE_DIMS 顺序的缓存格> | evidence |
 raw_results = {}
 
 # newline='\n'：不把行内残留的 \r（来自日志/run 名）当作换行，避免整行被截断
@@ -135,9 +132,6 @@ for repo in repos_ordered:
     karmada = (karmada + ["-"] * len(repo_table.KARMADA_DIMS))[:len(repo_table.KARMADA_DIMS)]
     rows[repo] = cells + karmada
 
-new_table = repo_table.TABLE_START + "\n" + repo_table.render(content, repos_ordered, rows) \
-    + "\n" + repo_table.TABLE_END
-
 # ---------- 构建注释 footer（图例 / 时间 / 来源各自独立成行） ----------
 mode_label = "incremental" if INCREMENTAL else "full scan"
 footer_lines = [
@@ -152,20 +146,12 @@ if RUN_URL:
 footer = "\n".join(footer_lines)
 
 # ---------- 替换 Repo.md 中的表格区域 ----------
-if TABLE_START in content and TABLE_END in content:
-    new_content = re.sub(
-        re.escape(TABLE_START) + r".*?" + re.escape(TABLE_END),
-        new_table,
-        content,
-        flags=re.DOTALL
-    )
-else:
-    new_content = content.rstrip() + "\n\n" + new_table
+new_content = repo_table.replace_table(content, repos_ordered, rows)
 
 # footer 始终紧跟在表格之后：截断 TABLE_END 之后的所有旧内容，再追加新 footer
-idx = new_content.find(TABLE_END)
+idx = new_content.find(repo_table.TABLE_END)
 if idx != -1:
-    new_content = new_content[:idx + len(TABLE_END)]
+    new_content = new_content[:idx + len(repo_table.TABLE_END)]
 new_content = new_content.rstrip() + "\n\n" + footer + "\n"
 
 with open(REPO_MD, "w") as f:
