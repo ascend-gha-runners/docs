@@ -1,18 +1,27 @@
 #!/usr/bin/env python3
 """跨文件一致性门禁：锁住「同一规则在多处出现」的副本，防止改一半漂移。
 
-- `repos.txt` 表头与每行字段数 ↔ `repo_table.CACHE_DIMS`（维度顺序唯一权威）
-- `check_cache_from_logs.sh` 输出表头/统计字段数 ↔ `repo_table.CACHE_DIMS`
-- `problem-report.js` 的 `LEAF_BADGES` ↔ `export_tree_view.BADGE_TEXT`（badge 枚举）
+锁定的对象与唯一事实源：
+- 缓存维度顺序：`repo_table.CACHE_DIMS`（权威）↔ `repos.txt` 表头与行字段数
+  ↔ `check_cache_from_logs.sh` 输出表头 / 输出行 mark 变量 / `write_stat` 参数 /
+  stat 读取变量 ↔ `repo_table.CACHE_HEADERS` ↔ `docs/cache-audit-strategy-zh.md`
+  引用的 `WIRING_*_PATTERN` 常量与图例文案。
+- badge 归属枚举：`export_tree_view.BADGE_TEXT`（权威）↔ `problem-report.js`
+  的 `LEAF_BADGES`（key 与文案）。
+- 决策树路径表：`case-induction/tree-view.md` 必须与 `export_tree_view.py` 的
+  当前输出同步（忽略时间戳与「🆕 新增」基线标记）。
 """
 
+import html
 import os
 import re
+import shlex
+import subprocess
+import sys
+import tempfile
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(os.path.dirname(HERE))
-
-import sys  # noqa: E402
 
 for _sub in ("scripts/ci-audit", "scripts/case-induction"):
     _p = os.path.join(REPO_ROOT, _sub)
@@ -22,10 +31,46 @@ for _sub in ("scripts/ci-audit", "scripts/case-induction"):
 import repo_table  # noqa: E402
 import export_tree_view  # noqa: E402
 
+# 维度 key 到脚本内变量名 / 显示名的映射（维度集合本身以 CACHE_DIMS 为准）。
+DIM_SH = {
+    "ccache": {"mark": "ccache_mark", "stat": "s_ccache", "read": "sc"},
+    "uv": {"mark": "uv_mark", "stat": "s_uv", "read": "su"},
+    "buildkit": {"mark": "buildkit_mark", "stat": "s_buildkit", "read": "sbk"},
+    "squid": {"mark": "squid_mark", "stat": "s_squid", "read": "ssq"},
+    "gitcdn": {"mark": "gitcdn_mark", "stat": "s_gitcdn", "read": "sgc"},
+    "runson": {"mark": "runson_mark", "stat": "s_runson", "read": "srs"},
+}
+STAT_TAIL_VARS = ("s_no_cache", "s_no_npu", "s_error")
+READ_TAIL_VARS = ("sn", "snn", "se")
+WIRING_CONSTANTS = (
+    "WIRING_BUILDKIT_PATTERN",
+    "WIRING_SQUID_PATTERN",
+    "WIRING_GITCDN_PATTERN",
+)
+
 
 def _read(*parts):
     with open(os.path.join(REPO_ROOT, *parts), encoding="utf-8") as f:
         return f.read()
+
+
+def _norm(label):
+    """表头 / 文案归一化：反转义 HTML 实体后只保留小写字母数字。"""
+    return re.sub(r"[^a-z0-9]", "", html.unescape(label).lower())
+
+
+def _dim_of_label(label):
+    """把显示名映射回维度 key（"CCache"→ccache，"runs-on/cache"→runson）。"""
+    n = _norm(label)
+    for dim in repo_table.CACHE_DIMS:
+        if n.startswith(dim):
+            return dim
+    return None
+
+
+def test_dim_mapping_covers_cache_dims():
+    """维度集合变化时，本测试里的脚本变量映射必须同步更新。"""
+    assert set(repo_table.CACHE_DIMS) == set(DIM_SH)
 
 
 def test_repos_txt_header_matches_cache_dims():
@@ -46,29 +91,115 @@ def test_repos_txt_entry_field_count():
             f"应为 {2 + len(repo_table.CACHE_DIMS)}（2 + CACHE_DIMS）")
 
 
-def test_audit_script_output_columns_match_cache_dims():
-    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
-    n = len(repo_table.CACHE_DIMS)
+def test_repo_table_headers_match_cache_dims():
+    """repo_table.CACHE_HEADERS 的缓存列必须与 CACHE_DIMS 一一对应且同序。"""
+    headers = repo_table.CACHE_HEADERS
+    assert len(headers) == len(repo_table.CACHE_DIMS) + 1, (
+        f"CACHE_HEADERS {headers} 应为首列 Repo + {len(repo_table.CACHE_DIMS)} 个缓存列")
+    assert [_dim_of_label(h) for h in headers[1:]] == list(repo_table.CACHE_DIMS), (
+        f"CACHE_HEADERS {headers[1:]} 与 CACHE_DIMS {repo_table.CACHE_DIMS} 顺序/名称不一致")
 
+
+def test_audit_script_output_header_matches_cache_dims():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
     m = re.search(r'echo "\| 仓库 \(Repository\) \| Run \| Runner \|(.*?)\| 证据', sh)
     assert m, "未找到 check_cache_from_logs.sh 的输出表头行"
     cache_cols = [c.strip() for c in m.group(1).split("|")]
-    assert len(cache_cols) == n, (
-        f"审计脚本输出表头缓存列数 {len(cache_cols)} != CACHE_DIMS {n}: {cache_cols}")
+    assert [_dim_of_label(c) for c in cache_cols] == list(repo_table.CACHE_DIMS), (
+        f"审计脚本输出表头缓存列 {cache_cols} 与 CACHE_DIMS {repo_table.CACHE_DIMS} 不一致")
 
-    m = re.search(r"IFS='\|' read -r ((?:s[a-z]+ )+s[a-z]+) ", sh)
-    assert m, "未找到 check_cache_from_logs.sh 的 stat 字段解析行"
-    # 统计字段：6 个缓存维度 + no_cache / no_npu / error 三个汇总
+
+def test_audit_script_row_marks_follow_cache_dims_order():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    row_lines = [ln for ln in sh.splitlines()
+                 if "row=\"| $REPO | $repo_run | $repo_runner |" in ln and "${evidence" in ln]
+    assert len(row_lines) == 1, f"预期 1 行审计输出行模板，实际 {len(row_lines)}"
+    marks = re.findall(r"\$(\w+_mark)", row_lines[0])
+    assert marks == [DIM_SH[d]["mark"] for d in repo_table.CACHE_DIMS], (
+        f"审计输出行的标记列顺序 {marks} 与 CACHE_DIMS 不一致")
+
+
+def test_audit_script_stat_writes_use_single_helper_with_dim_order():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    assert re.search(r"^write_stat\(\) \{", sh, re.M), "缺少 write_stat 辅助函数"
+    assert not re.search(r">\s*\"?\$stat_file\"?", sh), (
+        "存在绕过 write_stat 直接写 $stat_file 的行，请统一走 write_stat")
+
+    calls = [ln.strip() for ln in sh.splitlines()
+             if ln.strip().startswith("write_stat ")]
+    assert len(calls) >= 4, f"write_stat 调用少于预期：{calls}"
+
+    expected_vars = [DIM_SH[d]["stat"] for d in repo_table.CACHE_DIMS] + list(STAT_TAIL_VARS)
+    for call in calls:
+        args = shlex.split(call)[1:]
+        assert args[0] == "$stat_file", f"write_stat 第一个参数应为 $stat_file：{call}"
+        vals = args[1:]
+        assert len(vals) == len(expected_vars), (
+            f"write_stat 字段数 {len(vals)} != {len(expected_vars)}：{call}")
+        if vals[0] == "0":  # 全字面量回退（9 个数字）
+            assert vals == ["0"] * (len(expected_vars) - 1) + ["1"], call
+        else:
+            assert vals == ["$" + v for v in expected_vars], (
+                f"write_stat 参数顺序 {vals} 与 CACHE_DIMS 顺序不一致：{call}")
+
+
+def test_audit_script_stat_read_order_matches_cache_dims():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    m = re.search(r"IFS='\|' read -r ([a-z ]+) < \"\$stat_file\"", sh)
+    assert m, "未找到 check_cache_from_logs.sh 的 stat 读取行"
     names = m.group(1).split()
-    assert len(names) == n + 3, (
-        f"审计脚本 stat 字段数 {len(names)} != CACHE_DIMS {n} + 3: {names}")
+    expected = [DIM_SH[d]["read"] for d in repo_table.CACHE_DIMS] + list(READ_TAIL_VARS)
+    assert names == expected, f"stat 读取字段 {names} 与预期 {expected} 不一致"
+
+
+def test_audit_script_wiring_constants_match_strategy_doc():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    doc = _read("docs", "cache-audit-strategy-zh.md")
+    for name in WIRING_CONSTANTS:
+        assert re.search(r"^" + name + r"='", sh, re.M), f"脚本缺少常量定义：{name}"
+        assert re.search(r"\$\{?" + name + r"\}?", sh), f"脚本未使用常量：{name}"
+        assert name in doc, f"策略文档未引用常量：{name}"
+
+
+def test_strategy_doc_legend_matches_repo_table():
+    doc = _read("docs", "cache-audit-strategy-zh.md")
+    legend = repo_table.legend("")  # Markdown 表图例（= HTML 图例的公共前缀）
+    assert legend in doc, "策略文档的标记图例与 repo_table.legend() 不一致"
 
 
 def test_problem_report_js_badges_match_export_tree_view():
     js = _read("docs", "javascripts", "problem-report.js")
     m = re.search(r"var LEAF_BADGES = \{(.*?)\};", js, re.DOTALL)
     assert m, "未找到 problem-report.js 的 LEAF_BADGES"
-    keys = set(re.findall(r"'([a-z-]+)':", m.group(1)))
-    assert keys == set(export_tree_view.BADGE_TEXT), (
-        f"problem-report.js 的 LEAF_BADGES {sorted(keys)} 与 "
-        f"export_tree_view.BADGE_TEXT {sorted(export_tree_view.BADGE_TEXT)} 不一致")
+    js_map = dict(re.findall(r"'([a-z-]+)':\s*\{\s*text:\s*'([^']*)'", m.group(1)))
+    assert js_map == dict(export_tree_view.BADGE_TEXT), (
+        f"problem-report.js 的 LEAF_BADGES {js_map} 与 "
+        f"export_tree_view.BADGE_TEXT {dict(export_tree_view.BADGE_TEXT)} 不一致")
+
+
+def _normalize_tree_view(text):
+    """去掉与「相对 git HEAD 的新增」相关的不确定内容，只比对路径表主体。"""
+    out = []
+    for line in text.splitlines():
+        if line.startswith("> 生成时间："):
+            continue
+        if line.startswith("## 新增路径复查清单"):
+            break
+        line = re.sub(r"其中新增 \d+ 条", "其中新增 <n> 条", line)
+        out.append(line.replace("🆕", ""))
+    return out
+
+
+def test_tree_view_is_in_sync_with_problem_tree():
+    with tempfile.TemporaryDirectory() as tmp:
+        out_path = os.path.join(tmp, "tree-view.md")
+        subprocess.run(
+            [sys.executable,
+             os.path.join(REPO_ROOT, "scripts", "case-induction", "export_tree_view.py"),
+             "--out", out_path],
+            cwd=REPO_ROOT, check=True, capture_output=True, text=True)
+        generated = open(out_path, encoding="utf-8").read()
+    committed = _read("case-induction", "tree-view.md")
+    assert _normalize_tree_view(generated) == _normalize_tree_view(committed), (
+        "case-induction/tree-view.md 与 problem-tree.json 不同步，"
+        "请运行 python3 scripts/case-induction/export_tree_view.py 后一并提交")

@@ -6,7 +6,7 @@ Self-hosted [GitHub Actions](https://docs.github.com/en/actions) and [Buildkite]
 
 ## Documentation
 
-Rendered site: **https://ascend-gha-runners.github.io/docs/** — 完整页面导航以 `mkdocs.yml` 的 `nav` 为唯一事实源，本文件不手抄页面清单。
+Rendered site: **https://ascend-gha-runners.github.io/docs/** — the page structure is defined by `mkdocs.yml` (`nav`); this file does not duplicate the page list.
 
 ### Integration guides
 
@@ -17,7 +17,7 @@ Rendered site: **https://ascend-gha-runners.github.io/docs/** — 完整页面�
 
 ### Reference
 
-页面入口见在线站点（或 `mkdocs.yml` 的 `nav`）：平台特性（`docs/feature.md`）、已接入仓库列表（`docs/Repo.md`）、设计部署（`docs/ci-infrastructure-deployment-zh.md`）等。
+See the rendered site above (or `mkdocs.yml`'s `nav`) for the full page index.
 
 ## Feedback
 

@@ -66,7 +66,7 @@ python3 scripts/case-induction/check_problem_tree.py
 4. 决策树叶子锚点必须指向案例库中真实存在的标题——案例库已**双语化**：中文页 `docs/error-types-zh.md`（决策树默认指向，标题需带 `{ #anchor }` 显式锚点）、英文页 `docs/error-types.md`（叶子无对应案例时 links 留空，并在 review 中说明）
 5. 新增叶子必须带 badge 归属，枚举见 `scripts/case-induction/export_tree_view.py` 的 `BADGE_TEXT`（`check_problem_tree.py` 会校验）
 6. issue 表单字段可能有误（如 runs-on 填成 runner 实例名 / Other）：归纳以正文与评论的事实为准推测真实标签；无法推测的在「高频问题观察」备注「标签存疑」，不要原样采信
-7. **脱敏（强制）**：归纳产物（review / 决策树 / 案例库）一律**不得原样搬入内部标识**，必须按下表替换为占位符；检测正则唯一实现在 `scripts/case-induction/sensitive_check.sh`（CI 与本地共用，正则见该脚本）
+7. **脱敏（强制）**：归纳产物（review / 决策树 / 案例库）一律**不得原样搬入内部标识**，必须按下表替换为占位符；检测正则唯一实现在 `scripts/case-induction/sensitive_check.sh`（CI 与本地共用，正则见该脚本）。门禁只覆盖可正则化的子集（内网网段 / 内部域名 / 内部镜像段 / 部署仓链接 / 常见 token 前缀与私钥头），其它凭据仍需人工把关
 
 | 类型 | 禁止原样搬入 | 替换为 |
 | :--- | :--- | :--- |
@@ -99,7 +99,7 @@ python3 scripts/case-induction/check_problem_tree.py
   - 根因：<一句话；dump 原文无依据写「待人工确认」>
   - 解决步骤：<1. … 2. … 3. …>
   - 建议锚点：<error-types.md 已有标题的 #anchor；无对应案例写「需同步新增 error-types 案例」>
-  - badge：<check-workflow / check-resource / check-github / ci-infra>
+  - badge：<取值见 scripts/case-induction/export_tree_view.py 的 BADGE_TEXT>
   - 来源：#<issue 号>
 - [ ] 【修改叶子】<节点 id> · <summary/steps/links/badge/title>：<改什么 → 改成什么>（来源：#xxx；一行一个改动点，多处改动分行写）
 

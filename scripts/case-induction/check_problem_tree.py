@@ -131,7 +131,7 @@ def check_badges(leaves, problems, stats):
     allowed = ", ".join(BADGE_TEXT)
     for leaf_id, leaf in leaves:
         badge = leaf.get("badge")
-        if not badge:
+        if not isinstance(badge, str) or not badge:
             problems.append(("d", f"节点 {leaf_id}：叶子缺少 badge 归属（可选值：{allowed}）"))
         elif badge not in BADGE_TEXT:
             problems.append(("d", f"节点 {leaf_id}：badge={badge!r} 不在白名单（可选值：{allowed}）"))
@@ -232,7 +232,7 @@ def main():
     orphans = sorted(set(nodes) - reachable_nodes(nodes, start))
     summary = (
         f"节点 {len(nodes)} 个（不可达 {len(orphans)} 个），"
-        f"叶子 {len(leaves)} 个（无 links {stats['leaves_no_links']} 个），"
+        f"叶子 {len(leaves)} 个（无 links {stats['leaves_no_links']} 个，badge 合法 {stats['badge_ok']} 个），"
         f"分支引用 {stats['branches']} 个（悬空 {stats['dangling']} 个），"
         f"链接 {sum(stats[k] for k in LINK_KINDS)} 个"
         f"（站内带锚点 {stats['links_internal_anchor']} / 站内不带锚点 {stats['links_internal_page']}"

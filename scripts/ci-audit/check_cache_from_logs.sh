@@ -105,7 +105,7 @@ if [ "$MAX_CANDIDATES" = "0" ]; then
 fi
 # MAX_LOGS_TO_CHECK=0 remains unlimited (log downloads don't use API rate limit)
 
-echo "Log-based Cache Audit Configuration (v5 — logs + deployment wiring):"
+echo "Log-based Cache Audit Configuration (logs + deployment wiring):"
 echo " - CCache Keyword:   $CCACHE_KEYWORD"
 echo " - Runner Filter:    $RUNNER_FILTER (regex: $RUNNER_REGEX)"
 if [ -n "$DEPLOY_REPO_DIR" ] && [ -d "$DEPLOY_REPO_DIR" ]; then
@@ -356,7 +356,7 @@ scan_workflows_static() {
         fi
 
         if [ "$static_runson" = false ]; then
-            line=$(printf '%s' "$content" | grep -m1 -E "runs-on/cache" 2>/dev/null) || true
+            line=$(grep -m1 -E "runs-on/cache" <<< "$content" 2>/dev/null) || true
             if [ -n "$line" ]; then
                 static_runson=true
                 static_ev_runson="workflow静态: ${line:0:200}"
@@ -556,6 +556,15 @@ search_log_evidence() {
 # Process one repo (Phase 1 + Phase 2)
 # Output: writes markdown row to $OUTDIR/${safe}.row, stats to $OUTDIR/${safe}.stat
 # ==============================================================================
+# 写单个 repo 的统计行：<输出文件> <6 个缓存维度计数> <no_cache> <no_npu> <error>
+# 维度顺序以 repo_table.CACHE_DIMS 为准（跨文件一致性由 test_consistency.py 校验）。
+write_stat() {
+    local out="$1"
+    shift
+    local IFS='|'
+    echo "$*" > "$out"
+}
+
 process_repo() {
     local LINE="$1"
     local OUTDIR="$2"
@@ -589,7 +598,6 @@ process_repo() {
     local candidates=""
     local candidate_count=0
     local runs_scanned=0
-    local npu_found=false
 
     # Get runs: GraphQL (common) or REST (workflow filter fallback)
     # NOTE: || true needed because set -e would kill the background process
@@ -612,7 +620,6 @@ process_repo() {
         npu_jobs=$(get_npu_jobs "$REPO" "$run_id") || npu_jobs=""
 
         if [ -n "$npu_jobs" ]; then
-            npu_found=true
             while IFS='|' read -r job_id job_name job_labels; do
                 [ -z "$job_id" ] && continue
                 candidates="$candidates"$'\n'"$run_id|$run_branch|$run_name|$job_id|$job_name|$job_labels"
@@ -643,7 +650,7 @@ process_repo() {
             s_error=1
         fi
         echo "$row" > "$row_file"
-        echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+        write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
         rm -rf "$log_dir"
         return 0
     fi
@@ -669,7 +676,7 @@ process_repo() {
     local sorted_candidates
     sorted_candidates=$(echo "$candidates" | grep -v '^$' | sort -t'|' -k1 -rn | uniq) || sorted_candidates=""
 
-    while IFS='|' read -r c_run_id c_run_branch c_run_name c_job_id c_job_name c_job_labels; do
+    while IFS='|' read -r c_run_id c_run_branch c_run_name c_job_id _ c_job_labels; do
         [ -z "$c_job_id" ] && continue
 
         # Limit how many logs we download for aggregation (0 = unlimited)
@@ -797,7 +804,7 @@ process_repo() {
         first_job_id=$(echo "$first_candidate" | cut -d'|' -f4)
         first_runner=$(echo "$first_candidate" | cut -d'|' -f6)
         first_url="https://github.com/${REPO}/actions/runs/${first_run_id}/job/${first_job_id}"
-        local nb_mark ns_mark ng_mark nr_mark nb_ev="" ns_ev="" ng_ev="" nr_ev=""
+        local nb_mark ns_mark ng_mark nr_mark nb_ev="" ns_ev="" ng_ev=""
         nb_mark="-"; ns_mark="-"; ng_mark="-"; nr_mark="-"
         if [ "$infra_wired_buildkit" = true ]; then nb_mark="✅"; nb_ev="$infra_ev_buildkit"; s_buildkit=1
         elif [ "$infra_found" = "found" ]; then nb_mark="❌"; nb_ev="部署侧未接线"; s_no_cache=1
@@ -811,7 +818,7 @@ process_repo() {
         elif [ "$infra_found" = "found" ]; then ng_mark="❌"; ng_ev="部署侧未接线"; s_no_cache=1
         elif [ "$infra_found" = "notfound" ]; then ng_ev="未在部署仓库找到该项目"
         else ng_ev="部署仓库不可用"; fi
-        if [ "$static_runson" = true ]; then nr_mark="✅"; nr_ev="$static_ev_runson"; s_runson=1; fi
+        if [ "$static_runson" = true ]; then nr_mark="✅"; s_runson=1; fi
         if [ "$log_no_pkg_activity" = 1 ]; then
             row="| $REPO | (NPU jobs found, no pkg activity) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
         else
@@ -819,7 +826,7 @@ process_repo() {
         fi
         s_error=1
         echo "$row" > "$row_file"
-        echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+        write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
         rm -rf "$log_dir"
         return 0
     fi
@@ -918,7 +925,7 @@ process_repo() {
 
     row="| $REPO | $repo_run | $repo_runner | $ccache_mark | $uv_mark | $buildkit_mark | $squid_mark | $gitcdn_mark | $runson_mark | ${evidence:0:400} $job_link |"
     echo "$row" > "$row_file"
-    echo "$s_ccache|$s_uv|$s_buildkit|$s_squid|$s_gitcdn|$s_runson|$s_no_cache|$s_no_npu|$s_error" > "$stat_file"
+    write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
 
     rm -rf "$log_dir"
 }
@@ -991,7 +998,7 @@ for line in "${REPO_LINES[@]}"; do
         cat "$row_file"
     else
         echo "| $REPO | - | - | - | - | - | - | - | - | Processing error — no output |"
-        echo "0|0|0|0|0|0|0|0|1" > "$stat_file"
+        write_stat "$stat_file" 0 0 0 0 0 0 0 0 1
     fi
 
     if [ -f "$stat_file" ]; then

@@ -25,8 +25,9 @@ In short:
    it is empty (`org/repo|` is enough): the audit scripts also accept a bare
    `org/repo`, but `discover_new_repos.py` matches entries by their
    `org/repo|` prefix, so a bare line is never renamed or removed and may get
-   a duplicate appended. 列格式、默认值列位置与生效规则见 `repos.txt` 开头注释
-   （列顺序唯一权威是 `repo_table.py` 的 `CACHE_DIMS`）。
+   a duplicate appended. Column format, default-column position and when defaults
+   apply are documented in the comment at the top of `repos.txt` (the column order
+   authority is `repo_table.CACHE_DIMS`).
 2. Run:
    ```bash
    # with the deployment repo available (enables infra-wiring detection):
@@ -37,7 +38,8 @@ In short:
 
 ## Configuration
 
-默认值以 `check_cache_from_logs.sh` 内 `VAR=${VAR:-default}` 赋值为准（本表不重复默认值）。
+Defaults live in `check_cache_from_logs.sh` as shell assignments (`VAR=${VAR:-default}`
+for the scan caps; `AUDIT_TOKENS` falls back to `GH_TOKEN`) — not duplicated here.
 
 | Variable | Description |
 | :--- | :--- |
@@ -51,7 +53,7 @@ In short:
 ## Output
 
 A Markdown table with one row per repo: run/runner metadata, one mark per cache
-dimension (顺序见 `repo_table.CACHE_DIMS`，图例见 `repo_table.legend()`) and the
+dimension (order: `repo_table.CACHE_DIMS`; legend: `repo_table.legend()`) and the
 evidence snippet that produced each mark. Consumed by `update_repo_md.py` to
 maintain `docs/Repo.md`.
 
@@ -65,8 +67,9 @@ comes from `list_repos.py`, so neither depends on the Markdown link syntax.
 
 ## Tests
 
-`update_repo_md.py` is covered by `test_update_repo_md.py` in this directory.
-Run the tests from the repository root:
+`update_repo_md.py` behaviour is covered by `test_update_repo_md.py`; cross-file
+consistency (dimension order across `repos.txt` / the audit script / `repo_table.py`,
+legend and badge enums) is covered by `test_consistency.py`. Run from repo root:
 
 ```bash
 python -m pytest -q scripts/ci-audit

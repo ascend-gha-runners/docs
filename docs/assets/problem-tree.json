@@ -389,7 +389,7 @@
       "type": "leaf",
       "title": "其它问题",
       "summary": "不属于上面几类，直接登记即可。",
-      "badge": "check-workflow",
+      "badge": "other",
       "steps": [
         "看 GitHub Actions 左侧任务图标：感叹号通常是 GitHub 侧取消 / 任务超时；若 workflow 配了 concurrency（新 commit 自动取消旧任务），属业务 workflow 逻辑，自行调整",
         "若 Job 运行时间过长需要结束：先在 GitHub Actions 页面自行 Cancel",

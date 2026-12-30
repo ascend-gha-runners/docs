@@ -20,8 +20,10 @@
 
 ## 分类逻辑
 
-实现、阈值（`owners.json` 的 `min_score` / `min_margin` / `skip_title_regex` 等）
-与关键词表（`classify_issue.py` 的 `RULES`）以代码为准，本文件不重复。
+阈值与跳过规则（`owners.json` 的 `min_score` / `min_margin` / `min_score_title` /
+`min_margin_title` / `skip_title_regex`）以 `owners.json` 为准；打分流程、关键词表
+`RULES` 与标题「问题汇总」等特判以 `classify_issue.py`（含顶部 docstring）为准。
+本文件不重复这些数值与规则。
 
 关键词是启发式，**只用于分流，不用于定责**：标签可以随时人工改，负责人跟着标签走。
 
