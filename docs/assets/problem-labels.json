@@ -2264,21 +2264,25 @@
     "linux-aarch64-a3-800i-verl-feds-16": [
       "aiframework",
       "cn12-001",
+      "karc",
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-verl-feds-2": [
       "aiframework",
       "cn12-001",
+      "karc",
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-verl-feds-4": [
       "aiframework",
       "cn12-001",
+      "karc",
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-verl-feds-8": [
       "aiframework",
       "cn12-001",
+      "karc",
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-verl-karc-feds-16": [

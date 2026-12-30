@@ -16,7 +16,7 @@ See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory and
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">1253</span>
+    <span class="stat-num">1257</span>
     <span class="stat-label">Labels</span>
   </div>
 </div>
@@ -24,10 +24,10 @@ See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory and
 <input type="search" id="cluster-filter" class="cluster-filter" placeholder="Filter by keywords (space-separated)" aria-label="Filter clusters">
 <select id="cluster-npu" class="cluster-npu-filter" aria-label="Filter by hardware">
 <option value="">All hardware</option>
-  <option value="ascend-1980">ascend-1980 · 1185</option>
+  <option value="ascend-1980">ascend-1980 · 1189</option>
   <option value="npu">npu · 68</option>
 </select>
-<span class="cluster-hint">11 clusters · 1253 labels</span>
+<span class="cluster-hint">11 clusters · 1257 labels</span>
 </div>
 <div class="cluster-grid" id="cluster-grid">
 
@@ -1701,7 +1701,7 @@ See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory and
 <div class="cluster-card" data-name="karc">
   <div class="cluster-card-header">
     <span class="cluster-name">karc</span>
-    <span class="cluster-meta">8 projects · 150 labels</span>
+    <span class="cluster-meta">8 projects · 154 labels</span>
   </div>
   <div class="cluster-body">
     <div class="project-row" data-search="Ascend/pytorch ascend/pytorch linux-aarch64-a3-800i-pytorch-feds-2 linux-aarch64-a3-800i-pytorch-feds-2 linux-aarch64-a3-800i-pytorch-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-pytorch-feds-4 linux-aarch64-a3-800i-pytorch-feds-4 linux-aarch64-a3-800i-pytorch-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-pytorch-feds-8 linux-aarch64-a3-800i-pytorch-feds-8 linux-aarch64-a3-800i-pytorch-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-pytorch-feds-16 linux-aarch64-a3-800i-pytorch-feds-16 linux-aarch64-a3-800i-pytorch-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-pytorch-karc-feds-2 linux-aarch64-a3-800i-pytorch-karc-feds-2 linux-aarch64-a3-800i-pytorch-karc-fed-2 linux-aarch64-a3-800i-pytorch-karc-feds-4 linux-aarch64-a3-800i-pytorch-karc-feds-4 linux-aarch64-a3-800i-pytorch-karc-fed-4 linux-aarch64-a3-800i-pytorch-karc-feds-8 linux-aarch64-a3-800i-pytorch-karc-feds-8 linux-aarch64-a3-800i-pytorch-karc-fed-8 linux-aarch64-a3-800i-pytorch-karc-feds-16 linux-aarch64-a3-800i-pytorch-karc-feds-16 linux-aarch64-a3-800i-pytorch-karc-fed-16 linux-aarch64-a3-800i-pytorch-test-feds-16 linux-aarch64-a3-800i-pytorch-test-feds-16">
@@ -1890,12 +1890,12 @@ See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory and
         <div class="machine" data-label="linux-aarch64-a3-800i-karc-feds-16" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-karc-feds-16 + linux-aarch64-a3-800i-karc-fed-16; scale set: linux-aarch64-a3-800i-karc-feds-16"><span class="machine-label">linux-aarch64-a3-800i-karc-fed-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
       </div>
     </div>
-    <div class="project-row" data-search="verl-project/verl volcengine/verl linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-2 linux-aarch64-a3-verl-feds-4 linux-aarch64-a3-verl-feds-4 linux-aarch64-a3-4 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-8 linux-aarch64-a3-verl-feds-16 linux-aarch64-a3-verl-feds-16 linux-aarch64-a3-16 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-16 linux-aarch64-a3-800i-verl-karc-feds-16">
+    <div class="project-row" data-search="verl-project/verl volcengine/verl linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-verl-feds-2 linux-aarch64-a3-2 linux-aarch64-a3-verl-feds-4 linux-aarch64-a3-verl-feds-4 linux-aarch64-a3-4 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-verl-feds-8 linux-aarch64-a3-8 linux-aarch64-a3-verl-feds-16 linux-aarch64-a3-verl-feds-16 linux-aarch64-a3-16 linux-aarch64-a3-800i-verl-feds-2 linux-aarch64-a3-800i-verl-feds-2 linux-aarch64-a3-800i-verl-fed-2 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-2-cn12-001 linux-aarch64-a3-800i-verl-feds-4 linux-aarch64-a3-800i-verl-feds-4 linux-aarch64-a3-800i-verl-fed-4 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-4-cn12-001 linux-aarch64-a3-800i-verl-feds-8 linux-aarch64-a3-800i-verl-feds-8 linux-aarch64-a3-800i-verl-fed-8 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-8-cn12-001 linux-aarch64-a3-800i-verl-feds-16 linux-aarch64-a3-800i-verl-feds-16 linux-aarch64-a3-800i-verl-fed-16 linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-16-cn12-001 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-2 linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-4 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-8 linux-aarch64-a3-800i-verl-karc-feds-16 linux-aarch64-a3-800i-verl-karc-feds-16">
       <div class="project-line">
         <button type="button" class="project-head" aria-expanded="false">
           <span class="project-toggle"></span>
           <span class="project-name-text">verl-project/verl</span>
-          <span class="project-count">8 labels</span>
+          <span class="project-count">12 labels</span>
         </button>
         <a class="project-link" href="https://github.com/verl-project/verl" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
       </div>
@@ -1904,6 +1904,10 @@ See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory and
         <div class="machine" data-label="linux-aarch64-a3-verl-feds-4" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-verl-feds-4 + linux-aarch64-a3-4; scale set: linux-aarch64-a3-verl-feds-4"><span class="machine-label">linux-aarch64-a3-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>
         <div class="machine" data-label="linux-aarch64-a3-verl-feds-8" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-verl-feds-8 + linux-aarch64-a3-8; scale set: linux-aarch64-a3-verl-feds-8"><span class="machine-label">linux-aarch64-a3-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>
         <div class="machine" data-label="linux-aarch64-a3-verl-feds-16" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-verl-feds-16 + linux-aarch64-a3-16; scale set: linux-aarch64-a3-verl-feds-16"><span class="machine-label">linux-aarch64-a3-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
+        <div class="machine" data-label="linux-aarch64-a3-800i-verl-feds-2" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-feds-2 + linux-aarch64-a3-800i-verl-fed-2 + linux-aarch64-a3-800i-2 + linux-aarch64-a3-800i-2-cn12-001; scale set: linux-aarch64-a3-800i-verl-feds-2"><span class="machine-label">linux-aarch64-a3-800i-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>
+        <div class="machine" data-label="linux-aarch64-a3-800i-verl-feds-4" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-feds-4 + linux-aarch64-a3-800i-verl-fed-4 + linux-aarch64-a3-800i-4 + linux-aarch64-a3-800i-4-cn12-001; scale set: linux-aarch64-a3-800i-verl-feds-4"><span class="machine-label">linux-aarch64-a3-800i-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>
+        <div class="machine" data-label="linux-aarch64-a3-800i-verl-feds-8" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-feds-8 + linux-aarch64-a3-800i-verl-fed-8 + linux-aarch64-a3-800i-8 + linux-aarch64-a3-800i-8-cn12-001; scale set: linux-aarch64-a3-800i-verl-feds-8"><span class="machine-label">linux-aarch64-a3-800i-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>
+        <div class="machine" data-label="linux-aarch64-a3-800i-verl-feds-16" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-feds-16 + linux-aarch64-a3-800i-verl-fed-16 + linux-aarch64-a3-800i-16 + linux-aarch64-a3-800i-16-cn12-001; scale set: linux-aarch64-a3-800i-verl-feds-16"><span class="machine-label">linux-aarch64-a3-800i-16</span><span class="machine-npu"> · 16 × ascend-1980</span></div>
         <div class="machine" data-label="linux-aarch64-a3-800i-verl-karc-feds-2" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-karc-feds-2; scale set: linux-aarch64-a3-800i-verl-karc-feds-2"><span class="machine-label">linux-aarch64-a3-800i-verl-karc-feds-2</span><span class="machine-npu"> · 2 × ascend-1980</span></div>
         <div class="machine" data-label="linux-aarch64-a3-800i-verl-karc-feds-4" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-karc-feds-4; scale set: linux-aarch64-a3-800i-verl-karc-feds-4"><span class="machine-label">linux-aarch64-a3-800i-verl-karc-feds-4</span><span class="machine-npu"> · 4 × ascend-1980</span></div>
         <div class="machine" data-label="linux-aarch64-a3-800i-verl-karc-feds-8" data-npu="ascend-1980" title="runs-on: linux-aarch64-a3-800i-verl-karc-feds-8; scale set: linux-aarch64-a3-800i-verl-karc-feds-8"><span class="machine-label">linux-aarch64-a3-800i-verl-karc-feds-8</span><span class="machine-npu"> · 8 × ascend-1980</span></div>
