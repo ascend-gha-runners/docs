@@ -22,8 +22,8 @@ SCRIPT = Path(__file__).with_name("update_repo_md.py")
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import repo_table  # noqa: E402  (列顺序唯一权威)
 
-TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
-TABLE_END = "<!-- CACHE_AUDIT_TABLE_END -->"
+TABLE_START = repo_table.TABLE_START
+TABLE_END = repo_table.TABLE_END
 # 夹具输入用的表头：历史的 Markdown 表格写法（没有 Last Checked 列；连字符为普通 -）
 TABLE_HEADER = "| " + " | ".join(h.replace("&#8209;", "-") for h in repo_table.CACHE_HEADERS) + " |"
 TABLE_ALIGN = "| :--- | " + " | ".join([":---:"] * len(repo_table.CACHE_DIMS)) + " |"
@@ -33,13 +33,23 @@ TABLE_HEADER_OUT = "| " + " | ".join(repo_table.CACHE_HEADERS) + " |"
 RUN_URL = "https://github.com/example-org/example-repo/actions/runs/12345678901"
 OLD_RUN_URL = "https://github.com/example-org/example-repo/actions/runs/98765432109"
 
-# 缓存格数量 / 顺序 = repo_table.CACHE_DIMS（夹具按当前维度编写）
-DASHES = ("-",) * len(repo_table.CACHE_DIMS)
-ALPHA_OLD = ("-", "✅", "❌", "✅", "-", "❌")
-GAMMA_OLD = ("✅", "❌", "✅", "-", "✅", "✅")
-BETA_DEFAULTS = ("✅", "❌", "✅", "❌", "✅", "❌")
+# 缓存格数量 / 顺序 = repo_table.CACHE_DIMS；夹具按维度 key 描述，避免手抄列序
+def marks(overrides, default="-"):
+    return tuple(overrides.get(d, default) for d in repo_table.CACHE_DIMS)
+
+
+def dim_index(dim):
+    return repo_table.CACHE_DIMS.index(dim)
+
+
+DASHES = marks({})
+ALPHA_OLD = marks({"uv": "✅", "buildkit": "❌", "squid": "✅", "runson": "❌"})
+GAMMA_OLD = marks({"ccache": "✅", "uv": "❌", "buildkit": "✅", "gitcdn": "✅", "runson": "✅"})
+BETA_DEFAULTS = marks({"ccache": "✅", "uv": "❌", "buildkit": "✅",
+                       "squid": "❌", "gitcdn": "✅", "runson": "❌"})
 # 在 ALPHA_OLD 有值的 4 格上取相反值（另 2 格旧值为 -），用于验证取值优先级
-ALPHA_DEFAULTS_OPPOSITE = ("❌", "❌", "✅", "❌", "✅", "✅")
+ALPHA_DEFAULTS_OPPOSITE = marks({"ccache": "❌", "uv": "❌", "buildkit": "✅",
+                                 "squid": "❌", "gitcdn": "✅", "runson": "✅"})
 
 # 缩小版 docs/Repo.md，使用历史的 Markdown 表格写法：标题、段落、另一个小节和
 # 另一张表都在缓存表格之前，表格之后只有上一轮生成的 footer。
@@ -59,9 +69,9 @@ Runner pools are listed on the cluster map page.
 {TABLE_START}
 {TABLE_HEADER}
 {TABLE_ALIGN}
-| [org/alpha](https://github.com/org/alpha) | - | ✅ | ❌ | ✅ | - | ❌ |
-| [org/beta](https://github.com/org/beta) | - | - | - | - | - | - |
-| [org/gamma](https://github.com/org/gamma) | ✅ | ❌ | ✅ | - | ✅ | ✅ |
+| [org/alpha](https://github.com/org/alpha) | {' | '.join(ALPHA_OLD)} |
+| [org/beta](https://github.com/org/beta) | {' | '.join(DASHES)} |
+| [org/gamma](https://github.com/org/gamma) | {' | '.join(GAMMA_OLD)} |
 {TABLE_END}
 
 > Cache audit runs daily (incremental).
@@ -74,6 +84,21 @@ Runner pools are listed on the cluster map page.
 """
 
 # HTML 表格夹具：a2/a3/a5 人工列由 repo_table.py 保留；beta 行故意只有 a2/a3 两格，验证补齐。
+KARMADA_ALPHA = {"a2": "✅", "a3": "🟡", "a5": "❌"}
+KARMADA_BETA = {"a2": "-", "a3": "✅"}  # 故意缺 a5
+
+
+def html_cells_row(repo, cache_marks, karmada):
+    org, name = repo.split("/", 1)
+    cells = list(cache_marks) + [karmada[d] for d in repo_table.KARMADA_DIMS if d in karmada]
+    tds = "".join(f"<td>{c}</td>" for c in cells)
+    return (f'    <tr><td class="repo"><a href="https://github.com/{repo}">'
+            f'<span class="repo-org">{org}/</span><wbr>'
+            f'<span class="repo-name">{name}</span></a></td>{tds}</tr>')
+
+
+_HTML_CACHE_HEAD = "\n".join(f'      <th rowspan="2">{h}</th>' for h in repo_table.CACHE_HEADERS)
+_HTML_KARMADA_HEAD = "\n".join(f'      <th>{d}</th>' for d in repo_table.KARMADA_DIMS)
 REPO_MD_HTML = f"""\
 # Integrated Repositories
 
@@ -81,24 +106,16 @@ REPO_MD_HTML = f"""\
 <table data-cache-audit>
   <thead>
     <tr>
-      <th rowspan="2">Repo</th>
-      <th rowspan="2">CCache</th>
-      <th rowspan="2">uv</th>
-      <th rowspan="2">BuildKit</th>
-      <th rowspan="2">Squid</th>
-      <th rowspan="2">git-cdn</th>
-      <th rowspan="2">runs&#8209;on</th>
-      <th colspan="3">Karmada Integration</th>
+{_HTML_CACHE_HEAD}
+      <th colspan="{len(repo_table.KARMADA_DIMS)}">Karmada Integration</th>
     </tr>
     <tr>
-      <th>a2</th>
-      <th>a3</th>
-      <th>a5</th>
+{_HTML_KARMADA_HEAD}
     </tr>
   </thead>
   <tbody>
-    <tr><td class="repo"><a href="https://github.com/org/alpha"><span class="repo-org">org/</span><wbr><span class="repo-name">alpha</span></a></td><td>-</td><td>✅</td><td>❌</td><td>✅</td><td>-</td><td>❌</td><td>✅</td><td>🟡</td><td>❌</td></tr>
-    <tr><td class="repo"><a href="https://github.com/org/beta"><span class="repo-org">org/</span><wbr><span class="repo-name">beta</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>✅</td></tr>
+{html_cells_row("org/alpha", ALPHA_OLD, KARMADA_ALPHA)}
+{html_cells_row("org/beta", DASHES, KARMADA_BETA)}
   </tbody>
 </table>
 {TABLE_END}
@@ -108,11 +125,16 @@ REPO_MD_HTML = f"""\
 
 # 与 scripts/ci-audit/repos.txt 相同的行格式：第 2 个字段是 workflow 槽位（可为空），
 # 从第 3 个字段起是各维度默认值（顺序 = repo_table.CACHE_DIMS）。
+def repos_line(repo, workflow="", defaults=()):
+    values = list(defaults) + [""] * (len(repo_table.CACHE_DIMS) - len(defaults))
+    return "|".join([repo, workflow, *values])
+
+
 REPOS_TXT = "\n".join([
-    "# org/repo|workflow-file.yml|" + "|".join(repo_table.CACHE_DIMS),
-    "org/alpha|pr_test.yaml||||||",
-    "org/beta|ci-npu.yml|" + "|".join(BETA_DEFAULTS),
-    "org/gamma|||||||",
+    "# org/repo|workflow-file.yml|" + "|".join(d + "_default" for d in repo_table.CACHE_DIMS),
+    repos_line("org/alpha", "pr_test.yaml"),
+    repos_line("org/beta", "ci-npu.yml", BETA_DEFAULTS),
+    repos_line("org/gamma"),
 ]) + "\n"
 
 LEGEND_LINE = "> ✅ = confirmed in use · ❌ = confirmed NOT in use · - = unknown"
@@ -136,14 +158,21 @@ def audit_row(repo, marks):
     )
 
 
+_SCRIPT_CACHE_HEADERS = [h.replace("&#8209;", "-") for h in repo_table.CACHE_HEADERS[1:]]
+_SCRIPT_CACHE_HEADERS[-1] += "/cache"  # 脚本输出表头用 runs-on/cache
+SCRIPT_TABLE_HEADER = ("| 仓库 (Repository) | Run | Runner | "
+                       + " | ".join(_SCRIPT_CACHE_HEADERS) + " | 证据 (Evidence) |")
+SCRIPT_TABLE_ALIGN = ("| :--- | :--- | :--- | "
+                      + " | ".join([":---:"] * len(repo_table.CACHE_DIMS)) + " | :--- |")
+
+
 def audit_result(*rows):
     """一份完整的审计结果：含脚本会跳过的说明行、表头和 Summary。"""
     lines = [
         f"Processing {len(rows)} repos with 4 parallel workers, 2 audit token(s).",
         "",
-        "| 仓库 (Repository) | Run | Runner | CCache | uv | BuildKit | Squid | git-cdn"
-        " | runs-on/cache | 证据 (Evidence) |",
-        "| :--- | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- |",
+        SCRIPT_TABLE_HEADER,
+        SCRIPT_TABLE_ALIGN,
         *rows,
         "",
         "## Summary",
@@ -197,13 +226,13 @@ def cst_today():
 # ---------- 单元格取值 ----------
 
 def test_check_mark_evidence_updates_cell(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("-", "-", "✅", "-", "-", "-"))))
-    assert cells(out, "org/alpha")[2] == "✅"  # 旧值 ❌ 被 ✅ 覆盖
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", marks({"buildkit": "✅"}))))
+    assert cells(out, "org/alpha")[dim_index("buildkit")] == "✅"  # 旧值 ❌ 被 ✅ 覆盖
 
 
 def test_cross_mark_evidence_updates_cell(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("-", "❌", "-", "-", "-", "-"))))
-    assert cells(out, "org/alpha")[1] == "❌"  # 旧值 ✅ 被 ❌ 覆盖
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", marks({"uv": "❌"}))))
+    assert cells(out, "org/alpha")[dim_index("uv")] == "❌"  # 旧值 ✅ 被 ❌ 覆盖
 
 
 def test_no_evidence_keeps_old_value(tmp_path):
@@ -223,7 +252,7 @@ def test_no_evidence_without_default_stays_dash(tmp_path):
 
 def test_incremental_mode_updates_table_like_full_scan(tmp_path):
     audit = audit_result(
-        audit_row("org/alpha", ("-", "-", "✅", "-", "-", "-")),
+        audit_row("org/alpha", marks({"buildkit": "✅"})),
         audit_row("org/beta", DASHES),
     )
     full = run_update(tmp_path / "full", audit)
@@ -234,18 +263,21 @@ def test_incremental_mode_updates_table_like_full_scan(tmp_path):
 def test_no_evidence_old_value_wins_over_default(tmp_path):
     # 没有证据、旧值不是 -、repos.txt 又有默认值：保留旧值；
     # 只有旧值为 - 的格子（CCache、git-cdn）才取默认值
-    repos = "org/alpha|pr_test.yaml|" + "|".join(ALPHA_DEFAULTS_OPPOSITE) + "\n"
+    repos = repos_line("org/alpha", "pr_test.yaml", ALPHA_DEFAULTS_OPPOSITE) + "\n"
     out = run_update(tmp_path, audit_result(audit_row("org/alpha", DASHES)), repos=repos)
-    assert cells(out, "org/alpha") == ("❌", "✅", "❌", "✅", "✅", "❌")
+    assert cells(out, "org/alpha") == marks({"ccache": "❌", "uv": "✅", "buildkit": "❌",
+                                           "squid": "✅", "gitcdn": "✅", "runson": "❌"})
 
 
 def test_evidence_beats_old_value_and_default(tmp_path):
     # 有旧值的 4 格上，旧值与默认值一致、审计证据相反：证据胜出
-    defaults = ("✅", "✅", "❌", "✅", "❌", "❌")
-    repos = "org/alpha|pr_test.yaml|" + "|".join(defaults) + "\n"
-    marks = ("❌", "❌", "✅", "❌", "✅", "✅")
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", marks)), repos=repos)
-    assert cells(out, "org/alpha") == marks
+    defaults = marks({"ccache": "✅", "uv": "✅", "buildkit": "❌",
+                      "squid": "✅", "gitcdn": "❌", "runson": "❌"})
+    evidence_marks = marks({"ccache": "❌", "uv": "❌", "buildkit": "✅",
+                            "squid": "❌", "gitcdn": "✅", "runson": "✅"})
+    repos = repos_line("org/alpha", "pr_test.yaml", defaults) + "\n"
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", evidence_marks)), repos=repos)
+    assert cells(out, "org/alpha") == evidence_marks
 
 
 # ---------- 表格结构与表格下方的说明 ----------
@@ -288,25 +320,28 @@ def test_old_footer_is_removed(tmp_path):
 
 def test_html_table_keeps_karmada_columns_and_pads_a5(tmp_path):
     audit = audit_result(
-        audit_row("org/alpha", ("✅", "-", "-", "-", "-", "-")),
+        audit_row("org/alpha", marks({"ccache": "✅"})),
         audit_row("org/beta", DASHES),
     )
     out = run_update(tmp_path, audit, repo_md=REPO_MD_HTML)
-    assert '<th colspan="3">Karmada Integration</th>' in out
-    assert "<th>a2</th>" in out and "<th>a3</th>" in out and "<th>a5</th>" in out
+    assert f'<th colspan="{len(repo_table.KARMADA_DIMS)}">Karmada Integration</th>' in out
+    for d in repo_table.KARMADA_DIMS:
+        assert f"<th>{d}</th>" in out
     assert "(a2/a3/a5 columns:" in out
 
     def row_tds(repo):
         line = next(l for l in out.splitlines() if f"github.com/{repo}\"" in l)
         return re.findall(r"<td>(.*?)</td>", line)
 
+    n_k = len(repo_table.KARMADA_DIMS)
+    expected_len = len(repo_table.CACHE_DIMS) + n_k
     alpha = row_tds("org/alpha")
-    assert len(alpha) == 9
-    assert alpha[0] == "✅"
-    assert alpha[-3:] == ["✅", "🟡", "❌"]
+    assert len(alpha) == expected_len
+    assert alpha[dim_index("ccache")] == "✅"
+    assert alpha[-n_k:] == [KARMADA_ALPHA[d] for d in repo_table.KARMADA_DIMS]
     beta = row_tds("org/beta")
-    assert len(beta) == 9
-    assert beta[-3:] == ["-", "✅", "-"]
+    assert len(beta) == expected_len
+    assert beta[-n_k:] == [KARMADA_BETA.get(d, "-") for d in repo_table.KARMADA_DIMS]
 
 
 # ---------- 仓库行与 repos.txt ----------
@@ -337,6 +372,7 @@ def test_default_columns_without_workflow_slot_are_off_by_one(tmp_path):
     # 回归保护：仓库名后直接跟全部默认值列、漏掉第 2 列（workflow 槽位）的行不符合
     # README Usage 的格式（默认值固定从第 3 个字段起读）。这种行会整体错位一格：
     # 第 1 个默认值（CCache）落在 workflow 列里、不会被读取，其余默认值依次前移一格，
-    # 最后一个维度（runs-on）取不到默认值。本测试固定脚本对这种错误写法的实际行为。
-    out = run_update(tmp_path, audit_result(audit_row("org/beta", DASHES)), repos="|".join(("org/beta",) + BETA_DEFAULTS) + "\n")
-    assert cells(out, "org/beta") == ("❌", "✅", "❌", "✅", "❌", "-")
+    # 最后一个维度取不到默认值。本测试固定脚本对这种错误写法的实际行为。
+    out = run_update(tmp_path, audit_result(audit_row("org/beta", DASHES)),
+                     repos="|".join(("org/beta",) + BETA_DEFAULTS) + "\n")
+    assert cells(out, "org/beta") == tuple(BETA_DEFAULTS[1:]) + ("-",)

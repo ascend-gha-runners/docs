@@ -25,7 +25,7 @@
 | :--- | :--- | :--- |
 | CCache | 安装并启用 ccache | `cache hit/miss` 统计、`CC=ccache` 等 |
 | uv | 使用 uv 命令 | `uv pip/sync` 输出 |
-| runs-on/cache | workflow 中引用 `runs-on/cache@v5` | `Cache restored/saved from key` |
+| runs-on/cache | workflow 中引用 `runs-on/cache` | `Cache restored/saved from key` |
 
 **检测路径：扫 job 日志为主**（日志能证明"实际用了"而非"配置了"），workflow 静态扫描仅作 runs-on 的补充。
 反面证据（如编译活动但未启用 ccache）用于判 ❌。
@@ -58,9 +58,9 @@
 
 | 维度 | 正面证据（→✅） | 反面证据（→❌） |
 | :--- | :--- | :--- |
-| BuildKit | `#0 building with "buildkitd" instance using remote driver`（**实锤**：builder 名固定为 buildkitd、remote driver，可与本地 dind 区分）；`#5 CACHED` / `=> CACHED`（缓存命中，两种 progress 格式）；`importing/exporting cache`；`#N [internal] load ...`（buildkit 进度格式，弱证据） | `Step N/M :`（legacy builder）；`Cannot connect to the Docker daemon` / `docker: command not found`（未接线 runner 上构建无法发生） |
-| Squid | runner 打印的 `Runner is running behind proxy server 'http://squid-cache.squid.svc...'` | —（代理透明，日志无反面证据可言） |
-| git-cdn | git 报错/verbose 输出中露出 `git-cdn-service.git-cdn...` 真实 URL | —（url 改写透明） |
+| BuildKit | `#0 building with "buildkitd" instance using remote driver`（**实锤**：builder 名固定为 buildkitd、remote driver，可与本地 dind 区分，`BUILDKIT_REMOTE_PATTERN`）；`#5 CACHED` / `=> CACHED`（缓存命中，两种 progress 格式，`BUILDKIT_CACHE_PATTERN`）；`importing/exporting cache`；`#N [internal] load ...`（buildkit 进度格式，弱证据，`BUILDKIT_PROGRESS_PATTERN`） | `Step N/M :`（legacy builder）；`Cannot connect to the Docker daemon` / `docker: command not found`（未接线 runner 上构建无法发生，`BUILDKIT_COUNTER_PATTERN`） |
+| Squid | runner 打印的 `Runner is running behind proxy server 'http://squid-cache.squid.svc...'`（`SQUID_LOG_PATTERN`） | —（代理透明，日志无反面证据可言） |
+| git-cdn | git 报错/verbose 输出中露出 `git-cdn-service.git-cdn...` 真实 URL（`GITCDN_LOG_PATTERN`） | —（url 改写透明） |
 
 ### 判定优先级（B 类）
 
@@ -92,7 +92,7 @@
 3. **Squid 日志 pattern 假阳性**：匹配裸 `:3128`/`HTTP_PROXY`，把项目自配代理
    当成我们的缓存。真实案例：`verl-project/uni-agent` 的
    `HTTP_PROXY: "http://100.68.174.87:3128"`（项目自己的代理）被误标 ✅。
-   现在只匹配 squid 的集群内服务名（见 `WIRING_SQUID_PATTERN`）。
+   现在日志侧只匹配 squid 的集群内服务名（见 `SQUID_LOG_PATTERN`）。
 
 另注：v4 的 `=> CACHED|CACHED \[` 只覆盖 TTY/auto progress 格式；GHA 里 stdout
 是管道，buildx 走 plain progress，命中行是 `#5 CACHED`——v4 漏掉了绝大多数真实
@@ -143,7 +143,7 @@ Markdown 链接正则。a2 / a3 / a5 三列人工维护，bot 只原样保留、
 | :--- | :--- |
 | `.github/workflows/check-cache-audit.yml` | 每日调度；克隆部署仓库；调审计脚本；回写 Repo.md |
 | `scripts/ci-audit/check_cache_from_logs.sh` | 主体：Phase 1 收集 NPU job 候选，Phase 2 聚合日志证据，部署侧接线判定（`scan_deployment_wiring`） |
-| `scripts/ci-audit/update_repo_md.py` | 把审计结果合并进 Repo.md 表格（6 维 + 按原形态写回） |
+| `scripts/ci-audit/update_repo_md.py` | 把审计结果合并进 Repo.md 表格（各缓存维度 + 按原形态写回） |
 | `scripts/ci-audit/repo_table.py` | Repo.md 表格的共享解析 / 渲染（Markdown 与 HTML 双形态，保留 a2/a3/a5 列） |
 | `scripts/ci-audit/list_repos.py` | 输出 Repo.md 中登记的仓库清单（workflow 审计输入） |
 | `scripts/ci-audit/discover_new_repos.py` | 从部署仓库 projects/ 发现新接入仓库 |

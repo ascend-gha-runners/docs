@@ -556,7 +556,7 @@ search_log_evidence() {
 # Process one repo (Phase 1 + Phase 2)
 # Output: writes markdown row to $OUTDIR/${safe}.row, stats to $OUTDIR/${safe}.stat
 # ==============================================================================
-# 写单个 repo 的统计行：<输出文件> <6 个缓存维度计数> <no_cache> <no_npu> <error>
+# 写单个 repo 的统计行：<输出文件> <各缓存维度计数，顺序同 repo_table.CACHE_DIMS> <no_cache> <no_npu> <error>
 # 维度顺序以 repo_table.CACHE_DIMS 为准（跨文件一致性由 test_consistency.py 校验）。
 write_stat() {
     local out="$1"
@@ -571,9 +571,16 @@ write_stat() {
 format_row() {
     local repo="$1" run="$2" runner="$3"
     shift 3
-    local evidence="$7"
-    printf '| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' \
-        "$repo" "$run" "$runner" "$1" "$2" "$3" "$4" "$5" "$6" "$evidence"
+    # 最后一个参数是 evidence，其余是各维度标记（顺序同 repo_table.CACHE_DIMS）；
+    # 列数由调用参数决定，本函数不写死维度数。
+    local count=$#
+    local evidence="${!count}"
+    local -a cells=("$repo" "$run" "$runner" "${@:1:count-1}" "$evidence")
+    local row="" cell
+    for cell in "${cells[@]}"; do
+        row+="| ${cell} "
+    done
+    printf '%s|\n' "$row"
 }
 
 process_repo() {
@@ -795,7 +802,7 @@ process_repo() {
             agg_counter_runson="$counter_evidence_runson"
         fi
 
-        # Early exit: all 6 cache types have positive evidence, no need to check more logs
+        # Early exit: all cache types have positive evidence, no need to check more logs
         if [ "$agg_ccache" = true ] && [ "$agg_uv" = true ] \
            && [ "$agg_buildkit" = true ] && [ "$agg_squid" = true ] && [ "$agg_gitcdn" = true ] && [ "$agg_runson" = true ]; then
             break

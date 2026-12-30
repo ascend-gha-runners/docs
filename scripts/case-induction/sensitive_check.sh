@@ -3,7 +3,10 @@
 # 本地自查跑同一份脚本，不要在别处再抄一份正则。
 # 规则说明与占位符约定见 .claude/skills/case-induction/SKILL.md 硬性规则 7。
 #
-# 用法：bash scripts/case-induction/sensitive_check.sh
+# 用法：
+#   bash scripts/case-induction/sensitive_check.sh            # 仓库门禁：拦 dump/review 入库 + 扫默认目录
+#   bash scripts/case-induction/sensitive_check.sh PATH...    # 仅扫指定文件/目录（供 workflow 校验生成物）
+# PATH 相对仓库根（脚本会先 cd 到仓库根）。
 set -uo pipefail
 
 REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null || (cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd))
@@ -11,9 +14,18 @@ cd "$REPO_ROOT" || exit 1
 
 fail=0
 
+if [ "$#" -gt 0 ]; then
+  SCAN_PATHS=("$@")
+  CHECK_TRACKED=false
+else
+  SCAN_PATHS=(docs case-induction .claude/skills)
+  CHECK_TRACKED=true
+fi
+
 # 1) 案例归纳原始数据（dump）与检查单（review）禁止入库：
 #    含 issue 正文与评论原文，可能带内网标识，进 git 历史后不可逆。
-if git rev-parse --git-dir >/dev/null 2>&1; then
+#    仅全仓门禁模式检查；显式传路径时只扫生成物。
+if [ "$CHECK_TRACKED" = true ] && git rev-parse --git-dir >/dev/null 2>&1; then
   tracked=$(git ls-files | grep -E '^case-induction/(dump|review)-.*\.md$' || true)
   if [ -n "$tracked" ]; then
     echo "::error::case-induction 下的 dump/review 禁止入库，请放到仓库外本地使用"
@@ -22,12 +34,11 @@ if git rev-parse --git-dir >/dev/null 2>&1; then
   fi
 fi
 
-# 2) 归纳产物 / 案例库 / 决策树不得含内部标识与凭据。
-#    注：部署与使用手册类页面（有意公开服务名 / 镜像示例）不在扫描范围内。
-SCAN_DIRS=(docs case-induction .claude/skills)
-for d in "${SCAN_DIRS[@]}"; do
-  if [ ! -d "$d" ]; then
-    echo "::error::扫描目录不存在：$d（门禁 fail-closed，请检查工作目录 / 仓库结构）"
+# 2) 归纳产物 / 案例库 / 决策树（或显式传入的生成物）不得含内部标识与凭据。
+#    注：部署与使用手册类页面（有意公开服务名 / 镜像示例）不在默认扫描范围内。
+for d in "${SCAN_PATHS[@]}"; do
+  if [ ! -e "$d" ]; then
+    echo "::error::扫描路径不存在：$d（门禁 fail-closed，请检查工作目录 / 仓库结构）"
     exit 1
   fi
 done
@@ -39,7 +50,7 @@ pattern="$pattern|liqo\.io/managed-by-namespace-map[[:space:]]*[=:][[:space:]]*[
 pattern="$pattern|opensourceways/ascend-ci-deployment/(pull|issues)/[0-9]+"
 pattern="$pattern|ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}"
 pattern="$pattern|-----BEGIN [A-Z ]*PRIVATE KEY-----"
-hits=$(grep -rnE "$pattern" "${SCAN_DIRS[@]}")
+hits=$(grep -rnE "$pattern" "${SCAN_PATHS[@]}")
 grep_rc=$?
 if [ "$grep_rc" -eq 2 ]; then
   echo "::error::grep 执行失败（rc=2），敏感信息门禁无法判定"

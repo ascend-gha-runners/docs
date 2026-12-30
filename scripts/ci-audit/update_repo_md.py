@@ -28,9 +28,6 @@ INCREMENTAL  = len(sys.argv) > 5 and sys.argv[5].lower() in ('true', '1', 'yes')
 CST = timezone(timedelta(hours=8))
 TODAY = datetime.now(CST).strftime("%Y-%m-%d")
 
-TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
-TABLE_END   = "<!-- CACHE_AUDIT_TABLE_END -->"
-
 CHECK_MARK = "\u2705"  # ✅
 CROSS_MARK = "\u274c"  # ❌
 
@@ -73,7 +70,7 @@ with open(REPO_MD) as f:
 existing = {}
 existing_full = {}
 repos_ordered = []
-if TABLE_START in content and TABLE_END in content:
+if repo_table.TABLE_START in content and repo_table.TABLE_END in content:
     order, parsed_rows = repo_table.parse(content)
     repos_ordered = order
     for repo, cells in parsed_rows.items():
@@ -135,9 +132,6 @@ for repo in repos_ordered:
     karmada = (karmada + ["-"] * len(repo_table.KARMADA_DIMS))[:len(repo_table.KARMADA_DIMS)]
     rows[repo] = cells + karmada
 
-new_table = repo_table.TABLE_START + "\n" + repo_table.render(content, repos_ordered, rows) \
-    + "\n" + repo_table.TABLE_END
-
 # ---------- 构建注释 footer（图例 / 时间 / 来源各自独立成行） ----------
 mode_label = "incremental" if INCREMENTAL else "full scan"
 footer_lines = [
@@ -152,20 +146,12 @@ if RUN_URL:
 footer = "\n".join(footer_lines)
 
 # ---------- 替换 Repo.md 中的表格区域 ----------
-if TABLE_START in content and TABLE_END in content:
-    new_content = re.sub(
-        re.escape(TABLE_START) + r".*?" + re.escape(TABLE_END),
-        new_table,
-        content,
-        flags=re.DOTALL
-    )
-else:
-    new_content = content.rstrip() + "\n\n" + new_table
+new_content = repo_table.replace_table(content, repos_ordered, rows)
 
 # footer 始终紧跟在表格之后：截断 TABLE_END 之后的所有旧内容，再追加新 footer
-idx = new_content.find(TABLE_END)
+idx = new_content.find(repo_table.TABLE_END)
 if idx != -1:
-    new_content = new_content[:idx + len(TABLE_END)]
+    new_content = new_content[:idx + len(repo_table.TABLE_END)]
 new_content = new_content.rstrip() + "\n\n" + footer + "\n"
 
 with open(REPO_MD, "w") as f:

@@ -8,8 +8,7 @@ docs/Repo.md 缓存审计表格的共享解析 / 渲染工具。
   1. Markdown 表（历史格式，仅 CACHE_DIMS 个缓存列）
   2. HTML 表（Repo 页带 Karmada Integration 分组表头，另加 KARMADA_DIMS 列）
 
-每行的数据模型统一为 len(CACHE_DIMS) + len(KARMADA_DIMS) 个格子：
-  CACHE_DIMS + KARMADA_DIMS
+每行的数据模型统一为 CELL_COUNT（= len(CACHE_DIMS) + len(KARMADA_DIMS)）个格子。
 Markdown 表只含 CACHE_DIMS 对应的格子；KARMADA_DIMS 由人工维护，脚本原样保留。
 """
 
@@ -62,7 +61,7 @@ def _html_cells(line):
 
 
 def _md_cells(cols):
-    """把 Markdown 行的列转换为 9 格数据模型（兼容历史列数）。"""
+    """把 Markdown 行的列转换为 CELL_COUNT 格数据模型（兼容历史列数）。"""
     # cols 已去掉首尾空元素：cols[0]=repo, cols[1:]=状态列
     vals = cols[1:]
     if len(vals) >= CELL_COUNT:
@@ -73,7 +72,7 @@ def _md_cells(cols):
 def parse(content):
     """解析表格区域。
 
-    返回 (order, rows)：order 是仓库顺序，rows[repo] 是 9 格字符串列表。
+    返回 (order, rows)：order 是仓库顺序，rows[repo] 是 CELL_COUNT 格字符串列表。
     无法识别的行会被忽略，保证坏行不会把整张表带崩。
     """
     region = table_region(content)

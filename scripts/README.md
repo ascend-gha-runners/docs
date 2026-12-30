@@ -1,8 +1,8 @@
 # scripts/ 总索引
 
-**一句话**：`scripts/` 是仓库全部自动化（审计 / 分发 / 生成 / 校验），按职责分 8 个子目录。
+**一句话**：`scripts/` 是仓库全部自动化（审计 / 分发 / 生成 / 校验），按职责分了子目录（见下表）。
 **读法**：先看第一层判断该进哪个子目录 → 再按需下钻该目录的 README / skill / 脚本 docstring。
-本文件只做导航，不重复规则、阈值与调度时间（触发细节以 `.github/workflows/` 为准）。
+本文件只做导航，不重复规则与阈值；调度与触发细节以 `.github/workflows/` 为准（下表「何时跑」仅作定位线索）。
 顶层仓库地图见 [../README.md](../README.md)（人）与 [../AGENTS.md](../AGENTS.md)（agent）。
 
 约定：新增 / 移动 / 删除 `scripts/` 下任何文件时同步更新本文件的二层清单（CI 的
@@ -25,6 +25,7 @@
 
 ### `scripts/ci-audit/`
 
+- `scripts/ci-audit/README.md` — 本目录使用说明（repos.txt 格式 / 配置 / 输出 / 测试）
 - `scripts/ci-audit/discover_new_repos.py` — 从部署仓发现新接入仓库，补 Repo.md / repos.txt 行（workflow 自动）
 - `scripts/ci-audit/list_repos.py` — 从 `docs/Repo.md` 提取审计输入仓库清单（workflow 自动）
 - `scripts/ci-audit/check_cache_from_logs.sh` — 扫 run/job 日志 + 部署仓接线 grep → 审计表；策略见 [../docs/cache-audit-strategy-zh.md](../docs/cache-audit-strategy-zh.md)
@@ -36,6 +37,7 @@
 
 ### `scripts/issue-router/`
 
+- `scripts/issue-router/README.md` — 本目录使用说明（故障域 / 负责人配置指针）
 - `scripts/issue-router/backfill.py` — 建/更新 `domain:*` 标签、存量回填（`--setup-labels` 由 workflow 自动调用）
 - `scripts/issue-router/classify_issue.py` — 关键词分流 + 负责人计算（workflow 读事件输出）
 - `scripts/issue-router/owners.json` — 数据：故障域 / 负责人 / 轮转 / 阈值（唯一事实源）
@@ -66,7 +68,7 @@
 ### `scripts/case-induction/`
 
 - `scripts/case-induction/check_problem_tree.py` — 决策树结构 / 链接 / badge 校验（`ci.yml` docs-build；本地提交前）
-- `scripts/case-induction/sensitive_check.sh` — 脱敏 / 凭据门禁（正则唯一实现，fail-closed；CI 与本地同脚本）
+- `scripts/case-induction/sensitive_check.sh` — 脱敏 / 凭据门禁（正则唯一实现，fail-closed；CI 与本地同脚本，可传路径仅扫生成物）
 - `scripts/case-induction/fetch_issues.py` — 拉取上次 dump 后关闭的登记 issue（每周归纳第 1 步，产物在仓库外）
 - `scripts/case-induction/export_tree_view.py` — 决策树 → `case-induction/tree-view.md`（改完问题树后第 3 步）
 
