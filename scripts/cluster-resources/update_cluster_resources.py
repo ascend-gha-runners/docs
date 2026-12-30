@@ -9,6 +9,7 @@ Inputs:
 Outputs:
   - docs/assets/cluster-resources.json
   - CLUSTER_RESOURCES_START/END block in docs/cluster-resources.md
+  - CLUSTER_RESOURCES_START/END block in docs/cluster-resources-new.md
 
 Requires PyYAML (pip install pyyaml).
 """
@@ -87,6 +88,18 @@ RESOURCE_ROWS = [
     ("310P", "310p3", "310P3", ["310P3"], None),
 ]
 
+# Single-column A3 layout kept for the original Cluster Resources page.
+LEGACY_RESOURCE_ROWS = [
+    ("A2", "a2b1", "910B1", ["910B1"], None),
+    ("A2", "a2b2", "910B2（线下 karc）", ["910B2"], None),
+    ("A2", "a2b3", "910B3", ["910B3"], None),
+    ("A2", "a2b4", "910B4 / 910B4-1", ["910B4", "910B4-1"], None),
+    ("A3", "a3", "Ascend910（910C）", ["Ascend910"], None),
+    ("A5", "a5-950pr", "Ascend950PR", ["Ascend950PR"], None),
+    ("A5", "a5-950dt", "Ascend950DT", ["Ascend950DT"], None),
+    ("310P", "310p3", "310P3", ["310P3"], None),
+]
+
 SHORT_CHIPS = {
     "a2b1": "910B1",
     "a2b2": "910B2",
@@ -94,6 +107,17 @@ SHORT_CHIPS = {
     "a2b4": "910B4 / B4-1",
     "a3-800i": "560T",
     "a3-800t": "752T",
+    "a5-950pr": "950PR",
+    "a5-950dt": "950DT",
+    "310p3": "310P3",
+}
+
+LEGACY_SHORT_CHIPS = {
+    "a2b1": "910B1",
+    "a2b2": "910B2",
+    "a2b3": "910B3",
+    "a2b4": "910B4 / B4-1",
+    "a3": "Ascend910",
     "a5-950pr": "950PR",
     "a5-950dt": "950DT",
     "310p3": "310P3",
@@ -465,16 +489,17 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
     return out, used_chips
 
 
-def build_overview(inventory, used_chips):
+def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
     clusters_inv = inventory.get("clusters") or {}
     clusters = sorted(clusters_inv, key=str.lower)
-    mapped_chips = {chip for _, _, _, chips, _ in RESOURCE_ROWS for chip in chips}
+    config = list(rows_config or RESOURCE_ROWS)
+    short_map = short_chips or SHORT_CHIPS
+    mapped_chips = {chip for _, _, _, chips, _ in config for chip in chips}
     extra_chips = sorted(
         {chip for c in clusters for chip in (clusters_inv.get(c) or {})} - mapped_chips
     )
-    rows_config = list(RESOURCE_ROWS)
     for chip in extra_chips:
-        rows_config.append(("其他", chip, chip, [chip], None))
+        config.append(("其他", chip, chip, [chip], None))
 
     groups = []
     rows_out = []
@@ -485,7 +510,7 @@ def build_overview(inventory, used_chips):
     total_machines = 0
     total_physical_cards = 0
     total_dies = 0
-    for group, key, chip_label, chips, variant in rows_config:
+    for group, key, chip_label, chips, variant in config:
         if not groups or groups[-1] != group:
             groups.append(group)
         per_cluster = {}
@@ -562,7 +587,7 @@ def build_overview(inventory, used_chips):
                 "key": key,
                 "variant": variant,
                 "chip_label": chip_label,
-                "short": SHORT_CHIPS.get(key, chip_label),
+                "short": short_map.get(key, chip_label),
                 "chips": chips,
                 "show_die": row_show_die,
                 "clusters": per_cluster,
@@ -642,9 +667,9 @@ def count_title(machines, physical_cards, dies, show_die, breakdown=None):
     return text
 
 
-def render_block(data):
+def render_block(data, overview=None, legacy=False):
     inv = data["inventory"]
-    ov = data["overview"]
+    ov = overview if overview is not None else data["overview"]
     repos = data["repos"]
     clusters = ov["clusters"]
     rows = ov["rows"]
@@ -679,9 +704,13 @@ def render_block(data):
         "A3 每台 8 张物理卡 / 16 die，"
         "A2、A5 每台 8 张物理卡，"
         "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
-        "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
-        "单元格内 [amd64] / [arm64] 表示集群节点架构；"
-        "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
+        + (
+            ""
+            if legacy
+            else "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
+            "单元格内 [amd64] / [arm64] 表示集群节点架构；"
+        )
+        + "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
         "仓库查询不会路由到这些资源。"
         "</p>"
     )
@@ -732,7 +761,7 @@ def render_block(data):
             if region
             else ""
         )
-        arch = ov.get("cluster_arch", {}).get(cluster, "")
+        arch = "" if legacy else ov.get("cluster_arch", {}).get(cluster, "")
         lines.append(
             '      <td class="resource-cluster-cell">'
             f'<span class="resource-cluster-name">{esc(cluster)}</span>'
@@ -742,16 +771,17 @@ def render_block(data):
             rec = row["clusters"].get(cluster)
             if rec:
                 cell_class = "" if rec["active"] else ' class="resource-cell-inactive"'
+                breakdown = None if legacy else rec.get("breakdown")
                 title = (
                     f'{esc(cluster)} · {esc(row["key"])}: '
-                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"], rec.get("breakdown"))}'
+                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"], breakdown)}'
                 )
                 display = count_display(
                     rec["machines"],
                     rec["physical_cards"],
                     rec["dies"],
                     row["show_die"],
-                    rec.get("breakdown"),
+                    breakdown,
                     arch,
                 )
                 lines.append(
@@ -826,6 +856,7 @@ def main():
     inventory = json.loads(inv_path.read_text(encoding="utf-8"))
     docs_dir = Path(args.docs_dir)
     page_path = docs_dir / "cluster-resources.md"
+    new_page_path = docs_dir / "cluster-resources-new.md"
     asset_path = docs_dir / "assets" / "cluster-resources.json"
 
     deployment_dir, cleanup = resolve_deployment_dir(args.deployment_dir)
@@ -843,12 +874,16 @@ def main():
 
     if not repos:
         raise SystemExit("no federated repositories discovered; refusing to write")
+    overview = build_overview(inventory, used_chips)
+    legacy_overview = build_overview(
+        inventory, used_chips, LEGACY_RESOURCE_ROWS, LEGACY_SHORT_CHIPS
+    )
     now = datetime.now(CST)
     data = {
         "generated_at": now.strftime("%Y-%m-%d %H:%M CST"),
         "inventory_updated_at": inventory.get("generated_at", ""),
         "inventory": inventory,
-        "overview": build_overview(inventory, used_chips),
+        "overview": overview,
         "repos": repos,
     }
     if asset_path.exists():
@@ -870,16 +905,20 @@ def main():
         json.dump(data, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
-    if not page_path.exists():
-        raise SystemExit(f"missing docs page: {page_path}")
-    page = page_path.read_text(encoding="utf-8")
-    updated = replace_block(page, render_block(data))
-    with open(page_path, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write(updated)
+    for path, block in (
+        (page_path, render_block(data, legacy_overview, legacy=True)),
+        (new_page_path, render_block(data)),
+    ):
+        if not path.exists():
+            raise SystemExit(f"missing docs page: {path}")
+        page = path.read_text(encoding="utf-8")
+        updated = replace_block(page, block)
+        with open(path, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(updated)
 
     total_labels = sum(v["label_count"] for v in repos.values())
     print(
-        f"updated {page_path} and {asset_path}: "
+        f"updated {page_path}, {new_page_path} and {asset_path}: "
         f"{len(repos)} repos, {total_labels} labels, "
         f"{data['overview']['total_machines']} machines / "
         f"{data['overview']['total_physical_cards']} physical cards / "
