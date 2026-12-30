@@ -13,9 +13,11 @@
 """
 
 import html
+import json
 import os
 import re
 import shlex
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -27,6 +29,9 @@ for _sub in ("scripts/ci-audit", "scripts/case-induction"):
     _p = os.path.join(REPO_ROOT, _sub)
     if _p not in sys.path:
         sys.path.insert(0, _p)
+
+import pytest  # noqa: E402
+import yaml  # noqa: E402
 
 import repo_table  # noqa: E402
 import export_tree_view  # noqa: E402
@@ -113,17 +118,29 @@ def test_audit_script_output_header_matches_cache_dims():
         f"审计脚本输出表头缓存列 {cache_cols} 与 CACHE_DIMS {repo_table.CACHE_DIMS} 不一致")
 
 
+def test_audit_script_output_separator_matches_header_columns():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    hdr_m = re.search(r'echo "(\| 仓库 \(Repository\)[^"]*)"', sh)
+    sep_m = re.search(r'echo "(\| :---[^"]*)"', sh)
+    assert hdr_m and sep_m, "未找到审计输出的表头或分隔行"
+    hdr_cells = [c.strip() for c in hdr_m.group(1).split("|")[1:-1]]
+    sep_cells = [c.strip() for c in sep_m.group(1).split("|")[1:-1]]
+    assert len(sep_cells) == len(hdr_cells), (
+        f"分隔行列数 {len(sep_cells)} != 表头列数 {len(hdr_cells)}")
+
+
 def _format_row_calls(sh):
-    """取出所有 format_row 调用（按 shlex 拆成参数列表）。"""
+    """取出所有 format_row 调用（按 shlex 拆成参数列表，忽略尾部的管道/重定向）。"""
     calls = []
     for ln in sh.splitlines():
-        if 'format_row "$REPO"' not in ln:
+        if 'format_row "$REPO"' not in ln or ln.lstrip().startswith('#'):
             continue
         frag = ln[ln.index("format_row"):].rstrip()
+        for sep in (" | ", " > ", " && "):
+            if sep in frag:
+                frag = frag.split(sep, 1)[0].rstrip()
         if frag.endswith(")"):
             frag = frag[:-1].rstrip()
-        if '> "$row_file"' in frag:
-            frag = frag.split('> "$row_file"')[0].rstrip()
         calls.append(shlex.split(frag))
     return calls
 
@@ -171,60 +188,220 @@ def test_audit_script_per_dimension_vars_are_initialised_and_summarised():
         f"Summary 的 confirmed 行数 {len(confirmed_lines)} != {len(repo_table.CACHE_DIMS)}")
 
 
+def _workflow_run_steps(name):
+    data = yaml.safe_load(_read(".github", "workflows", name))
+    runs = []
+    for job in (data.get("jobs") or {}).values():
+        for step in job.get("steps") or []:
+            if isinstance(step, dict) and isinstance(step.get("run"), str):
+                runs.append(step["run"])
+    return runs
+
+
 def test_sensitive_check_has_single_implementation():
+    """所有 workflow 的 run 步骤里都不出现手抄敏感正则；3 个 workflow 在真实 run 行里调用脚本。
+
+    用 YAML 解析后的 `run` 字段做断言，写进 `# 注释` 里的同名文本不算。
+    """
     wf_dir = os.path.join(REPO_ROOT, ".github", "workflows")
-    forbidden_fragments = (
-        "10\\.[0-9]{1,3}",
-        "[A-Za-z0-9][A-Za-z0-9.-]*\\.internal",
-        "base_image/ascend-ci",
+    forbidden = (
+        "10\\.[0-9]{1,3}", "172\\.(1[6-9]", "192\\.168",
+        "\\.internal", "base_image/ascend-ci",
         "liqo\\.io/managed-by-namespace-map",
-        "opensourceways/ascend-ci-deployment/(pull|issues)",
-        "ghp_[A-Za-z0-9]{20,}",
-        "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+        "ascend-ci-deployment/(pull|issues)",
+        "ghp_[A-Za-z0-9]{20,}", "github_pat_[A-Za-z0-9_]{20,}",
+        "BEGIN [A-Z ]*PRIVATE KEY",
     )
-    workflows = sorted(n for n in os.listdir(wf_dir)
-                       if n.endswith((".yml", ".yaml")))
+    workflows = sorted(n for n in os.listdir(wf_dir) if n.endswith((".yml", ".yaml")))
     assert workflows, "未找到 workflow 文件"
     for name in workflows:
-        text = _read(".github", "workflows", name)
-        for frag in forbidden_fragments:
-            assert frag not in text, (
-                f"{name} 复制了敏感正则片段 {frag!r}；应改调 sensitive_check.sh")
-    ci = _read(".github", "workflows", "ci.yml")
-    assert "bash scripts/case-induction/sensitive_check.sh" in ci
-    cluster = _read(".github", "workflows", "update-cluster-resources.yml")
-    assert re.search(
-        r"sensitive_check\.sh\s+docs/cluster-resources\.md\s+docs/assets/cluster-resources\.json",
-        cluster), "update-cluster-resources.yml 未调用 sensitive_check.sh 扫生成物"
-    model = _read(".github", "workflows", "update-model-library.yml")
-    assert re.search(r"sensitive_check\.sh\s+docs/Model-Library\.md", model), (
+        runs = _workflow_run_steps(name)
+        assert runs, f"{name} 没有任何 run 步骤"
+        for run in runs:
+            for frag in forbidden:
+                assert frag not in run, f"{name} 的 run 步骤复制了敏感正则片段 {frag!r}"
+
+    def calls(wf, pattern):
+        return any(re.search(pattern, r) for r in _workflow_run_steps(wf))
+
+    assert calls("ci.yml", r"(^|\s)bash scripts/case-induction/sensitive_check\.sh\s*$"), (
+        "ci.yml 未在 run 步骤里调用 sensitive_check.sh")
+    assert calls("update-cluster-resources.yml",
+                 r"sensitive_check\.sh\s+docs/cluster-resources\.md\s+docs/assets/cluster-resources\.json"), (
+        "update-cluster-resources.yml 未调用 sensitive_check.sh 扫生成物")
+    assert calls("update-model-library.yml",
+                 r"sensitive_check\.sh\s+docs/Model-Library\.md"), (
         "update-model-library.yml 未调用 sensitive_check.sh 扫生成物")
 
+
+SENSITIVE_SCRIPT = os.path.join(REPO_ROOT, "scripts", "case-induction", "sensitive_check.sh")
+
+
+@pytest.mark.parametrize("content", [
+    "clean text\n",
+])
+def test_sensitive_check_clean_file_passes_behaviour(tmp_path, content):
+    f = tmp_path / "clean.txt"
+    f.write_text(content, encoding="utf-8")
+    p = subprocess.run(["bash", SENSITIVE_SCRIPT, str(f)], capture_output=True, text=True)
+    assert p.returncode == 0, p.stdout + p.stderr
+    assert "sensitive-check: OK" in p.stdout
+
+
+@pytest.mark.parametrize("bad", [
+    "10.12.34.56",
+    "172.20.1.5",
+    "192.168.1.10",
+    "api-cluster-01.internal",
+    "base_image/ascend-ci:latest",
+    "liqo.io/managed-by-namespace-map: tenant-x/gy-001",
+    "https://github.com/opensourceways/ascend-ci-deployment/pull/1234",
+    "token = ghp_" + "a1" * 12,
+    "token = github_pat_" + "A_1" * 8,
+    "-----BEGIN OPENSSH PRIVATE KEY-----",
+])
+def test_sensitive_check_catches_each_sensitive_category_behaviour(tmp_path, bad):
+    f = tmp_path / "bad.txt"
+    f.write_text(f"prefix {bad} suffix\n", encoding="utf-8")
+    p = subprocess.run(["bash", SENSITIVE_SCRIPT, str(f)], capture_output=True, text=True)
+    assert p.returncode != 0, f"漏检：{bad}\n{p.stdout}"
+    assert "sensitive-check: OK" not in p.stdout, f"拦截时不得打印 OK：{bad}"
+
+
+def test_sensitive_check_missing_path_fails_closed_behaviour(tmp_path):
+    missing = str(tmp_path / "does-not-exist.md")
+    p = subprocess.run(["bash", SENSITIVE_SCRIPT, missing], capture_output=True, text=True)
+    assert p.returncode != 0 and "sensitive-check: OK" not in p.stdout
+
+
+@pytest.mark.parametrize("grep_exit", [3, 127])
+def test_sensitive_check_grep_error_or_missing_fails_closed_behaviour(tmp_path, grep_exit):
+    """grep 不存在（127）或异常退出（3）时，必须非零退出且绝不打印 OK。"""
+    clean = tmp_path / "clean.txt"
+    clean.write_text("nothing sensitive\n", encoding="utf-8")
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    if grep_exit == 127:
+        # PATH 只给 git 与 dirname，不放 grep → 真实触发 command not found (127)
+        for tool in ("git", "dirname"):
+            src = shutil.which(tool)
+            assert src, f"找不到 {tool}"
+            os.symlink(src, bin_dir / tool)
+        env = {"PATH": str(bin_dir)}
+    else:
+        stub = bin_dir / "grep"
+        stub.write_text(f"#!/bin/sh\nexit {grep_exit}\n", encoding="utf-8")
+        stub.chmod(0o755)
+        env = dict(os.environ, PATH=str(bin_dir) + ":" + os.environ["PATH"])
+    bash_bin = shutil.which("bash")
+    p = subprocess.run([bash_bin, SENSITIVE_SCRIPT, str(clean)], capture_output=True, text=True, env=env)
+    assert p.returncode != 0, f"grep 异常（{grep_exit}）仍放行：{p.stdout}"
+    assert "sensitive-check: OK" not in p.stdout
+
+
+def test_sensitive_check_git_ls_files_failure_fails_closed_behaviour(tmp_path):
+    """默认模式（仓库门禁）下 git ls-files 失败时，不得吞错继续报 OK。"""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    git_real = shutil.which("git")
+    stub = bin_dir / "git"
+    stub.write_text(f'#!/usr/bin/env bash\nif [ "$1" = "ls-files" ]; then exit 2; fi\nexec "{git_real}" "$@"\n',
+                    encoding="utf-8")
+    stub.chmod(0o755)
+    env = dict(os.environ, PATH=str(bin_dir) + ":" + os.environ["PATH"])
+    p = subprocess.run(["bash", SENSITIVE_SCRIPT], cwd=REPO_ROOT,
+                       capture_output=True, text=True, env=env)
+    assert p.returncode != 0, p.stdout + p.stderr
+    assert "sensitive-check: OK" not in p.stdout
+    assert "git ls-files 执行失败" in p.stdout
+
+
+def test_sensitive_check_rejects_tracked_dump_behaviour(tmp_path):
+    """模拟 git ls-files 返回被跟踪的 case-induction/dump-*.md → 默认模式必须拦截。"""
+    bin_dir = tmp_path / "bin"
+    bin_dir.mkdir()
+    git_real = shutil.which("git")
+    stub = bin_dir / "git"
+    stub.write_text(
+        f'#!/usr/bin/env bash\n'
+        f'if [ "$1" = "ls-files" ]; then printf "case-induction/dump-2026-01-01.md\\n"; exit 0; fi\n'
+        f'exec "{git_real}" "$@"\n', encoding="utf-8")
+    stub.chmod(0o755)
+    env = dict(os.environ, PATH=str(bin_dir) + ":" + os.environ["PATH"])
+    p = subprocess.run(["bash", SENSITIVE_SCRIPT], cwd=REPO_ROOT,
+                       capture_output=True, text=True, env=env)
+    assert p.returncode != 0 and "sensitive-check: OK" not in p.stdout
+    assert "禁止入库" in p.stdout
+
+
+TREE_SCRIPT = os.path.join(REPO_ROOT, "scripts", "case-induction", "check_problem_tree.py")
+
+
+def _run_tree_check(tmp_path, mutate):
+    tree = json.loads(_read("docs", "assets", "problem-tree.json"))
+    mutate(tree)
+    tp = tmp_path / "problem-tree.json"
+    tp.write_text(json.dumps(tree, ensure_ascii=False), encoding="utf-8")
+    return subprocess.run(
+        [sys.executable, TREE_SCRIPT, "--tree", str(tp),
+         "--docs-dir", os.path.join(REPO_ROOT, "docs")],
+        cwd=REPO_ROOT, capture_output=True, text=True)
+
+
+def test_check_problem_tree_clean_passes_behaviour(tmp_path):
+    p = _run_tree_check(tmp_path, lambda t: None)
+    assert p.returncode == 0, p.stdout + p.stderr
+
+
+@pytest.mark.parametrize("bad_badge", [None, {"x": 1}, ["check-workflow"], "", "not-a-real-badge"])
+def test_check_problem_tree_rejects_bad_badge_behaviour(tmp_path, bad_badge):
+    """负向行为测试：删掉 check_badges 调用或 TypeError 崩溃都会失败。"""
+    def mut(t):
+        target = bad_badge
+        node = t["nodes"]["leaf_other"]
+        if target is None:
+            node.pop("badge", None)
+        else:
+            node["badge"] = target
+    p = _run_tree_check(tmp_path, mut)
+    assert p.returncode == 1, f"坏 badge {bad_badge!r} 未被拦截：{p.stdout}\n{p.stderr}"
+    assert "Traceback" not in p.stderr, p.stderr
+    assert "leaf_other" in p.stdout and "[归属]" in p.stdout
 
 def test_audit_script_row_marks_follow_cache_dims_order():
     sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
     n = len(repo_table.CACHE_DIMS)
     calls = _format_row_calls(sh)
-    main_calls = [t for t in calls if len(t) > 3 and t[2] == "$repo_run"]
-    assert len(main_calls) == 1, f"预期 1 个主输出行 format_row 调用，实际 {len(main_calls)}"
-    marks = main_calls[0][4:4 + n]
-    assert marks == ["$" + _mark_var(d) for d in repo_table.CACHE_DIMS], (
-        f"审计输出行的标记列顺序 {marks} 与 CACHE_DIMS 不一致")
+    expected_marks = ["$" + _mark_var(d) for d in repo_table.CACHE_DIMS]
+    for tokens in calls:
+        marks = tokens[4:4 + n]
+        assert marks == expected_marks or marks == ["-"] * n, (
+            f"format_row 调用维度槽位顺序与 CACHE_DIMS 不一致：{tokens}")
+
+
+def _walk_strings(node):
+    if isinstance(node, str):
+        yield node
+    elif isinstance(node, list):
+        for item in node:
+            yield from _walk_strings(item)
+    elif isinstance(node, dict):
+        for v in node.values():
+            yield from _walk_strings(v)
 
 
 def test_readme_docs_links_are_in_mkdocs_nav():
-    """root README 里链接的 docs/*.md 必须真实存在且登记在 mkdocs.yml 的 nav。"""
+    """root README 里链接的 docs/*.md 必须真实存在且出现在 mkdocs.yml 解析后的 nav 中（注释不算）。"""
     readme = _read("README.md")
-    mkdocs = _read("mkdocs.yml")
-    nav_part = mkdocs.split("nav:", 1)[1]
-    nav_pages = set(re.findall(r"([\w.-]+\.md)", nav_part))
+    cfg = yaml.safe_load(_read("mkdocs.yml"))
+    nav_pages = {s for s in _walk_strings(cfg.get("nav", [])) if s.endswith(".md")}
     linked = set(re.findall(r"\(docs/([\w.-]+\.md)\)", readme))
     assert linked, "README 未找到 docs/*.md 链接"
     missing_files = sorted(p for p in linked
                            if not os.path.isfile(os.path.join(REPO_ROOT, "docs", p)))
     assert not missing_files, f"README 链接的页面不存在：{missing_files}"
     not_in_nav = sorted(linked - nav_pages)
-    assert not not_in_nav, f"README 链接了未登记在 mkdocs.yml nav 的页面：{not_in_nav}"
+    assert not not_in_nav, f"README 链接了未登记在 mkdocs.yml nav 的页面（被注释或未写）：{not_in_nav}"
 
 
 def test_audit_script_stat_writes_use_single_helper_with_dim_order():
@@ -249,6 +426,59 @@ def test_audit_script_stat_writes_use_single_helper_with_dim_order():
         else:
             assert vals == ["$" + v for v in expected_vars], (
                 f"write_stat 参数顺序 {vals} 与 CACHE_DIMS 顺序不一致：{call}")
+
+
+
+def test_write_stat_helper_writes_all_arguments_behaviour(tmp_path):
+    """真正执行 write_stat：把函数体改成 echo "$1" 之类会直接失败。"""
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    m = re.search(r"^write_stat\(\) \{.*?\n\}", sh, re.M | re.DOTALL)
+    assert m, "无法解析 write_stat 函数体"
+    out_file = tmp_path / "s.stat"
+    vals = [str(i) for i in range(1, len(repo_table.CACHE_DIMS) + 4)]
+    cmd = m.group(0) + f'\nwrite_stat "{out_file}" ' + " ".join(vals)
+    proc = subprocess.run(["bash", "-c", cmd], capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    assert out_file.read_text(encoding="utf-8").strip() == "|".join(vals)
+
+
+def test_combine_fallback_emits_processing_error_to_stdout_behaviour(tmp_path):
+    """真正执行主循环的兜底块：worker 没写 .row 时，stdout 必须出现一行 Processing error。"""
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    frow = re.search(r"^format_row\(\) \{.*?\n\}", sh, re.M | re.DOTALL)
+    wstat = re.search(r"^write_stat\(\) \{.*?\n\}", sh, re.M | re.DOTALL)
+    assert frow and wstat
+    fb_start = sh.index('    if [ -f "$row_file" ]; then\n        cat "$row_file"')
+    fb_end = sh.index("    if [ -f \"$stat_file\" ]", fb_start)
+    fb_block = sh[fb_start:fb_end]
+    # 用占位替换 REPO/safe/TMPDIR，直接在 bash 中执行这个分支块
+    script = (frow.group(0) + "\n" + wstat.group(0) + f"""
+TMPDIR="{tmp_path}"
+while IFS=, read -r REPO safe; do
+    row_file="$TMPDIR/${{safe}}.row"
+    stat_file="$TMPDIR/${{safe}}.stat"
+{fb_block}done <<'ROWS'
+org/missing,org_missing
+org/present,org_present
+ROWS
+""")
+    present_row = format_row_line(len(repo_table.CACHE_DIMS))
+    (tmp_path / "org_present.row").write_text(present_row, encoding="utf-8")
+    proc = subprocess.run(["bash", "-c", script], capture_output=True, text=True)
+    assert proc.returncode == 0, proc.stderr
+    lines = proc.stdout.splitlines()
+    assert len(lines) == 2, f"stdout 应有 2 行（1 报错 + 1 正常），实际：{lines}"
+    err_cells = [c.strip() for c in lines[0].strip("|").split("|")]
+    assert len(err_cells) == len(repo_table.CACHE_DIMS) + 4
+    assert "Processing error — no output" in err_cells[-1]
+    assert lines[1] == present_row.strip()
+    stat = (tmp_path / "org_missing.stat").read_text(encoding="utf-8").strip().split("|")
+    assert stat == ["0"] * (len(repo_table.CACHE_DIMS) + 2) + ["1"]
+
+
+def format_row_line(n):
+    cells = ["org/present", "run", "runner"] + ["-"] * n + ["evidence"]
+    return "| " + " | ".join(cells) + " |"
 
 
 def test_audit_script_stat_read_order_matches_cache_dims():
@@ -321,33 +551,30 @@ def _map_section(text, heading):
 
 
 def test_root_maps_cover_top_level_entries():
-    """README.md 与 AGENTS.md 的仓库地图必须覆盖仓库顶层所有目录 / 入口。
+    """README.md 与 AGENTS.md 的仓库地图小节覆盖 `git ls-files` 的全部一级条目（含 .gitignore）。
 
-    只检查各自的地图小节（避免正文里偶然提到名字就冒充覆盖），
-    并同时合并 git 跟踪与工作区条目，新增未提交的顶层文件也会被抓到。
+    用 `git ls-files` 作为口径：git worktree 下 .git 是文件也照常工作；
+    本地未跟踪的临时文件 / .DS_Store 不进入口径、不会误报。非 git 目录（源码包）回退 os.listdir 并排除 .git。
     """
-    entries = set(os.listdir(REPO_ROOT))
-    if os.path.isdir(os.path.join(REPO_ROOT, ".git")):
-        tracked = subprocess.run(
-            ["git", "ls-files", "-z"], cwd=REPO_ROOT,
-            capture_output=True, check=True).stdout.decode()
-        entries |= {p.split("/", 1)[0] for p in tracked.split("\0") if p}
-    ignored = {".git", ".gitignore", "site", ".pytest_cache", "__pycache__"}
-    entries = sorted(entries - ignored)
+    proc = subprocess.run(["git", "ls-files", "-z"], cwd=REPO_ROOT,
+                          capture_output=True, text=True)
+    if proc.returncode == 0:
+        entries = sorted({p.split("/", 1)[0] for p in proc.stdout.split("\0") if p})
+    else:
+        entries = sorted(e for e in os.listdir(REPO_ROOT) if e != ".git")
+    assert entries, "顶层条目为空，无法校验地图覆盖"
     readme_map = _map_section(_read("README.md"), "## Repository map")
     agents_map = _map_section(_read("AGENTS.md"), "## 仓库地图")
-    def missing_in(entries, text):
+
+    def missing_in(text):
         return [e for e in entries
                 if not re.search(r"(?<![A-Za-z0-9_.-])" + re.escape(e)
                                  + r"(?![A-Za-z0-9_-])", text)]
 
-    missing_readme = missing_in(entries, readme_map)
-    missing_agents = missing_in(entries, agents_map)
-    assert not missing_readme, f"README.md 仓库地图缺少顶层条目：{missing_readme}"
-    assert not missing_agents, f"AGENTS.md 仓库地图缺少顶层条目：{missing_agents}"
-    if "scripts" in entries:
-        assert "scripts/README.md" in readme_map, "README.md 仓库地图未指向 scripts/README.md"
-        assert "scripts/README.md" in agents_map, "AGENTS.md 仓库地图未指向 scripts/README.md"
+    assert not missing_in(readme_map), f"README.md 仓库地图缺少顶层条目：{missing_in(readme_map)}"
+    assert not missing_in(agents_map), f"AGENTS.md 仓库地图缺少顶层条目：{missing_in(agents_map)}"
+    assert "scripts/README.md" in readme_map, "README.md 仓库地图未指向 scripts/README.md"
+    assert "scripts/README.md" in agents_map, "AGENTS.md 仓库地图未指向 scripts/README.md"
 
 
 def _section_lines(text, heading):
@@ -367,7 +594,7 @@ def test_root_maps_stay_compact_and_grouped():
 
 
 def test_scripts_index_covers_all_files():
-    """scripts/README.md 第二层清单 / 第一层子目录表必须与实际精确一致（双向）。"""
+    """scripts/README.md 的每个文件列在其所属子目录小节下、无重复，且与实际文件精确一致。"""
     index = _read("scripts", "README.md")
     scripts_root = os.path.join(REPO_ROOT, "scripts")
     actual_files = set()
@@ -376,17 +603,36 @@ def test_scripts_index_covers_all_files():
         for name in files:
             rel = os.path.relpath(os.path.join(root, name), scripts_root).replace(os.sep, "/")
             if rel != "README.md":
-                actual_files.add(rel)
-    listed_files = set(re.findall(r"^- `scripts/([^`]+)`", index, re.M))
-    assert listed_files == actual_files, (
-        f"scripts/README.md 文件清单与实际不一致："
-        f"缺 {sorted(actual_files - listed_files)}，多 {sorted(listed_files - actual_files)}")
+                actual_files.add("scripts/" + rel)
     actual_dirs = {d for d in os.listdir(scripts_root)
                    if os.path.isdir(os.path.join(scripts_root, d)) and d != "__pycache__"}
-    listed_dirs = set(re.findall(r"^\| `scripts/([^/`]+)/`", index, re.M))
-    assert listed_dirs == actual_dirs, (
+
+    listed_dirs = re.findall(r"^\| `scripts/([^/`]+)/`", index, re.M)
+    assert len(listed_dirs) == len(set(listed_dirs)), f"第一层子目录表有重复：{listed_dirs}"
+    assert set(listed_dirs) == actual_dirs, (
         f"scripts/README.md 第一层子目录表与实际不一致："
-        f"缺 {sorted(actual_dirs - listed_dirs)}，多 {sorted(listed_dirs - actual_dirs)}")
+        f"缺 {sorted(actual_dirs - set(listed_dirs))}，多 {sorted(set(listed_dirs) - actual_dirs)}")
+
+    # 第二层：按 `### `scripts/<dir>/`` 小节解析，逐条核对归属目录与去重
+    sections = re.findall(r"^### `scripts/([^/`]+)/`$", index, re.M)
+    assert len(sections) == len(set(sections)), f"文件清单小节重复：{sections}"
+    assert set(sections) == actual_dirs, f"文件清单小节未覆盖全部子目录：{sorted(sections)}"
+    listed_all = []
+    for subdir in sections:
+        m = re.search(r"^### `scripts/" + re.escape(subdir) + r"/`$\n(.*?)(?=^##|\Z)",
+                      index, re.M | re.S)
+        items = re.findall(r"^- `(scripts/[^`]+)`", m.group(1), re.M)
+        assert items, f"小节 scripts/{subdir}/ 没有任何文件条目"
+        for full in items:
+            assert full.startswith(f"scripts/{subdir}/"), (
+                f"文件 {full} 放在了错误的小节 scripts/{subdir}/ 下")
+        listed_all.extend(items)
+    assert len(listed_all) == len(set(listed_all)), (
+        f"scripts/README.md 文件条目有重复：{len(listed_all) - len(set(listed_all))} 处")
+    listed_set = set(listed_all)
+    assert listed_set == actual_files, (
+        f"scripts/README.md 文件清单与实际不一致："
+        f"缺 {sorted(actual_files - listed_set)}，多 {sorted(listed_set - actual_files)}")
 
 
 def test_table_markers_only_defined_in_repo_table():

@@ -651,20 +651,19 @@ process_repo() {
     # ===== No NPU jobs found =====
     if [ "$candidate_count" -eq 0 ]; then
         # B 类维度不依赖项目日志，无 NPU job 时仍按部署侧接线判定
-        local nb_mark ns_mark ng_mark nr_mark
-        nb_mark="-"; ns_mark="-"; ng_mark="-"
-        if [ "$infra_wired_buildkit" = true ]; then nb_mark="✅"; s_buildkit=1
-        elif [ "$infra_found" = "found" ]; then nb_mark="❌"; s_no_cache=1; fi
-        if [ "$infra_wired_squid" = true ]; then ns_mark="✅"; s_squid=1
-        elif [ "$infra_found" = "found" ]; then ns_mark="❌"; s_no_cache=1; fi
-        if [ "$infra_wired_gitcdn" = true ]; then ng_mark="✅"; s_gitcdn=1
-        elif [ "$infra_found" = "found" ]; then ng_mark="❌"; s_no_cache=1; fi
+        local ccache_mark="-" uv_mark="-" buildkit_mark="-" squid_mark="-" gitcdn_mark="-" runson_mark="-"
+        if [ "$infra_wired_buildkit" = true ]; then buildkit_mark="✅"; s_buildkit=1
+        elif [ "$infra_found" = "found" ]; then buildkit_mark="❌"; s_no_cache=1; fi
+        if [ "$infra_wired_squid" = true ]; then squid_mark="✅"; s_squid=1
+        elif [ "$infra_found" = "found" ]; then squid_mark="❌"; s_no_cache=1; fi
+        if [ "$infra_wired_gitcdn" = true ]; then gitcdn_mark="✅"; s_gitcdn=1
+        elif [ "$infra_found" = "found" ]; then gitcdn_mark="❌"; s_no_cache=1; fi
         local row=""
         if [ "$runs_scanned" -gt 0 ]; then
-            row=$(format_row "$REPO" "(scanned $runs_scanned runs)" "-" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "-" "No NPU runner jobs found in last $runs_scanned runs")
+            row=$(format_row "$REPO" "(scanned $runs_scanned runs)" "-" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "No NPU runner jobs found in last $runs_scanned runs")
             s_no_npu=1
         else
-            row=$(format_row "$REPO" "-" "-" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "-" "No completed runs / no access")
+            row=$(format_row "$REPO" "-" "-" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "No completed runs / no access")
             s_error=1
         fi
         echo "$row" > "$row_file"
@@ -822,25 +821,26 @@ process_repo() {
         first_job_id=$(echo "$first_candidate" | cut -d'|' -f4)
         first_runner=$(echo "$first_candidate" | cut -d'|' -f6)
         first_url="https://github.com/${REPO}/actions/runs/${first_run_id}/job/${first_job_id}"
-        local nb_mark ns_mark ng_mark nr_mark nb_ev="" ns_ev="" ng_ev=""
-        nb_mark="-"; ns_mark="-"; ng_mark="-"; nr_mark="-"
-        if [ "$infra_wired_buildkit" = true ]; then nb_mark="✅"; nb_ev="$infra_ev_buildkit"; s_buildkit=1
-        elif [ "$infra_found" = "found" ]; then nb_mark="❌"; nb_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then nb_ev="未在部署仓库找到该项目"
-        else nb_ev="部署仓库不可用"; fi
-        if [ "$infra_wired_squid" = true ]; then ns_mark="✅"; ns_ev="$infra_ev_squid"; s_squid=1
-        elif [ "$infra_found" = "found" ]; then ns_mark="❌"; ns_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then ns_ev="未在部署仓库找到该项目"
-        else ns_ev="部署仓库不可用"; fi
-        if [ "$infra_wired_gitcdn" = true ]; then ng_mark="✅"; ng_ev="$infra_ev_gitcdn"; s_gitcdn=1
-        elif [ "$infra_found" = "found" ]; then ng_mark="❌"; ng_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then ng_ev="未在部署仓库找到该项目"
-        else ng_ev="部署仓库不可用"; fi
-        if [ "$static_runson" = true ]; then nr_mark="✅"; s_runson=1; fi
+        local buildkit_mark="-" squid_mark="-" gitcdn_mark="-" runson_mark="-"
+        local buildkit_ev="" squid_ev="" gitcdn_ev=""
+        local ccache_mark="-" uv_mark="-"
+        if [ "$infra_wired_buildkit" = true ]; then buildkit_mark="✅"; buildkit_ev="$infra_ev_buildkit"; s_buildkit=1
+        elif [ "$infra_found" = "found" ]; then buildkit_mark="❌"; buildkit_ev="部署侧未接线"; s_no_cache=1
+        elif [ "$infra_found" = "notfound" ]; then buildkit_ev="未在部署仓库找到该项目"
+        else buildkit_ev="部署仓库不可用"; fi
+        if [ "$infra_wired_squid" = true ]; then squid_mark="✅"; squid_ev="$infra_ev_squid"; s_squid=1
+        elif [ "$infra_found" = "found" ]; then squid_mark="❌"; squid_ev="部署侧未接线"; s_no_cache=1
+        elif [ "$infra_found" = "notfound" ]; then squid_ev="未在部署仓库找到该项目"
+        else squid_ev="部署仓库不可用"; fi
+        if [ "$infra_wired_gitcdn" = true ]; then gitcdn_mark="✅"; gitcdn_ev="$infra_ev_gitcdn"; s_gitcdn=1
+        elif [ "$infra_found" = "found" ]; then gitcdn_mark="❌"; gitcdn_ev="部署侧未接线"; s_no_cache=1
+        elif [ "$infra_found" = "notfound" ]; then gitcdn_ev="未在部署仓库找到该项目"
+        else gitcdn_ev="部署仓库不可用"; fi
+        if [ "$static_runson" = true ]; then runson_mark="✅"; s_runson=1; fi
         if [ "$log_no_pkg_activity" = 1 ]; then
-            row=$(format_row "$REPO" "(NPU jobs found, no pkg activity)" "$first_runner" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "$nr_mark" "NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url)")
+            row=$(format_row "$REPO" "(NPU jobs found, no pkg activity)" "$first_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "NPU runner jobs found but no package installation in recent logs; ${buildkit_ev}; ${squid_ev}; ${gitcdn_ev} — [查看]($first_url)")
         else
-            row=$(format_row "$REPO" "(NPU jobs found, log download failed)" "$first_runner" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "$nr_mark" "NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url)")
+            row=$(format_row "$REPO" "(NPU jobs found, log download failed)" "$first_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${buildkit_ev}; ${squid_ev}; ${gitcdn_ev} — [查看]($first_url)")
         fi
         s_error=1
         echo "$row" > "$row_file"
@@ -1015,7 +1015,7 @@ for line in "${REPO_LINES[@]}"; do
     if [ -f "$row_file" ]; then
         cat "$row_file"
     else
-        format_row "$REPO" "-" "-" "-" "-" "-" "-" "-" "-" "Processing error — no output" > "$row_file"
+        format_row "$REPO" "-" "-" "-" "-" "-" "-" "-" "-" "Processing error — no output" | tee "$row_file"
         write_stat "$stat_file" 0 0 0 0 0 0 0 0 1
     fi
 

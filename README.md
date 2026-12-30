@@ -6,18 +6,16 @@ Self-hosted [GitHub Actions](https://docs.github.com/en/actions) and [Buildkite]
 
 ## Repository map
 
-This repo holds two things: the **published MkDocs site** and the **automation that maintains it**.
-Start from the four groups below and drill down only where needed.
+This repo holds the **published MkDocs site** and the **automation that maintains it**. Start from the groups below and drill down only where needed.
 
 - **Site**: `mkdocs.yml` (page structure = `nav`) · `docs/` (pages and assets, incl. `assets/problem-tree.json`) · `drafts/` (unpublished drafts)
-- **Automation**: `scripts/` (scripts, libraries, tests and data — index: [`scripts/README.md`](scripts/README.md)) · `.github/` (CI workflows, issue templates) · `.claude/` (agent skills: `ci-incident-triage`, `case-induction`)
-- **Generated artifacts**: `case-induction/tree-view.md` (generated worksheet; raw dumps stay outside the repo)
-- **Entry points**: `README.md` (humans — this page) · `AGENTS.md` / `CLAUDE.md` (AI agents; `CLAUDE.md` just imports `AGENTS.md`)
+- **Automation**: `scripts/` (scripts, libraries, tests, data — index: [`scripts/README.md`](scripts/README.md)) · `.github/` (CI workflows, templates) · `.claude/` (agent skills: `ci-incident-triage`, `case-induction`)
+- **Artifacts and ignore rules**: `case-induction/` (generated `tree-view.md` only; raw dumps stay outside the repo) · `.gitignore`
+- **Entry points**: `README.md` (humans) · `AGENTS.md` / `CLAUDE.md` (agents; `CLAUDE.md` only imports `AGENTS.md`)
 
-Map rule: top level lists groups + pointers only, details live one level down (site → `mkdocs.yml`
-`nav`; scripts → `scripts/README.md`; rules → the skills). These maps and `AGENTS.md`'s 仓库地图 cover every
-top-level entry, `scripts/README.md` covers every file under `scripts/`; keep both grouped and in sync when
-files move — enforced by `scripts/ci-audit/test_consistency.py`.
+Map rule: top level lists groups + pointers only; details live one level down. These maps match every top-level entry from
+`git ls-files` (including `.gitignore`; untracked local files excluded), and `scripts/README.md` lists every file under
+`scripts/` exactly once in its own directory's section. Coverage and compactness are enforced by `scripts/ci-audit/test_consistency.py`.
 
 ## Documentation
 
