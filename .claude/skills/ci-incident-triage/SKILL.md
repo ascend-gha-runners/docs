@@ -60,4 +60,4 @@ description: Use when creating or updating an issue or PR in ascend-gha-runners/
 
 ## PR
 
-标题 `type(scope): 中文摘要`；正文 `Fixes #N` + 变更 + 实际验证。禁止 `gh pr merge`。
+标题 `type(scope): 中文摘要`；正文 `Fixes #N` + 变更 + 实际验证 + 风险回滚。禁止 `gh pr merge`。

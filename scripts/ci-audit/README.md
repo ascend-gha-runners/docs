@@ -25,12 +25,8 @@ In short:
    it is empty (`org/repo|` is enough): the audit scripts also accept a bare
    `org/repo`, but `discover_new_repos.py` matches entries by their
    `org/repo|` prefix, so a bare line is never renamed or removed and may get
-   a duplicate appended. Columns:
-   `org/repo|workflow-file.yml|ccache|uv|buildkit|squid|gitcdn|runson`.
-   Column 1 is the repo; column 2 is the workflow file for targeted mode (empty
-   in automatic mode); columns 3-8 are the optional default values. Defaults
-   are read from column 3, so keep column 2 (it may be empty) when supplying
-   them; see the comments at the top of `repos.txt` for when they apply.
+   a duplicate appended. 列格式、默认值列位置与生效规则见 `repos.txt` 开头注释
+   （列顺序唯一权威是 `repo_table.py` 的 `CACHE_DIMS`）。
 2. Run:
    ```bash
    # with the deployment repo available (enables infra-wiring detection):
@@ -41,21 +37,23 @@ In short:
 
 ## Configuration
 
-| Variable | Description | Default |
-| :--- | :--- | :--- |
-| `DEPLOY_REPO_DIR` | Local clone of ascend-ci-deployment; authoritative source for BuildKit/Squid/git-cdn wiring. Unset = degrade to log-only detection | unset |
-| `CCACHE_KEYWORD` | ccache detection keyword | `ccache` |
-| `RUNNER_FILTER` | Runner label filter (comma separated) | `linux-aarch64,linux-amd64` |
-| `MAX_NPU_SEARCH` / `MAX_CANDIDATES` / `MAX_LOGS_TO_CHECK` | Scan caps (0 = full scan mode with internal caps) | `50` / `15` / `10` |
-| `PARALLEL` | Concurrent repo workers | `4` |
-| `AUDIT_TOKENS` | Comma-separated read-only tokens, rotated per repo | falls back to `GH_TOKEN` |
+默认值以 `check_cache_from_logs.sh` 内 `VAR=${VAR:-default}` 赋值为准（本表不重复默认值）。
+
+| Variable | Description |
+| :--- | :--- |
+| `DEPLOY_REPO_DIR` | Local clone of ascend-ci-deployment; authoritative source for BuildKit/Squid/git-cdn wiring. Unset = degrade to log-only detection |
+| `CCACHE_KEYWORD` | ccache detection keyword |
+| `RUNNER_FILTER` | Runner label filter (comma separated) |
+| `MAX_NPU_SEARCH` / `MAX_CANDIDATES` / `MAX_LOGS_TO_CHECK` | Scan caps (0 = full scan mode with internal caps) |
+| `PARALLEL` | Concurrent repo workers |
+| `AUDIT_TOKENS` | Comma-separated read-only tokens, rotated per repo (falls back to `GH_TOKEN`) |
 
 ## Output
 
-A Markdown table with one row per repo: run/runner metadata, 6 cache marks
-(✅ confirmed in use / ❌ confirmed NOT in use / `-` unknown) and the evidence
-snippet that produced each mark. Consumed by `update_repo_md.py` to maintain
-`docs/Repo.md`.
+A Markdown table with one row per repo: run/runner metadata, one mark per cache
+dimension (顺序见 `repo_table.CACHE_DIMS`，图例见 `repo_table.legend()`) and the
+evidence snippet that produced each mark. Consumed by `update_repo_md.py` to
+maintain `docs/Repo.md`.
 
 ## Repo.md table formats
 

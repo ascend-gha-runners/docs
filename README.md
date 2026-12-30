@@ -6,7 +6,7 @@ Self-hosted [GitHub Actions](https://docs.github.com/en/actions) and [Buildkite]
 
 ## Documentation
 
-Rendered site: **https://ascend-gha-runners.github.io/docs/**
+Rendered site: **https://ascend-gha-runners.github.io/docs/** — 完整页面导航以 `mkdocs.yml` 的 `nav` 为唯一事实源，本文件不手抄页面清单。
 
 ### Integration guides
 
@@ -17,9 +17,7 @@ Rendered site: **https://ascend-gha-runners.github.io/docs/**
 
 ### Reference
 
-- [Platform features](docs/feature.md) — PyPI/Apt cache, Git smart proxy, S3 cache, sccache, Squid proxy, BuildKit cache, runs-on cache
-- [Integrated repositories](docs/Repo.md)
-- [CI infrastructure deployment (contributor)](docs/ci-infrastructure-deployment-zh.md)
+页面入口见在线站点（或 `mkdocs.yml` 的 `nav`）：平台特性（`docs/feature.md`）、已接入仓库列表（`docs/Repo.md`）、设计部署（`docs/ci-infrastructure-deployment-zh.md`）等。
 
 ## Feedback
 

@@ -2,7 +2,7 @@
 
 本文档说明 [check-cache-audit.yml](https://github.com/ascend-gha-runners/docs/blob/main/.github/workflows/check-cache-audit.yml)
 每日审计的检测策略：每个缓存维度**查什么、去哪里查、如何判定**，以及已知局限。
-判定逻辑的实现见 `scripts/ci-audit/check_cache_from_logs.sh`（v5）。
+判定逻辑的实现见 `scripts/ci-audit/check_cache_from_logs.sh`；缓存维度与列顺序以 `scripts/ci-audit/repo_table.py` 的 `CACHE_DIMS` 为准。
 
 ## 审计要回答的问题
 
@@ -51,10 +51,11 @@
 1. **部署侧（权威，0 API 调用）**：workflow 先浅克隆
    `opensourceways/ascend-ci-deployment`，脚本按 `githubConfigUrl`（values.yaml，
    目录名可能是旧 org 名，如 `volcengine/verl` → `verl-project/verl`）定位项目根目录，
-   在其中 grep 接线特征：
-   - BuildKit：`buildkit-acquire|docker buildx create|BUILDKITD_ADDR`
-   - Squid：`squid-cache.squid.svc.cluster.local|squid-ca-cert`
-   - git-cdn：`git-cdn-service`
+   在其中 grep 接线特征（特征串以脚本常量 `WIRING_BUILDKIT_PATTERN` /
+   `WIRING_SQUID_PATTERN` / `WIRING_GITCDN_PATTERN` 为唯一权威，本页不重写）：
+   - BuildKit：见 `WIRING_BUILDKIT_PATTERN`
+   - Squid：见 `WIRING_SQUID_PATTERN`
+   - git-cdn：见 `WIRING_GITCDN_PATTERN`
 2. **日志侧（运行时补充）**：见下表。注意 B 类的日志证据天然稀疏，找不到不代表没用。
 
 ### B 类各维度的日志证据
