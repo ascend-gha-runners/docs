@@ -19,19 +19,22 @@ import pytest
 
 SCRIPT = Path(__file__).with_name("update_repo_md.py")
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import repo_table  # noqa: E402  (列顺序唯一权威)
+
 TABLE_START = "<!-- CACHE_AUDIT_TABLE_START -->"
 TABLE_END = "<!-- CACHE_AUDIT_TABLE_END -->"
-# 夹具输入用的表头：历史的 Markdown 表格写法（没有 Last Checked 列）
-TABLE_HEADER = "| Repo | CCache | uv | BuildKit | Squid | git-cdn | runs-on |"
-TABLE_ALIGN = "| :--- | :---: | :---: | :---: | :---: | :---: | :---: |"
+# 夹具输入用的表头：历史的 Markdown 表格写法（没有 Last Checked 列；连字符为普通 -）
+TABLE_HEADER = "| " + " | ".join(h.replace("&#8209;", "-") for h in repo_table.CACHE_HEADERS) + " |"
+TABLE_ALIGN = "| :--- | " + " | ".join([":---:"] * len(repo_table.CACHE_DIMS)) + " |"
 # 脚本写出的表头：最后一列由 repo_table.py 写成不换行连字符（runs&#8209;on）
-TABLE_HEADER_OUT = "| Repo | CCache | uv | BuildKit | Squid | git-cdn | runs&#8209;on |"
+TABLE_HEADER_OUT = "| " + " | ".join(repo_table.CACHE_HEADERS) + " |"
 
 RUN_URL = "https://github.com/example-org/example-repo/actions/runs/12345678901"
 OLD_RUN_URL = "https://github.com/example-org/example-repo/actions/runs/98765432109"
 
-# 6 个缓存格的顺序：ccache / uv / buildkit / squid / gitcdn / runson
-DASHES = ("-",) * 6
+# 缓存格数量 / 顺序 = repo_table.CACHE_DIMS（夹具按当前维度编写）
+DASHES = ("-",) * len(repo_table.CACHE_DIMS)
 ALPHA_OLD = ("-", "✅", "❌", "✅", "-", "❌")
 GAMMA_OLD = ("✅", "❌", "✅", "-", "✅", "✅")
 BETA_DEFAULTS = ("✅", "❌", "✅", "❌", "✅", "❌")
@@ -104,9 +107,9 @@ REPO_MD_HTML = f"""\
 """
 
 # 与 scripts/ci-audit/repos.txt 相同的行格式：第 2 个字段是 workflow 槽位（可为空），
-# 第 3～8 个字段是 6 个维度的默认值。
+# 从第 3 个字段起是各维度默认值（顺序 = repo_table.CACHE_DIMS）。
 REPOS_TXT = "\n".join([
-    "# org/repo|workflow-file.yml|ccache|uv|buildkit|squid|gitcdn|runson",
+    "# org/repo|workflow-file.yml|" + "|".join(repo_table.CACHE_DIMS),
     "org/alpha|pr_test.yaml||||||",
     "org/beta|ci-npu.yml|" + "|".join(BETA_DEFAULTS),
     "org/gamma|||||||",
@@ -126,7 +129,7 @@ FOOTER_WITH_RUN_URL = FOOTER_WITHOUT_RUN_URL + f"\n>\n> Results sourced from [{R
 # ---------- 夹具与工具 ----------
 
 def audit_row(repo, marks):
-    """check_cache_from_logs.sh 输出的一行：仓库、run、runner、6 个缓存格、证据。"""
+    """check_cache_from_logs.sh 输出的一行：仓库、run、runner、各缓存格（顺序同 CACHE_DIMS）、证据。"""
     return (
         f"| {repo} | main/CI | linux-aarch64 | " + " | ".join(marks)
         + f" | CCache: 未发现缓存; [日志](https://github.com/{repo}/actions/runs/1/job/2) |"
@@ -168,7 +171,7 @@ def run_update(tmp_path, audit, repos=REPOS_TXT, repo_md=REPO_MD, extra_args=(RU
 
 
 def cells(content, repo):
-    """某个仓库行的 6 个缓存格（顺序同表头）。"""
+    """某个仓库行的缓存格（个数与顺序同 CACHE_DIMS / 表头）。"""
     prefix = f"| [{repo}](https://github.com/{repo}) |"
     line = next(l for l in content.splitlines() if l.startswith(prefix))
     return tuple(c.strip() for c in line.split("|")[2:-1])
@@ -309,17 +312,17 @@ def test_html_table_keeps_karmada_columns_and_pads_a5(tmp_path):
 # ---------- 仓库行与 repos.txt ----------
 
 def test_content_before_table_is_untouched(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * 6)))
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * len(repo_table.CACHE_DIMS))))
     assert out.startswith(REPO_MD[:REPO_MD.index(TABLE_START)])
 
 
 def test_repo_missing_from_audit_keeps_its_row(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * 6)))
+    out = run_update(tmp_path, audit_result(audit_row("org/alpha", ("✅",) * len(repo_table.CACHE_DIMS))))
     assert cells(out, "org/gamma") == GAMMA_OLD
 
 
 def test_audit_rows_for_repos_not_in_repo_md_are_ignored(tmp_path):
-    out = run_update(tmp_path, audit_result(audit_row("org/delta", ("✅",) * 6)))
+    out = run_update(tmp_path, audit_result(audit_row("org/delta", ("✅",) * len(repo_table.CACHE_DIMS))))
     assert "org/delta" not in out
     assert len([l for l in table(out).splitlines() if l.startswith("| [")]) == 3
 
@@ -331,7 +334,7 @@ def test_targeted_repos_txt_entry_applies_to_its_repo(tmp_path):
 
 
 def test_default_columns_without_workflow_slot_are_off_by_one(tmp_path):
-    # 回归保护：仓库名后直接跟 6 列默认值、漏掉第 2 列（workflow 槽位）的行不符合
+    # 回归保护：仓库名后直接跟全部默认值列、漏掉第 2 列（workflow 槽位）的行不符合
     # README Usage 的格式（默认值固定从第 3 个字段起读）。这种行会整体错位一格：
     # 第 1 个默认值（CCache）落在 workflow 列里、不会被读取，其余默认值依次前移一格，
     # 最后一个维度（runs-on）取不到默认值。本测试固定脚本对这种错误写法的实际行为。

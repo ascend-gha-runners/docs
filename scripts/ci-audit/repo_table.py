@@ -5,12 +5,12 @@ docs/Repo.md 缓存审计表格的共享解析 / 渲染工具。
 表格有两种形态，脚本启动时按内容自动识别，并**按原格式写回**，
 因此日常 bot 不会改变页面展示方式：
 
-  1. Markdown 表（历史格式，6 列缓存维度）
-  2. HTML 表（Repo 页带 Karmada Integration 分组表头，a2/a3/a5 三列）
+  1. Markdown 表（历史格式，仅 CACHE_DIMS 个缓存列）
+  2. HTML 表（Repo 页带 Karmada Integration 分组表头，另加 KARMADA_DIMS 列）
 
-每行的数据模型统一为 9 个格子：
-  [ccache, uv, buildkit, squid, gitcdn, runson, a2, a3, a5]
-Markdown 表只有前 6 格；a2/a3/a5 三个格子由人工维护，脚本原样保留。
+每行的数据模型统一为 len(CACHE_DIMS) + len(KARMADA_DIMS) 个格子：
+  CACHE_DIMS + KARMADA_DIMS
+Markdown 表只含 CACHE_DIMS 对应的格子；KARMADA_DIMS 由人工维护，脚本原样保留。
 """
 
 import re

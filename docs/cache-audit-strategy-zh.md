@@ -147,4 +147,4 @@ Markdown 链接正则。a2 / a3 / a5 三列人工维护，bot 只原样保留、
 | `scripts/ci-audit/repo_table.py` | Repo.md 表格的共享解析 / 渲染（Markdown 与 HTML 双形态，保留 a2/a3/a5 列） |
 | `scripts/ci-audit/list_repos.py` | 输出 Repo.md 中登记的仓库清单（workflow 审计输入） |
 | `scripts/ci-audit/discover_new_repos.py` | 从部署仓库 projects/ 发现新接入仓库 |
-| `scripts/ci-audit/repos.txt` | 仓库清单 + 各维度默认值（6 列） |
+| `scripts/ci-audit/repos.txt` | 仓库清单 + 各维度默认值（列数 / 顺序见 `CACHE_DIMS`） |

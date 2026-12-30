@@ -565,6 +565,17 @@ write_stat() {
     echo "$*" > "$out"
 }
 
+# 组装一行审计输出：<repo> <run> <runner> <各缓存维度标记，顺序同 repo_table.CACHE_DIMS> <evidence>
+# 所有输出分支（正常 / 无 NPU job / 无日志 / 处理失败）都走这里，列数只维护这一处；
+# 与 CACHE_DIMS 的对齐由 test_consistency.py 校验。
+format_row() {
+    local repo="$1" run="$2" runner="$3"
+    shift 3
+    local evidence="$7"
+    printf '| %s | %s | %s | %s | %s | %s | %s | %s | %s | %s |\n' \
+        "$repo" "$run" "$runner" "$1" "$2" "$3" "$4" "$5" "$6" "$evidence"
+}
+
 process_repo() {
     local LINE="$1"
     local OUTDIR="$2"
@@ -643,10 +654,10 @@ process_repo() {
         elif [ "$infra_found" = "found" ]; then ng_mark="❌"; s_no_cache=1; fi
         local row=""
         if [ "$runs_scanned" -gt 0 ]; then
-            row="| $REPO | (scanned $runs_scanned runs) | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No NPU runner jobs found in last $runs_scanned runs |"
+            row=$(format_row "$REPO" "(scanned $runs_scanned runs)" "-" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "-" "No NPU runner jobs found in last $runs_scanned runs")
             s_no_npu=1
         else
-            row="| $REPO | - | - | - | - | $nb_mark | $ns_mark | $ng_mark | - | No completed runs / no access |"
+            row=$(format_row "$REPO" "-" "-" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "-" "No completed runs / no access")
             s_error=1
         fi
         echo "$row" > "$row_file"
@@ -820,9 +831,9 @@ process_repo() {
         else ng_ev="部署仓库不可用"; fi
         if [ "$static_runson" = true ]; then nr_mark="✅"; s_runson=1; fi
         if [ "$log_no_pkg_activity" = 1 ]; then
-            row="| $REPO | (NPU jobs found, no pkg activity) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
+            row=$(format_row "$REPO" "(NPU jobs found, no pkg activity)" "$first_runner" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "$nr_mark" "NPU runner jobs found but no package installation in recent logs; ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url)")
         else
-            row="| $REPO | (NPU jobs found, log download failed) | $first_runner | - | - | $nb_mark | $ns_mark | $ng_mark | $nr_mark | NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url) |"
+            row=$(format_row "$REPO" "(NPU jobs found, log download failed)" "$first_runner" "-" "-" "$nb_mark" "$ns_mark" "$ng_mark" "$nr_mark" "NPU runner jobs found but logs could not be downloaded (expired or fetch failed); ${nb_ev}; ${ns_ev}; ${ng_ev} — [查看]($first_url)")
         fi
         s_error=1
         echo "$row" > "$row_file"
@@ -923,7 +934,7 @@ process_repo() {
     # Sanitize: replace pipe chars to prevent markdown table column corruption
     evidence="${evidence//|/¦}"
 
-    row="| $REPO | $repo_run | $repo_runner | $ccache_mark | $uv_mark | $buildkit_mark | $squid_mark | $gitcdn_mark | $runson_mark | ${evidence:0:400} $job_link |"
+    row=$(format_row "$REPO" "$repo_run" "$repo_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "${evidence:0:400} $job_link")
     echo "$row" > "$row_file"
     write_stat "$stat_file" "$s_ccache" "$s_uv" "$s_buildkit" "$s_squid" "$s_gitcdn" "$s_runson" "$s_no_cache" "$s_no_npu" "$s_error"
 
@@ -997,7 +1008,7 @@ for line in "${REPO_LINES[@]}"; do
     if [ -f "$row_file" ]; then
         cat "$row_file"
     else
-        echo "| $REPO | - | - | - | - | - | - | - | - | Processing error — no output |"
+        format_row "$REPO" "-" "-" "-" "-" "-" "-" "-" "-" "Processing error — no output" > "$row_file"
         write_stat "$stat_file" 0 0 0 0 0 0 0 0 1
     fi
 

@@ -9,9 +9,7 @@
 - case-induction/：仅 tree-view.md 入库（scripts/case-induction 从决策树生成）；dump/review 原始数据放仓库外本地，入库会被 CI sensitive-check 拦下。
 - drafts/：未发布的设计草稿目录，不在站点导航里；线上手册以 docs/ 下已发布的页面为准。
 
-写 issue / PR 前先读 `.claude/skills/ci-incident-triage/SKILL.md`，新建 issue 用 `.github/ISSUE_TEMPLATE/ci-incident-agent.yml`。
-做每周案例归纳 / 回灌决策树、案例库前先读 `.claude/skills/case-induction/SKILL.md`。
+## 写 issue / PR / 案例归纳
 
-## 写 issue / PR
-
-规则以 `.claude/skills/ci-incident-triage/SKILL.md` 为准（issue 只写现象、根因与排查放评论、先搜后建；PR 标题与正文格式、不合并 PR）。本文件不再复述这些细则。
+- 写 issue / PR 前先读 `.claude/skills/ci-incident-triage/SKILL.md`（唯一规则源）；新建 issue 用 `.github/ISSUE_TEMPLATE/ci-incident-agent.yml`。
+- 做每周案例归纳 / 回灌决策树、案例库前先读 `.claude/skills/case-induction/SKILL.md`。

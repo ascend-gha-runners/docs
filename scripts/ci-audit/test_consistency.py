@@ -109,14 +109,66 @@ def test_audit_script_output_header_matches_cache_dims():
         f"审计脚本输出表头缓存列 {cache_cols} 与 CACHE_DIMS {repo_table.CACHE_DIMS} 不一致")
 
 
+def _format_row_calls(sh):
+    """取出所有 format_row 调用（按 shlex 拆成参数列表）。"""
+    calls = []
+    for ln in sh.splitlines():
+        if 'format_row "$REPO"' not in ln:
+            continue
+        frag = ln[ln.index("format_row"):].rstrip()
+        if frag.endswith(")"):
+            frag = frag[:-1].rstrip()
+        if '> "$row_file"' in frag:
+            frag = frag.split('> "$row_file"')[0].rstrip()
+        calls.append(shlex.split(frag))
+    return calls
+
+
+def test_audit_script_rows_go_through_format_row_helper():
+    sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
+    n = len(repo_table.CACHE_DIMS)
+    assert re.search(r"^format_row\(\) \{", sh, re.M), "缺少 format_row 辅助函数"
+    assert not re.search(r'row="\| \$REPO', sh), "存在绕过 format_row 的手写输出行"
+    assert not re.search(r'echo "\| \$REPO', sh), "存在绕过 format_row 的 echo 输出行"
+
+    block = re.search(r"format_row\(\) \{(.*?)\n\}", sh, re.DOTALL)
+    assert block, "无法解析 format_row 函数体"
+    assert block.group(1).count("%s") == n + 4, (
+        f"format_row 的 printf 占格数 {block.group(1).count('%s')} != "
+        f"3(repo/run/runner) + {n}(CACHE_DIMS) + 1(evidence)")
+
+    calls = _format_row_calls(sh)
+    assert len(calls) >= 6, f"format_row 调用少于预期：{len(calls)}"
+    for tokens in calls:
+        args = tokens[1:]
+        assert len(args) == 3 + n + 1, (
+            f"format_row 参数个数 {len(args)} != 3 + {n} + 1: {tokens}")
+
+
 def test_audit_script_row_marks_follow_cache_dims_order():
     sh = _read("scripts", "ci-audit", "check_cache_from_logs.sh")
-    row_lines = [ln for ln in sh.splitlines()
-                 if "row=\"| $REPO | $repo_run | $repo_runner |" in ln and "${evidence" in ln]
-    assert len(row_lines) == 1, f"预期 1 行审计输出行模板，实际 {len(row_lines)}"
-    marks = re.findall(r"\$(\w+_mark)", row_lines[0])
-    assert marks == [DIM_SH[d]["mark"] for d in repo_table.CACHE_DIMS], (
+    n = len(repo_table.CACHE_DIMS)
+    calls = _format_row_calls(sh)
+    main_calls = [t for t in calls if len(t) > 3 and t[2] == "$repo_run"]
+    assert len(main_calls) == 1, f"预期 1 个主输出行 format_row 调用，实际 {len(main_calls)}"
+    marks = main_calls[0][4:4 + n]
+    assert marks == ["$" + DIM_SH[d]["mark"] for d in repo_table.CACHE_DIMS], (
         f"审计输出行的标记列顺序 {marks} 与 CACHE_DIMS 不一致")
+
+
+def test_readme_docs_links_are_in_mkdocs_nav():
+    """root README 里链接的 docs/*.md 必须真实存在且登记在 mkdocs.yml 的 nav。"""
+    readme = _read("README.md")
+    mkdocs = _read("mkdocs.yml")
+    nav_part = mkdocs.split("nav:", 1)[1]
+    nav_pages = set(re.findall(r"([\w.-]+\.md)", nav_part))
+    linked = set(re.findall(r"\(docs/([\w.-]+\.md)\)", readme))
+    assert linked, "README 未找到 docs/*.md 链接"
+    missing_files = sorted(p for p in linked
+                           if not os.path.isfile(os.path.join(REPO_ROOT, "docs", p)))
+    assert not missing_files, f"README 链接的页面不存在：{missing_files}"
+    not_in_nav = sorted(linked - nav_pages)
+    assert not not_in_nav, f"README 链接了未登记在 mkdocs.yml nav 的页面：{not_in_nav}"
 
 
 def test_audit_script_stat_writes_use_single_helper_with_dim_order():

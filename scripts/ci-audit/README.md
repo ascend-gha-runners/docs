@@ -1,23 +1,13 @@
 # CI Cache Audit Script
 
 Scan GitHub repositories integrated with our NPU runners and determine whether
-their CI actually benefits from the cluster's caches (CCache / uv /
-BuildKit / Squid / git-cdn / runs-on cache).
+their CI actually benefits from the cluster's caches (dimensions:
+`repo_table.CACHE_DIMS`).
 
-Detection strategy is documented in
-[docs/cache-audit-strategy-zh.md](../../docs/cache-audit-strategy-zh.md).
-In short:
-
-- **Project-side caches** (CCache / uv / runs-on cache) are
-  detected from GitHub Actions job logs (runtime evidence) plus a workflow
-  static scan for runs-on/cache.
-- **Infra-injected caches** (BuildKit / Squid / git-cdn) are wired by
-  [ascend-ci-deployment](https://github.com/opensourceways/ascend-ci-deployment)
-  pod templates and are invisible in the audited repos' workflows. Their
-  authoritative signal is the deployment repo wiring (grep a local clone via
-  `DEPLOY_REPO_DIR`, zero API calls); job logs only provide supplementary
-  runtime evidence (e.g. `building with "buildkitd" instance using remote
-  driver`, `#N CACHED`, `Runner is running behind proxy server`).
+Detection strategy — which cache classes exist, what evidence is looked up and
+where, how marks are decided, and known limitations — is documented in
+[docs/cache-audit-strategy-zh.md](../../docs/cache-audit-strategy-zh.md) and is
+not repeated here.
 
 ## Usage
 
