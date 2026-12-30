@@ -9,7 +9,6 @@ Inputs:
 Outputs:
   - docs/assets/cluster-resources.json
   - CLUSTER_RESOURCES_START/END block in docs/cluster-resources.md
-  - CLUSTER_RESOURCES_START/END block in docs/cluster-resources-split.md
 
 Requires PyYAML (pip install pyyaml).
 """
@@ -88,18 +87,6 @@ RESOURCE_ROWS = [
     ("310P", "310p3", "310P3", ["310P3"], None),
 ]
 
-# Single-column A3 layout kept for the original Cluster Resources page.
-LEGACY_RESOURCE_ROWS = [
-    ("A2", "a2b1", "910B1", ["910B1"], None),
-    ("A2", "a2b2", "910B2（线下 karc）", ["910B2"], None),
-    ("A2", "a2b3", "910B3", ["910B3"], None),
-    ("A2", "a2b4", "910B4 / 910B4-1", ["910B4", "910B4-1"], None),
-    ("A3", "a3", "Ascend910（910C）", ["Ascend910"], None),
-    ("A5", "a5-950pr", "Ascend950PR", ["Ascend950PR"], None),
-    ("A5", "a5-950dt", "Ascend950DT", ["Ascend950DT"], None),
-    ("310P", "310p3", "310P3", ["310P3"], None),
-]
-
 SHORT_CHIPS = {
     "a2b1": "910B1",
     "a2b2": "910B2",
@@ -107,17 +94,6 @@ SHORT_CHIPS = {
     "a2b4": "910B4 / B4-1",
     "a3-800i": "560T",
     "a3-800t": "752T",
-    "a5-950pr": "950PR",
-    "a5-950dt": "950DT",
-    "310p3": "310P3",
-}
-
-LEGACY_SHORT_CHIPS = {
-    "a2b1": "910B1",
-    "a2b2": "910B2",
-    "a2b3": "910B3",
-    "a2b4": "910B4 / B4-1",
-    "a3": "Ascend910",
     "a5-950pr": "950PR",
     "a5-950dt": "950DT",
     "310p3": "310P3",
@@ -667,9 +643,9 @@ def count_title(machines, physical_cards, dies, show_die, breakdown=None):
     return text
 
 
-def render_block(data, overview=None, legacy=False):
+def render_block(data):
     inv = data["inventory"]
-    ov = overview if overview is not None else data["overview"]
+    ov = data["overview"]
     repos = data["repos"]
     clusters = ov["clusters"]
     rows = ov["rows"]
@@ -704,13 +680,9 @@ def render_block(data, overview=None, legacy=False):
         "A3 每台 8 张物理卡 / 16 die，"
         "A2、A5 每台 8 张物理卡，"
         "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
-        + (
-            ""
-            if legacy
-            else "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
-            "单元格内 [amd64] / [arm64] 表示集群节点架构；"
-        )
-        + "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
+        "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
+        "单元格内 [amd64] / [arm64] 表示集群节点架构；"
+        "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
         "仓库查询不会路由到这些资源。"
         "</p>"
     )
@@ -761,7 +733,7 @@ def render_block(data, overview=None, legacy=False):
             if region
             else ""
         )
-        arch = "" if legacy else ov.get("cluster_arch", {}).get(cluster, "")
+        arch = ov.get("cluster_arch", {}).get(cluster, "")
         lines.append(
             '      <td class="resource-cluster-cell">'
             f'<span class="resource-cluster-name">{esc(cluster)}</span>'
@@ -771,7 +743,7 @@ def render_block(data, overview=None, legacy=False):
             rec = row["clusters"].get(cluster)
             if rec:
                 cell_class = "" if rec["active"] else ' class="resource-cell-inactive"'
-                breakdown = None if legacy else rec.get("breakdown")
+                breakdown = rec.get("breakdown")
                 title = (
                     f'{esc(cluster)} · {esc(row["key"])}: '
                     f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"], breakdown)}'
@@ -856,7 +828,6 @@ def main():
     inventory = json.loads(inv_path.read_text(encoding="utf-8"))
     docs_dir = Path(args.docs_dir)
     page_path = docs_dir / "cluster-resources.md"
-    split_page_path = docs_dir / "cluster-resources-split.md"
     asset_path = docs_dir / "assets" / "cluster-resources.json"
 
     deployment_dir, cleanup = resolve_deployment_dir(args.deployment_dir)
@@ -875,9 +846,6 @@ def main():
     if not repos:
         raise SystemExit("no federated repositories discovered; refusing to write")
     overview = build_overview(inventory, used_chips)
-    legacy_overview = build_overview(
-        inventory, used_chips, LEGACY_RESOURCE_ROWS, LEGACY_SHORT_CHIPS
-    )
     now = datetime.now(CST)
     data = {
         "generated_at": now.strftime("%Y-%m-%d %H:%M CST"),
@@ -905,20 +873,16 @@ def main():
         json.dump(data, fh, ensure_ascii=False, indent=2)
         fh.write("\n")
 
-    for path, block in (
-        (page_path, render_block(data, legacy_overview, legacy=True)),
-        (split_page_path, render_block(data)),
-    ):
-        if not path.exists():
-            raise SystemExit(f"missing docs page: {path}")
-        page = path.read_text(encoding="utf-8")
-        updated = replace_block(page, block)
-        with open(path, "w", encoding="utf-8", newline="\n") as fh:
-            fh.write(updated)
+    if not page_path.exists():
+        raise SystemExit(f"missing docs page: {page_path}")
+    page = page_path.read_text(encoding="utf-8")
+    updated = replace_block(page, render_block(data))
+    with open(page_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(updated)
 
     total_labels = sum(v["label_count"] for v in repos.values())
     print(
-        f"updated {page_path}, {split_page_path} and {asset_path}: "
+        f"updated {page_path} and {asset_path}: "
         f"{len(repos)} repos, {total_labels} labels, "
         f"{data['overview']['total_machines']} machines / "
         f"{data['overview']['total_physical_cards']} physical cards / "

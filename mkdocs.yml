@@ -71,8 +71,7 @@ nav:
   - Cache Audit Strategy:
     - 中文: cache-audit-strategy-zh.md
   - Cluster:
-    - Cluster Resources: cluster-resources.md
-    - Cluster Resources (Split by Model): cluster-resources-split.md
+    - Cluster Resources Split by Model: cluster-resources.md
     - Cluster Map: Cluster.md
     - Cluster & Runner Map: Cluster-runner-map.md
   - Features: feature.md

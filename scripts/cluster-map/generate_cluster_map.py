@@ -1183,8 +1183,6 @@ def render_cluster_md(projects, inventory_clusters):
         "Auto-generated from CI deployment configuration and "
         "`scripts/cluster-map/cluster-inventory.yaml`.",
         "",
-        "Cluster-card overview: [Cluster Map](Cluster.md).",
-        "",
         "<!-- CLUSTER_MAP_START -->",
     ]
 

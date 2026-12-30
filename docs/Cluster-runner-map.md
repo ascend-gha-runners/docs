@@ -2,8 +2,6 @@
 
 Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster-inventory.yaml`.
 
-Cluster-card overview: [Cluster Map](Cluster.md).
-
 <!-- CLUSTER_MAP_START -->
 <div class="cluster-stats">
   <div class="stat-card">
