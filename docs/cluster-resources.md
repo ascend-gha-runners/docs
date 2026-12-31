@@ -1,6 +1,6 @@
-# Cluster Resources
+# Cluster Resources Split by Model
 
-本页汇总各集群当前的昇腾 NPU 物理资源，以及仓库的 Karmada 联邦 runner 标签会路由到哪些集群和芯片。物理盘点时间见资源总览。
+本页汇总各集群当前的昇腾 NPU 物理资源，以及仓库的 Karmada 联邦 runner 标签会路由到哪些集群和芯片。A3 按 560T（800I）/ 752T（800T）分列，并在资源单元格标注节点架构；物理盘点时间见资源总览。
 
 ## 资源总览
 

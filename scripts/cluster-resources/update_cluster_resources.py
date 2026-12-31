@@ -465,16 +465,17 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
     return out, used_chips
 
 
-def build_overview(inventory, used_chips):
+def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
     clusters_inv = inventory.get("clusters") or {}
     clusters = sorted(clusters_inv, key=str.lower)
-    mapped_chips = {chip for _, _, _, chips, _ in RESOURCE_ROWS for chip in chips}
+    config = list(rows_config or RESOURCE_ROWS)
+    short_map = short_chips or SHORT_CHIPS
+    mapped_chips = {chip for _, _, _, chips, _ in config for chip in chips}
     extra_chips = sorted(
         {chip for c in clusters for chip in (clusters_inv.get(c) or {})} - mapped_chips
     )
-    rows_config = list(RESOURCE_ROWS)
     for chip in extra_chips:
-        rows_config.append(("其他", chip, chip, [chip], None))
+        config.append(("其他", chip, chip, [chip], None))
 
     groups = []
     rows_out = []
@@ -485,7 +486,7 @@ def build_overview(inventory, used_chips):
     total_machines = 0
     total_physical_cards = 0
     total_dies = 0
-    for group, key, chip_label, chips, variant in rows_config:
+    for group, key, chip_label, chips, variant in config:
         if not groups or groups[-1] != group:
             groups.append(group)
         per_cluster = {}
@@ -562,7 +563,7 @@ def build_overview(inventory, used_chips):
                 "key": key,
                 "variant": variant,
                 "chip_label": chip_label,
-                "short": SHORT_CHIPS.get(key, chip_label),
+                "short": short_map.get(key, chip_label),
                 "chips": chips,
                 "show_die": row_show_die,
                 "clusters": per_cluster,
@@ -742,16 +743,17 @@ def render_block(data):
             rec = row["clusters"].get(cluster)
             if rec:
                 cell_class = "" if rec["active"] else ' class="resource-cell-inactive"'
+                breakdown = rec.get("breakdown")
                 title = (
                     f'{esc(cluster)} · {esc(row["key"])}: '
-                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"], rec.get("breakdown"))}'
+                    f'{count_title(rec["machines"], rec["physical_cards"], rec["dies"], row["show_die"], breakdown)}'
                 )
                 display = count_display(
                     rec["machines"],
                     rec["physical_cards"],
                     rec["dies"],
                     row["show_die"],
-                    rec.get("breakdown"),
+                    breakdown,
                     arch,
                 )
                 lines.append(
@@ -843,12 +845,13 @@ def main():
 
     if not repos:
         raise SystemExit("no federated repositories discovered; refusing to write")
+    overview = build_overview(inventory, used_chips)
     now = datetime.now(CST)
     data = {
         "generated_at": now.strftime("%Y-%m-%d %H:%M CST"),
         "inventory_updated_at": inventory.get("generated_at", ""),
         "inventory": inventory,
-        "overview": build_overview(inventory, used_chips),
+        "overview": overview,
         "repos": repos,
     }
     if asset_path.exists():
