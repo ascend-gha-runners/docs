@@ -11,6 +11,20 @@ Model repositories physically present on the CI shared disks, reconciled daily f
 
 > Only entries seen by the latest disk scan are listed; ledger entries that were not found on disk (empty shells, deleted or not-yet-scanned paths) are omitted.
 
+<div class="ml-search" id="model-library-search">
+  <h2>查询模型可用性</h2>
+  <p class="ml-hint">搜索模型，选择业务仓库与标签，查看该标签落点集群是否都有该模型及版本状态。</p>
+  <div class="ml-controls">
+    <label class="ml-field"><span>模型</span><input type="search" id="ml-model" placeholder="输入模型名或 org/name，如 DeepSeek-V4.1" autocomplete="off"></label>
+    <label class="ml-field"><span>业务仓库</span><select id="ml-repo"><option value="">请选择仓库</option></select></label>
+    <label class="ml-field"><span>标签</span><select id="ml-label"><option value="">请先选择仓库</option></select></label>
+  </div>
+  <div id="ml-suggestions" class="ml-suggestions" hidden></div>
+  <div id="ml-summary" class="ml-summary" aria-live="polite"></div>
+  <div id="ml-results" class="ml-results"></div>
+  <noscript><p>启用 JavaScript 后可使用搜索与仓库/标签筛选；下方静态表格仍可查看全部模型。</p></noscript>
+</div>
+
 ## By cluster
 
 | Cluster | Models | Up to date | Upstream updated | Unknown | Datasets |
