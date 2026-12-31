@@ -4,7 +4,7 @@ We implement GitHub Action tasks on Ascend cluster nodes based on [ARC](https://
 
 ## Runner Pod Types and Naming Methods
 
-Ascend clusters create ARC runners that launch **Job Pods** for GitHub Actions jobs. The labels below all come from current deployment (except the noted 310P legacy pools, they are registered in `argocd/runner-values/` GHA tiers). **Always put one complete label in `runs-on`** (or a valid label array), never a shorthand list. The [Cluster Map](Cluster.md) covers **only `argocd/runner-values/` GHA scale sets** (not `rawChart` or legacy `projects/` / `other/` pools); verify legacy labels on GitHub's Runner scale sets page as explained below.
+Ascend clusters create ARC runners that launch **Job Pods** for GitHub Actions jobs. The labels below all come from current deployment (except the noted 310P legacy pools, they are registered in `argocd/runner-values/` GHA tiers). **Always put one complete label in `runs-on`** (or a valid label array), never a shorthand list. The [Cluster & Runner Map](Cluster-runner-map.md) covers **only `argocd/runner-values/` GHA scale sets** (not `rawChart` or legacy `projects/` / `other/` pools); verify legacy labels on GitHub's Runner scale sets page as explained below.
 
 | Type | Arch | Config | Ready-to-use label example | Other common tiers in series |
 |---|---|---|---|---|
@@ -378,7 +378,7 @@ Requires organization Owner permission. If unsure, contact your organization adm
 
 - `runs-on` matches the scale set's registered `scaleSetLabels`; it does **not** have to equal the Helm `releaseName` or scale-set name (for example, `releaseName: linux-amd64-a5-1-sh-002` can have labels `linux-amd64-a5-1` and `sh-002`)
 - Use a string for one label (such as `runs-on: linux-aarch64-a3-2`), or an array when combining capacity and cluster-routing labels (such as `runs-on: [linux-amd64-cpu-4, gy006]`); every label in the array must match the same scale set
-- For `argocd/runner-values/` pools, the label should be searchable on [Cluster Map](Cluster.md) (full labels are in `data-labels` / label map, including defaults computed by `repo-chart`). Legacy labels such as 310P from `projects/` or `other/` are outside Cluster Map scope: verify them under **Settings → Actions → Runners → Runner scale sets** or in the onboarding label list. Absence from Cluster Map alone does not prove a legacy label is invalid. Do not use removed names such as `a2b2-*` or `800i-*-aiframe`
+- For `argocd/runner-values/` pools, the label should be filterable on [Cluster & Runner Map](Cluster-runner-map.md) (full labels are in its `data-labels` / problem-report label map, including multi-labels and aliases computed by `repo-chart`; the legacy card page `Cluster.md` does not carry full `data-labels`). Legacy labels such as 310P from `projects/` or `other/` are outside Cluster Map scope: verify them under **Settings → Actions → Runners → Runner scale sets** or in the onboarding label list. Absence from Cluster Map alone does not prove a legacy label is invalid. Do not use removed names such as `a2b2-*` or `800i-*-aiframe`
 - Check if Runner status is Online
 - Confirm repository has access to Runner (Runner Group configuration)
 

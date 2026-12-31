@@ -84,6 +84,6 @@
 >
 > Last checked: 2026-12-31
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52885991640](https://github.com/ascend-gha-runners/docs/actions/runs/52885991640)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52935624487](https://github.com/ascend-gha-runners/docs/actions/runs/52935624487)
 >
-> BuildKit / Squid / git-cdn 部署侧接线已于 2026-12-31 按部署仓 `origin/main` `58fdd2914` 的 Helm 渲染模板预解析结果静态刷新（A 类维度及审计日期沿用上一日志审计）。
+> BuildKit / Squid / git-cdn 部署侧接线已按部署仓 `origin/main` `772bef2a0` 的 Helm 渲染模板预解析结果静态核对（含 `skipConfig` 静态 Application 渲染，A 类维度及 Last checked 沿用上一日志审计）。

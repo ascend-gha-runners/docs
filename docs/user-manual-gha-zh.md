@@ -4,7 +4,7 @@
 
 ## Runner pod 类型及命名方式
 
-昇腾集群通过 ARC 创建 runner，并由 runner 启动 **Job Pod** 执行 GitHub Actions job。下表标签均来自当前部署（除 310P legacy 池外，其余取自 `argocd/runner-values/` 注册的 GHA 标签）；最后一列是完整可选标签列表（用顿号分隔），每次只在 `runs-on` 里填写一个完整标签，或用数组组合多个需要同时匹配的标签。[Cluster Map](Cluster.md) **只收录 `argocd/runner-values/` 的 GHA scale sets**（不含 `rawChart` 或 legacy `projects/`、`other/` 池），legacy 标签请按下方说明在 GitHub Runner scale sets 页面核对。
+昇腾集群通过 ARC 创建 runner，并由 runner 启动 **Job Pod** 执行 GitHub Actions job。下表标签均来自当前部署（除 310P legacy 池外，其余取自 `argocd/runner-values/` 注册的 GHA 标签）；最后一列是完整可选标签列表（用顿号分隔），每次只在 `runs-on` 里填写一个完整标签，或用数组组合多个需要同时匹配的标签。[Cluster & Runner Map](Cluster-runner-map.md) **只收录 `argocd/runner-values/` 的 GHA scale sets**（不含 `rawChart` 或 legacy `projects/`、`other/` 池），legacy 标签请按下方说明在 GitHub Runner scale sets 页面核对。
 
 | 类型 | 架构 | 配置 | 可直接使用的标签示例 | 同系列其他常见档位 |
 |---|---|---|---|---|
@@ -379,7 +379,7 @@ jobs:
 
 - `runs-on` 匹配的是 scale set 注册的 `scaleSetLabels`，**不要求等于 Helm `releaseName` / scale set 名称**（例如 `releaseName: linux-amd64-a5-1-sh-002` 的 scale set 标签可以是 `linux-amd64-a5-1` 和 `sh-002`）
 - 单标签写字符串（如 `runs-on: linux-aarch64-a3-2`）；需要同时满足容量标签与集群路由标签时写数组（如 `runs-on: [linux-amd64-cpu-4, gy006]`），数组中的所有标签都必须被同一个 scale set 匹配
-- 对 `argocd/runner-values/` 池，标签应能在 [Cluster Map](Cluster.md) 搜索框中搜到（完整标签也在 `data-labels` / 标签映射里，包括由 `repo-chart` 默认规则生成的标签）；310P 等 legacy `projects/`、`other/` 标签不在 Cluster Map 覆盖范围，请到 GitHub **Settings → Actions → Runners → Runner scale sets**（或接入方标签清单）核对。Cluster Map 搜不到本身不能证明 legacy 标签不存在；同时不要填写已删除的 `a2b2-*`、`800i-*-aiframe` 等历史名称
+- 对 `argocd/runner-values/` 池，标签应能在 [Cluster & Runner Map](Cluster-runner-map.md) 的过滤框中筛到（完整标签在其 `data-labels` / 问题登记页标签映射里，包括由 `repo-chart` 默认规则生成的多标签与别名；旧卡片页 `Cluster.md` 不含完整 `data-labels`）；310P 等 legacy `projects/`、`other/` 标签不在 Cluster Map 覆盖范围，请到 GitHub **Settings → Actions → Runners → Runner scale sets**（或接入方标签清单）核对。Cluster Map 搜不到本身不能证明 legacy 标签不存在；同时不要填写已删除的 `a2b2-*`、`800i-*-aiframe` 等历史名称
 - 检查 Runner 状态是否为 Online
 - 确认仓库有权访问该 Runner（Runner Group 配置）
 

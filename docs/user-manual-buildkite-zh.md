@@ -262,8 +262,10 @@ Pipeline 模板：
 env:
   IMAGE_REGISTRY: "swr.cn-southwest-2.myhuaweicloud.com/base_image/opensourceways"
   IMAGE_NAME: "your-project-ci-npu"
-  # 必须替换为构建步骤所在集群网络可达的 BuildKit 地址（主 NPU 队列不一定有本集群 buildkitd）
-  BUILDKITD_ADDR: "tcp://buildkitd-arm64-service.buildkitd:1234"
+  # 占位符：必须替换为构建步骤所在集群内真实存在且网络可达的 BuildKit 地址。
+  # 不要照抄不存在的 Service 名（如 buildkitd-arm64-service）；跨集群 ClusterIP 不可达。
+  # 若所用镜像内置 buildkit-acquire 且该集群有 buildkitd-dispatcher（如 CN12），也可通过租约获取地址。
+  BUILDKITD_ADDR: "tcp://REPLACE_WITH_REACHABLE_BUILDKIT_ENDPOINT:1234"
 
 steps:
   # 第一步：用 buildctl 真实构建并推送镜像（无需本地 dockerd）
@@ -271,7 +273,7 @@ steps:
     key: image-build
     image: "your-org/buildctl-client:fixed-tag" # 替换为自带 buildctl 的固定 tag 镜像
     agents:
-      queue: "ascend-a2b3"
+      queue: "ascend-a3" # CN12；换到其他队列（如 HK-001 ascend-a2b3）时须确认本集群有可用 BuildKit
       resource_class: "npu-2"
     plugins:
       - kubernetes:
@@ -297,7 +299,14 @@ steps:
     command: |
       set -euo pipefail
       IMAGE="${IMAGE_REGISTRY}/${IMAGE_NAME}:${BUILDKITE_COMMIT}"
-      buildctl --addr "${BUILDKITD_ADDR}"         --tlscacert /home/user/.docker/ca.pem         --tlscert /home/user/.docker/cert.pem         --tlskey /home/user/.docker/key.pem         build           --frontend dockerfile.v0           --local context=. --local dockerfile=.           --output "type=image,name=${IMAGE},push=true"
+      buildctl --addr "${BUILDKITD_ADDR}" \
+        --tlscacert /home/user/.docker/ca.pem \
+        --tlscert /home/user/.docker/cert.pem \
+        --tlskey /home/user/.docker/key.pem \
+        build \
+        --frontend dockerfile.v0 \
+        --local context=. --local dockerfile=. \
+        --output "type=image,name=${IMAGE},push=true"
 
   # 第二步：直接使用第一步已推送的同一镜像（image: 在 step 顶层，引用顶层 env）
   - label: "🧪 NPU Unit Test"
@@ -354,7 +363,7 @@ steps:
 
 - 主队列 `ascend-a3` 没有 `npu-1`；`ascend-a2b3` 没有 `npu-16`（其 `npu-8` 是 184C/256Gi，不是 512Gi）。
 - `ascend-310p`（gy-003）、`ascend-a5`（wlcb-002）、`ascend-a3-offload` 和 `ascend-a3-offload-test` 也是已配置队列；选用前确认你的 Pipeline 已获该队列授权。
-- 示例 YAML 使用前提：① 构建步骤 `image` 换成真实含 `buildctl` 的镜像，仓库根目录有可用 `Dockerfile`；② `BUILDKITD_ADDR` 指向从该队列可达的 BuildKit（或改为你们平台提供的租约获取方式）；③ 确认队列的 Vault role/secret 与 SWR 推送命名空间已获授权（示例引用部署侧现有的 `internal/data/ascend/buildkitd` 凭据结构）。如果你的项目由基础设施团队提供了预置 builder，优先使用其提供的方式。
+- 示例 YAML 使用前提：① 构建步骤 `image` 换成真实含 `buildctl` 的镜像，仓库根目录有可用 `Dockerfile`；② 将 `BUILDKITD_ADDR` 占位符替换为构建队列**同集群**可达的真实 BuildKit 地址（或改为你们平台提供的租约获取方式）：CN12 等集群可通过 `buildkit-acquire --dispatcher http://buildkitd-dispatcher.buildkitd:8080`（需镜像自带该客户端）申请租约 endpoint；注意 HK-001（`ascend-a2b3`）当前静态 `buildkitd` 配置 `replicaCount: 0` 且未部署 `buildkitd-dispatcher` Application，不能直接套用静态 Service；③ 确认队列的 Vault role/secret 与 SWR 推送命名空间已获授权（示例引用部署侧现有的 `internal/data/ascend/buildkitd` 凭据结构）。如果你的项目由基础设施团队提供了预置 builder，优先使用其提供的方式。
 
 怎么验证这步完成：
 

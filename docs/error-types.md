@@ -435,13 +435,13 @@ The model load / initialization crashes in the Running phase with **`Unsupported
 
 Reports **`Disk quota exceeded (os error 122)`** (EDQUOT) or **`no space left on device`** during the Running phase, while the shared disk / cluster still has space and the other jobs in the same run succeed.
 
-**Root cause** (per issue #324): each job's **temp disk (container writable layer) has a limited per-container quota** (e.g. 100GiB). A job with **continuous writes** that does not clean up intermediate steps fills the quota — e.g. pytest's `model.save_pretrained()` writes several GB per case with no cleanup within the session, accumulating until it hits the limit. The rest of `/root/.cache` (aside from its read-only mounted subdirs) and `/tmp` share the same writable layer (unlike `/__w`); moving the temp dir from `/tmp` to these paths does not escape the quota.
+**Root cause** (per issue #324): a job container's **overlay writable layer has a per-container capacity cap** (~100GiB on the pool in #324; Kubernetes templates usually do not set a uniform `ephemeral-storage` limit). A job with **continuous writes** that does not clean up intermediate steps fills the quota — e.g. pytest's `model.save_pretrained()` writes several GB per case with no cleanup within the session. On the pool in #324, the rest of `/root/.cache` (outside its read-only subdir mounts) and `/tmp` live on that same writable layer (unlike the `/__w` volume), so moving from `/tmp` there does not change filesystems. Mount layouts vary across pools: in most pools `/root/.cache` as a whole is mounted read-write on shared SFS/PVC, in which case `/root/.cache/temp` consumes shared-disk space instead (verify with `df -h` / `/proc/mounts`) and the shared-disk quota is what fills up.
 
 **Resolution**:
 
 1. First tell **container writable-layer quota (EDQUOT / Errno 122)** apart from **shared disk full / quota (Errno 28 / ENOSPC)**;
 2. For jobs with continuous writes, clean up temp files at intermediate steps (end of each step / test case) to avoid accumulation;
-3. Don't point the temp dir at a path still on the container writable layer (e.g. `/root/.cache/temp`) — it shares the same filesystem as `/tmp`, so the workaround is ineffective;
+3. If the target path is confirmed to be on the container writable layer (as `/root/.cache/temp` was on the #324 pool), moving there shares `/tmp`'s filesystem and is ineffective;
 4. When large files are unavoidable, point the temp dir at a volume with more space on the pod (e.g. `/__w`), cap the total, and clean up when done.
 
 > **Ref:**

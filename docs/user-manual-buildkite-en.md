@@ -264,8 +264,10 @@ Below is a complete example showing a typical flow of building an image and runn
 env:
   IMAGE_REGISTRY: "swr.cn-southwest-2.myhuaweicloud.com/base_image/opensourceways"
   IMAGE_NAME: "your-project-ci-npu"
-  # Replace with a BuildKit endpoint reachable from the build step's cluster (main NPU queues may not host buildkitd locally)
-  BUILDKITD_ADDR: "tcp://buildkitd-arm64-service.buildkitd:1234"
+  # Placeholder: replace with a BuildKit endpoint that actually exists and is reachable in the build step's cluster.
+  # Do NOT copy a nonexistent Service name (e.g. buildkitd-arm64-service); ClusterIP is unreachable across clusters.
+  # If your image bundles buildkit-acquire and the cluster has buildkitd-dispatcher (e.g. CN12), you can also acquire a lease endpoint.
+  BUILDKITD_ADDR: "tcp://REPLACE_WITH_REACHABLE_BUILDKIT_ENDPOINT:1234"
 
 steps:
   # Step 1: really build and push an image with buildctl (no local dockerd needed)
@@ -273,7 +275,7 @@ steps:
     key: image-build
     image: "your-org/buildctl-client:fixed-tag" # Replace with a pinned image containing buildctl
     agents:
-      queue: "ascend-a2b3"
+      queue: "ascend-a3" # CN12; when switching queues (e.g. HK-001 ascend-a2b3) confirm BuildKit exists in that cluster
       resource_class: "npu-2"
     plugins:
       - kubernetes:
@@ -299,7 +301,14 @@ steps:
     command: |
       set -euo pipefail
       IMAGE="${IMAGE_REGISTRY}/${IMAGE_NAME}:${BUILDKITE_COMMIT}"
-      buildctl --addr "${BUILDKITD_ADDR}"         --tlscacert /home/user/.docker/ca.pem         --tlscert /home/user/.docker/cert.pem         --tlskey /home/user/.docker/key.pem         build           --frontend dockerfile.v0           --local context=. --local dockerfile=.           --output "type=image,name=${IMAGE},push=true"
+      buildctl --addr "${BUILDKITD_ADDR}" \
+        --tlscacert /home/user/.docker/ca.pem \
+        --tlscert /home/user/.docker/cert.pem \
+        --tlskey /home/user/.docker/key.pem \
+        build \
+        --frontend dockerfile.v0 \
+        --local context=. --local dockerfile=. \
+        --output "type=image,name=${IMAGE},push=true"
 
   # Step 2: run the exact image pushed in step 1 (top-level step image: interpolates top-level env)
   - label: "🧪 NPU Unit Test"
@@ -356,7 +365,7 @@ Resource class (resource_class) selection:
 
 - Main queue `ascend-a3` has no `npu-1`; `ascend-a2b3` has no `npu-16` (its `npu-8` is 184C/256Gi, not 512Gi).
 - `ascend-310p` (gy-003), `ascend-a5` (wlcb-002), `ascend-a3-offload` and `ascend-a3-offload-test` are also configured queues; confirm your pipeline is authorized for the queue you select.
-- Prerequisites for the example YAML: (1) replace the build step `image` with a pinned image containing `buildctl` and provide a working `Dockerfile` at repo root; (2) point `BUILDKITD_ADDR` at a BuildKit endpoint reachable from that queue (or use your platform-provided lease mechanism); (3) confirm the Vault role/secrets and SWR push namespace are authorized for your project (the example follows the deployment's existing `internal/data/ascend/buildkitd` credential shape). Prefer a preconfigured builder supplied by the infrastructure team when available.
+- Prerequisites for the example YAML: (1) replace the build step `image` with a pinned image containing `buildctl` and provide a working `Dockerfile` at repo root; (2) replace the `BUILDKITD_ADDR` placeholder with a BuildKit endpoint reachable **within the build queue's cluster** (or use your platform-provided lease mechanism): on clusters such as CN12 you can request a lease endpoint via `buildkit-acquire --dispatcher http://buildkitd-dispatcher.buildkitd:8080` (the client binary must be present in the image); note that HK-001 (`ascend-a2b3`) currently configures static `buildkitd` with `replicaCount: 0` and has no `buildkitd-dispatcher` Application, so static Service defaults do not apply there; (3) confirm the Vault role/secrets and SWR push namespace are authorized for your project (the example follows the deployment's existing `internal/data/ascend/buildkitd` credential shape). Prefer a preconfigured builder supplied by the infrastructure team when available.
 
 How to verify this step is complete:
 

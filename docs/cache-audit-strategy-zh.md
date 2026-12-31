@@ -62,7 +62,10 @@
      `configMapName` / `<labelPrefix>-<key>` 精确匹配。绝不 grep 未渲染的
      `job-template-chart/files/*.yaml`（避免把 `scriptStyle` 等条件排除的 git-cdn 分支算成已接线）；
      Helm 不可用或渲染失败记未解析（`complete=false` → 输出 `-`），不回退到源码正则；
-     关闭时按 `configMapName` / `releaseName`（含 `configMapNameFromRelease`）解析 ConfigMap；
+     `skipConfig: true` 等 repo-chart 不产出 config 子 Application 的本地 tier，回退到
+     `argocd/` 下直接引用 `job-template-chart` 的静态多源 Application：按精确目标命名空间 +
+     tier key / `configPath` 匹配后用其 Helm values 渲染并核对 ConfigMap 名；
+     关闭 `jobTemplate` 时按 `configMapName` / `releaseName`（含 `configMapNameFromRelease`）解析 ConfigMap；
    - Karmada 联邦 `manifests/arc-fedsched/prod-cp-*/pod-templates/` 下的 ConfigMap；
    - 经 ArgoCD Application 引用且 `maxRunners != 0` 的 legacy `projects/` 与 `other/`
      `values.yaml`：扫描其 `gha-runner-scale-set` / `pod-spec-patch`，并严格以引用该目录的

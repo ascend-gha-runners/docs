@@ -420,3 +420,103 @@ def test_discovery_sources_and_activity_rules(tmp_path):
     assert "acme/unreferenced" not in keys
     assert "acme/shell" not in keys
     assert not any(k.endswith("/org") or k == "ascend-gha-runners/org" for k in keys)
+
+
+def _static_fixture(root: Path):
+    from deployment_wiring import JOB_TEMPLATE_CHART
+    _write(root, "argocd/runner-values/c1--acme--skipcfg.yaml", {
+        "org": "acme",
+        "repo": "skipcfg",
+        "namespace": "skipcfg-ns",
+        "labelPrefix": "lp",
+        "skipConfig": True,
+        "configPath": "projects/acme/skipcfg/config-c1",
+        "githubConfigUrl": "https://github.com/acme/skipcfg",
+        "tiers": {"0": {"npu": 0}},
+    })
+    _write(root, "argocd/clusters/c1/acme-skipcfg-static.yaml", {
+        "apiVersion": "argoproj.io/v1alpha1",
+        "kind": "Application",
+        "metadata": {"name": "acme-skipcfg-config-c1"},
+        "spec": {
+            "destination": {"name": "c1", "namespace": "skipcfg-ns"},
+            "sources": [
+                {"path": "projects/acme/skipcfg/config-c1"},
+                {
+                    "path": JOB_TEMPLATE_CHART,
+                    "helm": {
+                        "releaseName": "acme-skipcfg-config-c1",
+                        # Raw values intentionally contain buildkit string ONLY in unrendered comment/source;
+                        # rendered CM below omits it for the cross-check test.
+                        "values": 'namespace: skipcfg-ns\nlabelPrefix: lp\ntiers:\n  "0": {npu: 0}\n',
+                    },
+                },
+            ],
+        },
+    })
+
+
+def test_skipconfig_static_application_fallback_resolves_exact_tier(tmp_path, monkeypatch):
+    from deployment_wiring import JOB_TEMPLATE_CHART
+    _static_fixture(tmp_path)
+    monkeypatch.setattr(DeploymentIndex, "_render_runner_job_templates", lambda self, p, d: {})
+    rendered_cm = {
+        "apiVersion": "v1",
+        "kind": "ConfigMap",
+        "metadata": {"name": "lp-0", "namespace": "skipcfg-ns"},
+        "data": {"default.yaml": "spec:\n  containers:\n    - name: $job\n      command: ['buildkit-acquire']\n"},
+    }
+    calls = []
+
+    def fake_render_chart(self, chart_rel, release_name, values_text):
+        calls.append((chart_rel, release_name, values_text))
+        assert chart_rel == JOB_TEMPLATE_CHART
+        return [rendered_cm]
+
+    monkeypatch.setattr(DeploymentIndex, "_render_chart_values", fake_render_chart)
+    idx = DeploymentIndex(tmp_path)
+    st = idx.scan_repo("acme/skipcfg")
+    assert st["complete"] is True and (st["active_tiers"], st["resolved_tiers"]) == (1, 1)
+    assert st["wired"]["buildkit"] is True
+    assert "静态App" in st["evidence"]["buildkit"]
+    assert len(calls) == 1  # cached per static source
+
+
+def test_skipconfig_static_application_rejects_wrong_namespace_or_tier(tmp_path, monkeypatch):
+    _static_fixture(tmp_path)
+    # Move the only static Application to another namespace AND a non-matching tier key.
+    bad_app = {
+        "kind": "Application",
+        "spec": {
+            "destination": {"name": "c1", "namespace": "OTHER-ns"},
+            "sources": [
+                {"path": "manifests/runner-onboarding/job-template-chart",
+                 "helm": {"releaseName": "bad", "values": 'tiers:\n  "99": {npu: 0}\n'}},
+            ],
+        },
+    }
+    _write(tmp_path, "argocd/clusters/c1/acme-skipcfg-static.yaml", bad_app)
+    monkeypatch.setattr(DeploymentIndex, "_render_runner_job_templates", lambda self, p, d: {})
+    monkeypatch.setattr(
+        DeploymentIndex,
+        "_render_chart_values",
+        lambda self, c, r, v: [{
+            "kind": "ConfigMap",
+            "metadata": {"name": "lp-0"},
+            "data": {"default.yaml": "spec:\n  containers:\n    - args: ['buildkit-acquire']\n"},
+        }],
+    )
+    idx = DeploymentIndex(tmp_path)
+    st = idx.scan_repo("acme/skipcfg")
+    assert st["complete"] is False and st["resolved_tiers"] == 0
+    assert st["wired"]["buildkit"] is False
+
+
+def test_skipconfig_static_application_helm_failure_stays_unresolved(tmp_path, monkeypatch):
+    _static_fixture(tmp_path)
+    monkeypatch.setattr(DeploymentIndex, "_render_runner_job_templates", lambda self, p, d: None)
+    monkeypatch.setattr(DeploymentIndex, "_render_chart_values", lambda self, c, r, v: None)
+    idx = DeploymentIndex(tmp_path)
+    st = idx.scan_repo("acme/skipcfg")
+    assert st["complete"] is False and st["resolved_tiers"] == 0
+    assert st["wired"]["buildkit"] is False

@@ -768,13 +768,13 @@ Mooncake KV transfer failed / TransferSync read failed
 
 **现象**：**Running** 阶段写文件报 **`Disk quota exceeded (os error 122)`**（EDQUOT）或 **`no space left on device`**，但共享盘 / 集群侧仍有空间，且同一 run 里其余任务正常。
 
-**根因**（按 issue #324 定位结论）：每个任务的**临时盘（容器可写层）空间有限**（单容器配额，如 100GiB），任务内有**持续写操作**且不在中间步骤清理时会写满配额——例如 pytest 的 `model.save_pretrained()` 每个用例落盘数 GB、会话内不清理，累计触顶。`/root/.cache` 除只读挂载子目录外的本体、以及 `/tmp`，都与 `/__w` 不同、同属容器可写层，把临时目录从 `/tmp` 换到这些路径并不解决配额。
+**根因**（按 issue #324 定位结论）：任务容器的**可写层（overlay 临时盘）有单容器容量上限**（#324 所涉池约 100GiB；Kubernetes 模板通常不设统一的 `ephemeral-storage` limit），任务内有**持续写操作**且不在中间步骤清理时会写满配额——例如 pytest 的 `model.save_pretrained()` 每个用例落盘数 GB、会话内不清理，累计触顶。在 #324 的池上，`/root/.cache` 除只读挂载子目录外的本体与 `/tmp` 同属容器可写层（不同于 `/__w` 卷），把临时目录从 `/tmp` 换到这些路径并不换文件系统。注意各池挂载布局不同：多数池会把 `/root/.cache` 整体读写挂载到共享 SFS/PVC，此时 `/root/.cache/temp` 落在共享盘上而非容器可写层（可用 `df -h` / `/proc/mounts` 现场核对），写满的是共享盘配额。
 
 **解决**：
 
 1. 先从报错区分是**容器可写层配额（EDQUOT / Errno 122）**还是**共享盘满 / 配额（Errno 28 / ENOSPC）**；
 2. 任务内有持续写操作时，在**中间步骤**（每个 step / 每个用例结束）主动清理临时文件，避免反复累计；
-3. 不要把临时目录指到仍挂在容器可写层下的路径（如 `/root/.cache/temp`），它与 `/tmp` 同一文件系统，规避无效；
+3. 若确认目标路径仍在容器可写层（如 #324 池上的 `/root/.cache/temp`），换过去与 `/tmp` 同一文件系统、规避无效；
 4. 确需写较大文件：把临时目录指到 pod 内有更大空间的卷（如 `/__w`），并控制总量、用完即清。
 
 > **Ref:**

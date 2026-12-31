@@ -24,7 +24,7 @@ DEFAULT_LABEL_MAP = os.path.join(REPO_ROOT, "docs", "assets", "problem-labels.js
 
 
 def load_label_map(cluster_md):
-    """解析 Cluster.md：
+    """解析 Cluster Map 页面（默认 Cluster-runner-map.md）：
        - repos: {仓库或 org:<组织>: [runs-on 标签, ...]}（跨集群去重；标签取自 runner-row 的 scaleSetLabels）
        - label_clusters: {标签: [集群, ...]}（一个标签可能出现在多个集群）
        Cluster-runner-map.md 从 runner-row 的 data-labels / data-clusters 读取；
@@ -83,7 +83,7 @@ def load_label_map(cluster_md):
 
 
 def update_label_map(cluster_md, out_path):
-    """根据 Cluster.md 重新生成 仓库→标签 与 标签→集群 映射 JSON。"""
+    """根据 Cluster-runner-map.md（或显式传入页面）重新生成映射 JSON。"""
     repos, label_clusters = load_label_map(cluster_md)
     if not repos or not label_clusters:
         raise SystemExit(
@@ -103,7 +103,7 @@ def update_label_map(cluster_md, out_path):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="根据 Cluster.md 更新问题登记页 runs-on 标签映射")
+    parser = argparse.ArgumentParser(description="根据 Cluster-runner-map.md 更新问题登记页 runs-on 标签映射")
     parser.add_argument("--cluster-md", default=DEFAULT_CLUSTER_MD)
     parser.add_argument("--label-map", default=DEFAULT_LABEL_MAP)
     args = parser.parse_args()

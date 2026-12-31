@@ -1,6 +1,6 @@
 /* 问题登记页（独立页，不进入文档导航）：
    左侧节点流程分步引导：自查与自助 → 选择项目 → 确认 runs-on 标签 → 描述问题 → 提单与生成提交。
-   仓库/标签数据来自 assets/problem-labels.json（由导出脚本从 Cluster.md 生成）。
+   仓库/标签数据来自 assets/problem-labels.json（由导出脚本从 Cluster-runner-map.md 生成）。
    生成的 Issue 正文以 ### 字段标题 组织，导出脚本按标题解析。 */
 (function () {
   'use strict';
@@ -1054,7 +1054,7 @@
     return JOB_CONCLUSION[job.conclusion] || { text: job.conclusion || '已完成', cls: 'pr-job-badge--wait' };
   }
 
-  // 集群：标签 → Cluster.md 映射；没有标签映射时用 runner 名里的 -cn12-001- 段兜底
+  // 集群：标签 → 集群映射（源自 Cluster-runner-map.md）；没有标签映射时用 runner 名里的 -cn12-001- 段兜底
   function jobClusters(job) {
     var out = [];
     (job.labels || []).forEach(function (l) {
