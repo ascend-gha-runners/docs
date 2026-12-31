@@ -19,9 +19,7 @@ alibaba/ROLL|||||||
 areal-project/AReaL|||||||
 fla-org/flash-linear-attention|||||||
 tile-ai/tilelang-mlir-ascend|||||||
-verl-project/verl-SpeCo|||||||
 sgl-project/sglang-omni|||||||
-verl-project/uni-agent|||||||
 tile-ai/tilelang|||||||
 Ascend/cann-container-image|||||||
 XPU-Forces/mojo_opset|||||||
