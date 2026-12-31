@@ -12,7 +12,6 @@ hiyouga/LlamaFactory|tests_npu.yml||||||
 modelscope/ms-swift|||||||
 triton-lang/triton-ascend|||||||
 vllm-ascend/vllm-ascend-recipes|||||||
-verl-project/verl-omni|||||||
 Ascend/pytorch|||||||
 Ascend/sglang|||||||
 alibaba/ROLL|||||||
