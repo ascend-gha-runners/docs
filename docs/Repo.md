@@ -40,7 +40,7 @@
     <tr><td class="repo"><a href="https://github.com/Ascend/cann-container-image"><span class="repo-org">Ascend/</span><wbr><span class="repo-name">cann-container-image</span></a></td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/XPU-Forces/mojo_opset"><span class="repo-org">XPU-Forces/</span><wbr><span class="repo-name">mojo_opset</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/sgl-project/sglang-omni"><span class="repo-org">sgl-project/</span><wbr><span class="repo-name">sglang-omni</span></a></td><td>❌</td><td>❌</td><td>-</td><td>✅</td><td>✅</td><td>-</td><td>✅</td><td>-</td><td>-</td></tr>
-    <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang</span></a></td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>❌</td></tr>
+    <tr><td class="repo"><a href="https://github.com/tile-ai/tilelang"><span class="repo-org">tile-ai/</span><wbr><span class="repo-name">tilelang</span></a></td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>❌</td></tr>
     <tr><td class="repo"><a href="https://github.com/mooncake-ai-test/mooncake"><span class="repo-org">mooncake-ai-test/</span><wbr><span class="repo-name">mooncake</span></a></td><td>❌</td><td>❌</td><td>❌</td><td>✅</td><td>✅</td><td>✅</td><td>-</td><td>-</td><td>✅</td></tr>
     <tr><td class="repo"><a href="https://github.com/verl-project/verl-ascend-recipe"><span class="repo-org">verl-project/</span><wbr><span class="repo-name">verl-ascend-recipe</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
     <tr><td class="repo"><a href="https://github.com/mock-vllm/ai-review-service"><span class="repo-org">mock-vllm/</span><wbr><span class="repo-name">ai-review-service</span></a></td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td><td>-</td></tr>
@@ -56,4 +56,4 @@
 >
 > Last checked: 2026-12-31
 >
-> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52918029469](https://github.com/ascend-gha-runners/docs/actions/runs/52918029469)
+> Results sourced from [https://github.com/ascend-gha-runners/docs/actions/runs/52918029640](https://github.com/ascend-gha-runners/docs/actions/runs/52918029640)
