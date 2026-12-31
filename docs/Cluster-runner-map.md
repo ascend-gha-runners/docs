@@ -25,7 +25,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">500</span>
+    <span class="stat-num">504</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -408,15 +408,15 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
 <input type="search" id="runner-filter" class="cluster-filter" placeholder="Filter projects / labels / clusters / models (space-separated)" aria-label="Filter runners">
 <select id="runner-model" class="cluster-npu-filter" aria-label="Filter by target model">
   <option value="">All target models</option>
-  <option value="910B1">910B1 · 91</option>
-  <option value="910B3">910B3 · 143</option>
+  <option value="910B1">910B1 · 95</option>
+  <option value="910B3">910B3 · 147</option>
   <option value="910B4">910B4 · 51</option>
   <option value="910C 800I">910C 800I · 192</option>
   <option value="910C 800T">910C 800T · 109</option>
   <option value="910C 800T-A3">910C 800T-A3 · 30</option>
   <option value="950PR">950PR · 11</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="29 projects · 500 runners">29 projects · 500 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="29 projects · 504 runners">29 projects · 504 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -1712,7 +1712,7 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
       <button type="button" class="project-head" aria-expanded="false">
         <span class="project-toggle"></span>
         <span class="project-name-text">verl-project/verl-SpeCo</span>
-        <span class="project-count">3 groups · 12 runners</span>
+        <span class="project-count">4 groups · 16 runners</span>
       </button>
       <a class="project-link" href="https://github.com/verl-project/verl-SpeCo" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
     </div>
@@ -1730,6 +1730,13 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b3-verl-speco-fed-{1,2,4,8}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span></div>
+    </div>
+    <div class="runner-row" data-label="linux-aarch64-a2b1b2b3-verl-speco-fed-1" data-labels="linux-aarch64-a2b1b2b3-verl-speco-fed-1|linux-aarch64-a2b1b2b3-verl-speco-fed-2|linux-aarch64-a2b1b2b3-verl-speco-fed-4|linux-aarch64-a2b1b2b3-verl-speco-fed-8" data-clusters="ascend-hk-001 wlcb-001 gy-001 karc" data-models="910B1|910B3|?" data-search="linux-aarch64-a2b1b2b3-{1,2,4,8} linux-aarch64-a2b1b2b3-verl-speco-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b1b2b3-1 linux-aarch64-a2b1b2b3-2 linux-aarch64-a2b1b2b3-4 linux-aarch64-a2b1b2b3-8 linux-aarch64-a2b1b2b3-verl-speco-fed-1 linux-aarch64-a2b1b2b3-verl-speco-fed-2 linux-aarch64-a2b1b2b3-verl-speco-fed-4 linux-aarch64-a2b1b2b3-verl-speco-fed-8 linux-aarch64-a2b1b2b3-1 linux-aarch64-a2b1b2b3-2 linux-aarch64-a2b1b2b3-4 linux-aarch64-a2b1b2b3-8 ascend-hk-001 wlcb-001 gy-001 karc 910B1 910B3 ? Ascend 910B1 Ascend 910B3" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a2b1b2b3-{1,2,4,8}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a2b1b2b3-verl-speco-fed-{1,2,4,8}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="ascend-hk-001: Ascend 910B3 (13 nodes × 8 cards)"><span class="target-cluster">ascend-hk-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="wlcb-001: Ascend 910B3 (8 nodes × 8 cards)"><span class="target-cluster">wlcb-001</span><span class="target-models">910B3</span></span><span class="runner-target" title="gy-001: Ascend 910B1 (4 nodes × 8 cards)"><span class="target-cluster">gy-001</span><span class="target-models">910B1</span></span><span class="runner-target" title="karc: model not in inventory"><span class="target-cluster">karc</span><span class="target-models">?</span></span></div>
     </div>
     <div class="runner-row" data-label="linux-aarch64-a2b3-verl-speco-karc-fed-1" data-labels="linux-aarch64-a2b3-verl-speco-karc-fed-1|linux-aarch64-a2b3-verl-speco-karc-fed-2|linux-aarch64-a2b3-verl-speco-karc-fed-4|linux-aarch64-a2b3-verl-speco-karc-fed-8" data-clusters="karc" data-models="?" data-search="linux-aarch64-a2b3-verl-speco-karc-fed-{1,2,4,8} linux-aarch64-a2b3-verl-speco-karc-fed-{1,2,4,8} 1/2/4/8 × ascend-1980 fed · a2-1980 arc-fedsched-a2 linux-aarch64-a2b3-verl-speco-karc-fed-1 linux-aarch64-a2b3-verl-speco-karc-fed-2 linux-aarch64-a2b3-verl-speco-karc-fed-4 linux-aarch64-a2b3-verl-speco-karc-fed-8 linux-aarch64-a2b3-verl-speco-karc-fed-1 linux-aarch64-a2b3-verl-speco-karc-fed-2 linux-aarch64-a2b3-verl-speco-karc-fed-4 linux-aarch64-a2b3-verl-speco-karc-fed-8 karc ?" title="cards: 1/2/4/8 × ascend-1980; fed · a2-1980; namespace: arc-fedsched-a2">
       <div class="runner-head">
