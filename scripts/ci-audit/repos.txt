@@ -53,3 +53,5 @@ xuedinge233/triton-ascend|||||||
 verl-project/verl-SpeCo|||||||
 verl-project/uni-agent|||||||
 khalil2ji3mp6/sglang-pri|||||||
+verl-project/rl-insight|||||||
+verl-project/verl-rsi|||||||

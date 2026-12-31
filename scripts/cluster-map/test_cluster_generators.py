@@ -129,6 +129,11 @@ def test_group_labels_and_org_rendering(tmp_path):
     assert 'href="https://github.com/org:acme"' not in md
     assert 'project-name-text">org:acme</span>' in md
     assert 'data-label="linux-aarch64-a3"' in md  # shortest scaleSetLabel
+    legacy = gcm.render_legacy_cluster_md({
+        "acme/proj": runners,
+        "org:acme": [{**runners[0], "is_org_pool": True, "repo_full": ""}],
+    }, [])
+    assert '<span class="stat-num">2</span>\n    <span class="stat-label">Projects</span>' in legacy
 
     import importlib.util as iu
     spec = iu.spec_from_file_location("upl", REPO_ROOT / "scripts/problem-labels/update_problem_labels.py")
@@ -139,6 +144,35 @@ def test_group_labels_and_org_rendering(tmp_path):
     repos, label_clusters = upl.load_label_map(str(p))
     assert repos["org:acme"] == ["linux-aarch64-a3", "linux-aarch64-a3-2", "sh-002"]
     assert label_clusters["sh-002"] == ["sh-002"]
+    assert upl.DEFAULT_CLUSTER_MD.endswith("Cluster-runner-map.md")
+
+
+def test_problem_label_tools_default_to_runner_map_and_refuse_empty(tmp_path):
+    upl = _load("upl", REPO_ROOT / "scripts/problem-labels/update_problem_labels.py")
+    exp = _load("exp", REPO_ROOT / "scripts/export-problem-issues/export_problems.py")
+    assert exp.DEFAULT_CLUSTER_MD.endswith("Cluster-runner-map.md")
+    runner_map = """
+<div class="project-row"><span class="project-name-text">acme/proj</span>
+<div class="runner-row" data-label="linux-aarch64-a3-2" data-labels="linux-aarch64-a3-2|gy-004" data-clusters="gy-004"></div>
+</div>
+"""
+    src = tmp_path / "Cluster-runner-map.md"
+    src.write_text(runner_map, encoding="utf-8")
+    assert exp.load_label_map(str(src)) == upl.load_label_map(str(src))
+    assert exp.load_label_map(str(src))[1] == {
+        "linux-aarch64-a3-2": ["gy-004"], "gy-004": ["gy-004"]
+    }
+    legacy = tmp_path / "legacy.md"
+    legacy.write_text('<div class="cluster-card" data-name="old"></div>', encoding="utf-8")
+    out = tmp_path / "labels.json"
+    out.write_text("sentinel", encoding="utf-8")
+    try:
+        exp.update_label_map(str(legacy), str(out))
+    except SystemExit:
+        pass
+    else:
+        raise AssertionError("empty legacy input must refuse to overwrite label map")
+    assert out.read_text(encoding="utf-8") == "sentinel"
 
 
 def _mini_inventory():

@@ -90,7 +90,7 @@ jobs:
         run: python3 scripts/cluster-map/generate_cluster_map.py
 
       # ================================================================
-      # Phase 2.5: Regenerate problem report label mapping from Cluster.md
+      # Phase 2.5: Regenerate problem report label mapping from Cluster-runner-map.md
       # ================================================================
       - name: Update problem report label map
         continue-on-error: true
@@ -100,16 +100,20 @@ jobs:
         run: |
           python3 - <<'PY'
           import json, re, sys
-          cluster = open("docs/Cluster.md", encoding="utf-8").read()
+          legacy = open("docs/Cluster.md", encoding="utf-8").read()
+          runner_map = open("docs/Cluster-runner-map.md", encoding="utf-8").read()
           labels = json.load(open("docs/assets/problem-labels.json", encoding="utf-8"))
-          cluster_repos = set(re.findall(r'<span class="project-name-text">([^<]+)</span>', cluster))
-          rows = len(re.findall(r'<div class="runner-row"', cluster)) or len(re.findall(r'<div class="machine[ "]', cluster))
-          if "cluster-card" not in cluster or not cluster_repos or not labels.get("repos"):
-              sys.exit("ERROR: Cluster.md or problem-labels.json has no projects; refusing to continue")
-          if cluster_repos != set(labels["repos"]):
-              sys.exit(f"ERROR: label map projects ({len(labels['repos'])}) do not match Cluster.md ({len(cluster_repos)})")
-          print(f"cluster map ok: {rows} rows, {len(cluster_repos)} projects; "
-                f"labels ok: {len(labels['repos'])} repos")
+          map_repos = set(re.findall(r'<span class="project-name-text">([^<]+)</span>', runner_map))
+          legacy_repos = set(re.findall(r'<span class="project-name-text">([^<]+)</span>', legacy))
+          rows = len(re.findall(r'<div class="runner-row"', runner_map))
+          if "cluster-card" not in legacy or not legacy_repos or not rows or not map_repos:
+              sys.exit("ERROR: Cluster pages or problem-labels.json are empty; refusing to continue")
+          if not labels.get("repos") or not labels.get("labelClusters"):
+              sys.exit("ERROR: problem-labels.json has no repos or labelClusters")
+          if map_repos != set(labels["repos"]):
+              sys.exit(f"ERROR: label map projects ({len(labels['repos'])}) do not match Cluster-runner-map.md ({len(map_repos)})")
+          print(f"cluster maps ok: {len(legacy_repos)} legacy projects, {rows} runner rows; "
+                f"labels ok: {len(labels['repos'])} projects, {len(labels['labelClusters'])} labels")
           PY
 
       # ================================================================

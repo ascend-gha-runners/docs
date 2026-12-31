@@ -18,7 +18,7 @@
 | `scripts/cluster-map/` | 部署仓 + 硬件清单 → Cluster 页面 | `check-cache-audit.yml`（每日）；清单人工维护 | 脚本 docstring / yaml 文件头 |
 | `scripts/cluster-resources/` | 物理 NPU 快照 → 集群资源页 | `update-cluster-resources.yml`（每日两次）；快照手动刷新 | `--help` |
 | `scripts/model-inventory/` | sync-tools ledgers → 模型库页面 | `update-model-library.yml`（每日 / 手动） | `--help` |
-| `scripts/problem-labels/` | `Cluster.md` → 登记页 runs-on 标签映射 | `check-cache-audit.yml`（每日） | 脚本 docstring |
+| `scripts/problem-labels/` | `Cluster-runner-map.md` → 登记页 runs-on 标签映射 | `check-cache-audit.yml`（每日） | 脚本 docstring |
 | `scripts/export-problem-issues/` | 「问题登记」issue 导出报表 / 重建标签映射 | 手动 | `--help` |
 
 ## 第二层：文件清单
@@ -46,7 +46,7 @@
 
 ### `scripts/cluster-map/`
 
-- `scripts/cluster-map/generate_cluster_map.py` — 部署仓 + 清单 → `docs/Cluster.md`（本地 `DEPLOYMENT_DIR` + `GH_TOKEN`）
+- `scripts/cluster-map/generate_cluster_map.py` — 部署仓 + 清单 → `docs/Cluster.md`（legacy 卡片）与 `docs/Cluster-runner-map.md`（本地 `DEPLOYMENT_DIR` + `GH_TOKEN`）
 - `scripts/cluster-map/cluster-inventory.yaml` — 数据：集群硬件 / 节点清单（人工维护）
 - `scripts/cluster-map/test_cluster_generators.py` — 单测：机型选择器、scaleSetLabels/组织池映射、物理卡/调度单元/die 口径
 
@@ -62,7 +62,7 @@
 
 ### `scripts/problem-labels/`
 
-- `scripts/problem-labels/update_problem_labels.py` — 由 `docs/Cluster.md` 生成 `docs/assets/problem-labels.json`
+- `scripts/problem-labels/update_problem_labels.py` — 由 `docs/Cluster-runner-map.md` 生成 `docs/assets/problem-labels.json`
 
 ### `scripts/export-problem-issues/`
 

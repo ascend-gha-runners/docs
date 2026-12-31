@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31 10:03 CST",
+  "generated_at": "2026-12-31 16:03 CST",
   "inventory_updated_at": "2026-12-29",
   "inventory": {
     "generated_at": "2026-12-29",
@@ -3409,6 +3409,80 @@
         "a3-n"
       ]
     },
+    "verl-project/rl-insight": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "physical_cards": 56,
+              "dies": 112,
+              "show_die": true
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "physical_cards": 96,
+              "dies": 192,
+              "show_die": true
+            },
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "physical_cards": 24,
+              "dies": 48,
+              "show_die": true
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "physical_cards": 72,
+              "dies": 144,
+              "show_die": true
+            }
+          ],
+          "show_die": true,
+          "total_machines": 31,
+          "total_physical_cards": 248,
+          "total_dies": 496,
+          "labels": [
+            "linux-aarch64-a3-800i-rl-insight-feds-2",
+            "linux-aarch64-a3-800i-rl-insight-feds-4",
+            "linux-aarch64-a3-800i-rl-insight-feds-8",
+            "linux-aarch64-a3-800i-rl-insight-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a3-n"
+      ]
+    },
     "verl-project/uni-agent": {
       "pools": [
         {
@@ -4079,10 +4153,79 @@
           "aliases": [
             "karc"
           ]
+        },
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B2",
+            "910B3"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B2",
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "physical_cards": 104,
+              "dies": 0,
+              "show_die": false
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 4,
+              "physical_cards": 24,
+              "dies": 0,
+              "show_die": false
+            },
+            {
+              "cluster": "karc",
+              "machines": 8,
+              "physical_cards": 64,
+              "dies": 0,
+              "show_die": false
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "physical_cards": 64,
+              "dies": 0,
+              "show_die": false
+            }
+          ],
+          "show_die": false,
+          "total_machines": 33,
+          "total_physical_cards": 256,
+          "total_dies": 0,
+          "labels": [
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-1",
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-2",
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-4",
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b1b2b3-1",
+            "linux-aarch64-a2b1b2b3-2",
+            "linux-aarch64-a2b1b2b3-4",
+            "linux-aarch64-a2b1b2b3-8"
+          ]
         }
       ],
-      "label_count": 12,
-      "alias_count": 9,
+      "label_count": 16,
+      "alias_count": 13,
       "federations": [
         "a2-1980"
       ]

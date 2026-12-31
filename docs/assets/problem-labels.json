@@ -19,6 +19,7 @@
       "sh-002"
     ],
     "Ascend/cann-container-image": [
+      "cn12-001",
       "gy-005",
       "linux-aarch64-cpu-4",
       "linux-amd64-cpu-4"
@@ -29,6 +30,11 @@
       "linux-aarch64-a2-2",
       "linux-aarch64-a2-4",
       "linux-aarch64-a2-8",
+      "linux-aarch64-a3-1",
+      "linux-aarch64-a3-16",
+      "linux-aarch64-a3-2",
+      "linux-aarch64-a3-4",
+      "linux-aarch64-a3-8",
       "linux-aarch64-a3-800i-ascend-docs-fed-16",
       "linux-aarch64-a3-800i-ascend-docs-fed-2",
       "linux-aarch64-a3-800i-ascend-docs-fed-4",
@@ -81,6 +87,8 @@
       "linux-aarch64-a2b3-2",
       "linux-aarch64-a2b3-4",
       "linux-aarch64-a2b3-8",
+      "linux-aarch64-a3-0",
+      "linux-aarch64-a3-0-",
       "linux-aarch64-a3-16",
       "linux-aarch64-a3-16-",
       "linux-aarch64-a3-2",
@@ -133,6 +141,11 @@
       "linux-aarch64-a2-4",
       "linux-aarch64-a2-8",
       "linux-amd64-cpu-4"
+    ],
+    "TecJesh/triton-ascend": [
+      "cn12-001",
+      "linux-aarch64-a3-2-",
+      "linux-aarch64-a3-4-"
     ],
     "UsernameFull/transformers-ci": [
       "linux-aarch64-a2-1",
@@ -216,12 +229,14 @@
     ],
     "ascend-gha-runners/sgl-kernel-npu": [
       "a3-752t",
+      "cn12-001",
       "linux-aarch64-a2-0",
       "linux-aarch64-a2-1",
       "linux-aarch64-a2-2",
       "linux-aarch64-a2-4",
       "linux-aarch64-a2-8",
       "linux-aarch64-a3-16",
+      "linux-aarch64-a3-16-label",
       "linux-aarch64-a3-2",
       "linux-aarch64-a3-4",
       "linux-aarch64-a3-8"
@@ -237,6 +252,7 @@
       "linux-amd64-vllm-a3"
     ],
     "ascend-gha-runners/vllm-ascend": [
+      "cn12-001",
       "linux-aarch64-a2-2-hk-001",
       "linux-aarch64-a2b3-test-0",
       "linux-aarch64-a2b3-test-1",
@@ -246,11 +262,13 @@
       "linux-aarch64-a3-test-0",
       "linux-aarch64-a3-test-0-label",
       "linux-aarch64-a3-test-16",
+      "linux-aarch64-a3-test-16-label",
       "linux-aarch64-a3-test-2",
       "linux-aarch64-a3-test-2-label",
       "linux-aarch64-a3-test-4",
       "linux-aarch64-a3-test-4-label",
       "linux-aarch64-a3-test-8",
+      "linux-aarch64-a3-test-8-label",
       "linux-aarch64-cpu-2-gitcdn-test",
       "linux-amd64-a5-2",
       "linux-amd64-a5-4",
@@ -289,6 +307,13 @@
       "linux-amd64-a5-fla-fed-2",
       "linux-amd64-a5-fla-fed-4",
       "linux-amd64-a5-fla-fed-8"
+    ],
+    "gaoyuanyuanqiqi/TorchTurbo": [
+      "cn12-001",
+      "linux-aarch64-a3-800i-16",
+      "linux-aarch64-a3-800i-2",
+      "linux-aarch64-a3-800i-4",
+      "linux-aarch64-a3-800i-8"
     ],
     "hiyouga/LlamaFactory": [
       "linux-aarch64-a2-1",
@@ -414,6 +439,7 @@
       "linux-amd64-a5-mooncake-fed-8"
     ],
     "nv-action/vllm-benchmarks": [
+      "cn12-001",
       "gy-005",
       "gy006",
       "linux-a5-0",
@@ -558,6 +584,7 @@
       "linux-aarch64-a2b4-2-hk-001",
       "linux-aarch64-a2b4-4-hk-001",
       "linux-aarch64-a2b4-8-hk-001",
+      "linux-aarch64-a3-16",
       "linux-aarch64-a3-2",
       "linux-aarch64-a3-2-vllm-bench-p1",
       "linux-aarch64-a3-2-vllm-bench-p10",
@@ -580,6 +607,7 @@
       "linux-aarch64-a3-4-vllm-bench-p7",
       "linux-aarch64-a3-4-vllm-bench-p8",
       "linux-aarch64-a3-4-vllm-bench-p9",
+      "linux-aarch64-a3-8",
       "linux-aarch64-a3-800i-1",
       "linux-aarch64-a3-800i-16",
       "linux-aarch64-a3-800i-16-vllm-bench-p1",
@@ -625,6 +653,7 @@
       "linux-aarch64-a3-800i-8-vllm-bench-p7",
       "linux-aarch64-a3-800i-8-vllm-bench-p8",
       "linux-aarch64-a3-800i-8-vllm-bench-p9",
+      "linux-aarch64-a3-800t-0",
       "linux-aarch64-a3-800t-16",
       "linux-aarch64-a3-800t-16-vllm-bench-p1",
       "linux-aarch64-a3-800t-16-vllm-bench-p10",
@@ -720,6 +749,7 @@
     ],
     "org:ascend-gha-runners": [
       "aiframework",
+      "cn12-001",
       "gy-001",
       "gy-004",
       "gy-005",
@@ -742,9 +772,15 @@
       "linux-aarch64-a3",
       "linux-aarch64-a3-2",
       "linux-aarch64-a3-2-aiframe",
+      "linux-aarch64-a3-2-cn12-001",
       "linux-aarch64-a3-2-gy004",
       "linux-aarch64-a3-2-gy005",
       "linux-aarch64-a3-2-mind-third",
+      "linux-aarch64-a3-test-0-label",
+      "linux-aarch64-a3-test-16-label",
+      "linux-aarch64-a3-test-2-label",
+      "linux-aarch64-a3-test-4-label",
+      "linux-aarch64-a3-test-8-label",
       "linux-aarch64-a5",
       "linux-aarch64-a5-0",
       "linux-aarch64-a5-0-sh001",
@@ -767,6 +803,7 @@
       "linux-amd64-cpu-2-hk001",
       "linux-amd64-cpu-2-mind-third",
       "linux-amd64-cpu-4",
+      "linux-amd64-cpu-4-cn12-001",
       "linux-amd64-cpu-4-gy004",
       "linux-amd64-cpu-4-karpenter-test",
       "linux-amd64-cpu-4-karpenter-test-gy006",
@@ -789,10 +826,15 @@
       "linux-aarch64-a2-2"
     ],
     "org:cosdt-ci-test": [
+      "cn12-001",
       "linux-aarch64-a2-1",
       "linux-aarch64-a2-2",
       "linux-aarch64-a2-4",
-      "linux-aarch64-a2-8"
+      "linux-aarch64-a2-8",
+      "linux-aarch64-a3-800i-16",
+      "linux-aarch64-a3-800i-2",
+      "linux-aarch64-a3-800i-4",
+      "linux-aarch64-a3-800i-8"
     ],
     "org:opensourceways": [
       "gy006",
@@ -804,6 +846,7 @@
       "linux-amd64-cpu-4"
     ],
     "org:vllm-ascend": [
+      "cn12-001",
       "gy-005",
       "linux-aarch64-cpu-4",
       "linux-amd64-cpu-4"
@@ -866,6 +909,7 @@
     ],
     "sgl-project/sglang": [
       "a3-752t",
+      "cn12-001",
       "gy-004",
       "gy004",
       "karc",
@@ -914,10 +958,12 @@
       "linux-aarch64-a3-800t-sglang-feds-2",
       "linux-aarch64-a3-800t-sglang-feds-4",
       "linux-aarch64-a3-800t-sglang-feds-8",
+      "linux-aarch64-a3-800t-test-16",
       "linux-aarch64-a3-sglang-fed-16",
       "linux-aarch64-a3-sglang-fed-2",
       "linux-aarch64-a3-sglang-fed-4",
       "linux-aarch64-a3-sglang-fed-8",
+      "linux-aarch64-a3-test-16-",
       "linux-amd64-a5-1",
       "linux-amd64-a5-2",
       "linux-amd64-a5-4",
@@ -1023,6 +1069,16 @@
       "linux-amd64-cpu-8-hk",
       "sh-002"
     ],
+    "verl-project/rl-insight": [
+      "linux-aarch64-a3-800i-16",
+      "linux-aarch64-a3-800i-2",
+      "linux-aarch64-a3-800i-4",
+      "linux-aarch64-a3-800i-8",
+      "linux-aarch64-a3-800i-rl-insight-feds-16",
+      "linux-aarch64-a3-800i-rl-insight-feds-2",
+      "linux-aarch64-a3-800i-rl-insight-feds-4",
+      "linux-aarch64-a3-800i-rl-insight-feds-8"
+    ],
     "verl-project/uni-agent": [
       "linux-aarch64-a2-0",
       "linux-aarch64-a2-1",
@@ -1050,14 +1106,17 @@
       "linux-aarch64-a3-2",
       "linux-aarch64-a3-4",
       "linux-aarch64-a3-8",
+      "linux-aarch64-a3-800i-0",
       "linux-aarch64-a3-800i-16",
       "linux-aarch64-a3-800i-16-cn12-001",
+      "linux-aarch64-a3-800i-16-memclean",
       "linux-aarch64-a3-800i-2",
       "linux-aarch64-a3-800i-2-cn12-001",
       "linux-aarch64-a3-800i-4",
       "linux-aarch64-a3-800i-4-cn12-001",
       "linux-aarch64-a3-800i-8",
       "linux-aarch64-a3-800i-8-cn12-001",
+      "linux-aarch64-a3-800i-test-16",
       "linux-aarch64-a3-800i-verl-fed-16",
       "linux-aarch64-a3-800i-verl-fed-2",
       "linux-aarch64-a3-800i-verl-fed-4",
@@ -1073,7 +1132,8 @@
       "linux-aarch64-a3-verl-feds-16",
       "linux-aarch64-a3-verl-feds-2",
       "linux-aarch64-a3-verl-feds-4",
-      "linux-aarch64-a3-verl-feds-8"
+      "linux-aarch64-a3-verl-feds-8",
+      "mind-third-ci"
     ],
     "verl-project/verl-SpeCo": [
       "karc",
@@ -1085,6 +1145,14 @@
       "linux-aarch64-a2-verl-speco-fed-2",
       "linux-aarch64-a2-verl-speco-fed-4",
       "linux-aarch64-a2-verl-speco-fed-8",
+      "linux-aarch64-a2b1b2b3-1",
+      "linux-aarch64-a2b1b2b3-2",
+      "linux-aarch64-a2b1b2b3-4",
+      "linux-aarch64-a2b1b2b3-8",
+      "linux-aarch64-a2b1b2b3-verl-speco-fed-1",
+      "linux-aarch64-a2b1b2b3-verl-speco-fed-2",
+      "linux-aarch64-a2b1b2b3-verl-speco-fed-4",
+      "linux-aarch64-a2b1b2b3-verl-speco-fed-8",
       "linux-aarch64-a2b3-1",
       "linux-aarch64-a2b3-2",
       "linux-aarch64-a2b3-4",
@@ -1129,7 +1197,13 @@
       "linux-aarch64-a2b4-omni-karc-fed-1",
       "linux-aarch64-a2b4-omni-karc-fed-2",
       "linux-aarch64-a2b4-omni-karc-fed-4",
-      "linux-aarch64-a2b4-omni-karc-fed-8"
+      "linux-aarch64-a2b4-omni-karc-fed-8",
+      "linux-aarch64-a3-800i-omni-0",
+      "mind-third-ci"
+    ],
+    "verl-project/verl-rsi": [
+      "linux-amd64-a5-0",
+      "sh-002"
     ],
     "vllm-ascend-ci-dev/vllm-ascend": [
       "gy005",
@@ -1188,6 +1262,7 @@
       "wlcb002"
     ],
     "vllm-project/vllm-ascend": [
+      "cn12-001",
       "gy-005",
       "hk-001",
       "karc",
@@ -1265,6 +1340,7 @@
       "linux-aarch64-a2b4-fed-2",
       "linux-aarch64-a2b4-fed-4",
       "linux-aarch64-a2b4-fed-8",
+      "linux-aarch64-a3-1",
       "linux-aarch64-a3-16",
       "linux-aarch64-a3-2",
       "linux-aarch64-a3-4",
@@ -1313,6 +1389,12 @@
       "linux-aarch64-a3-800i-nightly-2",
       "linux-aarch64-a3-800i-nightly-4",
       "linux-aarch64-a3-800i-nightly-8",
+      "linux-aarch64-a3-800i-test-16",
+      "linux-aarch64-a3-800t-0",
+      "linux-aarch64-a3-800t-16",
+      "linux-aarch64-a3-800t-2",
+      "linux-aarch64-a3-800t-4",
+      "linux-aarch64-a3-800t-8",
       "linux-aarch64-a3-800t-fed-nightly-16",
       "linux-aarch64-a3-800t-fed-nightly-2",
       "linux-aarch64-a3-800t-fed-nightly-4",
@@ -1325,6 +1407,7 @@
       "linux-aarch64-a3-800t-nightly-2",
       "linux-aarch64-a3-800t-nightly-4",
       "linux-aarch64-a3-800t-nightly-8",
+      "linux-aarch64-a3-800t-test-0",
       "linux-aarch64-a3-800t-vllm-ascend-fed-16",
       "linux-aarch64-a3-800t-vllm-ascend-fed-2",
       "linux-aarch64-a3-800t-vllm-ascend-fed-4",
@@ -1418,6 +1501,7 @@
       "openmerlin-guiyang-004"
     ],
     "gy-005": [
+      "cn12-001",
       "openmerlin-guiyang-005"
     ],
     "gy-006": [
@@ -2187,6 +2271,54 @@
     "linux-aarch64-a2b1-fed-8": [
       "gy-001"
     ],
+    "linux-aarch64-a2b1b2b3-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-verl-speco-fed-1": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-verl-speco-fed-2": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-verl-speco-fed-4": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
+    "linux-aarch64-a2b1b2b3-verl-speco-fed-8": [
+      "ascend-hk-001",
+      "gy-001",
+      "karc",
+      "wlcb-001"
+    ],
     "linux-aarch64-a2b1b3-1-hk-001": [
       "ascend-hk-001",
       "gy-001",
@@ -2669,12 +2801,20 @@
     ],
     "linux-aarch64-a3": [
       "aiframework",
+      "cn12-001",
       "mind-third-ci",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-0": [
+      "cn12-001",
       "openmerlin-guiyang-004"
+    ],
+    "linux-aarch64-a3-0-": [
+      "cn12-001"
+    ],
+    "linux-aarch64-a3-1": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-16": [
       "aiframework",
@@ -2690,6 +2830,9 @@
       "mind-third-ci",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-16-label": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-2": [
       "aiframework",
@@ -2708,6 +2851,9 @@
     ],
     "linux-aarch64-a3-2-aiframe": [
       "aiframework"
+    ],
+    "linux-aarch64-a3-2-cn12-001": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-2-gy004": [
       "openmerlin-guiyang-004"
@@ -2868,6 +3014,9 @@
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
+    "linux-aarch64-a3-800i-0": [
+      "cn12-001"
+    ],
     "linux-aarch64-a3-800i-1": [
       "aiframework",
       "cn12-001",
@@ -2889,6 +3038,9 @@
       "cn12-001",
       "karc",
       "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-16-memclean": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-800i-16-vllm-bench-p1": [
       "aiframework",
@@ -3540,6 +3692,9 @@
       "cn12-001",
       "mind-third-ci"
     ],
+    "linux-aarch64-a3-800i-omni-0": [
+      "cn12-001"
+    ],
     "linux-aarch64-a3-800i-pytorch-fed-16": [
       "aiframework",
       "cn12-001",
@@ -3656,6 +3811,30 @@
     "linux-aarch64-a3-800i-recipes-feds-8": [
       "aiframework",
       "cn12-001",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-rl-insight-feds-16": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-rl-insight-feds-2": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-rl-insight-feds-4": [
+      "aiframework",
+      "cn12-001",
+      "karc",
+      "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-rl-insight-feds-8": [
+      "aiframework",
+      "cn12-001",
+      "karc",
       "mind-third-ci"
     ],
     "linux-aarch64-a3-800i-roll-fed-16": [
@@ -3830,6 +4009,9 @@
       "aiframework",
       "cn12-001",
       "mind-third-ci"
+    ],
+    "linux-aarch64-a3-800i-test-16": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-800i-tilelang-fed-16": [
       "aiframework",
@@ -4034,7 +4216,11 @@
     "linux-aarch64-a3-800i-verl-karc-feds-8": [
       "karc"
     ],
+    "linux-aarch64-a3-800t-0": [
+      "cn12-001"
+    ],
     "linux-aarch64-a3-800t-16": [
+      "cn12-001",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
@@ -4069,6 +4255,7 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-800t-2": [
+      "cn12-001",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
@@ -4103,6 +4290,7 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-800t-4": [
+      "cn12-001",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
@@ -4137,6 +4325,7 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-800t-8": [
+      "cn12-001",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
@@ -4310,6 +4499,12 @@
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005"
     ],
+    "linux-aarch64-a3-800t-test-0": [
+      "cn12-001"
+    ],
+    "linux-aarch64-a3-800t-test-16": [
+      "cn12-001"
+    ],
     "linux-aarch64-a3-800t-vllm-ascend-fed-16": [
       "openmerlin-guiyang-005"
     ],
@@ -4456,28 +4651,40 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-test-0-label": [
+      "cn12-001",
       "openmerlin-guiyang-006"
     ],
     "linux-aarch64-a3-test-16": [
       "openmerlin-guiyang-005"
     ],
+    "linux-aarch64-a3-test-16-": [
+      "cn12-001"
+    ],
     "linux-aarch64-a3-test-16-gy005": [
       "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-test-16-label": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-test-2": [
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-test-2-label": [
+      "cn12-001",
       "openmerlin-guiyang-006"
     ],
     "linux-aarch64-a3-test-4": [
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-a3-test-4-label": [
+      "cn12-001",
       "openmerlin-guiyang-006"
     ],
     "linux-aarch64-a3-test-8": [
       "openmerlin-guiyang-005"
+    ],
+    "linux-aarch64-a3-test-8-label": [
+      "cn12-001"
     ],
     "linux-aarch64-a3-verl-feds-16": [
       "aiframework",
@@ -4681,6 +4888,7 @@
       "openmerlin-guiyang-005"
     ],
     "linux-aarch64-cpu-4": [
+      "cn12-001",
       "openmerlin-guiyang-005",
       "openmerlin-guiyang-006"
     ],
@@ -4842,9 +5050,13 @@
     ],
     "linux-amd64-cpu-4": [
       "ascend-hk-001",
+      "cn12-001",
       "openmerlin-guiyang-004",
       "openmerlin-guiyang-005",
       "openmerlin-guiyang-006"
+    ],
+    "linux-amd64-cpu-4-cn12-001": [
+      "cn12-001"
     ],
     "linux-amd64-cpu-4-gy004": [
       "openmerlin-guiyang-004"
@@ -4900,6 +5112,7 @@
       "ascend-hk-001"
     ],
     "linux-arm64-cpu-4": [
+      "cn12-001",
       "openmerlin-guiyang-005",
       "openmerlin-guiyang-006"
     ],
@@ -4934,6 +5147,7 @@
       "ascend-hk-001"
     ],
     "mind-third-ci": [
+      "cn12-001",
       "mind-third-ci"
     ],
     "nv-linux-aarch64-a3-0": [

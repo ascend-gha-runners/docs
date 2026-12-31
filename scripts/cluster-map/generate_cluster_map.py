@@ -1206,7 +1206,7 @@ def render_legacy_cluster_md(projects, inventory_clusters):
         "# Cluster & Project Map",
         "",
         "Auto-generated from CI deployment configuration: each card lists the projects "
-        "whose federated runner labels can be scheduled on that cluster.",
+        "whose runner labels can be scheduled on that cluster.",
         "",
         "See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory "
         "and per-project runner-target view.",
@@ -1627,9 +1627,11 @@ def main():
         )
         sys.exit(1)
 
-    repo_rendered = {p: rs for p, rs in rendered_projects.items() if not p.startswith("org:")}
+    # Must match render_legacy_cluster_md's Projects stat (all project/org scopes,
+    # including org:<owner>), otherwise _previous_project_count() reads a larger
+    # number on the next run and trips MAX_PROJECT_DROP on every subsequent run.
     total_runners = sum(len(rs) for rs in rendered_projects.values())
-    n_projects = len(repo_rendered)
+    n_projects = len(rendered_projects)
 
     prev_projects = _previous_project_count()
     if prev_projects is not None and n_projects == 0:

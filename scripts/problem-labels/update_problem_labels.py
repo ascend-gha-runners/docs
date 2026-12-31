@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""根据 docs/Cluster.md 重新生成 docs/assets/problem-labels.json（问题登记页 runs-on 标签数据源）。
+"""根据 docs/Cluster-runner-map.md 生成 docs/assets/problem-labels.json（runs-on 标签数据源）。
 
 用法:
-    python update_problem_labels.py [--cluster-md docs/Cluster.md] [--label-map docs/assets/problem-labels.json]
+    python update_problem_labels.py [--cluster-md docs/Cluster-runner-map.md] [--label-map docs/assets/problem-labels.json]
 
 说明:
     - 依赖仅 Python 3.7+ 标准库（json / os / re）。
@@ -18,7 +18,8 @@ import re
 
 # 仓库根目录（本脚本位于 scripts/problem-labels/ 下）
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_CLUSTER_MD = os.path.join(REPO_ROOT, "docs", "Cluster.md")
+# scaleSetLabels 完整行在 Cluster-runner-map.md；Cluster.md 自 #468 起是 legacy 卡片视图。
+DEFAULT_CLUSTER_MD = os.path.join(REPO_ROOT, "docs", "Cluster-runner-map.md")
 DEFAULT_LABEL_MAP = os.path.join(REPO_ROOT, "docs", "assets", "problem-labels.json")
 
 
@@ -26,8 +27,8 @@ def load_label_map(cluster_md):
     """解析 Cluster.md：
        - repos: {仓库或 org:<组织>: [runs-on 标签, ...]}（跨集群去重；标签取自 runner-row 的 scaleSetLabels）
        - label_clusters: {标签: [集群, ...]}（一个标签可能出现在多个集群）
-       新两段式 Cluster.md 从 runner-row 的 data-label / data-clusters 读取；
-       旧单集群 cluster-card 格式保留兼容解析。
+       Cluster-runner-map.md 从 runner-row 的 data-labels / data-clusters 读取；
+       旧 Cluster.md（cluster-card 格式）仍可显式传入兼容解析。
     """
     with open(cluster_md, encoding="utf-8") as f:
         text = f.read()
