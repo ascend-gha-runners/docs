@@ -72,8 +72,8 @@ nav:
     - 中文: cache-audit-strategy-zh.md
   - Cluster:
     - Cluster Resources Split by Model: cluster-resources.md
-    - Cluster Map: Cluster.md
     - Cluster & Runner Map: Cluster-runner-map.md
+    - Cluster & Project Map: Cluster.md
   - Features: feature.md
   - Job Failure Reference:
     - English: error-types.md
