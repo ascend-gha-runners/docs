@@ -19,15 +19,19 @@
     <span class="stat-label">NPU 物理卡</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">1376</span>
-    <span class="stat-label">NPU die</span>
+    <span class="stat-num">1456</span>
+    <span class="stat-label">NPU 调度单元</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">28</span>
+    <span class="stat-num">864</span>
+    <span class="stat-label">NPU die（A3）</span>
+  </div>
+  <div class="stat-card">
+    <span class="stat-num">27</span>
     <span class="stat-label">联邦仓库</span>
   </div>
 </div>
-<p class="cluster-legend">生成时间：<code>2026-12-29 20:58 CST</code> · 物理盘点：<code>2026-12-29</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；A3 每台 8 张物理卡 / 16 die，A2、A5 每台 8 张物理卡，310P3 每台 4 张物理卡（die 数未确认，不展示）；A3 按 a3-800i（560T）/ a3-800t（752T）分列；单元格内 [amd64] / [arm64] 表示集群节点架构；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。</p>
+<p class="cluster-legend">生成时间：<code>2026-12-31 10:03 CST</code> · 物理盘点：<code>2026-12-29</code> · 单元格格式：<code>机器台数 / 物理卡数</code>，仅 A3 910C 另标 <code>(die 数)</code>；物理卡 = allocatable ÷ 每卡调度单元数（A3、310P3 为 2，A2/A5 为 1），调度单元 = K8s allocatable（A3 16/台、310P3 8/台、A2/A5 8/台）；NPU die 卡片只汇总已确认 2 die/卡的 A3 910C（310P3 die 未确认，不计入）；A3 按 a3-800i（560T）/ a3-800t（752T）分列；单元格内 [amd64] / [arm64] 表示集群节点架构；灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。组织级共享池按 org 计入 JSON 的 orgs 字段，不计入上方联邦仓库数。</p>
 <div class="resource-table-wrap">
 <table class="resource-table" data-resource-overview>
   <thead>
@@ -115,7 +119,7 @@
       <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a5-950pr: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
       <td class="resource-cell-inactive"><span class="resource-cell" title="karc · a5-950dt: 2 台 / 16 卡"><strong>2</strong> / 16</span></td>
       <td class="resource-cell-empty">–</td>
-      <td class="resource-total-cell"><strong>21</strong> / 168<span class="resource-die">(192 die)</span></td>
+      <td class="resource-total-cell"><strong>21</strong> / 168<span class="resource-die">(48 die)</span></td>
     </tr>
     <tr>
       <td class="resource-cluster-cell"><span class="resource-cluster-name">mind-third-ci</span><span class="resource-cluster-region">华北三</span></td>
@@ -232,7 +236,7 @@
       <td><strong>9</strong> / 72</td>
       <td><strong>10</strong> / 80</td>
       <td><strong>10</strong> / 40</td>
-      <td class="resource-total-cell"><strong>129</strong> / 984<span class="resource-die">(1376 die)</span></td>
+      <td class="resource-total-cell"><strong>129</strong> / 984<span class="resource-die">(864 die)</span></td>
     </tr>
   </tbody>
 </table>

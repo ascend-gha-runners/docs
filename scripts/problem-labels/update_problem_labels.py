@@ -24,7 +24,7 @@ DEFAULT_LABEL_MAP = os.path.join(REPO_ROOT, "docs", "assets", "problem-labels.js
 
 def load_label_map(cluster_md):
     """解析 Cluster.md：
-       - repos: {仓库: [runs-on 标签, ...]}（跨集群去重）
+       - repos: {仓库或 org:<组织>: [runs-on 标签, ...]}（跨集群去重；标签取自 runner-row 的 scaleSetLabels）
        - label_clusters: {标签: [集群, ...]}（一个标签可能出现在多个集群）
        新两段式 Cluster.md 从 runner-row 的 data-label / data-clusters 读取；
        旧单集群 cluster-card 格式保留兼容解析。
@@ -97,7 +97,7 @@ def update_label_map(cluster_md, out_path):
             },
             f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"[完成] 已更新映射 {out_path}（{len(repos)} 个仓库、{len(label_clusters)} 个标签→集群）")
+    print(f"[完成] 已更新映射 {out_path}（{len(repos)} 个项目/组织池、{len(label_clusters)} 个标签→集群）")
     return repos
 
 

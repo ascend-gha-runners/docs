@@ -22,8 +22,14 @@ not repeated here.
    authority is `repo_table.CACHE_DIMS`).
 2. Run:
    ```bash
-   # with the deployment repo available (enables infra-wiring detection):
-   git clone --depth 1 https://github.com/opensourceways/ascend-ci-deployment /tmp/deploy
+   # with the deployment repo available (enables infra-wiring detection;
+   # ascend-ci-deployment is private, so authenticate with a token):
+   # Requires helm CLI (job-template-chart is rendered with helm before matching).
+   pip install pyyaml
+   helm version --short
+   git clone --depth 1 \
+     "https://x-access-token:${GH_TOKEN}@github.com/opensourceways/ascend-ci-deployment.git" \
+     /tmp/deploy
    DEPLOY_REPO_DIR=/tmp/deploy GH_TOKEN=... \
      ./check_cache_from_logs.sh repos.txt
    ```
@@ -35,7 +41,7 @@ for the scan caps; `AUDIT_TOKENS` falls back to `GH_TOKEN`) — not duplicated h
 
 | Variable | Description |
 | :--- | :--- |
-| `DEPLOY_REPO_DIR` | Local clone of ascend-ci-deployment; authoritative source for BuildKit/Squid/git-cdn wiring. Unset = degrade to log-only detection |
+| `DEPLOY_REPO_DIR` | Local clone of ascend-ci-deployment; pre-scanned by `deployment_wiring.py` (requires PyYAML and Helm CLI; job-template-chart Helm-rendered) across active runner-values/legacy/federated templates. Unset = degrade to log-only detection; incomplete template resolution emits `-` rather than false ❌ |
 | `CCACHE_KEYWORD` | ccache detection keyword |
 | `RUNNER_FILTER` | Runner label filter (comma separated) |
 | `MAX_NPU_SEARCH` / `MAX_CANDIDATES` / `MAX_LOGS_TO_CHECK` | Scan caps (0 = full scan mode with internal caps) |

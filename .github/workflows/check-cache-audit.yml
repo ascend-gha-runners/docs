@@ -37,6 +37,8 @@ jobs:
       MAX_CANDIDATES: ${{ (github.event_name == 'schedule' || inputs.full_scan == 'true') && '0' || (vars.MAX_CANDIDATES || '15') }}
       MAX_LOGS_TO_CHECK: ${{ (github.event_name == 'schedule' || inputs.full_scan == 'true') && '0' || (vars.MAX_LOGS_TO_CHECK || '10') }}
       PARALLEL: ${{ vars.PARALLEL || '4' }}
+      DEPLOYMENT_DIR: /tmp/ascend-ci-deployment
+      DEPLOY_REPO_DIR: /tmp/ascend-ci-deployment
 
     steps:
       - uses: actions/checkout@v4
@@ -44,7 +46,10 @@ jobs:
           token: ${{ secrets.CACHE_AUDIT_TOKEN }}
 
       - name: Install dependencies
-        run: sudo apt-get install -y jq
+        run: |
+          sudo apt-get install -y jq
+          pip install pyyaml
+          helm version --short  # required: job-template-chart must be Helm-rendered before wiring grep
 
       # ================================================================
       # Phase 0: Sync Repo.md with latest main
@@ -57,6 +62,17 @@ jobs:
         run: |
           git fetch origin main
           git checkout origin/main -- docs/Repo.md
+
+      # ================================================================
+      # Phase 0.5: Clone deployment repo (private repo: use CACHE_AUDIT_TOKEN)
+      # Must succeed before discovery / cluster map / wiring audit so a
+      # failed unauthenticated clone cannot silently degrade B-class marks.
+      # ================================================================
+      - name: Clone deployment repo (deployment wiring source)
+        run: |
+          git clone --depth 1 \
+            "https://x-access-token:${{ secrets.CACHE_AUDIT_TOKEN }}@github.com/opensourceways/ascend-ci-deployment.git" \
+            /tmp/ascend-ci-deployment
 
       # ================================================================
       # Phase 1: Discover new repos from ascend-ci-deployment
@@ -115,20 +131,6 @@ jobs:
 
           echo "=== 本次审计仓库列表 ==="
           cat /tmp/audit_repos.txt
-
-      # ================================================================
-      # Phase 3.5: Clone deployment repo (infra wiring source)
-      # BuildKit / Squid / git-cdn 属基建注入型缓存：接线在
-      # ascend-ci-deployment 的 pod template 中，项目仓库与日志不可见，
-      # 审计脚本需要部署仓库本地克隆来判定接线状态（0 API 调用）。
-      # 公开仓库，匿名浅克隆即可，不消耗 token。
-      # 克隆失败不阻断审计：DEPLOY_REPO_DIR 不存在时脚本自动降级为
-      # 仅日志判定（B 类维度退回 -，A 类不受影响）。
-      # ================================================================
-      - name: Clone deployment repo (infra wiring source)
-        continue-on-error: true
-        run: |
-          git clone --depth 1 https://github.com/opensourceways/ascend-ci-deployment /tmp/ascend-ci-deployment
 
       - name: Run log-based cache audit
         id: audit

@@ -13,7 +13,6 @@ If you encounter any issues while using the documentation, please submit an [iss
 If you encounter a problem with a specific project build (e.g., failed PR or job), please register it via the [Problem Report](./problem-report/) page.
 
 # Future Plans
-Currently, the only way to connect to NPU Runners is using Github App.
-We plan to provide a Github application, such as `pr-robot`, to run NPU Runners without installing Github App and update this document accordingly.
+Both GitHub App and Personal Access Token (PAT) authentication are supported for NPU runner onboarding today. See the [GitHub Actions Integration Guide](./user-manual-gha-en.md#installation) to choose repository-level or organization-level scope and App or PAT authentication.
 
 

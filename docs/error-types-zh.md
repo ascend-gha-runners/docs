@@ -490,11 +490,11 @@ current time 2026-11-09T10:55:32+08:00 is after 2026-11-09T02:26:14Z
 
 **现象**：安装依赖报 **`read timeout`**、**`Download failed because not enough bytes were received`**、**`HTTP status server error (503)`**（issue #32 / #98 / #113 / #117）；或依赖下载耗时超过 2h（rust 依赖走官方源，issue #89）；或包 **hash 校验不匹配**：`THESE PACKAGES DO NOT MATCH THE HASHES FROM THE REQUIREMENTS FILE`（issue #208）；或 cargo 拉取 **crates.io 反代超时**（issue #274）。
 
-**根因**：pypi 缓存服务（nginx）上游走华为云——同步不及时 / 被限速时缓存服务自身也拿不到包；未命中缓存时会**外溢到官方源**；keepalive 与 `proxy_read_timeout` 配置不当。rust 等依赖直接走官方源，与国内网络不通。hash 不匹配多为**镜像站未同步 / 缓存服务版本旧**（issue #208 定位为 download-r2 镜像站未同步、nginx 版本过旧）；另有一类 hash 失败与缓存里的元数据新旧无关（issue #317）：缓存把 **gzip 变体**发给了只声明 `identity` 的 pip，元数据本身是新的——判据是缓存侧 access 日志里同一个 URL 出现不同 representation，修复见 PR ascend-ci-deployment#2375（注意 squid 7 的 `dstdomain` 不支持 `-i`，该匹配本身已不区分大小写）；crates.io 反代超时为**代理稳定性**问题（issue #274）。
+**根因**：pypi 缓存服务（nginx）上游走华为云——同步不及时 / 被限速时缓存服务自身也拿不到包；普通 MISS 回源华为云镜像（仅上游返回 404 等配置的回退条件才回退到官方 `pypi.org` / `files.pythonhosted.org`）；keepalive 与 `proxy_read_timeout` 配置不当。rust 等依赖直接走官方源，与国内网络不通。hash 不匹配多为**镜像站未同步 / 缓存服务版本旧**（issue #208 定位为 download-r2 镜像站未同步、nginx 版本过旧）；另有一类 hash 失败与缓存里的元数据新旧无关（issue #317）：缓存把 **gzip 变体**发给了只声明 `identity` 的 pip，元数据本身是新的——判据是缓存侧 access 日志里同一个 URL 出现不同 representation，修复见 PR ascend-ci-deployment#**2417**（在 **Squid** 层新增 `acl pip_metadata urlpath_regex -i` 后缀匹配，并执行 `cache deny pip_metadata` / `collapsed_forwarding_access deny pip_metadata`，不是 nginx `dstdomain`）。PR #2375 则是另一次 `hc_repo` 可变元数据 TTL / `cache deny` 配置事故（`dstdomain` 不支持 `-i` 的注释出处），不要与 #317 混淆；crates.io 反代超时为**代理稳定性**问题（issue #274）。
 
 **解决**：
 
-1. 确认报错来自缓存服务还是已外溢到官方源；
+1. 确认报错来自 nginx 缓存服务本身还是仅在 404 回退后访问官方源；
 2. 若报 **hash 校验不匹配**：先按 #317 的判据区分是「元数据未同步」还是「变体发错」（gzip 发给只要 identity 的 pip），前者联系 CI 侧刷新镜像站 / 更新缓存服务，后者按缓存变体配置修复，**不要反复重试**（issue #208 / #317）；
 3. 若 **cargo / crates.io 超时**：先 Re-run failed jobs，反复超时反馈 CI 侧（issue #274）；
 4. 调整缓存服务配置（关闭 keepalive、增大 `proxy_read_timeout`、缩短锁寿命）；
@@ -1039,12 +1039,12 @@ Mooncake KV transfer failed / TransferSync read failed
 
 **现象**：同一集群多个 runner 标签持续 queued，`arc-systems` 下最多 87 个 listener Pod ImagePullBackOff；报 `unexpected status from HEAD request to .../gha-runner-scale-set-controller/manifests/0.14.2: 502 Bad Gateway`（issue #396）。
 
-**根因**：镜像代理 `ghcr.nju.edu.cn` 返回 502，新节点无 listener 镜像缓存，controller 重建后新 listener 全部拉取失败，CPU / NPU 池失去接单能力；该集群 controller 仍是 chart 默认的 nju 镜像，没有 SWR 兜底。
+**根因**：镜像代理 `ghcr.nju.edu.cn` 返回 502，新节点无 listener 镜像缓存，controller 重建后新 listener 全部拉取失败，CPU / NPU 池失去接单能力；故障发生时该集群 controller 仍使用 chart 默认的 nju 镜像、没有 SWR 兜底（当前 `manifests/arc-controller-0.14.2/values.yaml` 已改为 SWR 多架构镜像，listener 镜像由 controller 继承）。
 
 **解决**：
 
 1. 检查 listener Pod 是否为 ImagePullBackOff 及镜像源错误；
-2. 属平台侧故障：反馈 CI 侧把 controller 镜像切到 SWR 多架构镜像（listener 镜像由 controller 继承），等待恢复；
+2. 属平台侧故障：现网标准 chart values 已切 SWR 多架构镜像；若仍在拉 nju 镜像，检查集群是否有历史/自定义 values 覆盖镜像并反馈 CI 侧清理，等待恢复；
 3. 恢复后重跑。
 
 > **Ref:**

@@ -28,11 +28,13 @@
 - `scripts/ci-audit/README.md` — 本目录使用说明（repos.txt 格式 / 配置 / 输出 / 测试）
 - `scripts/ci-audit/discover_new_repos.py` — 从部署仓发现新接入仓库，补 Repo.md / repos.txt 行（workflow 自动）
 - `scripts/ci-audit/list_repos.py` — 从 `docs/Repo.md` 提取审计输入仓库清单（workflow 自动）
-- `scripts/ci-audit/check_cache_from_logs.sh` — 扫 run/job 日志 + 部署仓接线 grep → 审计表；策略见 [../docs/cache-audit-strategy-zh.md](../docs/cache-audit-strategy-zh.md)
+- `scripts/ci-audit/check_cache_from_logs.sh` — 扫 run/job 日志 + 部署仓接线（预扫描活跃 tier）→ 审计表；策略见 [../docs/cache-audit-strategy-zh.md](../docs/cache-audit-strategy-zh.md)
+- `scripts/ci-audit/deployment_wiring.py` — 经 Helm 渲染 job-template-chart + 精确命名空间 ConfigMap 解析活跃 tier 的 job PodTemplate（需 helm + PyYAML），判 BuildKit/Squid/git-cdn 接线
 - `scripts/ci-audit/update_repo_md.py` — 审计结果合并进 Repo.md 表格（repos.txt 默认值兜底）
 - `scripts/ci-audit/repo_table.py` — 共享库：表格解析/渲染 + `CACHE_DIMS` / `CACHE_HEADERS` 权威
 - `scripts/ci-audit/repos.txt` — 数据：审计仓库清单 + 各维度默认值（语义见文件头注释）
 - `scripts/ci-audit/test_update_repo_md.py` — 单测：`update_repo_md.py` 行为
+- `scripts/ci-audit/test_deployment_wiring.py` — 单测：部署侧接线解析与活跃仓库发现口径
 - `scripts/ci-audit/test_consistency.py` — 单测：跨文件一致性 + 地图/索引覆盖度守卫
 
 ### `scripts/issue-router/`
@@ -46,6 +48,7 @@
 
 - `scripts/cluster-map/generate_cluster_map.py` — 部署仓 + 清单 → `docs/Cluster.md`（本地 `DEPLOYMENT_DIR` + `GH_TOKEN`）
 - `scripts/cluster-map/cluster-inventory.yaml` — 数据：集群硬件 / 节点清单（人工维护）
+- `scripts/cluster-map/test_cluster_generators.py` — 单测：机型选择器、scaleSetLabels/组织池映射、物理卡/调度单元/die 口径
 
 ### `scripts/cluster-resources/`
 
