@@ -39,6 +39,7 @@ extra_javascript:
   - javascripts/cluster-map.js
   - javascripts/problem-report.js
   - javascripts/cluster-resources.js
+  - javascripts/model-library.js
 
 plugins:
   - search

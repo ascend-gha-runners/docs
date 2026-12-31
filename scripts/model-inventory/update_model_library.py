@@ -338,6 +338,25 @@ def load_ledger(repo: str, ref: str, cluster: str) -> dict[str, Any] | None:
     return load_json(git_show(repo, ref, f"model-library/{cluster}.json"))
 
 
+def load_repo_labels(repo: str, ref: str) -> dict[str, dict[str, list[str]]]:
+    """Load repo -> runner label -> target clusters from sync-tools runner-map."""
+    data = load_json(git_show(repo, ref, "model-library/runner-map.json")) or {}
+    raw = data.get("map_by_repo")
+    if not isinstance(raw, dict):
+        return {}
+    repos: dict[str, dict[str, list[str]]] = {}
+    for repo_name, labels in raw.items():
+        if not isinstance(labels, dict):
+            continue
+        clean: dict[str, list[str]] = {}
+        for label, clusters in labels.items():
+            if isinstance(clusters, list):
+                clean[str(label)] = [str(c) for c in clusters]
+        if clean:
+            repos[str(repo_name)] = clean
+    return repos
+
+
 # ---------------------------------------------------------------------------
 # aggregation
 # ---------------------------------------------------------------------------
@@ -527,6 +546,67 @@ def format_upstream(platform: str, up: Upstream) -> str:
     return value
 
 
+def format_local_entry(entry: dict[str, Any]) -> str:
+    revs = local_revisions(entry)
+    if not revs:
+        return "-"
+    rev, kind = revs[0]
+    if kind == "branch":
+        stamp = local_updated(entry)
+        return rev + (f" · {fmt_date(stamp)}" if stamp else "")
+    return short_sha(rev)
+
+
+def format_upstream_plain(platform: str, up: Upstream) -> str:
+    return format_upstream(platform, up).replace("`", "")
+
+
+def build_data(models: dict[tuple[str, str, str], ModelRecord],
+               clusters: list[str],
+               statuses: dict[tuple[str, str, str], str],
+               details: dict[tuple[str, str, str], str],
+               upstream: dict[tuple[str, str, str], Upstream],
+               source_note: str,
+               repo_labels: dict[str, dict[str, list[str]]]) -> dict[str, Any]:
+    active_clusters = [c for c in clusters if any(c in rec.clusters for rec in models.values())]
+    ordered = sorted(
+        models.values(),
+        key=lambda rec: (STATUS_ORDER[statuses[rec.key]], rec.name.lower(), rec.org.lower()),
+    )
+    out_models = []
+    for rec in ordered:
+        up = upstream.get(rec.key) or Upstream(ok=False)
+        cluster_entries: dict[str, dict[str, str]] = {}
+        for cluster in active_clusters:
+            entry = rec.entries.get(cluster)
+            if entry is None:
+                continue
+            c_status, c_detail = evaluate(rec.platform, entry, up)
+            cluster_entries[cluster] = {
+                "status": c_status,
+                "detail": c_detail or "",
+                "local": format_local_entry(entry),
+                "upstream": format_upstream_plain(rec.platform, up),
+            }
+        out_models.append({
+            "platform": rec.platform,
+            "org": rec.org,
+            "name": rec.name,
+            "url": web_url(rec.platform, rec.org, rec.name),
+            "status": statuses[rec.key],
+            "detail": details.get(rec.key, "") or "",
+            "local": format_local(rec).replace("`", ""),
+            "upstream": format_upstream_plain(rec.platform, up),
+            "clusters": cluster_entries,
+        })
+    return {
+        "source": source_note,
+        "clusters": active_clusters,
+        "models": out_models,
+        "repos": repo_labels,
+    }
+
+
 def render(models: dict[tuple[str, str, str], ModelRecord],
            dataset_count: dict[str, int],
            clusters: list[str],
@@ -591,6 +671,33 @@ def render(models: dict[tuple[str, str, str], ModelRecord],
             "not-yet-scanned paths) are omitted."
         )
     lines.append("")
+    lines.append('<div class="ml-search" id="model-library-search">')
+    lines.append("  <h2>查询模型可用性</h2>")
+    lines.append(
+        '  <p class="ml-hint">搜索模型，选择业务仓库与标签，查看该标签落点集群是否都有该模型及版本状态。</p>'
+    )
+    lines.append('  <div class="ml-controls">')
+    lines.append(
+        '    <label class="ml-field"><span>模型</span>'
+        '<input type="search" id="ml-model" placeholder="输入模型名或 org/name，如 DeepSeek-V4.1" autocomplete="off"></label>'
+    )
+    lines.append(
+        '    <label class="ml-field"><span>业务仓库</span>'
+        '<select id="ml-repo"><option value="">请选择仓库</option></select></label>'
+    )
+    lines.append(
+        '    <label class="ml-field"><span>标签</span>'
+        '<select id="ml-label"><option value="">请先选择仓库</option></select></label>'
+    )
+    lines.append("  </div>")
+    lines.append('  <div id="ml-suggestions" class="ml-suggestions" hidden></div>')
+    lines.append('  <div id="ml-summary" class="ml-summary" aria-live="polite"></div>')
+    lines.append('  <div id="ml-results" class="ml-results"></div>')
+    lines.append(
+        "  <noscript><p>启用 JavaScript 后可使用搜索与仓库/标签筛选；下方静态表格仍可查看全部模型。</p></noscript>"
+    )
+    lines.append("</div>")
+    lines.append("")
 
     lines.append("## By cluster")
     lines.append("")
@@ -651,6 +758,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--workdir", default="", help="sync-tools clone directory (default: temp)")
     parser.add_argument("--limit", type=int, default=0, help="only check the first N models (debug)")
     parser.add_argument("--stats-out", default="", help="write total/status counts as JSON")
+    parser.add_argument("--data-out", default="", help="write searchable model/cluster/repo-label data JSON")
     parser.add_argument("--offline", action="store_true", help="do not call upstream APIs (debug)")
     return parser.parse_args()
 
@@ -667,6 +775,7 @@ def main() -> int:
         used_ref, main_ref = prepare_repo(workdir, scan_ref, args.repo_url)
         clusters = load_clusters(workdir, main_ref)
         models, dataset_count = aggregate(workdir, used_ref, main_ref, clusters)
+        repo_labels = load_repo_labels(workdir, main_ref) if args.data_out else {}
 
         if args.limit:
             for key in list(models)[args.limit:]:
@@ -730,6 +839,19 @@ def main() -> int:
                 json.dump(stats, handle, indent=2, sort_keys=True)
                 handle.write("\n")
             log(f"wrote {args.stats_out}")
+
+        if args.data_out:
+            data = build_data(models, clusters, statuses, details, upstream,
+                              source_note, repo_labels)
+            data_dir = os.path.dirname(args.data_out)
+            if data_dir:
+                os.makedirs(data_dir, exist_ok=True)
+            with open(args.data_out, "w", encoding="utf-8") as handle:
+                json.dump(data, handle, ensure_ascii=False, sort_keys=True,
+                          separators=(",", ":"))
+                handle.write("\n")
+            log(f"wrote {args.data_out} ({len(data['models'])} models, "
+                f"{len(data['repos'])} repos)")
 
         markdown = render(models, dataset_count, clusters,
                           statuses, details, upstream, source_note,
