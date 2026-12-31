@@ -21,11 +21,11 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
     <span class="stat-label">Models</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">28</span>
+    <span class="stat-num">29</span>
     <span class="stat-label">Projects</span>
   </div>
   <div class="stat-card">
-    <span class="stat-num">496</span>
+    <span class="stat-num">500</span>
     <span class="stat-label">Runners</span>
   </div>
 </div>
@@ -411,12 +411,12 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
   <option value="910B1">910B1 · 91</option>
   <option value="910B3">910B3 · 143</option>
   <option value="910B4">910B4 · 51</option>
-  <option value="910C 800I">910C 800I · 188</option>
+  <option value="910C 800I">910C 800I · 192</option>
   <option value="910C 800T">910C 800T · 109</option>
   <option value="910C 800T-A3">910C 800T-A3 · 30</option>
   <option value="950PR">950PR · 11</option>
 </select>
-<span class="cluster-hint" id="runner-hint" data-total="28 projects · 496 runners">28 projects · 496 runners</span>
+<span class="cluster-hint" id="runner-hint" data-total="29 projects · 500 runners">29 projects · 500 runners</span>
 </div>
 <div class="runner-map" id="runner-map">
 
@@ -1390,6 +1390,26 @@ Auto-generated from CI deployment configuration and `scripts/cluster-map/cluster
         <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-triton-karc-feds-{2,4,8,16}</span>
       </div>
       <div class="runner-targets"><span class="runner-target" title="karc: Atlas 800I A3 (910C) (1 nodes × 16 cards); Atlas 800T-A3 (910C) (2 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800I, 910C 800T-A3</span></span></div>
+    </div>
+    </div>
+  </div>
+
+  <div class="project-row" data-name="verl-project/rl-insight">
+    <div class="project-line">
+      <button type="button" class="project-head" aria-expanded="false">
+        <span class="project-toggle"></span>
+        <span class="project-name-text">verl-project/rl-insight</span>
+        <span class="project-count">1 group · 4 runners</span>
+      </button>
+      <a class="project-link" href="https://github.com/verl-project/rl-insight" target="_blank" rel="noopener" title="Open on GitHub">↗</a>
+    </div>
+    <div class="machine-list" hidden>
+    <div class="runner-row" data-label="linux-aarch64-a3-800i-rl-insight-feds-2" data-labels="linux-aarch64-a3-800i-rl-insight-feds-2|linux-aarch64-a3-800i-rl-insight-feds-4|linux-aarch64-a3-800i-rl-insight-feds-8|linux-aarch64-a3-800i-rl-insight-feds-16" data-clusters="aiframework cn12-001 mind-third-ci karc" data-models="910C 800I|?" data-search="linux-aarch64-a3-800i-{2,4,8,16} linux-aarch64-a3-800i-rl-insight-feds-{2,4,8,16} 2/4/8/16 × ascend-1980 fed · a3-n arc-fedsched-a3-n linux-aarch64-a3-800i-16 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-rl-insight-feds-16 linux-aarch64-a3-800i-rl-insight-feds-2 linux-aarch64-a3-800i-rl-insight-feds-4 linux-aarch64-a3-800i-rl-insight-feds-8 linux-aarch64-a3-800i-2 linux-aarch64-a3-800i-4 linux-aarch64-a3-800i-8 linux-aarch64-a3-800i-16 aiframework cn12-001 mind-third-ci karc 910C 800I ? Atlas 800I A3 (910C)" title="cards: 2/4/8/16 × ascend-1980; fed · a3-n; namespace: arc-fedsched-a3-n">
+      <div class="runner-head">
+        <span class="runner-label" title="shortest registered runs-on alias">linux-aarch64-a3-800i-{2,4,8,16}</span>
+        <span class="runner-dir" title="runner scale set">scale set: linux-aarch64-a3-800i-rl-insight-feds-{2,4,8,16}</span>
+      </div>
+      <div class="runner-targets"><span class="runner-target" title="aiframework: model not in inventory"><span class="target-cluster">aiframework</span><span class="target-models">?</span></span><span class="runner-target" title="cn12-001: model not in inventory"><span class="target-cluster">cn12-001</span><span class="target-models">?</span></span><span class="runner-target" title="mind-third-ci: model not in inventory"><span class="target-cluster">mind-third-ci</span><span class="target-models">?</span></span><span class="runner-target" title="karc: Atlas 800I A3 (910C) (1 nodes × 16 cards)"><span class="target-cluster">karc</span><span class="target-models">910C 800I</span></span></div>
     </div>
     </div>
   </div>
