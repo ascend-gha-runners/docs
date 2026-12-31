@@ -154,18 +154,25 @@ def string_list(value):
 def clone_deployment_repo():
     tmp = tempfile.mkdtemp(prefix="ascend-ci-deployment-")
     dest = os.path.join(tmp, "repo")
-    url = f"https://github.com/{DEPLOYMENT_REPO}.git"
+    token = os.environ.get("GH_TOKEN", "").strip()
+    # Git smart-HTTP uses Basic auth (x-access-token:<token>); a bearer extraheader
+    # is rejected by git clone here. Sanitize token from any error message below.
+    if token:
+        url = f"https://x-access-token:{token}@github.com/{DEPLOYMENT_REPO}.git"
+    else:
+        url = f"https://github.com/{DEPLOYMENT_REPO}.git"
     env = dict(os.environ)
     env["GIT_TERMINAL_PROMPT"] = "0"
+    cmd = ["git", "clone", "--depth", "1", "--quiet", url, dest]
     proc = subprocess.run(
-        ["git", "clone", "--depth", "1", "--quiet", url, dest],
+        cmd,
         capture_output=True,
         text=True,
         env=env,
     )
     if proc.returncode != 0:
         shutil.rmtree(tmp, ignore_errors=True)
-        msg = proc.stderr or proc.stdout or ""
+        msg = (proc.stderr or proc.stdout or "").replace(token, "***") if token else (proc.stderr or proc.stdout or "")
         raise SystemExit("failed to clone deployment repo: " + msg.strip()[-300:])
     return Path(dest), tmp
 
@@ -286,23 +293,36 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
             scale_sets[str(ss["name"])] = (fed_name, fed, ss)
 
     records = []
+    org_records = []
     warnings = []
     used_chips = defaultdict(set)
     for path, data in runner_values:
         ns = str(data.get("namespace") or "")
         org = str(data.get("org") or "")
         repo_name = str(data.get("repo") or "")
-        match = re.search(
-            r"github\.com/([^/\s#]+)/([^/\s#]+)",
-            str(data.get("githubConfigUrl") or ""),
-        )
-        repo = f"{match.group(1)}/{match.group(2).rstrip('/')}" if match else f"{org}/{repo_name}"
         tiers = data.get("tiers")
         if not isinstance(tiers, dict):
             continue
         for tier_name, tier in tiers.items():
             if not isinstance(tier, dict):
                 continue
+            ssv = tier.get("scaleSetValues") or {}
+            if tier.get("maxRunners") == 0 or ssv.get("maxRunners") == 0:
+                continue
+            t_url = str(tier.get("githubConfigUrl") or data.get("githubConfigUrl") or "")
+            match = re.search(r"github\.com/([^/\s#]+)/([^/\s#]+)", t_url)
+            org_match = re.search(r"github\.com/([^/\s#]+?)/?$", t_url.strip())
+            is_org_pool = False
+            org_owner = org
+            if match:
+                repo = f"{match.group(1)}/{match.group(2).rstrip('/')}"
+            elif org_match:
+                is_org_pool = True
+                org_owner = org_match.group(1)
+            elif repo_name == "org" or not repo_name:
+                is_org_pool = True
+            else:
+                repo = f"{org}/{repo_name}"
             rsn = str(tier.get("releaseName") or tier_name)
             labels = [str(x) for x in string_list(tier.get("scaleSetLabels"))]
             if not labels:
@@ -348,7 +368,7 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
                         machines += rec_machines
                         units = int(rec.get("cards") or 0)
                         physical_cards += units // UNITS_PER_CARD.get(chip, 1)
-                        if chip_has_die_count(chip):
+                        if chip_shows_die(chip):
                             dies += units
                         if rec_machines or units:
                             show_die = show_die or chip_shows_die(chip)
@@ -366,9 +386,9 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
                 )
             effective_chips = sorted(explicit_chips) if explicit_chips else sorted(present_chips)
             tag = derive_tag(fed_name, rsn, effective_chips)
-            records.append(
-                {
-                    "repo": repo,
+            rec = {
+                    "repo": "" if is_org_pool else repo,
+                    "org": org_owner,
                     "name": rsn,
                     "label": labels[0],
                     "aliases": labels[1:],
@@ -381,7 +401,10 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
                     "members": members,
                     "targets": targets,
                 }
-            )
+            if is_org_pool:
+                org_records.append(rec)
+            else:
+                records.append(rec)
 
     # Group scale sets of one repo into display pools.
     grouped = defaultdict(list)
@@ -459,10 +482,21 @@ def build_mapping(deployment_dir, inventory, feds, runner_values):
             "alias_count": len({alias for p in pools for alias in p["aliases"]}),
             "federations": sorted({p["federation"] for p in pools}),
         }
+    org_out = {}
+    for owner in sorted({r["org"] for r in org_records if r.get("org")}, key=str.lower):
+        recs = [r for r in org_records if r.get("org") == owner]
+        labels = sorted({lbl for r in recs for lbl in ([r["label"]] + r["aliases"])}, key=natural_key)
+        org_out[owner] = {
+            "labels": labels,
+            "label_count": len(labels),
+            "members": sorted({m for r in recs for m in r["members"]}, key=str.lower),
+            "federations": sorted({r["federation"] for r in recs}),
+            "tier_count": len(recs),
+        }
     if warnings:
         for warning in warnings:
             print("WARN " + warning, file=sys.stderr)
-    return out, used_chips
+    return out, used_chips, org_out
 
 
 def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
@@ -482,10 +516,12 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
     cluster_total_machines = defaultdict(int)
     cluster_total_physical_cards = defaultdict(int)
     cluster_total_dies = defaultdict(int)
+    cluster_total_scheduling_units = defaultdict(int)
     cluster_total_show_die = defaultdict(bool)
     total_machines = 0
     total_physical_cards = 0
     total_dies = 0
+    total_scheduling_units = 0
     for group, key, chip_label, chips, variant in config:
         if not groups or groups[-1] != group:
             groups.append(group)
@@ -493,11 +529,13 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
         row_machines = 0
         row_physical_cards = 0
         row_dies = 0
+        row_scheduling_units = 0
         row_show_die = any(chip_shows_die(chip) for chip in chips)
         for cluster in clusters:
             machines = 0
             physical_cards = 0
             dies = 0
+            scheduling_units = 0
             active = False
             breakdown = []
             allowed = used_chips.get(cluster, set())
@@ -512,7 +550,8 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
                         part_units = int(part.get("cards") or 0)
                         machines += part_machines
                         physical_cards += part_units // UNITS_PER_CARD.get(chip, 1)
-                        if chip_has_die_count(chip):
+                        scheduling_units += part_units
+                        if chip_shows_die(chip):
                             dies += part_units
                         if part_machines and chip_shows_die(chip):
                             cluster_total_show_die[cluster] = True
@@ -523,7 +562,8 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
                 machines += rec_machines
                 units = int(rec.get("cards") or 0)
                 physical_cards += units // UNITS_PER_CARD.get(chip, 1)
-                if chip_has_die_count(chip):
+                scheduling_units += units
+                if chip_shows_die(chip):
                     dies += units
                 if chip_shows_die(chip) and (rec_machines or units):
                     cluster_total_show_die[cluster] = True
@@ -543,6 +583,7 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
                     "machines": machines,
                     "physical_cards": physical_cards,
                     "dies": dies,
+                    "scheduling_units": scheduling_units,
                     "active": active,
                 }
                 if breakdown:
@@ -551,12 +592,15 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
             row_machines += machines
             row_physical_cards += physical_cards
             row_dies += dies
+            row_scheduling_units += scheduling_units
             cluster_total_machines[cluster] += machines
             cluster_total_physical_cards[cluster] += physical_cards
             cluster_total_dies[cluster] += dies
+            cluster_total_scheduling_units[cluster] += scheduling_units
         total_machines += row_machines
         total_physical_cards += row_physical_cards
         total_dies += row_dies
+        total_scheduling_units += row_scheduling_units
         rows_out.append(
             {
                 "group": group,
@@ -570,6 +614,7 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
                 "machines": row_machines,
                 "physical_cards": row_physical_cards,
                 "dies": row_dies,
+                "scheduling_units": row_scheduling_units,
                 "active": any(rec["active"] for rec in per_cluster.values()),
             }
         )
@@ -598,6 +643,7 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
                 "machines": cluster_total_machines[c],
                 "physical_cards": cluster_total_physical_cards[c],
                 "dies": cluster_total_dies[c],
+                "scheduling_units": cluster_total_scheduling_units[c],
                 "show_die": cluster_total_show_die[c],
             }
             for c in clusters
@@ -605,6 +651,7 @@ def build_overview(inventory, used_chips, rows_config=None, short_chips=None):
         "total_machines": total_machines,
         "total_physical_cards": total_physical_cards,
         "total_dies": total_dies,
+        "total_scheduling_units": total_scheduling_units,
         "total_show_die": any(row["show_die"] for row in rows_out),
     }
 
@@ -662,7 +709,8 @@ def render_block(data):
         (len(clusters), "物理集群"),
         (ov["total_machines"], "物理机器"),
         (ov["total_physical_cards"], "NPU 物理卡"),
-        (ov["total_dies"], "NPU die"),
+        (ov["total_scheduling_units"], "NPU 调度单元"),
+        (ov["total_dies"], "NPU die（A3）"),
         (len(repos), "联邦仓库"),
     ]
     for num, label in stats:
@@ -675,15 +723,14 @@ def render_block(data):
         '<p class="cluster-legend">'
         f'生成时间：<code>{esc(data["generated_at"])}</code> · '
         f'物理盘点：<code>{esc(inv.get("generated_at", ""))}</code> · '
-        "单元格格式：<code>机器台数 / 物理卡数</code>，"
-        "多 die 芯片（A3 910C）另起一行标 <code>(die 数)</code>；"
-        "A3 每台 8 张物理卡 / 16 die，"
-        "A2、A5 每台 8 张物理卡，"
-        "310P3 每台 4 张物理卡（die 数未确认，不展示）；"
+        "单元格格式：<code>机器台数 / 物理卡数</code>，仅 A3 910C 另标 <code>(die 数)</code>；"
+        "物理卡 = allocatable ÷ 每卡调度单元数（A3、310P3 为 2，A2/A5 为 1），"
+        "调度单元 = K8s allocatable（A3 16/台、310P3 8/台、A2/A5 8/台）；"
+        "NPU die 卡片只汇总已确认 2 die/卡的 A3 910C（310P3 die 未确认，不计入）；"
         "A3 按 a3-800i（560T）/ a3-800t（752T）分列；"
         "单元格内 [amd64] / [arm64] 表示集群节点架构；"
-        "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，"
-        "仓库查询不会路由到这些资源。"
+        "灰色表示未参与 Karmada 联邦或未被联邦选择器命中，仓库查询不会路由到这些资源。"
+        "组织级共享池按 org 计入 JSON 的 orgs 字段，不计入上方联邦仓库数。"
         "</p>"
     )
     lines.append('<div class="resource-table-wrap">')
@@ -836,7 +883,7 @@ def main():
         if not feds:
             raise SystemExit("no federation configs found in deployment repo")
         runner_values = load_runner_values(deployment_dir)
-        repos, used_chips = build_mapping(
+        repos, used_chips, orgs = build_mapping(
             deployment_dir, inventory, feds, runner_values
         )
     finally:
@@ -853,6 +900,7 @@ def main():
         "inventory": inventory,
         "overview": overview,
         "repos": repos,
+        "orgs": orgs,
     }
     if asset_path.exists():
         try:
@@ -864,6 +912,7 @@ def main():
             and existing.get("inventory") == data["inventory"]
             and existing.get("overview") == data["overview"]
             and existing.get("repos") == data["repos"]
+            and existing.get("orgs") == data["orgs"]
             and existing.get("generated_at")
         )
         if same:

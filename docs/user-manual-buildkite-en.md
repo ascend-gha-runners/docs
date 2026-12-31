@@ -260,43 +260,66 @@ Pipeline template:
 Below is a complete example showing a typical flow of building an image and running tests on Ascend NPU:
 
 ```yaml
+# Top-level env: required so Buildkite can interpolate variables in a step's top-level image: field
+env:
+  IMAGE_REGISTRY: "swr.cn-southwest-2.myhuaweicloud.com/base_image/opensourceways"
+  IMAGE_NAME: "your-project-ci-npu"
+  # Placeholder: replace with a BuildKit endpoint that actually exists and is reachable in the build step's cluster.
+  # Do NOT copy a nonexistent Service name (e.g. buildkitd-arm64-service); ClusterIP is unreachable across clusters.
+  # If your image bundles buildkit-acquire and the cluster has buildkitd-dispatcher (e.g. CN12), you can also acquire a lease endpoint.
+  BUILDKITD_ADDR: "tcp://REPLACE_WITH_REACHABLE_BUILDKIT_ENDPOINT:1234"
+
 steps:
-  # Step 1: Build and push image
+  # Step 1: really build and push an image with buildctl (no local dockerd needed)
   - label: ":buildkit: Build and Push NPU Test Image"
     key: image-build
+    image: "your-org/buildctl-client:fixed-tag" # Replace with a pinned image containing buildctl
     agents:
-      queue: "ascend-a2b3"
+      queue: "ascend-a3" # CN12; when switching queues (e.g. HK-001 ascend-a2b3) confirm BuildKit exists in that cluster
       resource_class: "npu-2"
     plugins:
       - kubernetes:
+          # KubernetesPlugin.metadata in agent-stack-k8s 0.40.0 (copied to Job and Pod template)
+          # It belongs here, not under podSpec / podSpecPatch. Injects mTLS certs and SWR docker config.
           metadata:
             annotations:
               vault.hashicorp.com/agent-init-first: "true"
               vault.hashicorp.com/agent-inject: "true"
-              vault.hashicorp.com/role: ascend-gha-runners
+              vault.hashicorp.com/agent-pre-populate-only: "true"
+              vault.hashicorp.com/role: "buildkitd"
+              vault.hashicorp.com/secret-volume-path: "/home/user/.docker/"
+              vault.hashicorp.com/agent-service-account-token-volume-name: "token-vol"
               vault.hashicorp.com/tls-skip-verify: "true"
-    env:
-      VLLM_IMAGE_TAG: "${BUILDKITE_COMMIT}"
-      IMAGE_NAME: "your-project-ci-npu"
-      IMAGE_REGISTRY: "swr.cn-southwest-2.myhuaweicloud.com/your-namespace"
-      BUILDKITD_ADDR: "tcp://buildkitd-service.buildkitd:1234"
+              vault.hashicorp.com/agent-inject-secret-ca.pem: "internal/data/ascend/buildkitd"
+              vault.hashicorp.com/agent-inject-secret-cert.pem: "internal/data/ascend/buildkitd"
+              vault.hashicorp.com/agent-inject-secret-key.pem: "internal/data/ascend/buildkitd"
+              vault.hashicorp.com/agent-inject-secret-config.json: "internal/data/ascend/buildkitd"
+              vault.hashicorp.com/agent-inject-template-ca.pem: "{{- with secret \"internal/data/ascend/buildkitd\" -}}{{ .Data.data.RootCA }}{{- end }}"
+              vault.hashicorp.com/agent-inject-template-cert.pem: "{{- with secret \"internal/data/ascend/buildkitd\" -}}{{ .Data.data.ClientCaCert }}{{- end }}"
+              vault.hashicorp.com/agent-inject-template-key.pem: "{{- with secret \"internal/data/ascend/buildkitd\" -}}{{ .Data.data.ClientCaKey }}{{- end }}"
+              vault.hashicorp.com/agent-inject-template-config.json: "{{- with secret \"internal/data/ascend/buildkitd\" -}}{{ .Data.data.dockerConfig }}{{- end }}"
     command: |
-      set -ex
-      echo "--- Building and pushing NPU Test Image"
-      echo "Image: ${IMAGE_REGISTRY}/${IMAGE_NAME}:${VLLM_IMAGE_TAG}"
-      # Your image build commands...
+      set -euo pipefail
+      IMAGE="${IMAGE_REGISTRY}/${IMAGE_NAME}:${BUILDKITE_COMMIT}"
+      buildctl --addr "${BUILDKITD_ADDR}" \
+        --tlscacert /home/user/.docker/ca.pem \
+        --tlscert /home/user/.docker/cert.pem \
+        --tlskey /home/user/.docker/key.pem \
+        build \
+        --frontend dockerfile.v0 \
+        --local context=. --local dockerfile=. \
+        --output "type=image,name=${IMAGE},push=true"
 
-  # Step 2: Run tests on NPU (depends on image build completion)
+  # Step 2: run the exact image pushed in step 1 (top-level step image: interpolates top-level env)
   - label: "🧪 NPU Unit Test"
     depends_on: image-build
     key: npu-test
+    image: "${IMAGE_REGISTRY}/${IMAGE_NAME}:${BUILDKITE_COMMIT}"
     agents:
       queue: "ascend-a3"
       resource_class: "npu-2"
-    image: "${IMAGE_REGISTRY}/${IMAGE_NAME}:${BUILDKITE_COMMIT}"
     command: |
-      set -ex
-      echo "--- Running NPU tests"
+      set -euo pipefail
       pytest -v -s -m 'npu'
 ```
 
@@ -313,19 +336,36 @@ Key field descriptions:
 | `command` | Execute command | `pytest -v` | Actual shell command to execute |
 | `env` | Environment variables | `KEY: value` | Environment variables passed to the task |
 | `if` | Trigger condition | `build.branch == "main"` | Only execute this task when condition is met |
-| `plugins.kubernetes` | K8s plugin config | See template | Used for injecting Vault secrets and other advanced configurations (usually provided by infrastructure team) |
+| `plugins.kubernetes.metadata.annotations` | Pod/Job annotations | See template | Copied to Job and Pod template by agent-stack-k8s 0.40.0 (not a `podSpecPatch` field); used for Vault injection, which also requires `agent-inject-secret-*` and templates |
 
 Resource class (resource_class) selection:
 
-| Resource Class | NPU Cards | CPU | Memory | Use Case |
-|----------------|-----------|-----|--------|----------|
-| `npu-1` | 1 card | 23 cores | 64Gi | Lightweight testing |
-| `npu-2` | 2 cards | 39-46 cores | 128Gi | Standard testing (recommended default) |
-| `npu-4` | 4 cards | 78 cores | 256Gi | Medium-scale testing |
-| `npu-8` | 8 cards | 156 cores | 512Gi | Large-scale testing |
-| `npu-16` | 16 cards | 312 cores | 1024Gi | Stress testing / full testing |
+| Queue | `resource_class` | NPU cards | CPU (cores) | Memory |
+|---|---|---|---|---|
+| `ascend-a3`（CN12） | `npu-2` | 2 | 39 | 225Gi |
+| `ascend-a3`（CN12） | `npu-4` | 4 | 78 | 450Gi |
+| `ascend-a3`（CN12） | `npu-8` | 8 | 156 | 900Gi |
+| `ascend-a3`（CN12） | `npu-16` | 16 | 312 | 1800Gi |
+| `ascend-a2b3`（HK-001） | `npu-1` | 1 | 23 | 64Gi |
+| `ascend-a2b3`（HK-001） | `npu-2` | 2 | 46 | 128Gi |
+| `ascend-a2b3`（HK-001） | `npu-4` | 4 | 92 | 256Gi |
+| `ascend-a2b3`（HK-001） | `npu-8` | 8 | 184 | 256Gi |
+| `ascend-a3-offload` / `ascend-a3-offload-test` | `npu-2` | 2 | 39 | 128Gi |
+| `ascend-a3-offload` / `ascend-a3-offload-test` | `npu-4` | 4 | 78 | 256Gi |
+| `ascend-a3-offload` / `ascend-a3-offload-test` | `npu-8` | 8 | 156 | 512Gi |
+| `ascend-a3-offload` / `ascend-a3-offload-test` | `npu-16` | 16 | 312 | 1024Gi |
+| `ascend-310p`（gy-003） | `npu-1` | 1 | 11 | 40Gi |
+| `ascend-310p`（gy-003） | `npu-2` | 2 | 22 | 80Gi |
+| `ascend-310p`（gy-003） | `npu-4` | 4 | 44 | 160Gi |
+| `ascend-a5`（wlcb-002） | `npu-2` | 2 | 82 | 256Gi |
+| `ascend-a5`（wlcb-002） | `npu-4` | 4 | 164 | 512Gi |
+| `ascend-a5`（wlcb-002） | `npu-8` | 8 | 328 | 1024Gi |
 
-> Note: `npu-1` and `npu-16` are only available on specific clusters. Consult the infrastructure team for details.
+**Match `resource_class` to the exact queue**: values below come from `agent-stack-k8s.config.resource-classes` in `projects/vllm-project/vllm-omni/*/values.yaml`. Do not copy `ascend-a3-offload*` memory values onto the main queues:
+
+- Main queue `ascend-a3` has no `npu-1`; `ascend-a2b3` has no `npu-16` (its `npu-8` is 184C/256Gi, not 512Gi).
+- `ascend-310p` (gy-003), `ascend-a5` (wlcb-002), `ascend-a3-offload` and `ascend-a3-offload-test` are also configured queues; confirm your pipeline is authorized for the queue you select.
+- Prerequisites for the example YAML: (1) replace the build step `image` with a pinned image containing `buildctl` and provide a working `Dockerfile` at repo root; (2) replace the `BUILDKITD_ADDR` placeholder with a BuildKit endpoint reachable **within the build queue's cluster** (or use your platform-provided lease mechanism): on clusters such as CN12 you can request a lease endpoint via `buildkit-acquire --dispatcher http://buildkitd-dispatcher.buildkitd:8080` (the client binary must be present in the image); note that HK-001 (`ascend-a2b3`) currently configures static `buildkitd` with `replicaCount: 0` and has no `buildkitd-dispatcher` Application, so static Service defaults do not apply there; (3) confirm the Vault role/secrets and SWR push namespace are authorized for your project (the example follows the deployment's existing `internal/data/ascend/buildkitd` credential shape). Prefer a preconfigured builder supplied by the infrastructure team when available.
 
 How to verify this step is complete:
 

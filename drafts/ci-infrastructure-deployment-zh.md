@@ -1,5 +1,6 @@
 # CI 基础设施部署架构说明
 
+> **归档草稿（停止发布）**：本文停留在单集群 ARC 架构，已不再维护且不含 Karmada / Liqo / Volcano 联邦现状，移入 `drafts/` 以避免线上误导；GHA 用户请阅读 `docs/user-manual-gha-zh.md`。
 > 本文档面向参与开源，介绍项目 CI 流水线背后的自托管基础设施架构。
 > 如需参与 CI 相关的维护或改造工作，请先阅读本文档以了解整体结构。
 
@@ -7,7 +8,7 @@
 
 ## 架构总览
 
-![部署视图](assets/ci-infrastructure-deployment/deployment_view.png)
+![部署视图](../docs/assets/ci-infrastructure-deployment/deployment_view.png)
 
 上图展示了完整的部署架构，分为三个纵向职责域：
 
@@ -150,7 +151,7 @@ Job 完成 → Runner Pod 自动销毁
 ---
 
 ## 五、GitHub App 集成
-集成方案[user-manual-gha-zh.md](user-manual-gha-zh.md)
+集成方案[user-manual-gha-zh.md](../docs/user-manual-gha-zh.md)
 
 ---
 

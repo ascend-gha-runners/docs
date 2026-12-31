@@ -5,18 +5,20 @@
 # The generator does not query Kubernetes (GitHub Actions only has GH_TOKEN),
 # so update this file when nodes are added/removed or a cluster joins Karmada.
 #
-# Snapshot: 2026-12-17, collected from Karmada member cluster Node objects
-# (excluding Liqo virtual nodes). `aliases` map ArgoCD destination names and
-# legacy cluster names to the canonical Karmada member name.
+# Snapshot: 2026-12-29 (reconciled with scripts/cluster-resources/inventory.json).
+# `aliases` map ArgoCD destination names and legacy cluster names to canonical names.
 #
 # Each model row:
-#   name           human-readable model / machine family
-#   short          compact label used in runner target chips
-#   arch           node architecture (arm64 / amd64)
-#   nodes          number of nodes of this model
-#   cards_per_node NPU cards allocatable per node
-#   total_cards    nodes x cards_per_node
-#   labels         node labels matched against federation / member nodeSelector
+#   name                      human-readable model / machine family
+#   short                     compact label used in runner target chips
+#   arch                      node architecture (arm64 / amd64)
+#   nodes                     number of nodes of this model
+#   cards_per_node            physical NPU cards per node (A3=8, 310P3=4)
+#   total_cards               nodes x cards_per_node (physical cards)
+#   scheduling_units_per_node K8s allocatable NPU units per node (A3 die=16,
+#                             310P3 allocatable unit=8, A2/A5=8; gy-001 910B1=6)
+#   total_scheduling_units    nodes x scheduling_units_per_node
+#   labels                    node labels matched against federation / member selectors
 clusters:
 - name: cn12-001
   aliases:
@@ -26,8 +28,10 @@ clusters:
     short: 910C 800I
     arch: arm64
     nodes: 12
-    cards_per_node: 16
-    total_cards: 192
+    cards_per_node: 8
+    total_cards: 96
+    scheduling_units_per_node: 16
+    total_scheduling_units: 192
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       accelerator-type: module-a3-16
@@ -40,8 +44,10 @@ clusters:
     short: 310P3
     arch: arm64
     nodes: 1
-    cards_per_node: 8
-    total_cards: 8
+    cards_per_node: 4
+    total_cards: 4
+    scheduling_units_per_node: 8
+    total_scheduling_units: 8
     labels:
       node.kubernetes.io/npu.chip.name: 310P3
       accelerator/huawei-npu: ascend-310
@@ -49,8 +55,10 @@ clusters:
     short: 910B1
     arch: arm64
     nodes: 4
-    cards_per_node: 8
-    total_cards: 32
+    cards_per_node: 6
+    total_cards: 24
+    scheduling_units_per_node: 6
+    total_scheduling_units: 24
     labels:
       node.kubernetes.io/npu.chip.name: 910B1
       accelerator-type: module-910b-8
@@ -61,6 +69,8 @@ clusters:
     nodes: 6
     cards_per_node: 8
     total_cards: 48
+    scheduling_units_per_node: 8
+    total_scheduling_units: 48
     labels:
       node.kubernetes.io/npu.chip.name: 910B4
       accelerator-type: module-910b-8
@@ -75,6 +85,8 @@ clusters:
     nodes: 13
     cards_per_node: 8
     total_cards: 104
+    scheduling_units_per_node: 8
+    total_scheduling_units: 104
     labels:
       node.kubernetes.io/npu.chip.name: 910B3
       accelerator-type: module-910b-8
@@ -89,6 +101,8 @@ clusters:
     nodes: 8
     cards_per_node: 8
     total_cards: 64
+    scheduling_units_per_node: 8
+    total_scheduling_units: 64
     labels:
       node.kubernetes.io/npu.chip.name: 910B3
       accelerator-type: module-910b-8
@@ -103,6 +117,8 @@ clusters:
     nodes: 8
     cards_per_node: 8
     total_cards: 64
+    scheduling_units_per_node: 8
+    total_scheduling_units: 64
     labels:
       node.kubernetes.io/npu.chip.name: Ascend950DT
 - name: openmerlin-guiyang-003
@@ -113,8 +129,10 @@ clusters:
     short: 310P3
     arch: arm64
     nodes: 9
-    cards_per_node: 8
-    total_cards: 72
+    cards_per_node: 4
+    total_cards: 36
+    scheduling_units_per_node: 8
+    total_scheduling_units: 72
     labels:
       node.kubernetes.io/npu.chip.name: 310P3
       accelerator/huawei-npu: ascend-310
@@ -126,8 +144,10 @@ clusters:
     short: 910C 800T
     arch: arm64
     nodes: 14
-    cards_per_node: 16
-    total_cards: 224
+    cards_per_node: 8
+    total_cards: 112
+    scheduling_units_per_node: 16
+    total_scheduling_units: 224
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       accelerator-type: module-a3-16
@@ -140,8 +160,10 @@ clusters:
     short: 910C 800T
     arch: arm64
     nodes: 9
-    cards_per_node: 16
-    total_cards: 144
+    cards_per_node: 8
+    total_cards: 72
+    scheduling_units_per_node: 16
+    total_scheduling_units: 144
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       accelerator-type: module-a3-16
@@ -156,6 +178,8 @@ clusters:
     nodes: 1
     cards_per_node: 8
     total_cards: 8
+    scheduling_units_per_node: 8
+    total_scheduling_units: 8
     labels:
       node.kubernetes.io/npu.chip.name: 910B4
       accelerator/huawei-npu: ascend-1980
@@ -167,8 +191,10 @@ clusters:
     short: 910C 800I
     arch: arm64
     nodes: 7
-    cards_per_node: 16
-    total_cards: 112
+    cards_per_node: 8
+    total_cards: 56
+    scheduling_units_per_node: 16
+    total_scheduling_units: 112
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       accelerator-type: module-a3-16
@@ -181,8 +207,10 @@ clusters:
     short: 910C 800I
     arch: arm64
     nodes: 9
-    cards_per_node: 16
-    total_cards: 144
+    cards_per_node: 8
+    total_cards: 72
+    scheduling_units_per_node: 16
+    total_scheduling_units: 144
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       accelerator-type: module-a3-16
@@ -197,6 +225,8 @@ clusters:
     nodes: 7
     cards_per_node: 8
     total_cards: 56
+    scheduling_units_per_node: 8
+    total_scheduling_units: 56
     labels:
       node.kubernetes.io/npu.chip.name: Ascend950PR
 - name: karc
@@ -210,6 +240,8 @@ clusters:
     nodes: 4
     cards_per_node: 8
     total_cards: 32
+    scheduling_units_per_node: 8
+    total_scheduling_units: 32
     labels:
       node.kubernetes.io/npu.chip.name: 910B2
       device-model: Atlas-800T-A2
@@ -220,6 +252,8 @@ clusters:
     nodes: 4
     cards_per_node: 8
     total_cards: 32
+    scheduling_units_per_node: 8
+    total_scheduling_units: 32
     labels:
       node.kubernetes.io/npu.chip.name: 910B3
       device-model: Atlas-800T-A2
@@ -230,6 +264,8 @@ clusters:
     nodes: 4
     cards_per_node: 8
     total_cards: 32
+    scheduling_units_per_node: 8
+    total_scheduling_units: 32
     labels:
       node.kubernetes.io/npu.chip.name: 910B4
       device-model: Atlas-800T-A2
@@ -240,6 +276,8 @@ clusters:
     nodes: 2
     cards_per_node: 8
     total_cards: 16
+    scheduling_units_per_node: 8
+    total_scheduling_units: 16
     labels:
       node.kubernetes.io/npu.chip.name: 910B4-1
       device-model: Atlas-800T-A2
@@ -248,8 +286,10 @@ clusters:
     short: 910C 800I
     arch: arm64
     nodes: 1
-    cards_per_node: 16
-    total_cards: 16
+    cards_per_node: 8
+    total_cards: 8
+    scheduling_units_per_node: 16
+    total_scheduling_units: 16
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       device-model: Atlas-800T-A3
@@ -259,8 +299,10 @@ clusters:
     short: 910C 800T-A3
     arch: arm64
     nodes: 2
-    cards_per_node: 16
-    total_cards: 32
+    cards_per_node: 8
+    total_cards: 16
+    scheduling_units_per_node: 16
+    total_scheduling_units: 32
     labels:
       node.kubernetes.io/npu.chip.name: Ascend910
       device-model: Atlas-800T-A3
@@ -272,6 +314,8 @@ clusters:
     nodes: 2
     cards_per_node: 8
     total_cards: 16
+    scheduling_units_per_node: 8
+    total_scheduling_units: 16
     labels:
       node.kubernetes.io/npu.chip.name: Ascend950DT
       device-model: TS200-2280H-V2
@@ -281,6 +325,8 @@ clusters:
     nodes: 1
     cards_per_node: 8
     total_cards: 8
+    scheduling_units_per_node: 8
+    total_scheduling_units: 8
     labels:
       node.kubernetes.io/npu.chip.name: Ascend950PR
       device-model: TS200-2280H-V2
@@ -290,6 +336,8 @@ clusters:
     nodes: 1
     cards_per_node: 8
     total_cards: 8
+    scheduling_units_per_node: 8
+    total_scheduling_units: 8
     labels:
       node.kubernetes.io/npu.chip.name: Ascend950PR
       device-model: TS200-2280H-V2

@@ -9,7 +9,7 @@ set -euo pipefail
 # 的 CACHE_DIMS 为准；repos.txt 行格式与默认值语义见 repos.txt 开头注释。
 #
 # 流程：REST 取 runs → 收集最多 MAX_CANDIDATES 个 NPU job 候选 → 扫描
-# MAX_LOGS_TO_CHECK 个日志聚合证据 → 部署仓库接线 grep（0 API 调用）→
+# MAX_LOGS_TO_CHECK 个日志聚合证据 → 部署仓库活跃模板预扫描（0 次逐仓 API 调用）→
 # repo 级 PARALLEL 并发输出审计表。
 #
 # 环境变量（默认值以下方 `VAR=${VAR:-default}` 赋值为准，设 0 = 全量模式）：
@@ -246,16 +246,16 @@ get_npu_jobs() {
 # 这些接线对项目仓库的 workflow 完全不可见，因此不能扫项目仓库判定，
 # 必须读部署仓库本身。DEPLOY_REPO_DIR 指向部署仓库的本地克隆（0 API 调用）。
 #
-# repo -> 部署仓库项目根目录的映射以 values.yaml 的 githubConfigUrl 为准
-# （目录名可能是旧 org 名，如 volcengine/verl 实为 verl-project/verl）；
-# 无 githubConfigUrl 的项目（如 Buildkite agent-stack-k8s 部署）回退按
-# 目录名匹配（大小写不敏感）。
+# 仓库归属以各活跃 tier 的 githubConfigUrl（或 runner-values org/repo）为准，
+# 模板预扫描统一由 deployment_wiring.py 完成，避免跨项目根目录误扫。
 #
-# 注意：wiring 判定是「项目根目录并集」—— 任一 scale set / config 命中即
-# 判整个仓库已接线（多 scale set 仓库不区分 job 实际所在的 scale set，
-# 详见 docs/cache-audit-strategy-zh.md 已知局限）。
+# 由 deployment_wiring.py 预解析活跃 tier（排除 maxRunners: 0、未被 Application
+# 引用的空壳目录与一次性 kind: Job），覆盖 runner-values/job-template-chart、
+# arc-fedsched pod-templates 与 legacy projects/other ConfigMap。
+# 只有全部活跃 tier 的模板都解析成功（infra_complete=true）且未接线时才判 ❌；
+# 解析不全输出 -，避免假 ❌ 覆盖 Repo.md 已有的真 ✅。
 #
-# Sets globals: infra_found ("found" | "notfound" | "unknown")
+# Sets globals: infra_found ("found" | "notfound" | "unknown") infra_complete
 #               infra_wired_buildkit infra_ev_buildkit
 #               infra_wired_squid    infra_ev_squid
 #               infra_wired_gitcdn   infra_ev_gitcdn
@@ -263,6 +263,7 @@ get_npu_jobs() {
 scan_deployment_wiring() {
     local REPO="$1"
     infra_found="unknown"
+    infra_complete=false
     infra_wired_buildkit=false
     infra_wired_squid=false
     infra_wired_gitcdn=false
@@ -270,61 +271,22 @@ scan_deployment_wiring() {
     infra_ev_squid=""
     infra_ev_gitcdn=""
 
-    if [ -z "$DEPLOY_REPO_DIR" ] || [ ! -d "$DEPLOY_REPO_DIR" ]; then
+    if [ -z "${WIRING_CACHE_DIR:-}" ] || [ ! -d "$WIRING_CACHE_DIR" ]; then
         return 0
     fi
+    local safe json_file
+    safe="${REPO//\//_}"
+    json_file="$WIRING_CACHE_DIR/${safe}.json"
+    [ -f "$json_file" ] || return 0
 
-    # githubConfigUrl -> 项目根目录（values.yaml 在
-    # projects/{org}/{repo}/{scale-set}/values.yaml，dirname 两次回到根）
-    local repo_esc roots line
-    repo_esc=$(printf '%s' "$REPO" | sed 's/[.[\*^$()+?{}|]/\\&/g')
-    roots=$(grep -rlE --include='values.yaml' --exclude-dir=.git \
-        "github\.com/${repo_esc}([^a-zA-Z0-9_.-]|$)" \
-        "$DEPLOY_REPO_DIR/projects" "$DEPLOY_REPO_DIR/other" 2>/dev/null \
-        | xargs -r -n1 dirname | xargs -r -n1 dirname | sort -u) || true
-
-    if [ -z "$roots" ]; then
-        # 回退：无 githubConfigUrl 的项目（如 Buildkite agent-stack-k8s 部署）
-        # 按目录名匹配（discover_new_repos.py 收录这些仓库时同样以目录名
-        # + GitHub API 规范化为准）；大小写不敏感以兼容 LLaMA-Factory 式改名
-        roots=$(find "$DEPLOY_REPO_DIR/projects" "$DEPLOY_REPO_DIR/other" \
-            -maxdepth 2 -type d 2>/dev/null \
-            | grep -iE "/${repo_esc}$" || true)
-    fi
-
-    if [ -z "$roots" ]; then
-        infra_found="notfound"
-        return 0
-    fi
-    infra_found="found"
-
-    if [ "$infra_wired_buildkit" = false ]; then
-        line=$(grep -rm1 -E --include='*.yaml' --include='*.yml' --exclude-dir=.git \
-            "$WIRING_BUILDKIT_PATTERN" $roots 2>/dev/null) || true
-        if [ -n "$line" ]; then
-            infra_wired_buildkit=true
-            line="${line#$DEPLOY_REPO_DIR/}"
-            infra_ev_buildkit="部署侧已接线: ${line:0:160}"
-        fi
-    fi
-    if [ "$infra_wired_squid" = false ]; then
-        line=$(grep -rm1 -E --include='*.yaml' --include='*.yml' --exclude-dir=.git \
-            "$WIRING_SQUID_PATTERN" $roots 2>/dev/null) || true
-        if [ -n "$line" ]; then
-            infra_wired_squid=true
-            line="${line#$DEPLOY_REPO_DIR/}"
-            infra_ev_squid="部署侧已接线(env透明注入): ${line:0:160}"
-        fi
-    fi
-    if [ "$infra_wired_gitcdn" = false ]; then
-        line=$(grep -rm1 -E --include='*.yaml' --include='*.yml' --exclude-dir=.git \
-            "$WIRING_GITCDN_PATTERN" $roots 2>/dev/null) || true
-        if [ -n "$line" ]; then
-            infra_wired_gitcdn=true
-            line="${line#$DEPLOY_REPO_DIR/}"
-            infra_ev_gitcdn="部署侧已接线(insteadOf透明改写): ${line:0:160}"
-        fi
-    fi
+    infra_found=$(jq -r '.found // "unknown"' "$json_file" 2>/dev/null) || infra_found="unknown"
+    infra_complete=$(jq -r '.complete // false' "$json_file" 2>/dev/null) || infra_complete=false
+    infra_wired_buildkit=$(jq -r '.wired.buildkit // false' "$json_file" 2>/dev/null) || infra_wired_buildkit=false
+    infra_wired_squid=$(jq -r '.wired.squid // false' "$json_file" 2>/dev/null) || infra_wired_squid=false
+    infra_wired_gitcdn=$(jq -r '.wired.gitcdn // false' "$json_file" 2>/dev/null) || infra_wired_gitcdn=false
+    infra_ev_buildkit=$(jq -r '.evidence.buildkit // ""' "$json_file" 2>/dev/null) || infra_ev_buildkit=""
+    infra_ev_squid=$(jq -r '.evidence.squid // ""' "$json_file" 2>/dev/null) || infra_ev_squid=""
+    infra_ev_gitcdn=$(jq -r '.evidence.gitcdn // ""' "$json_file" 2>/dev/null) || infra_ev_gitcdn=""
     return 0
 }
 
@@ -653,11 +615,11 @@ process_repo() {
         # B 类维度不依赖项目日志，无 NPU job 时仍按部署侧接线判定
         local ccache_mark="-" uv_mark="-" buildkit_mark="-" squid_mark="-" gitcdn_mark="-" runson_mark="-"
         if [ "$infra_wired_buildkit" = true ]; then buildkit_mark="✅"; s_buildkit=1
-        elif [ "$infra_found" = "found" ]; then buildkit_mark="❌"; s_no_cache=1; fi
+        elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then buildkit_mark="❌"; s_no_cache=1; fi
         if [ "$infra_wired_squid" = true ]; then squid_mark="✅"; s_squid=1
-        elif [ "$infra_found" = "found" ]; then squid_mark="❌"; s_no_cache=1; fi
+        elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then squid_mark="❌"; s_no_cache=1; fi
         if [ "$infra_wired_gitcdn" = true ]; then gitcdn_mark="✅"; s_gitcdn=1
-        elif [ "$infra_found" = "found" ]; then gitcdn_mark="❌"; s_no_cache=1; fi
+        elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then gitcdn_mark="❌"; s_no_cache=1; fi
         local row=""
         if [ "$runs_scanned" -gt 0 ]; then
             row=$(format_row "$REPO" "(scanned $runs_scanned runs)" "-" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "No NPU runner jobs found in last $runs_scanned runs")
@@ -825,17 +787,20 @@ process_repo() {
         local buildkit_ev="" squid_ev="" gitcdn_ev=""
         local ccache_mark="-" uv_mark="-"
         if [ "$infra_wired_buildkit" = true ]; then buildkit_mark="✅"; buildkit_ev="$infra_ev_buildkit"; s_buildkit=1
-        elif [ "$infra_found" = "found" ]; then buildkit_mark="❌"; buildkit_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then buildkit_ev="未在部署仓库找到该项目"
-        else buildkit_ev="部署仓库不可用"; fi
+        elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then buildkit_mark="❌"; buildkit_ev="部署侧全部活跃模板均未接线"; s_no_cache=1
+        elif [ "$infra_found" = "found" ]; then buildkit_ev="部署侧部分模板未解析, 不判假❌"
+        elif [ "$infra_found" = "notfound" ]; then buildkit_ev="未在部署仓库找到活跃 runner tier"
+        else buildkit_ev="部署仓库不可用或接线预扫描失败"; fi
         if [ "$infra_wired_squid" = true ]; then squid_mark="✅"; squid_ev="$infra_ev_squid"; s_squid=1
-        elif [ "$infra_found" = "found" ]; then squid_mark="❌"; squid_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then squid_ev="未在部署仓库找到该项目"
-        else squid_ev="部署仓库不可用"; fi
+        elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then squid_mark="❌"; squid_ev="部署侧全部活跃模板均未接线"; s_no_cache=1
+        elif [ "$infra_found" = "found" ]; then squid_ev="部署侧部分模板未解析, 不判假❌"
+        elif [ "$infra_found" = "notfound" ]; then squid_ev="未在部署仓库找到活跃 runner tier"
+        else squid_ev="部署仓库不可用或接线预扫描失败"; fi
         if [ "$infra_wired_gitcdn" = true ]; then gitcdn_mark="✅"; gitcdn_ev="$infra_ev_gitcdn"; s_gitcdn=1
-        elif [ "$infra_found" = "found" ]; then gitcdn_mark="❌"; gitcdn_ev="部署侧未接线"; s_no_cache=1
-        elif [ "$infra_found" = "notfound" ]; then gitcdn_ev="未在部署仓库找到该项目"
-        else gitcdn_ev="部署仓库不可用"; fi
+        elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then gitcdn_mark="❌"; gitcdn_ev="部署侧全部活跃模板均未接线"; s_no_cache=1
+        elif [ "$infra_found" = "found" ]; then gitcdn_ev="部署侧部分模板未解析, 不判假❌"
+        elif [ "$infra_found" = "notfound" ]; then gitcdn_ev="未在部署仓库找到活跃 runner tier"
+        else gitcdn_ev="部署仓库不可用或接线预扫描失败"; fi
         if [ "$static_runson" = true ]; then runson_mark="✅"; s_runson=1; fi
         if [ "$log_no_pkg_activity" = 1 ]; then
             row=$(format_row "$REPO" "(NPU jobs found, no pkg activity)" "$first_runner" "$ccache_mark" "$uv_mark" "$buildkit_mark" "$squid_mark" "$gitcdn_mark" "$runson_mark" "NPU runner jobs found but no package installation in recent logs; ${buildkit_ev}; ${squid_ev}; ${gitcdn_ev} — [查看]($first_url)")
@@ -884,12 +849,14 @@ process_repo() {
         buildkit_mark="✅"
         buildkit_detail="$infra_ev_buildkit; 近期所扫日志未见构建活动(并集判定:至少一个 scale set 已接线)"
         s_buildkit=1
-    elif [ -n "$agg_counter_buildkit" ]; then
+    elif [ -n "$agg_counter_buildkit" ] && { [ -z "${WIRING_CACHE_DIR:-}" ] || [ "$infra_complete" = "true" ]; }; then
         buildkit_mark="❌"; buildkit_detail="反面证据: ${agg_counter_buildkit}"; s_no_cache=1
+    elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then
+        buildkit_mark="❌"; buildkit_detail="部署侧全部活跃模板均未接线: 该项目 runner 无 buildkit 远程 builder 接线"; s_no_cache=1
     elif [ "$infra_found" = "found" ]; then
-        buildkit_mark="❌"; buildkit_detail="部署侧未接线: 该项目 runner 无 buildkit 远程 builder 接线"; s_no_cache=1
+        buildkit_mark="-"; buildkit_detail="部署侧部分活跃模板未解析, 不覆盖旧值"
     elif [ "$infra_found" = "notfound" ]; then
-        buildkit_mark="-"; buildkit_detail="未在部署仓库找到该项目, 无法判定接线"
+        buildkit_mark="-"; buildkit_detail="未在部署仓库找到活跃 runner tier, 无法判定接线"
     else
         buildkit_mark="-"; buildkit_detail="部署仓库不可用, 仅日志未发现 buildkit 构建证据"
     fi
@@ -901,10 +868,12 @@ process_repo() {
         squid_mark="✅"
         squid_detail="$infra_ev_squid; 代理对 runner/job 透明, 日志仅偶尔可见"
         s_squid=1
+    elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then
+        squid_mark="❌"; squid_detail="部署侧全部活跃模板均未注入 squid 代理 env"; s_no_cache=1
     elif [ "$infra_found" = "found" ]; then
-        squid_mark="❌"; squid_detail="部署侧未接线: 该项目 runner 未注入 squid 代理 env"; s_no_cache=1
+        squid_mark="-"; squid_detail="部署侧部分活跃模板未解析, 不覆盖旧值"
     elif [ "$infra_found" = "notfound" ]; then
-        squid_mark="-"; squid_detail="未在部署仓库找到该项目, 无法判定接线"
+        squid_mark="-"; squid_detail="未在部署仓库找到活跃 runner tier, 无法判定接线"
     else
         squid_mark="-"; squid_detail="部署仓库不可用, 仅日志未发现 squid 证据"
     fi
@@ -916,10 +885,12 @@ process_repo() {
         gitcdn_mark="✅"
         gitcdn_detail="$infra_ev_gitcdn; url 改写对 git 透明, 日志仅报错时可见"
         s_gitcdn=1
+    elif [ "$infra_found" = "found" ] && [ "$infra_complete" = "true" ]; then
+        gitcdn_mark="❌"; gitcdn_detail="部署侧全部活跃模板均未配置 git-cdn insteadOf"; s_no_cache=1
     elif [ "$infra_found" = "found" ]; then
-        gitcdn_mark="❌"; gitcdn_detail="部署侧未接线: 该项目 runner 未配置 git-cdn insteadOf"; s_no_cache=1
+        gitcdn_mark="-"; gitcdn_detail="部署侧部分活跃模板未解析, 不覆盖旧值"
     elif [ "$infra_found" = "notfound" ]; then
-        gitcdn_mark="-"; gitcdn_detail="未在部署仓库找到该项目, 无法判定接线"
+        gitcdn_mark="-"; gitcdn_detail="未在部署仓库找到活跃 runner tier, 无法判定接线"
     else
         gitcdn_mark="-"; gitcdn_detail="部署仓库不可用, 仅日志未发现 git-cdn 证据"
     fi
@@ -954,6 +925,21 @@ process_repo() {
 
 TMPDIR=$(mktemp -d)
 trap 'rm -rf "$TMPDIR"' EXIT
+WIRING_CACHE_DIR=""
+if [ -n "$DEPLOY_REPO_DIR" ] && [ -d "$DEPLOY_REPO_DIR" ]; then
+    WIRING_CACHE_DIR="$TMPDIR/wiring"
+    SCRIPT_DIR=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+    if ! python3 "$SCRIPT_DIR/deployment_wiring.py" \
+        --deployment-dir "$DEPLOY_REPO_DIR" \
+        --buildkit-pattern "$WIRING_BUILDKIT_PATTERN" \
+        --squid-pattern "$WIRING_SQUID_PATTERN" \
+        --gitcdn-pattern "$WIRING_GITCDN_PATTERN" \
+        --output-dir "$WIRING_CACHE_DIR" \
+        --repos-file "$INPUT_FILE"; then
+        echo "WARNING: deployment wiring pre-scan failed; B-class dimensions degrade to log evidence" >&2
+        WIRING_CACHE_DIR=""
+    fi
+fi
 
 TOTAL=0
 REPO_LINES=()

@@ -4,62 +4,54 @@ We implement GitHub Action tasks on Ascend cluster nodes based on [ARC](https://
 
 ## Runner Pod Types and Naming Methods
 
-Ascend clusters create runner pods to execute GitHub Action jobs. We offer the following types of Ascend chips. If no name is specified, the default naming will be applied.
+Ascend clusters create ARC runners that launch **Job Pods** for GitHub Actions jobs. The labels below all come from current deployment (except the noted 310P legacy pools, they are registered in `argocd/runner-values/` GHA tiers). **Always put one complete label in `runs-on`** (or a valid label array), never a shorthand list. The [Cluster & Runner Map](Cluster-runner-map.md) covers **only `argocd/runner-values/` GHA scale sets** (not `rawChart` or legacy `projects/` / `other/` pools); verify legacy labels on GitHub's Runner scale sets page as explained below.
 
-| Type                  | Architecture     | Configuration    | Default name(x = chip count)           |
-|---------------------|--------|-------|-----------------------|
-| Atlas 300I DUO 280T | arm64  | 310P3 | linux-aarch64-310p-x  |
-| Atlas A3  Mixed        | arm64 | NA    | linux-aarch64-a3-x    |
-| Atlas 800I A3 560T  | arm64 | 910C  | linux-aarch64-a3-800i-x |
-| Atlas 800T A3 752T  | arm64 | 910C  | linux-aarch64-a3-800t-x |
-| Atlas A2 Mixed         | arm64  | NA    | linux-aarch64-a2-x    |
-| Atlas 800T A2 376T  | arm64  | 910B2 | linux-aarch64-a2b2-x  |
-| Atlas 800T A2 313T  | arm64  | 910B3 | linux-aarch64-a2b3-x  |
-| Atlas 800I A2 560T  | arm64  | 910B4 | linux-aarch64-a2b4-x  |
+| Type | Arch | Config | Ready-to-use label example | Other common tiers in series |
+|---|---|---|---|---|
+| Atlas 300I DUO 280T | arm64 | 310P3 | `linux-aarch64-310p-1` | `linux-aarch64-310p-2`, `linux-aarch64-310p-4`, `linux-aarch64-310p-8` |
+| Atlas A3 mixed | arm64 | 910C | `linux-aarch64-a3-2` | `linux-aarch64-a3-4`, `linux-aarch64-a3-8`, `linux-aarch64-a3-16` |
+| Atlas 800I A3 560T | arm64 | 910C | `linux-aarch64-a3-800i-2` | `linux-aarch64-a3-800i-4`, `linux-aarch64-a3-800i-8`, `linux-aarch64-a3-800i-16` |
+| Atlas 800T A3 752T | arm64 | 910C | `linux-aarch64-a3-800t-2` | `linux-aarch64-a3-800t-4`, `linux-aarch64-a3-800t-8`, `linux-aarch64-a3-800t-16` |
+| Atlas A2 mixed | arm64 | 910B 系列 | `linux-aarch64-a2-1` | `linux-aarch64-a2-2`, `linux-aarch64-a2-4`, `linux-aarch64-a2-8` |
+| Atlas 800T A2 (910B3) | arm64 | 910B3 | `linux-aarch64-a2b3-1` | `linux-aarch64-a2b3-2`, `linux-aarch64-a2b3-4`, `linux-aarch64-a2b3-8` |
+| Atlas 800I A2 (910B4) | arm64 | 910B4 | `linux-aarch64-a2b4-1` | `linux-aarch64-a2b4-2`, `linux-aarch64-a2b4-4`, `linux-aarch64-a2b4-8` |
+| Atlas A5 (Ascend950DT) | arm64 | 950DT | `linux-aarch64-a5-2` | `linux-aarch64-a5-1`, `linux-aarch64-a5-4`, `linux-aarch64-a5-8` |
+| Atlas A5 (Ascend950PR, sh-002 etc.) | amd64 | 950PR | `linux-amd64-a5-2` | `linux-amd64-a5-1`, `linux-amd64-a5-4`, `linux-amd64-a5-8` |
+| Atlas A3 aiframe pool | arm64 | 910C | `linux-aarch64-a3-2-aiframe` | 2-card tier only |
+| Atlas A3 mind-third pool | arm64 | 910C | `linux-aarch64-a3-2-mind-third` | 2-card tier only |
+| CPU Builder (x86) | amd64 | CPU | `linux-amd64-cpu-4` | `linux-amd64-cpu-2`, `linux-amd64-cpu-8` |
+| CPU Builder (ARM) | arm64 | CPU | `linux-aarch64-cpu-4` | `linux-aarch64-cpu-8`, `linux-aarch64-cpu-16` |
 
-### Runner Pod Resource Quota
+- There is no general `linux-aarch64-a2b2-{1,2,4,8}` label for 910B2; 910B2 is normally reached through general `linux-aarch64-a2-*` pools or project-specific labels.
+- `linux-aarch64-a3-800i-{2,4,8}-aiframe` and `...-mind` do not exist. Only `linux-aarch64-a3-2-aiframe` and `linux-aarch64-a3-2-mind-third` exist, both for 2-card tiers.
+- `linux-aarch64-310p-1`, `linux-aarch64-310p-2`, `linux-aarch64-310p-4` and `linux-aarch64-310p-8` come from the default Helm `releaseName` labels of legacy `projects/vllm-project/vllm-ascend/linux-aarch64-310p-*` Applications and are outside the `runner-values`-only Cluster Map / problem-report label map. Check their status and access in **Settings → Actions → Runners → Runner scale sets** (scale-set names match the labels) or with the infrastructure team; their Application destination cluster is gy-003 (`openmerlin-guiyang-003`). Seeing "unknown cluster" after typing one manually in the report page only means the legacy label is not in the map, not that the label is invalid.
 
-CPU and memory quota of each runner pod scales proportionally with the number of NPU chips requested:
+### Job Container Resource Reference (Not Fixed Runner Container Quotas)
 
-|Runner Name|NPU Chips|CPU (cores)|Memory|
-|--|--|--|--|
-|linux-aarch64-310p-1|1|11|40Gi|
-|linux-aarch64-310p-2|2|22|80Gi|
-|linux-aarch64-310p-4|4|44|160Gi|
-|linux-aarch64-a3-0|0|4|8Gi|
-|linux-aarch64-a3-2|2|39|64Gi|
-|linux-aarch64-a3-4|4|78|128Gi|
-|linux-aarch64-a3-8|8|156|256Gi|
-|linux-aarch64-a3-16|16|312|512Gi|
-|linux-aarch64-a3-800i-0|0|4|8Gi|
-|linux-aarch64-a3-800i-2|2|39|64Gi|
-|linux-aarch64-a3-800i-4|4|78|128Gi|
-|linux-aarch64-a3-800i-8|8|156|256Gi|
-|linux-aarch64-a3-800i-16|16|312|512Gi|
-|linux-aarch64-a3-800t-0|0|4|8Gi|
-|linux-aarch64-a3-800t-2|2|39|64Gi|
-|linux-aarch64-a3-800t-4|4|78|128Gi|
-|linux-aarch64-a3-800t-8|8|156|256Gi|
-|linux-aarch64-a3-800t-16|16|312|512Gi|
-|linux-aarch64-a2-1|1|23|64Gi|
-|linux-aarch64-a2-2|2|46|128Gi|
-|linux-aarch64-a2-4|4|92|256Gi|
-|linux-aarch64-a2-8|8|184|512Gi|
-|linux-aarch64-a2b2-1|1|23|64Gi|
-|linux-aarch64-a2b2-2|2|46|128Gi|
-|linux-aarch64-a2b2-4|4|92|256Gi|
-|linux-aarch64-a2b2-8|8|184|512Gi|
-|linux-aarch64-a2b3-1|1|23|64Gi|
-|linux-aarch64-a2b3-2|2|46|128Gi|
-|linux-aarch64-a2b3-4|4|92|256Gi|
-|linux-aarch64-a2b3-8|8|184|512Gi|
-|linux-aarch64-a2b4-1|1|23|64Gi|
-|linux-aarch64-a2b4-2|2|46|128Gi|
-|linux-aarch64-a2b4-4|4|92|256Gi|
-|linux-aarch64-a2b4-8|8|184|512Gi|
+The values below are typical CPU/memory limits of the **`$job` container inside a Job PodTemplate**, **not** the ARC Runner container's own quota, and they do not scale strictly proportionally with NPU card count. Project and scale-set profiles override them (for example, some A2 4-card pools use 64C/256Gi). Check the target pool template or runtime cgroup limits (`nproc`, `free -h`, cgroup CPU/memory limits) before sizing parallel builds.
 
-> Each runner pod's writable layer (temp disk) is fixed at **100GiB**, and directories like `/root/.cache` and `/tmp` all live on this writable layer (the shared `huggingface/` and `modelscope/` volumes are read-only mounts). If a job has continuous disk writes (model saves, test temp files, etc.), clean them up promptly after each step to avoid filling the quota and hitting `Disk quota exceeded (os error 122)`.
+| Label example | NPU cards | Typical job container CPU (cores) | Typical job container memory | Common cross-pool variants |
+|---|---|---|---|---|
+| `linux-aarch64-310p-1` | 1 | 11 | 40Gi | Some pools use 64Gi |
+| `linux-aarch64-310p-2` | 2 | 22 | 80Gi | Some pools use 128Gi |
+| `linux-aarch64-310p-4` | 4 | 44 | 160Gi | Mainstream reference value |
+| `linux-aarch64-a2-1` | 1 | 23 | 64Gi | Some pools use 16C etc. |
+| `linux-aarch64-a2-2` | 2 | 46 | 128Gi | Some pools use 32C/128Gi |
+| `linux-aarch64-a2-4` | 4 | 92 | 256Gi | Some pools use 64C/256Gi |
+| `linux-aarch64-a2-8` | 8 | 184 | 512Gi | Some pools use 128C or 156C |
+| `linux-aarch64-a3-800i-2` | 2 | 32 | 128Gi | Some pools use 39C/64Gi or 39C/192Gi |
+| `linux-aarch64-a3-800i-4` | 4 | 64 | 256Gi | Some pools use 78C/128Gi or 78C/384Gi |
+| `linux-aarch64-a3-800i-8` | 8 | 128 | 512Gi | Some pools use 156C/256Gi or 156C/768Gi |
+| `linux-aarch64-a3-800i-16` | 16 | 304 | 1024Gi | Some pools use 312C/512Gi or more memory |
+| `linux-aarch64-a5-2` | 2 | 64 | 256Gi | Some pools use 82C/256Gi or 82C/384Gi |
+| `linux-aarch64-a5-4` | 4 | 128 | 512Gi | Some pools use 164C etc. |
+| `linux-aarch64-a5-8` | 8 | 256 | 1024Gi | Some pools use 328C/1024Gi or 360C/1350Gi |
+| `linux-amd64-cpu-2` | 0 | 2 | 4Gi | Varies by pool |
+| `linux-amd64-cpu-4` | 0 | 4 | 8Gi | Some pools use 4C/16Gi |
+| `linux-aarch64-cpu-4` | 0 | 4 | 8Gi | Buildkit/project pools may override |
+| `linux-aarch64-cpu-24` | 0 | 24 | 96Gi | Ascend/pytorch gy-005 project pool example |
 
+> **Writable layer and shared cache mounts**: deployment templates do **not** enforce a uniform `100GiB ephemeral-storage` limit (some set smaller storage requests; 100Gi values in manifests are typically SFS PVC capacities). `/tmp` generally lives on the container writable layer. In most templates the entire `/root/.cache` is mounted read-write on shared SFS/PVC, so `huggingface/` and `modelscope/` underneath are typically shared and writable—not local ephemeral storage or read-only; only a subset of templates mounts those two subdirectories `readOnly: true`. Clean up large job-specific artifacts before your job finishes, but do not delete shared cache directories.
 ### Runner Naming Convention
 
 The naming convention for runner pod is composed of the following parts:
@@ -156,7 +148,7 @@ If you encounter any issues during installation/usage, please [create a discussi
 
 Requires organization admin permissions.
 
-### Optional: Install Runner Group
+### Optional: Install Runner Group { #install-runner-group-app }
 
 Runners installed at organization level are managed by runner groups.
 Runner groups have 3 configuration options to control repository workflow access:
@@ -170,7 +162,7 @@ If no runner group specified, default runner group is used with configuration:
 2. Repository access: private
 3. Workflow: All workflows
 
-You can use and modify default runner group (skip [Create New Runner Group](https://docs.github.com/en/actions/how-tos/hosting-your-own-runners/managing-self-hosted-runners/managing-access-to-self-hosted-runners-using-groups#creating-a-self-hosted-runner-group-for-an-organization)). If default runner group is managing runners with different permissions, create custom runner group.
+You can use and modify the default runner group. Refer to [Create New Runner Group](https://docs.github.com/en/actions/how-tos/hosting-your-own-runners/managing-self-hosted-runners/managing-access-to-self-hosted-runners-using-groups#creating-a-self-hosted-runner-group-for-an-organization) for instructions. If default runner group is managing runners with different permissions, create custom runner group.
 
 ### Install GitHub App
 
@@ -234,7 +226,9 @@ After GitHub App is installed, our team will directly assist with onboarding. No
 
 Requires organization admin permissions.
 
-### [Optional: Install Runner Group](#optional-install-runner-group)
+### Optional: Runner Group { #pat-runner-group-org }
+
+Organization-level runners installed via PAT are also governed by Runner Group repository visibility, selected repository and workflow restrictions. See [Optional: Install Runner Group](#install-runner-group-app) for the rules; mention a dedicated group in your onboarding email if needed.
 
 ### Create Token
 
@@ -335,8 +329,9 @@ Whether installed to repository or organization, runners are triggered by reposi
 
 **What you need to do**:
 
-To use Ascend chips in job, specify `container.image` field. Otherwise NPU resources won't be allocated.
-Example showing how GitHub Action workflow uses NPU Runners.
+Jobs that need NPU should explicitly set `container.image`. On most NPU pools, omitting `container` falls back to running inside the **runner container** (no NPU allocation or device mounts), rather than receiving an NPU. Also, `job-container-required` (`ACTIONS_RUNNER_REQUIRE_JOB_CONTAINER`) is a **per-scale-set** setting, not implied by a shared `runs-on` label pair. Four gy-006 scale sets set it to `'true'`: Helm `releaseName` values `linux-amd64-cpu-4-buildkit-gy006`, `linux-amd64-cpu-4-buildkit-gy006-test`, `linux-aarch64-cpu-4-buildkit-gy006` and `linux-aarch64-cpu-4-buildkit-gy006-test` (profiles `gy006-os` and `gy006-sglkerneltest`). If one of those specific scale sets picks up a job without `container`, it fails at `InitializeJob` with `Jobs without a job container are forbidden on this runner...` and creates no job pod. **However**, those labels are not exclusive to those four scale sets: `runs-on: [linux-amd64-cpu-4, gy006]` or `[linux-aarch64-cpu-4, gy006]` matches **3 scale sets per architecture** (the 2 fail-closed pools plus `nv-action/vllm-benchmarks`), and `nv-action/vllm-benchmarks` (`linux-amd64-cpu-4-gy006` / `linux-aarch64-cpu-4-gy006` release names, profile `gy006-nv`) explicitly sets `'false'`. Landing on the `nv-action` pool therefore does **not** produce the documented failure. Always specify `container:` explicitly on NPU/buildkit jobs; ask the infrastructure team for dedicated labels if strict fail-closed routing is required.
+
+Pin an SWR image tag (never `latest`), matching the pool architecture and CANN/driver compatibility; the image must run as root and include `git` (replace `your-namespace` with the SWR namespace provided by the infrastructure team):
 
 ```yaml
 name: Test NPU Runner
@@ -344,15 +339,20 @@ on:
   workflow_dispatch:
 jobs:
   job_0:
-    runs-on: linux-aarch64-a2-1
+    # Use a cluster label only if your pool/onboarding grants access to it
+    runs-on: [linux-aarch64-a3-2, gy-004]
     container:
-      image: ascendai/cann:latest
-      
+      image: swr.cn-southwest-2.myhuaweicloud.com/your-namespace/cann:9.0.0-a3-ubuntu22.04-py3.12
+    defaults:
+      run:
+        shell: bash
     steps:
       - name: Show NPU info
         run: |
           npu-smi info
 ```
+
+> This example illustrates multi-label routing. Drop the `gy-004` label unless your pool/onboarding confirms it. Verify that the chosen image tag supports the target architecture and CANN/driver stack.
 
 **How to verify Workflow runs correctly**:
 
@@ -376,7 +376,9 @@ Requires organization Owner permission. If unsure, contact your organization adm
 
 **Q3: Workflow keeps waiting for Runner, cannot run?**
 
-- Confirm `runs-on` field matches requested Runner name exactly
+- `runs-on` matches the scale set's registered `scaleSetLabels`; it does **not** have to equal the Helm `releaseName` or scale-set name (for example, `releaseName: linux-amd64-a5-1-sh-002` can have labels `linux-amd64-a5-1` and `sh-002`)
+- Use a string for one label (such as `runs-on: linux-aarch64-a3-2`), or an array when combining capacity and cluster-routing labels (such as `runs-on: [linux-amd64-cpu-4, gy006]`); every label in the array must match the same scale set
+- For `argocd/runner-values/` pools, the label should be filterable on [Cluster & Runner Map](Cluster-runner-map.md) (full labels are in its `data-labels` / problem-report label map, including multi-labels and aliases computed by `repo-chart`; the legacy card page `Cluster.md` does not carry full `data-labels`). Legacy labels such as 310P from `projects/` or `other/` are outside Cluster Map scope: verify them under **Settings → Actions → Runners → Runner scale sets** or in the onboarding label list. Absence from Cluster Map alone does not prove a legacy label is invalid. Do not use removed names such as `a2b2-*` or `800i-*-aiframe`
 - Check if Runner status is Online
 - Confirm repository has access to Runner (Runner Group configuration)
 

@@ -9,8 +9,8 @@ Generate two Cluster pages:
   targets resolved from federation configs.
 
 Data sources in the deployment repo:
-  - argocd/runner-values/*.yaml for Karmada federated runners (namespace
-    arc-fedsched*): tiers, scaleSetLabels, npu count/model, githubConfigUrl
+  - argocd/runner-values/*.yaml for Karmada federated and direct runner pools:
+    tiers, scaleSetLabels, npu count/model, githubConfigUrl (owner-only URL = org pool)
   - manifests/arc-fedsched/prod-host/federation-*.yaml for Karmada federated
     scale sets (members, member/scaleSet nodeSelector, fair-share pool assignment)
 
@@ -153,6 +153,14 @@ def _strip_comment(s):
     return "".join(out).rstrip()
 
 
+def _map_key(k):
+    """Unquote YAML mapping keys while keeping string form for tier/label keys."""
+    s = str(k).strip()
+    if len(s) >= 2 and s[0] in ('"', "'") and s[-1] == s[0]:
+        return str(_scalar(s))
+    return s
+
+
 def _scalar(v):
     v = v.strip()
     if not v:
@@ -172,7 +180,7 @@ def _scalar(v):
         for part in inner.split(","):
             if ":" in part:
                 k, val = part.split(":", 1)
-                d[_scalar(k)] = _scalar(val)
+                d[_map_key(k)] = _scalar(val)
         return d
     if v in ("true", "True"):
         return True
@@ -223,7 +231,7 @@ def mini_yaml_load(text):
             elif re.match(r"^[A-Za-z0-9_.\-/]+\s*:", item):
                 k, _, v = item.partition(":")
                 d = {}
-                k = k.strip()
+                k = _map_key(k)
                 v = v.strip()
                 if v == "":
                     val, i = parse_block(i, indent + 1)
@@ -251,7 +259,7 @@ def mini_yaml_load(text):
             if not m:
                 i += 1
                 continue
-            k = m.group(1).strip()
+            k = _map_key(m.group(1))
             v = m.group(2).strip()
             i += 1
             if v in ("|", ">"):
@@ -430,6 +438,11 @@ def load_inventory():
                 "nodes": int(m.get("nodes") or 0),
                 "cards_per_node": int(m.get("cards_per_node") or 0),
                 "total_cards": int(m.get("total_cards") or 0),
+                "scheduling_units_per_node": int(m.get("scheduling_units_per_node") or m.get("cards_per_node") or 0),
+                "total_scheduling_units": int(
+                    m.get("total_scheduling_units")
+                    or (m.get("nodes") or 0) * (m.get("scheduling_units_per_node") or m.get("cards_per_node") or 0)
+                ),
                 "labels": {
                     str(k): str(v)
                     for k, v in (m.get("labels") or {}).items()
@@ -492,9 +505,10 @@ def _merge_selector(base, extra):
 
 
 def _model_matches(model, selector):
+    """Match only selector keys known to static inventory (ignore pool/workerselector)."""
     labels = model.get("labels") or {}
     for key, vals in (selector or {}).items():
-        if labels.get(key, "") not in vals:
+        if key in labels and labels.get(key, "") not in vals:
             return False
     return True
 
@@ -612,28 +626,125 @@ def _direct_model_filter(runner):
 # ---------------------------------------------------------------------------
 
 def _machine_bucket(runner):
-    """Unified bucket for a runner: on-demand pools, CPU-only, or NPU model."""
-    if re.search(r"-0(?:-|$)", runner["runner_dir"]):
+    """Unified bucket: never classify an NPU-requesting tier as cpu when model is unknown."""
+    try:
+        npu_num = int(runner.get("npu_count"))
+    except (TypeError, ValueError):
+        npu_num = 0
+    if npu_num == 0 and re.search(r"-0(?:-|$)", runner["runner_dir"]):
         return "on-demand"
-    if not runner["npu_model"] or runner["npu_model"] in ("-", ""):
+    if npu_num == 0 and runner["npu_model"] in (None, "", "-"):
         return "cpu"
+    if not runner["npu_model"] or runner["npu_model"] in ("-", ""):
+        return "NPU"
     return runner["npu_model"]
 
 
-def _runner_values_model(tier):
-    """NPU resource model from the job-npu annotation resource prefix."""
+def _runner_values_model(tier, fallback_model="-"):
+    """NPU resource model from tier job-npu annotation or merged profile npuResourceModel."""
     ssv = tier.get("scaleSetValues") or {}
     meta = (ssv.get("resourceMeta") or {}).get("ephemeralRunnerSet") or {}
     ann = meta.get("annotations") or {}
     job_npu = ann.get("actions.github.com/job-npu")
-    if not job_npu:
-        return "-"
-    resource = str(job_npu).rsplit(":", 1)[0]
-    return resource.split("/", 1)[-1] if resource else "-"
+    if job_npu:
+        resource = str(job_npu).rsplit(":", 1)[0]
+        return resource.split("/", 1)[-1] if resource else (fallback_model or "-")
+    return fallback_model if fallback_model else "-"
+
+
+_PROFILE_RUNNER_CACHE = {}
+
+
+def _load_profile_runner(profile_name):
+    """Load merged profile `runner` map from repo-chart files (handles `extends`)."""
+    if not profile_name:
+        return {}
+    if profile_name in _PROFILE_RUNNER_CACHE:
+        return _PROFILE_RUNNER_CACHE[profile_name]
+    path = f"manifests/runner-onboarding/repo-chart/files/values-{profile_name}.yaml"
+    content = get_file_content(path)
+    data = mini_yaml_load(content) if content else {}
+    if not isinstance(data, dict):
+        data = {}
+    parent = data.get("extends")
+    merged = {}
+    if parent:
+        merged.update(_load_profile_runner(str(parent)))
+    runner = data.get("runner")
+    if isinstance(runner, dict):
+        merged.update(runner)
+    _PROFILE_RUNNER_CACHE[profile_name] = merged
+    return merged
+
+
+_PROFILE_MAX_CACHE = {}
+
+
+def _load_profile_max_runners(profile_name):
+    if not profile_name:
+        return None
+    if profile_name in _PROFILE_MAX_CACHE:
+        return _PROFILE_MAX_CACHE[profile_name]
+    content = get_file_content(f"manifests/runner-onboarding/repo-chart/files/values-{profile_name}.yaml")
+    data = mini_yaml_load(content) if content else {}
+    if not isinstance(data, dict):
+        data = {}
+    val = _load_profile_max_runners(str(data["extends"])) if data.get("extends") else None
+    g = data.get("gha-runner-scale-set")
+    if isinstance(g, dict) and "maxRunners" in g:
+        val = g.get("maxRunners")
+    _PROFILE_MAX_CACHE[profile_name] = val
+    return val
+
+
+def _is_zero_max(tier, profile_max=None):
+    """Same maxRunners merge precedence as repo-chart: tier scaleSetValues > profile."""
+    if not isinstance(tier, dict):
+        return False
+    ssv = tier.get("scaleSetValues")
+    if isinstance(ssv, dict) and "maxRunners" in ssv:
+        v = ssv.get("maxRunners")
+        return v == 0 or str(v) == "0"
+    if "maxRunners" in tier:
+        v = tier.get("maxRunners")
+        return v == 0 or str(v) == "0"
+    if profile_max is not None:
+        return profile_max == 0 or str(profile_max) == "0"
+    return False
+
+
+def _effective_scale_labels(data, tier_name, tier):
+    """Mirror repo-chart/templates/applications.yaml scaleSetLabels computation."""
+    tier_key = str(tier_name)
+    if "scaleSetLabels" in tier:
+        return [str(x) for x in _values(tier.get("scaleSetLabels"))]
+    if bool(tier.get("omitScaleSetLabels") or False):
+        return []
+    label_prefix = str(data.get("labelPrefix") or "")
+    labels = [f"{label_prefix}-{tier_key}"]
+    shared = data.get("sharedLabelPrefix")
+    if shared:
+        labels.append(f"{shared}-{tier_key}")
+    for prefix in _values(data.get("extraLabelPrefixes")):
+        labels.append(f"{prefix}-{tier_key}")
+    cluster_label = str(data.get("clusterLabel") or "")
+    if cluster_label:
+        labels.append(cluster_label)
+    for lbl in _values(data.get("extraLabels")):
+        labels.append(str(lbl))
+    tier_extra_map = data.get("tierExtraLabels") or {}
+    extra = tier_extra_map.get(tier_key, tier_extra_map.get(tier_name)) if isinstance(tier_extra_map, dict) else []
+    for lbl in _values(extra):
+        labels.append(str(lbl))
+    return labels
 
 
 def scan_projects(by_name, alias_to_name, fed_by_key, fed_by_name):
-    """Scan argocd/runner-values/*.yaml (arc-fedsched*) and resolve targets."""
+    """Scan GHA scale sets from argocd/runner-values/*.yaml (Karmada and direct).
+
+    Explicit githubConfigUrl with only an owner segment denotes an organization
+    pool; it is grouped under `org:<owner>` instead of a fake `<owner>/org` repo.
+    """
     projects = {}
 
     for entry in list_dir(RUNNER_VALUES_DIR):
@@ -646,65 +757,121 @@ def scan_projects(by_name, alias_to_name, fed_by_key, fed_by_name):
         data = mini_yaml_load(content)
         if not isinstance(data, dict):
             continue
-        ns = str(data.get("namespace") or "")
-        if not ns.startswith(FEDSCHED_NAMESPACE_PREFIX):
+        if data.get("rawChart"):
             continue
+        ns = str(data.get("namespace") or "")
+        federated = ns.startswith(FEDSCHED_NAMESPACE_PREFIX)
         org = str(data.get("org") or "")
         repo = str(data.get("repo") or "")
         if not org or not repo:
             continue
-        project = f"{org}/{repo}"
-        repo_full = ""
-        m = re.search(
-            r"github\.com/([^/\s]+)/([^/\s]+)",
-            str(data.get("githubConfigUrl") or ""),
-        )
-        if m:
-            repo_full = f"{m.group(1)}/{m.group(2).rstrip('/')}"
 
         tiers = data.get("tiers")
         if not isinstance(tiers, dict):
             continue
         for tier_name, tier in tiers.items():
-            if not isinstance(tier, dict):
+            profile_max = _load_profile_max_runners(
+                str(tier.get("baseProfile") or data.get("baseProfile") or data.get("clusterLabel") or "")
+                if isinstance(tier, dict) else ""
+            )
+            if not isinstance(tier, dict) or _is_zero_max(tier, profile_max):
                 continue
-            runner_dir = str(tier.get("releaseName") or tier_name)
-            raw_labels = [str(x) for x in _values(tier.get("scaleSetLabels"))]
+            t_url = str(tier.get("githubConfigUrl") or data.get("githubConfigUrl") or "").strip()
+            m = re.search(r"github\.com/([^/\s#?]+)/([^/\s#?]+)", t_url)
+            org_m = re.search(r"github\.com/([^/\s#?]+?)/?$", t_url)
+            repo_full = f"{m.group(1)}/{m.group(2).rstrip('/')}" if m else ""
+            if org_m:
+                owner = org_m.group(1)
+                is_org = True
+                project = f"org:{owner}"
+            elif repo_full:
+                is_org = False
+                project = repo_full
+            elif repo == "org":
+                is_org = True
+                project = f"org:{org}"
+            else:
+                is_org = False
+                project = f"{org}/{repo}"
+
+            label_prefix = str(data.get("labelPrefix") or "")
+            # Mirror repo-chart default $releaseName: <labelPrefix>-<tierKey>
+            runner_dir = str(tier.get("releaseName") or (f"{label_prefix}-{tier_name}" if label_prefix else tier_name))
+            raw_labels = _effective_scale_labels(data, tier_name, tier)
+            # When scaleSetLabels is empty/omitted, ARC registers the scale set name.
+            reg_labels = raw_labels or [runner_dir]
             cap_labels = [
-                lbl for lbl in raw_labels
+                lbl for lbl in reg_labels
                 if lbl not in CLUSTER_SHORTNAMES and lbl not in alias_to_name
             ]
-            if not cap_labels and raw_labels:
-                cap_labels = [runner_dir]
-            npu_count = tier.get("npu")
-            npu_count = str(npu_count) if npu_count is not None else "-"
-            npu_model = _runner_values_model(tier)
+            if not cap_labels and reg_labels:
+                cap_labels = list(reg_labels)
+            job_npu = tier.get("jobNpu", tier.get("npu"))
+            npu_count = str(job_npu) if job_npu is not None else "-"
+            profile_name = str(tier.get("baseProfile") or data.get("baseProfile") or data.get("clusterLabel") or "")
+            prof_runner = _load_profile_runner(profile_name)
+            fallback_model = str(
+                tier.get("npuResourceModel") or prof_runner.get("npuResourceModel")
+                or prof_runner.get("npuResourceName") or "-"
+            )
+            npu_model = _runner_values_model(tier, fallback_model)
             if npu_count == "0":
                 npu_model = "-"
 
             runner = {
                 "runner_dir": runner_dir,
                 "labels": cap_labels,
+                "scale_labels": reg_labels,
                 "npu_count": npu_count,
                 "npu_model": npu_model,
-                "repo_full": repo_full,
-                "project_ns": "",
+                "repo_full": "" if is_org else (repo_full or project),
+                "project_ns": ns,
                 "namespace": ns,
-                "federated": True,
+                "federated": federated,
+                "is_org_pool": is_org,
                 "federation": "",
                 "targets": [],
             }
-            hit = fed_by_key.get((ns, runner_dir))
-            if not hit:
-                hit = _find_runner_fed(
-                    {"namespace": ns}, runner_dir, fed_by_key, fed_by_name
+            if federated:
+                hit = fed_by_key.get((ns, runner_dir))
+                if not hit:
+                    hit = _find_runner_fed(
+                        {"namespace": ns}, runner_dir, fed_by_key, fed_by_name
+                    )
+                if hit:
+                    fed, ss = hit
+                    runner["federation"] = str(fed.get("name") or "")
+                    runner["targets"] = resolve_federated_targets(
+                        fed, ss, by_name, alias_to_name
+                    )
+            else:
+                cluster_raw = str(
+                    tier.get("cluster") or data.get("cluster")
+                    or data.get("clusterLabel") or ""
                 )
-            if hit:
-                fed, ss = hit
-                runner["federation"] = str(fed.get("name") or "")
-                runner["targets"] = resolve_federated_targets(
-                    fed, ss, by_name, alias_to_name
-                )
+                cname = alias_to_name.get(cluster_raw, cluster_raw)
+                cluster = by_name.get(cname)
+                if npu_count == "0":
+                    models = []
+                    cpu_only = True
+                else:
+                    chip_filter = _direct_model_filter(runner)
+                    cluster_models = (cluster or {}).get("models") or []
+                    models = [
+                        model for model in cluster_models
+                        if chip_filter is None or chip_filter(model)
+                    ]
+                    if not models:
+                        # Do not let an over-specific label guess hide a direct pool's
+                        # cluster hardware when its resource model is generic.
+                        models = list(cluster_models)
+                    cpu_only = False
+                if cname:
+                    runner["targets"] = [{
+                        "cluster": cname,
+                        "models": models,
+                        "cpu": cpu_only,
+                    }]
             projects.setdefault(project, []).append(runner)
 
     return projects
@@ -756,6 +923,8 @@ def _runner_target_shorts(runner):
             shorts.append("CPU")
         elif target.get("models"):
             shorts.extend(m["short"] for m in target["models"])
+        elif target.get("cluster"):
+            shorts.append("no matching model")
         else:
             shorts.append("?")
     if not shorts:
@@ -790,8 +959,8 @@ def _runner_targets_html(runner):
                 for m in models
             )
         else:
-            model_txt = "?"
-            title = f"{cluster}: model not in inventory"
+            model_txt = "no matching model"
+            title = f"{cluster}: no model matching the runner selector in static inventory"
         parts.append(
             f'<span class="runner-target" title="{_esc(title)}">'
             f'<span class="target-cluster">{_esc(cluster)}</span>'
@@ -935,9 +1104,17 @@ def _group_runners(runners):
             for m in (t.get("models") or [])
         })
         all_labels = []
+        group_scale_labels = []
         for r in rs:
             all_labels.append(r["runner_dir"])
             all_labels.extend(r.get("labels") or [])
+            all_labels.extend(r.get("scale_labels") or [])
+            group_scale_labels.extend(r.get("scale_labels") or [])
+        label_values = sorted(set(group_scale_labels or [r["runner_dir"] for r in rs]))
+        cap_pool_labels = sorted({lbl for r in rs for lbl in (r.get("labels") or [])})
+        shortest_label = min(
+            cap_pool_labels or label_values, key=lambda x: (len(x), x)
+        )
         search = " ".join(
             [alias_display, runner_display, bucket_txt, kind_txt, ns]
             + sorted(set(all_labels))
@@ -955,8 +1132,8 @@ def _group_runners(runners):
             "target_clusters": target_clusters,
             "target_shorts": target_shorts,
             "search": search,
-            "labels_attr": "|".join(r["runner_dir"] for r in rs),
-            "first_label": rs[0]["runner_dir"],
+            "labels_attr": "|".join(label_values),
+            "first_label": shortest_label,
         })
 
     groups.sort(key=lambda g: (len(g["display"]), g["display"]))
@@ -966,6 +1143,7 @@ def _group_runners(runners):
 def _model_sort_key(short):
     aliases = {
         "910B1": 0, "910B2": 1, "910B3": 2, "910B4": 3, "910B4-1": 4,
+        "no matching model": 98,
         "910C 800I": 10, "910C 800T": 11, "910C 800T-A3": 12,
         "310P3": 20,
         "950PR": 30, "950PR (amd64)": 31, "950PR (arm64)": 32, "950DT": 33,
@@ -1028,7 +1206,7 @@ def render_legacy_cluster_md(projects, inventory_clusters):
         "# Cluster & Project Map",
         "",
         "Auto-generated from CI deployment configuration: each card lists the projects "
-        "whose federated runner labels can be scheduled on that cluster.",
+        "whose runner labels can be scheduled on that cluster.",
         "",
         "See [Cluster & Runner Map](Cluster-runner-map.md) for the hardware inventory "
         "and per-project runner-target view.",
@@ -1157,15 +1335,14 @@ def render_legacy_cluster_md(projects, inventory_clusters):
 
 
 def render_cluster_md(projects, inventory_clusters):
-    projects = {
-        project: [r for r in runners if r.get("federated")]
-        for project, runners in projects.items()
-    }
     projects = {project: runners for project, runners in projects.items() if runners}
     total_runners = sum(len(rs) for rs in projects.values())
+    repo_projects = {p: rs for p, rs in projects.items() if not p.startswith("org:")}
+    org_projects = {p: rs for p, rs in projects.items() if p.startswith("org:")}
     n_clusters = len(inventory_clusters)
     n_nodes = sum(m["nodes"] for c in inventory_clusters for m in c["models"])
     n_cards = sum(m["total_cards"] for c in inventory_clusters for m in c["models"])
+    n_units = sum(m.get("total_scheduling_units", m["total_cards"]) for c in inventory_clusters for m in c["models"])
 
     model_options = set()
     for c in inventory_clusters:
@@ -1190,9 +1367,11 @@ def render_cluster_md(projects, inventory_clusters):
     stats = [
         (n_clusters, "Clusters"),
         (n_nodes, "NPU Nodes"),
-        (n_cards, "NPU Cards"),
+        (n_cards, "Physical NPU Cards"),
+        (n_units, "NPU Scheduling Units"),
         (len(model_options) - (1 if "CPU" in model_options else 0), "Models"),
-        (len(projects), "Projects"),
+        (len(repo_projects), "Projects"),
+        (len(org_projects), "Org Scopes"),
         (total_runners, "Runners"),
     ]
     lines.append('<div class="cluster-stats">')
@@ -1207,8 +1386,10 @@ def render_cluster_md(projects, inventory_clusters):
     lines += [
         "## 1. Clusters & hardware",
         "",
-        '<p class="cluster-legend">Each cluster lists its NPU machine models: '
-        "node count, cards per node and total cards. "
+        '<p class="cluster-legend">Each cluster lists its NPU machine models. '
+        "<code>Cards/node</code> is physical NPU cards (A3 = 8 cards / 16 scheduling units (dies), "
+        "310P3 = 4 physical cards / 8 allocatable units); "
+        "<code>Units/node</code> is Kubernetes allocatable scheduling units. "
         "Inventory snapshot: <code>scripts/cluster-map/cluster-inventory.yaml</code>.</p>",
         "",
         '<div class="cluster-toolbar">',
@@ -1227,7 +1408,7 @@ def render_cluster_md(projects, inventory_clusters):
         )
     lines += [
         "</select>",
-        f'<span class="cluster-hint" id="inventory-hint" data-total="{n_clusters} clusters · {n_cards} cards">{n_clusters} clusters · {n_cards} cards</span>',
+        f'<span class="cluster-hint" id="inventory-hint" data-total="{n_clusters} clusters · {n_cards} physical cards">{n_clusters} clusters · {n_cards} physical cards</span>',
         "</div>",
         '<div class="inventory-grid" id="inventory-grid">',
     ]
@@ -1244,14 +1425,14 @@ def render_cluster_md(projects, inventory_clusters):
         lines.append(f'    <span class="cluster-name">{_esc(c["name"])}</span>')
         lines.append(
             f'    <span class="cluster-meta">{n_models} model{"s" if n_models != 1 else ""} · '
-            f'{c_nodes} nodes · {c_cards} cards</span>'
+            f'{c_nodes} nodes · {c_cards} physical cards</span>'
         )
         lines.append("  </div>")
         lines.append('  <div class="cluster-body">')
         lines.append('    <table class="inventory-table">')
         lines.append(
             "      <thead><tr><th>Model</th><th>Arch</th><th>Nodes</th>"
-            "<th>Cards/node</th><th>Cards</th></tr></thead>"
+            "<th>Cards/node</th><th>Units/node</th><th>Physical cards</th></tr></thead>"
         )
         lines.append("      <tbody>")
         for m in c["models"]:
@@ -1266,6 +1447,7 @@ def render_cluster_md(projects, inventory_clusters):
             lines.append(f'          <td>{_esc(m["arch"] or "-")}</td>')
             lines.append(f'          <td>{m["nodes"]}</td>')
             lines.append(f'          <td>{m["cards_per_node"]}</td>')
+            lines.append(f'          <td>{m.get("scheduling_units_per_node", m["cards_per_node"])}</td>')
             lines.append(f'          <td><strong>{m["total_cards"]}</strong></td>')
             lines.append("        </tr>")
         lines.append("      </tbody>")
@@ -1285,14 +1467,17 @@ def render_cluster_md(projects, inventory_clusters):
 
     # --- section 2: runners ----------------------------------------------
     lines += [
-        "## 2. Karmada runners — schedulable clusters & models",
+        "## 2. Runners — Karmada federated & direct pools",
         "",
-        '<p class="cluster-legend">Each project expands to its Karmada federated '
-        "runner scale sets. Targets are resolved from the federation config "
-        "(members / member selectors / scale-set selectors / fair-share pool). "
-        "The highlighted label is the shortest registered <code>runs-on</code> alias; "
-        "the scale set name is shown beside it when different. "
-        "Legacy single-cluster runners are retired and no longer listed.</p>",
+        '<p class="cluster-legend">Each row lists scale sets from '
+        "<code>argocd/runner-values/</code> GHA scale sets (both Karmada federated and direct clusters; "
+        "rawChart Buildkite tiers and legacy <code>projects/</code>/<code>other/</code> pools are not listed). "
+        "Federated targets come from the federation config; direct targets come from "
+        "the runner-values cluster and NPU labels. The highlighted label is the shortest "
+        "<code>scaleSetLabels</code> entry; every row's data-labels carries its full "
+        "<code>scaleSetLabels</code> set. Organization-level pools (githubConfigUrl points "
+        "to an owner, not owner/repo) are listed as <code>org:&lt;owner&gt;</code> and are "
+        "not linked as GitHub repositories.</p>",
         "",
         '<div class="cluster-toolbar">',
         '<input type="search" id="runner-filter" class="cluster-filter" '
@@ -1378,10 +1563,11 @@ def render_cluster_md(projects, inventory_clusters):
             f'        <span class="project-count">{_esc(runner_count_txt)}</span>'
         )
         lines.append("      </button>")
-        lines.append(
-            f'      <a class="project-link" href="https://github.com/{_esc(display)}" '
-            'target="_blank" rel="noopener" title="Open on GitHub">↗</a>'
-        )
+        if not project.startswith("org:"):
+            lines.append(
+                f'      <a class="project-link" href="https://github.com/{_esc(display)}" '
+                'target="_blank" rel="noopener" title="Open on GitHub">↗</a>'
+            )
         lines.append("    </div>")
         lines.append('    <div class="machine-list" hidden>')
         lines.extend(runner_blocks)
@@ -1432,21 +1618,18 @@ def main():
 
     print("Scanning deployment repo projects...", flush=True)
     projects = scan_projects(by_name, alias_to_name, fed_by_key, fed_by_name)
-    rendered_projects = {
-        project: [r for r in runners if r.get("federated")]
-        for project, runners in projects.items()
-    }
-    rendered_projects = {
-        project: runners for project, runners in rendered_projects.items() if runners
-    }
-    if not projects or not rendered_projects:
+    rendered_projects = {p: rs for p, rs in projects.items() if rs}
+    if not rendered_projects:
         print(
-            "ERROR: no federated runner data fetched from deployment repo; "
+            "ERROR: no runner data fetched from deployment repo; "
             "keeping existing docs/Cluster.md unchanged.",
             flush=True,
         )
         sys.exit(1)
 
+    # Must match render_legacy_cluster_md's Projects stat (all project/org scopes,
+    # including org:<owner>), otherwise _previous_project_count() reads a larger
+    # number on the next run and trips MAX_PROJECT_DROP on every subsequent run.
     total_runners = sum(len(rs) for rs in rendered_projects.values())
     n_projects = len(rendered_projects)
 

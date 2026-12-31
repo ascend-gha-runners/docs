@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""根据 docs/Cluster.md 重新生成 docs/assets/problem-labels.json（问题登记页 runs-on 标签数据源）。
+"""根据 docs/Cluster-runner-map.md 生成 docs/assets/problem-labels.json（runs-on 标签数据源）。
 
 用法:
-    python update_problem_labels.py [--cluster-md docs/Cluster.md] [--label-map docs/assets/problem-labels.json]
+    python update_problem_labels.py [--cluster-md docs/Cluster-runner-map.md] [--label-map docs/assets/problem-labels.json]
 
 说明:
     - 依赖仅 Python 3.7+ 标准库（json / os / re）。
@@ -18,16 +18,17 @@ import re
 
 # 仓库根目录（本脚本位于 scripts/problem-labels/ 下）
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_CLUSTER_MD = os.path.join(REPO_ROOT, "docs", "Cluster.md")
+# scaleSetLabels 完整行在 Cluster-runner-map.md；Cluster.md 自 #468 起是 legacy 卡片视图。
+DEFAULT_CLUSTER_MD = os.path.join(REPO_ROOT, "docs", "Cluster-runner-map.md")
 DEFAULT_LABEL_MAP = os.path.join(REPO_ROOT, "docs", "assets", "problem-labels.json")
 
 
 def load_label_map(cluster_md):
-    """解析 Cluster.md：
-       - repos: {仓库: [runs-on 标签, ...]}（跨集群去重）
+    """解析 Cluster Map 页面（默认 Cluster-runner-map.md）：
+       - repos: {仓库或 org:<组织>: [runs-on 标签, ...]}（跨集群去重；标签取自 runner-row 的 scaleSetLabels）
        - label_clusters: {标签: [集群, ...]}（一个标签可能出现在多个集群）
-       新两段式 Cluster.md 从 runner-row 的 data-label / data-clusters 读取；
-       旧单集群 cluster-card 格式保留兼容解析。
+       Cluster-runner-map.md 从 runner-row 的 data-labels / data-clusters 读取；
+       旧 Cluster.md（cluster-card 格式）仍可显式传入兼容解析。
     """
     with open(cluster_md, encoding="utf-8") as f:
         text = f.read()
@@ -82,7 +83,7 @@ def load_label_map(cluster_md):
 
 
 def update_label_map(cluster_md, out_path):
-    """根据 Cluster.md 重新生成 仓库→标签 与 标签→集群 映射 JSON。"""
+    """根据 Cluster-runner-map.md（或显式传入页面）重新生成映射 JSON。"""
     repos, label_clusters = load_label_map(cluster_md)
     if not repos or not label_clusters:
         raise SystemExit(
@@ -97,12 +98,12 @@ def update_label_map(cluster_md, out_path):
             },
             f, ensure_ascii=False, indent=2)
         f.write("\n")
-    print(f"[完成] 已更新映射 {out_path}（{len(repos)} 个仓库、{len(label_clusters)} 个标签→集群）")
+    print(f"[完成] 已更新映射 {out_path}（{len(repos)} 个项目/组织池、{len(label_clusters)} 个标签→集群）")
     return repos
 
 
 def main():
-    parser = argparse.ArgumentParser(description="根据 Cluster.md 更新问题登记页 runs-on 标签映射")
+    parser = argparse.ArgumentParser(description="根据 Cluster-runner-map.md 更新问题登记页 runs-on 标签映射")
     parser.add_argument("--cluster-md", default=DEFAULT_CLUSTER_MD)
     parser.add_argument("--label-map", default=DEFAULT_LABEL_MAP)
     args = parser.parse_args()

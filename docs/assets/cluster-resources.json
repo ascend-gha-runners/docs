@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29 20:58 CST",
+  "generated_at": "2026-12-31 16:03 CST",
   "inventory_updated_at": "2026-12-29",
   "inventory": {
     "generated_at": "2026-12-29",
@@ -241,13 +241,15 @@
           "gy-001": {
             "machines": 4,
             "physical_cards": 24,
-            "dies": 24,
+            "dies": 0,
+            "scheduling_units": 24,
             "active": true
           }
         },
         "machines": 4,
         "physical_cards": 24,
-        "dies": 24,
+        "dies": 0,
+        "scheduling_units": 24,
         "active": true
       },
       {
@@ -264,13 +266,15 @@
           "karc": {
             "machines": 4,
             "physical_cards": 32,
-            "dies": 32,
+            "dies": 0,
+            "scheduling_units": 32,
             "active": true
           }
         },
         "machines": 4,
         "physical_cards": 32,
-        "dies": 32,
+        "dies": 0,
+        "scheduling_units": 32,
         "active": true
       },
       {
@@ -287,25 +291,29 @@
           "ascend-hk-001": {
             "machines": 13,
             "physical_cards": 104,
-            "dies": 104,
+            "dies": 0,
+            "scheduling_units": 104,
             "active": true
           },
           "karc": {
             "machines": 4,
             "physical_cards": 32,
-            "dies": 32,
+            "dies": 0,
+            "scheduling_units": 32,
             "active": true
           },
           "wlcb-001": {
             "machines": 8,
             "physical_cards": 64,
-            "dies": 64,
+            "dies": 0,
+            "scheduling_units": 64,
             "active": true
           }
         },
         "machines": 25,
         "physical_cards": 200,
-        "dies": 200,
+        "dies": 0,
+        "scheduling_units": 200,
         "active": true
       },
       {
@@ -323,25 +331,29 @@
           "gy-001": {
             "machines": 6,
             "physical_cards": 48,
-            "dies": 48,
+            "dies": 0,
+            "scheduling_units": 48,
             "active": true
           },
           "karc": {
             "machines": 6,
             "physical_cards": 48,
-            "dies": 48,
+            "dies": 0,
+            "scheduling_units": 48,
             "active": true
           },
           "openmerlin-guiyang-006": {
             "machines": 1,
             "physical_cards": 8,
-            "dies": 8,
+            "dies": 0,
+            "scheduling_units": 8,
             "active": false
           }
         },
         "machines": 13,
         "physical_cards": 104,
-        "dies": 104,
+        "dies": 0,
+        "scheduling_units": 104,
         "active": true
       },
       {
@@ -359,30 +371,35 @@
             "machines": 7,
             "physical_cards": 56,
             "dies": 112,
+            "scheduling_units": 112,
             "active": true
           },
           "cn12-001": {
             "machines": 12,
             "physical_cards": 96,
             "dies": 192,
+            "scheduling_units": 192,
             "active": true
           },
           "karc": {
             "machines": 1,
             "physical_cards": 8,
             "dies": 16,
+            "scheduling_units": 16,
             "active": true
           },
           "mind-third-ci": {
             "machines": 9,
             "physical_cards": 72,
             "dies": 144,
+            "scheduling_units": 144,
             "active": true
           }
         },
         "machines": 29,
         "physical_cards": 232,
         "dies": 464,
+        "scheduling_units": 464,
         "active": true
       },
       {
@@ -400,24 +417,28 @@
             "machines": 2,
             "physical_cards": 16,
             "dies": 32,
+            "scheduling_units": 32,
             "active": true
           },
           "openmerlin-guiyang-004": {
             "machines": 14,
             "physical_cards": 112,
             "dies": 224,
+            "scheduling_units": 224,
             "active": true
           },
           "openmerlin-guiyang-005": {
             "machines": 9,
             "physical_cards": 72,
             "dies": 144,
+            "scheduling_units": 144,
             "active": true
           }
         },
         "machines": 25,
         "physical_cards": 200,
         "dies": 400,
+        "scheduling_units": 400,
         "active": true
       },
       {
@@ -434,19 +455,22 @@
           "karc": {
             "machines": 2,
             "physical_cards": 16,
-            "dies": 16,
+            "dies": 0,
+            "scheduling_units": 16,
             "active": false
           },
           "sh-002": {
             "machines": 7,
             "physical_cards": 56,
-            "dies": 56,
+            "dies": 0,
+            "scheduling_units": 56,
             "active": true
           }
         },
         "machines": 9,
         "physical_cards": 72,
-        "dies": 72,
+        "dies": 0,
+        "scheduling_units": 72,
         "active": true
       },
       {
@@ -463,19 +487,22 @@
           "karc": {
             "machines": 2,
             "physical_cards": 16,
-            "dies": 16,
+            "dies": 0,
+            "scheduling_units": 16,
             "active": false
           },
           "wlcb-002": {
             "machines": 8,
             "physical_cards": 64,
-            "dies": 64,
+            "dies": 0,
+            "scheduling_units": 64,
             "active": true
           }
         },
         "machines": 10,
         "physical_cards": 80,
-        "dies": 80,
+        "dies": 0,
+        "scheduling_units": 80,
         "active": true
       },
       {
@@ -493,18 +520,21 @@
             "machines": 1,
             "physical_cards": 4,
             "dies": 0,
+            "scheduling_units": 8,
             "active": false
           },
           "openmerlin-guiyang-003": {
             "machines": 9,
             "physical_cards": 36,
             "dies": 0,
+            "scheduling_units": 72,
             "active": false
           }
         },
         "machines": 10,
         "physical_cards": 40,
         "dies": 0,
+        "scheduling_units": 80,
         "active": false
       }
     ],
@@ -513,84 +543,98 @@
         "machines": 7,
         "physical_cards": 56,
         "dies": 112,
+        "scheduling_units": 112,
         "show_die": true
       },
       "ascend-hk-001": {
         "machines": 13,
         "physical_cards": 104,
-        "dies": 104,
+        "dies": 0,
+        "scheduling_units": 104,
         "show_die": false
       },
       "cn12-001": {
         "machines": 12,
         "physical_cards": 96,
         "dies": 192,
+        "scheduling_units": 192,
         "show_die": true
       },
       "gy-001": {
         "machines": 11,
         "physical_cards": 76,
-        "dies": 72,
+        "dies": 0,
+        "scheduling_units": 80,
         "show_die": false
       },
       "karc": {
         "machines": 21,
         "physical_cards": 168,
-        "dies": 192,
+        "dies": 48,
+        "scheduling_units": 192,
         "show_die": true
       },
       "mind-third-ci": {
         "machines": 9,
         "physical_cards": 72,
         "dies": 144,
+        "scheduling_units": 144,
         "show_die": true
       },
       "openmerlin-guiyang-003": {
         "machines": 9,
         "physical_cards": 36,
         "dies": 0,
+        "scheduling_units": 72,
         "show_die": false
       },
       "openmerlin-guiyang-004": {
         "machines": 14,
         "physical_cards": 112,
         "dies": 224,
+        "scheduling_units": 224,
         "show_die": true
       },
       "openmerlin-guiyang-005": {
         "machines": 9,
         "physical_cards": 72,
         "dies": 144,
+        "scheduling_units": 144,
         "show_die": true
       },
       "openmerlin-guiyang-006": {
         "machines": 1,
         "physical_cards": 8,
-        "dies": 8,
+        "dies": 0,
+        "scheduling_units": 8,
         "show_die": false
       },
       "sh-002": {
         "machines": 7,
         "physical_cards": 56,
-        "dies": 56,
+        "dies": 0,
+        "scheduling_units": 56,
         "show_die": false
       },
       "wlcb-001": {
         "machines": 8,
         "physical_cards": 64,
-        "dies": 64,
+        "dies": 0,
+        "scheduling_units": 64,
         "show_die": false
       },
       "wlcb-002": {
         "machines": 8,
         "physical_cards": 64,
-        "dies": 64,
+        "dies": 0,
+        "scheduling_units": 64,
         "show_die": false
       }
     },
     "total_machines": 129,
     "total_physical_cards": 984,
-    "total_dies": 1376,
+    "total_dies": 864,
+    "total_scheduling_units": 1456,
     "total_show_die": true
   },
   "repos": {
@@ -739,54 +783,6 @@
       "alias_count": 8,
       "federations": [
         "a3-n"
-      ]
-    },
-    "ascend-gha-runners/org": {
-      "pools": [
-        {
-          "tag": "a5-950dt",
-          "chips": [
-            "Ascend950DT"
-          ],
-          "present_chips": [
-            "Ascend950DT"
-          ],
-          "missing_chips": [],
-          "chip_explicit": true,
-          "federation": "a5",
-          "family_label": "A5（950 系列）",
-          "members": [
-            "wlcb-002"
-          ],
-          "targets": [
-            {
-              "cluster": "wlcb-002",
-              "machines": 8,
-              "physical_cards": 64,
-              "dies": 64,
-              "show_die": false
-            }
-          ],
-          "show_die": false,
-          "total_machines": 8,
-          "total_physical_cards": 64,
-          "total_dies": 64,
-          "labels": [
-            "linux-aarch64-a5-org-fed-2"
-          ],
-          "aliases": [
-            "linux-aarch64-a5",
-            "linux-aarch64-a5-2",
-            "linux-aarch64-a5-2-sh001",
-            "sh-001",
-            "wlcb002"
-          ]
-        }
-      ],
-      "label_count": 1,
-      "alias_count": 5,
-      "federations": [
-        "a5"
       ]
     },
     "Ascend/docs": {
@@ -1212,28 +1208,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-fla-fed-1",
             "linux-aarch64-a2-fla-fed-2",
@@ -1267,14 +1263,14 @@
               "cluster": "sh-002",
               "machines": 7,
               "physical_cards": 56,
-              "dies": 56,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 7,
           "total_physical_cards": 56,
-          "total_dies": 56,
+          "total_dies": 0,
           "labels": [
             "linux-amd64-a5-fla-fed-1",
             "linux-amd64-a5-fla-fed-2",
@@ -1312,14 +1308,14 @@
               "cluster": "wlcb-002",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 8,
           "total_physical_cards": 64,
-          "total_dies": 64,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a5-fed-1",
             "linux-aarch64-a5-fed-2",
@@ -1372,28 +1368,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-llamafactory-fed-1",
             "linux-aarch64-a2-llamafactory-fed-2",
@@ -1681,14 +1677,14 @@
               "cluster": "sh-002",
               "machines": 7,
               "physical_cards": 56,
-              "dies": 56,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 7,
           "total_physical_cards": 56,
-          "total_dies": 56,
+          "total_dies": 0,
           "labels": [
             "linux-amd64-a5-sglang-pri-fed-1",
             "linux-amd64-a5-sglang-pri-fed-2",
@@ -1741,28 +1737,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-smoke-fed-1",
             "linux-aarch64-a2-smoke-fed-2",
@@ -1814,28 +1810,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-swift-fed-1",
             "linux-aarch64-a2-swift-fed-2",
@@ -1887,28 +1883,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-mooncake-fed-2",
             "linux-aarch64-a2-mooncake-fed-4",
@@ -2002,14 +1998,14 @@
               "cluster": "sh-002",
               "machines": 7,
               "physical_cards": 56,
-              "dies": 56,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 7,
           "total_physical_cards": 56,
-          "total_dies": 56,
+          "total_dies": 0,
           "labels": [
             "linux-amd64-a5-mooncake-fed-2",
             "linux-amd64-a5-mooncake-fed-4",
@@ -2054,28 +2050,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 4,
               "physical_cards": 32,
-              "dies": 32,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 25,
           "total_physical_cards": 200,
-          "total_dies": 200,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b3-1-vllm-bench-p1",
             "linux-aarch64-a2b3-1-vllm-bench-p2",
@@ -2162,35 +2158,35 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 4,
               "physical_cards": 24,
-              "dies": 24,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 33,
           "total_physical_cards": 256,
-          "total_dies": 256,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-1-vllm-bench-p1",
             "linux-aarch64-a2-1-vllm-bench-p2",
@@ -2295,6 +2291,7 @@
           "total_physical_cards": 224,
           "total_dies": 448,
           "labels": [
+            "linux-aarch64-a3-800i-1",
             "linux-aarch64-a3-800i-2-vllm-bench-p1",
             "linux-aarch64-a3-800i-2-vllm-bench-p2",
             "linux-aarch64-a3-800i-2-vllm-bench-p3",
@@ -2549,14 +2546,14 @@
               "cluster": "wlcb-002",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 8,
           "total_physical_cards": 64,
-          "total_dies": 64,
+          "total_dies": 0,
           "labels": [
             "linux-a5-2-vllm-bench-p1",
             "linux-a5-2-vllm-bench-p2",
@@ -2588,9 +2585,6 @@
             "linux-a5-8-vllm-bench-p8",
             "linux-a5-8-vllm-bench-p9",
             "linux-a5-8-vllm-bench-p10",
-            "linux-aarch64-a5-benchmarks-fed-2",
-            "linux-aarch64-a5-benchmarks-fed-4",
-            "linux-aarch64-a5-benchmarks-fed-8",
             "linux-aarch64-nightly-a5-benchmarks-fed-2",
             "linux-aarch64-nightly-a5-benchmarks-fed-4",
             "linux-aarch64-nightly-a5-benchmarks-fed-8"
@@ -2619,7 +2613,7 @@
           ]
         }
       ],
-      "label_count": 216,
+      "label_count": 214,
       "alias_count": 38,
       "federations": [
         "a2-1980",
@@ -2744,8 +2738,7 @@
           "federation": "a3-n",
           "family_label": "A3（Ascend910）",
           "members": [
-            "openmerlin-guiyang-004",
-            "openmerlin-guiyang-005"
+            "openmerlin-guiyang-004"
           ],
           "targets": [
             {
@@ -2754,19 +2747,12 @@
               "physical_cards": 112,
               "dies": 224,
               "show_die": true
-            },
-            {
-              "cluster": "openmerlin-guiyang-005",
-              "machines": 9,
-              "physical_cards": 72,
-              "dies": 144,
-              "show_die": true
             }
           ],
           "show_die": true,
-          "total_machines": 23,
-          "total_physical_cards": 184,
-          "total_dies": 368,
+          "total_machines": 14,
+          "total_physical_cards": 112,
+          "total_dies": 224,
           "labels": [
             "linux-aarch64-a3-800t-sgl-kernel-feds-2",
             "linux-aarch64-a3-800t-sgl-kernel-feds-4",
@@ -3137,28 +3123,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-sglang-omni-fed-1",
             "linux-aarch64-a2-sglang-omni-fed-2",
@@ -3277,14 +3263,14 @@
               "cluster": "gy-001",
               "machines": 4,
               "physical_cards": 24,
-              "dies": 24,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 4,
           "total_physical_cards": 24,
-          "total_dies": 24,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-triton-fed-1",
             "linux-aarch64-a2-triton-fed-2",
@@ -3423,6 +3409,80 @@
         "a3-n"
       ]
     },
+    "verl-project/rl-insight": {
+      "pools": [
+        {
+          "tag": "a3-800i",
+          "chips": [
+            "Ascend910"
+          ],
+          "present_chips": [
+            "Ascend910"
+          ],
+          "missing_chips": [],
+          "chip_explicit": false,
+          "federation": "a3-n",
+          "family_label": "A3（Ascend910）",
+          "members": [
+            "aiframework",
+            "cn12-001",
+            "mind-third-ci",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "aiframework",
+              "machines": 7,
+              "physical_cards": 56,
+              "dies": 112,
+              "show_die": true
+            },
+            {
+              "cluster": "cn12-001",
+              "machines": 12,
+              "physical_cards": 96,
+              "dies": 192,
+              "show_die": true
+            },
+            {
+              "cluster": "karc",
+              "machines": 3,
+              "physical_cards": 24,
+              "dies": 48,
+              "show_die": true
+            },
+            {
+              "cluster": "mind-third-ci",
+              "machines": 9,
+              "physical_cards": 72,
+              "dies": 144,
+              "show_die": true
+            }
+          ],
+          "show_die": true,
+          "total_machines": 31,
+          "total_physical_cards": 248,
+          "total_dies": 496,
+          "labels": [
+            "linux-aarch64-a3-800i-rl-insight-feds-2",
+            "linux-aarch64-a3-800i-rl-insight-feds-4",
+            "linux-aarch64-a3-800i-rl-insight-feds-8",
+            "linux-aarch64-a3-800i-rl-insight-feds-16"
+          ],
+          "aliases": [
+            "linux-aarch64-a3-800i-2",
+            "linux-aarch64-a3-800i-4",
+            "linux-aarch64-a3-800i-8",
+            "linux-aarch64-a3-800i-16"
+          ]
+        }
+      ],
+      "label_count": 4,
+      "alias_count": 4,
+      "federations": [
+        "a3-n"
+      ]
+    },
     "verl-project/uni-agent": {
       "pools": [
         {
@@ -3454,28 +3514,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-uni-agent-fed-1",
             "linux-aarch64-a2-uni-agent-fed-2",
@@ -3527,28 +3587,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 31,
           "total_physical_cards": 240,
-          "total_dies": 240,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-verl-fed-1",
             "linux-aarch64-a2-verl-fed-2",
@@ -3572,7 +3632,8 @@
           "members": [
             "aiframework",
             "cn12-001",
-            "mind-third-ci"
+            "mind-third-ci",
+            "karc"
           ],
           "targets": [
             {
@@ -3590,6 +3651,13 @@
               "show_die": true
             },
             {
+              "cluster": "karc",
+              "machines": 3,
+              "physical_cards": 24,
+              "dies": 48,
+              "show_die": true
+            },
+            {
               "cluster": "mind-third-ci",
               "machines": 9,
               "physical_cards": 72,
@@ -3598,9 +3666,9 @@
             }
           ],
           "show_die": true,
-          "total_machines": 28,
-          "total_physical_cards": 224,
-          "total_dies": 448,
+          "total_machines": 31,
+          "total_physical_cards": 248,
+          "total_dies": 496,
           "labels": [
             "linux-aarch64-a3-800i-verl-feds-2",
             "linux-aarch64-a3-800i-verl-feds-4",
@@ -3841,21 +3909,21 @@
               "cluster": "gy-001",
               "machines": 6,
               "physical_cards": 48,
-              "dies": 48,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 6,
               "physical_cards": 48,
-              "dies": 48,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 12,
           "total_physical_cards": 96,
-          "total_dies": 96,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b4-omni-fed-1",
             "linux-aarch64-a2b4-omni-fed-2",
@@ -3891,14 +3959,14 @@
               "cluster": "karc",
               "machines": 6,
               "physical_cards": 48,
-              "dies": 48,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 6,
           "total_physical_cards": 48,
-          "total_dies": 48,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b4-omni-karc-fed-1",
             "linux-aarch64-a2b4-omni-karc-fed-2",
@@ -3940,35 +4008,35 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 14,
               "physical_cards": 112,
-              "dies": 112,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 45,
           "total_physical_cards": 352,
-          "total_dies": 352,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-omni-fed-1",
             "linux-aarch64-a2-omni-fed-2",
@@ -4012,21 +4080,21 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 21,
           "total_physical_cards": 168,
-          "total_dies": 168,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-verl-speco-fed-1",
             "linux-aarch64-a2-verl-speco-fed-2",
@@ -4047,10 +4115,117 @@
             "linux-aarch64-a2b3-4",
             "linux-aarch64-a2b3-8"
           ]
+        },
+        {
+          "tag": "a2b3",
+          "chips": [
+            "910B3"
+          ],
+          "present_chips": [
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "karc",
+              "machines": 4,
+              "physical_cards": 32,
+              "dies": 0,
+              "show_die": false
+            }
+          ],
+          "show_die": false,
+          "total_machines": 4,
+          "total_physical_cards": 32,
+          "total_dies": 0,
+          "labels": [
+            "linux-aarch64-a2b3-verl-speco-karc-fed-1",
+            "linux-aarch64-a2b3-verl-speco-karc-fed-2",
+            "linux-aarch64-a2b3-verl-speco-karc-fed-4",
+            "linux-aarch64-a2b3-verl-speco-karc-fed-8"
+          ],
+          "aliases": [
+            "karc"
+          ]
+        },
+        {
+          "tag": "a2",
+          "chips": [
+            "910B1",
+            "910B2",
+            "910B3"
+          ],
+          "present_chips": [
+            "910B1",
+            "910B2",
+            "910B3"
+          ],
+          "missing_chips": [],
+          "chip_explicit": true,
+          "federation": "a2-1980",
+          "family_label": "A2（910B 系列）",
+          "members": [
+            "ascend-hk-001",
+            "wlcb-001",
+            "gy-001",
+            "karc"
+          ],
+          "targets": [
+            {
+              "cluster": "ascend-hk-001",
+              "machines": 13,
+              "physical_cards": 104,
+              "dies": 0,
+              "show_die": false
+            },
+            {
+              "cluster": "gy-001",
+              "machines": 4,
+              "physical_cards": 24,
+              "dies": 0,
+              "show_die": false
+            },
+            {
+              "cluster": "karc",
+              "machines": 8,
+              "physical_cards": 64,
+              "dies": 0,
+              "show_die": false
+            },
+            {
+              "cluster": "wlcb-001",
+              "machines": 8,
+              "physical_cards": 64,
+              "dies": 0,
+              "show_die": false
+            }
+          ],
+          "show_die": false,
+          "total_machines": 33,
+          "total_physical_cards": 256,
+          "total_dies": 0,
+          "labels": [
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-1",
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-2",
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-4",
+            "linux-aarch64-a2b1b2b3-verl-speco-fed-8"
+          ],
+          "aliases": [
+            "linux-aarch64-a2b1b2b3-1",
+            "linux-aarch64-a2b1b2b3-2",
+            "linux-aarch64-a2b1b2b3-4",
+            "linux-aarch64-a2b1b2b3-8"
+          ]
         }
       ],
-      "label_count": 8,
-      "alias_count": 8,
+      "label_count": 16,
+      "alias_count": 13,
       "federations": [
         "a2-1980"
       ]
@@ -4077,14 +4252,14 @@
               "cluster": "wlcb-002",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 8,
           "total_physical_cards": 64,
-          "total_dies": 64,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a5-ci-dev-fed-2"
           ],
@@ -4125,14 +4300,14 @@
               "cluster": "gy-001",
               "machines": 6,
               "physical_cards": 48,
-              "dies": 48,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 6,
           "total_physical_cards": 48,
-          "total_dies": 48,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b4-recipes-fed-1",
             "linux-aarch64-a2b4-recipes-fed-2",
@@ -4232,14 +4407,14 @@
               "cluster": "wlcb-002",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 8,
           "total_physical_cards": 64,
-          "total_dies": 64,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a5-recipes-fed-2",
             "linux-aarch64-a5-recipes-fed-4",
@@ -4283,14 +4458,14 @@
               "cluster": "gy-001",
               "machines": 4,
               "physical_cards": 24,
-              "dies": 24,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 4,
           "total_physical_cards": 24,
-          "total_dies": 24,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b1-fed-1",
             "linux-aarch64-a2b1-fed-2",
@@ -4320,21 +4495,21 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 21,
           "total_physical_cards": 168,
-          "total_dies": 168,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b3-nightly-fed-1",
             "linux-aarch64-a2b3-nightly-fed-2",
@@ -4365,28 +4540,28 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 4,
               "physical_cards": 32,
-              "dies": 32,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 25,
           "total_physical_cards": 200,
-          "total_dies": 200,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b3-fed-1",
             "linux-aarch64-a2b3-fed-2",
@@ -4420,14 +4595,14 @@
               "cluster": "karc",
               "machines": 4,
               "physical_cards": 32,
-              "dies": 32,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 4,
           "total_physical_cards": 32,
-          "total_dies": 32,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b3-karc-fed-1",
             "linux-aarch64-a2b3-karc-fed-2",
@@ -4461,21 +4636,21 @@
               "cluster": "gy-001",
               "machines": 6,
               "physical_cards": 48,
-              "dies": 48,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 6,
               "physical_cards": 48,
-              "dies": 48,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 12,
           "total_physical_cards": 96,
-          "total_dies": 96,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b4-fed-1",
             "linux-aarch64-a2b4-fed-2",
@@ -4513,35 +4688,35 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 10,
               "physical_cards": 72,
-              "dies": 72,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 10,
               "physical_cards": 80,
-              "dies": 80,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 41,
           "total_physical_cards": 320,
-          "total_dies": 320,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-fed-1",
             "linux-aarch64-a2-fed-2",
@@ -4577,35 +4752,35 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "gy-001",
               "machines": 4,
               "physical_cards": 24,
-              "dies": 24,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "karc",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 33,
           "total_physical_cards": 256,
-          "total_dies": 256,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2b1b3-fed-1",
             "linux-aarch64-a2b1b3-fed-2",
@@ -4888,23 +5063,19 @@
               "cluster": "wlcb-002",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 8,
           "total_physical_cards": 64,
-          "total_dies": 64,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a5-vllm-ascend-950dt-fed-1",
             "linux-aarch64-a5-vllm-ascend-950dt-fed-2",
             "linux-aarch64-a5-vllm-ascend-950dt-fed-4",
             "linux-aarch64-a5-vllm-ascend-950dt-fed-8",
-            "linux-aarch64-a5-vllm-ascend-950pr-fed-1",
-            "linux-aarch64-a5-vllm-ascend-950pr-fed-2",
-            "linux-aarch64-a5-vllm-ascend-950pr-fed-4",
-            "linux-aarch64-a5-vllm-ascend-950pr-fed-8",
             "linux-aarch64-a5-vllm-ascend-fed-1",
             "linux-aarch64-a5-vllm-ascend-fed-2",
             "linux-aarch64-a5-vllm-ascend-fed-4",
@@ -4923,10 +5094,6 @@
             "linux-aarch64-a5-950dt-fed-2",
             "linux-aarch64-a5-950dt-fed-4",
             "linux-aarch64-a5-950dt-fed-8",
-            "linux-aarch64-a5-950pr-fed-1",
-            "linux-aarch64-a5-950pr-fed-2",
-            "linux-aarch64-a5-950pr-fed-4",
-            "linux-aarch64-a5-950pr-fed-8",
             "linux-aarch64-a5-fed-1",
             "linux-aarch64-a5-fed-2",
             "linux-aarch64-a5-fed-4",
@@ -4934,8 +5101,8 @@
           ]
         }
       ],
-      "label_count": 68,
-      "alias_count": 77,
+      "label_count": 64,
+      "alias_count": 73,
       "federations": [
         "a2-1980",
         "a3-n",
@@ -4965,21 +5132,21 @@
               "cluster": "ascend-hk-001",
               "machines": 13,
               "physical_cards": 104,
-              "dies": 104,
+              "dies": 0,
               "show_die": false
             },
             {
               "cluster": "wlcb-001",
               "machines": 8,
               "physical_cards": 64,
-              "dies": 64,
+              "dies": 0,
               "show_die": false
             }
           ],
           "show_die": false,
           "total_machines": 21,
           "total_physical_cards": 168,
-          "total_dies": 168,
+          "total_dies": 0,
           "labels": [
             "linux-aarch64-a2-mojo-fed-1",
             "linux-aarch64-a2-mojo-fed-2",
@@ -5072,6 +5239,26 @@
         "a2-1980",
         "a3-n"
       ]
+    }
+  },
+  "orgs": {
+    "ascend-gha-runners": {
+      "labels": [
+        "linux-aarch64-a5",
+        "linux-aarch64-a5-2",
+        "linux-aarch64-a5-2-sh001",
+        "linux-aarch64-a5-org-fed-2",
+        "sh-001",
+        "wlcb002"
+      ],
+      "label_count": 6,
+      "members": [
+        "wlcb-002"
+      ],
+      "federations": [
+        "a5"
+      ],
+      "tier_count": 1
     }
   }
 }

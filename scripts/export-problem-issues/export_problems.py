@@ -3,16 +3,16 @@
 
 用法:
     python export_problems.py [--repo org/repo] [--label LABEL] [--out DIR] [--token TOKEN]
-    python export_problems.py --map-only   # 仅根据 docs/Cluster.md 重新生成标签映射，不访问 GitHub
+    python export_problems.py --map-only   # 仅根据 docs/Cluster-runner-map.md 重新生成标签映射，不访问 GitHub
 
 参数:
     --repo      仓库，默认 ascend-gha-runners/docs
     --label     筛选的 issue 标签，默认 problem-tracking
     --out       输出目录，默认当前目录
     --token     GitHub Token（也可通过环境变量 GITHUB_TOKEN / GH_TOKEN 提供）
-    --no-update-map  不重新生成标签映射（默认每次导出都会从 docs/Cluster.md 同步）
+    --no-update-map  不重新生成标签映射（默认每次导出都从 docs/Cluster-runner-map.md 同步）
     --map-only  仅更新 docs/assets/problem-labels.json 后退出（不访问 GitHub）
-    --cluster-md    Cluster.md 路径（默认 docs/Cluster.md）
+    --cluster-md    Runner Map Markdown 路径（默认 docs/Cluster-runner-map.md）
     --label-map     输出映射文件路径（默认 docs/assets/problem-labels.json）
 
 说明:
@@ -37,8 +37,11 @@ DEFAULT_LABEL = "problem-tracking"
 
 # 仓库根目录（本脚本位于 scripts/export-problem-issues/ 下）
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-DEFAULT_CLUSTER_MD = os.path.join(REPO_ROOT, "docs", "Cluster.md")
+DEFAULT_CLUSTER_MD = os.path.join(REPO_ROOT, "docs", "Cluster-runner-map.md")
 DEFAULT_LABEL_MAP = os.path.join(REPO_ROOT, "docs", "assets", "problem-labels.json")
+
+sys.path.insert(0, os.path.join(REPO_ROOT, "scripts", "problem-labels"))
+import update_problem_labels as _label_map  # noqa: E402
 
 # 表单字段 label -> 导出列名
 FIELD_LABELS = {
@@ -189,38 +192,15 @@ def write_md(path, rows):
 
 
 def load_label_map(cluster_md=DEFAULT_CLUSTER_MD):
-    """解析 Cluster.md：
-       - repos: {仓库: [runs-on 标签, ...]}（跨集群去重，登记页下拉用）
-       - label_clusters: {标签: [集群, ...]}（一个标签可能出现在多个集群，供 issue 标注对应集群）
-    """
-    with open(cluster_md, encoding="utf-8") as f:
-        text = f.read()
-    repos = {}
-    label_clusters = {}
-    for card in re.split(r'<div class="cluster-card"', text)[1:]:
-        m = re.search(r'data-name="([^"]+)"', card)
-        cluster = m.group(1).strip() if m else None
-        for block in re.split(r'<div class="project-row"', card)[1:]:
-            pm = re.search(r'<span class="project-name-text">([^<]+)</span>', block)
-            if not pm:
-                continue
-            repo = pm.group(1).strip()
-            labels = set(re.findall(r'data-label="([^"]+)"', block))
-            if not labels:
-                continue
-            repos.setdefault(repo, set()).update(labels)
-            if cluster:
-                for lab in labels:
-                    label_clusters.setdefault(lab, set()).add(cluster)
-    return (
-        {r: sorted(s) for r, s in repos.items()},
-        {l: sorted(cs) for l, cs in label_clusters.items()},
-    )
+    """与 update_problem_labels.py 共用 scaleSetLabels 解析，避免双实现漂移。"""
+    return _label_map.load_label_map(cluster_md)
 
 
 def update_label_map(cluster_md=DEFAULT_CLUSTER_MD, out_path=DEFAULT_LABEL_MAP):
-    """根据 Cluster.md 重新生成 仓库→标签 与 标签→集群 映射 JSON（登记页的数据源）。"""
+    """根据 Cluster-runner-map.md 重新生成 仓库→标签 与 标签→集群 映射 JSON。"""
     repos, label_clusters = load_label_map(cluster_md)
+    if not repos or not label_clusters:
+        raise SystemExit(f"ERROR: parsed no projects/labels from {cluster_md}; refuse to overwrite {out_path}")
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(
