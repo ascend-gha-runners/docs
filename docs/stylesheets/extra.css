@@ -648,7 +648,7 @@ article table th[data-sort-dir="desc"]::after {
 
 .inventory-grid {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
   gap: 1rem;
   margin: 1rem 0;
 }
